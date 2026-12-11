@@ -56,6 +56,7 @@ nav button.on{border-color:var(--acc);color:var(--acc)}
   </div>
   <nav id="tabs">
     <button data-t="lib" class="on">Library</button>
+    <button data-t="read">Read</button>
     <button data-t="add">Add</button>
     <button data-t="bridge">Thesis Bridge</button>
     <button data-t="io">Import / Export</button>
@@ -85,6 +86,71 @@ nav button.on{border-color:var(--acc);color:var(--acc)}
   </div>
   <div id="list" class="grid"></div>
 </section>
+
+<style>
+#rshelf .shelf-row{display:flex;gap:10px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:10px 0}
+#rshelf .shelf-row b{display:block;font-size:16px}
+#rview{position:fixed;inset:0;z-index:20;background:#2a2d3a;display:flex;flex-direction:column}
+#rview.hide{display:none}
+#rbar{display:flex;gap:6px;align-items:center;padding:8px 10px;background:var(--bg);border-bottom:1px solid var(--line);flex-wrap:wrap}
+#rbar button{min-height:40px;padding:6px 10px;font-size:14px}
+#rbar button.on{border-color:var(--acc);color:var(--acc)}
+#rtitle{flex:1 1 140px;font-weight:600;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#rpno{font-size:14px;color:var(--dim);min-width:70px;text-align:center}
+#rscroll{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:12px 0 80px}
+.rpage{position:relative;margin:0 auto 14px;background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.35)}
+.rpage canvas{position:absolute;inset:0;width:100%;height:100%}
+.rpage .hlayer{position:absolute;inset:0;pointer-events:none;z-index:0}
+.rpage .hlayer div{position:absolute;border-radius:2px;mix-blend-mode:multiply;opacity:.45}
+.rpage .pno{position:absolute;bottom:-18px;right:0;font-size:12px;color:#aab}
+.textLayer{position:absolute;text-align:initial;inset:0;overflow:clip;opacity:1;line-height:1;transform-origin:0 0;z-index:1;-webkit-text-size-adjust:none;text-size-adjust:none;--min-font-size:1;--text-scale-factor:calc(var(--total-scale-factor) * var(--min-font-size));--min-font-size-inv:calc(1 / var(--min-font-size))}
+.textLayer :is(span,br){color:transparent;position:absolute;white-space:pre;cursor:text;transform-origin:0% 0%;user-select:text;-webkit-user-select:text}
+.textLayer > :not(.markedContent),.textLayer .markedContent span:not(.markedContent){z-index:1;--font-height:0;font-size:calc(var(--text-scale-factor) * var(--font-height));--scale-x:1;--rotate:0deg;transform:rotate(var(--rotate)) scaleX(var(--scale-x)) scale(var(--min-font-size-inv))}
+.textLayer .markedContent{display:contents}
+.textLayer ::selection{background:rgba(94,224,208,.45);color:transparent}
+.textLayer .endOfContent{display:block;position:absolute;inset:100% 0 0;z-index:0;cursor:default;user-select:none}
+#rview.dark #rscroll{background:#111}
+#rview.dark .rpage{background:#1c1c1c}
+#rview.dark .rpage canvas{filter:invert(.88) hue-rotate(180deg) brightness(1.05)}
+#rview.dark .rpage .hlayer div{mix-blend-mode:screen;opacity:.35}
+#rtext{max-width:720px;margin:0 auto;padding:0 18px;color:#e9e6df;font:19px/1.7 Georgia,'Times New Roman',serif}
+#rtext .tpage{margin-bottom:26px}
+#rtext .tpno{font:13px Inter,sans-serif;color:#9aa0c8;border-bottom:1px solid #3a3e55;margin:18px 0 10px;padding-bottom:4px}
+#rtext p{margin:0 0 .9em}
+#rtext mark{color:inherit;border-radius:2px;padding:0 1px}
+#rview:not(.dark) #rscroll.textmode{background:#f7f3ea}
+#rview:not(.dark) #rtext{color:#222}
+#rtool{position:fixed;z-index:30;display:flex;gap:6px;align-items:center;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:8px;box-shadow:0 6px 24px rgba(0,0,0,.5)}
+#rtool button.c{width:34px;height:34px;min-height:34px;padding:0;border-radius:50%;border:2px solid rgba(255,255,255,.7)}
+#rtool button.n{min-height:34px;padding:4px 10px;font-size:14px}
+#rpanel{position:fixed;right:0;top:0;bottom:0;width:min(380px,92vw);z-index:25;background:var(--panel);border-left:1px solid var(--line);overflow:auto;padding:14px}
+#rpanel .it{border-left:6px solid var(--c);padding:6px 10px;margin:8px 0;background:#0e1129;border-radius:6px;font-size:14px;cursor:pointer}
+</style>
+<section id="t-read" class="hide">
+  <div id="rshelf" class="card">
+    <div class="row" style="justify-content:space-between">
+      <h2 style="margin:0">Read</h2>
+      <div class="row"><button id="r-refresh">Refresh shelf</button><label class="p" style="display:inline-flex;align-items:center;min-height:44px;padding:10px 14px;border-radius:10px;background:var(--acc);color:#04201c;font-weight:600;cursor:pointer;margin:0">Open a PDF<input type="file" id="r-file" accept="application/pdf,.pdf" hidden></label></div>
+    </div>
+    <p class="muted">PDFs in your GitHub repo appear here. Highlight with your colours; every highlight goes to GALAXY and into that paper's Obsidian note.</p>
+    <input id="r-q" placeholder="Search your shelf" style="margin-bottom:6px">
+    <div id="r-list"><p class="muted">Connect GitHub in Settings, then tap Refresh shelf.</p></div>
+  </div>
+</section>
+<div id="rview" class="hide">
+  <div id="rbar">
+    <button id="r-back">‹ Shelf</button>
+    <div id="rtitle"></div>
+    <div id="rpno"></div>
+    <button id="r-zout" aria-label="Smaller">A−</button><button id="r-zin" aria-label="Bigger">A+</button>
+    <button id="r-mode">Reading mode</button>
+    <button id="r-dark">Soft dark</button>
+    <button id="r-notes">Highlights</button>
+  </div>
+  <div id="rscroll"><div id="rpages"></div><div id="rtext" class="hide"></div></div>
+</div>
+<div id="rtool" class="hide"></div>
+<div id="rpanel" class="hide"></div>
 
 <section id="t-add" class="hide">
   <div class="card" style="margin-bottom:12px">
@@ -352,7 +418,7 @@ function merge(a,b){
 }
 /* offline queue: files waiting to be committed (IndexedDB, falls back to memory) */
 const memQ=new Map();
-const idbOpen=()=>idbOpen.p||(idbOpen.p=new Promise((res,rej)=>{try{const r=indexedDB.open('galaxy',1);r.onupgradeneeded=()=>r.result.createObjectStore('q');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}}));
+const idbOpen=()=>idbOpen.p||(idbOpen.p=new Promise((res,rej)=>{try{const r=indexedDB.open('galaxy',2);r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains('q'))d.createObjectStore('q');if(!d.objectStoreNames.contains('pdf'))d.createObjectStore('pdf')};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}}));
 async function qPut(path,file){try{const db=await idbOpen();await new Promise((res,rej)=>{const t=db.transaction('q','readwrite');t.objectStore('q').put(file,path);t.oncomplete=res;t.onerror=()=>rej(t.error)})}catch{memQ.set(path,file)}}
 async function qAll(){let out=[...memQ.entries()];try{const db=await idbOpen();out=out.concat(await new Promise((res,rej)=>{const t=db.transaction('q');const s=t.objectStore('q'),k=s.getAllKeys(),v=s.getAll();t.oncomplete=()=>res(k.result.map((x,i)=>[x,v.result[i]]));t.onerror=()=>rej(t.error)}))}catch{}return out}
 async function qDel(keys){keys.forEach(k=>memQ.delete(k));try{const db=await idbOpen();await new Promise(res=>{const t=db.transaction('q','readwrite');keys.forEach(k=>t.objectStore('q').delete(k));t.oncomplete=res;t.onerror=res})}catch{}}
@@ -581,7 +647,7 @@ function render(){
     <div class="meta">${esc(r.authors.slice(0,3).map(a=>a.family).join(', '))}${r.authors.length>3?' et al.':''} · ${esc(r.year||'n.d.')}${r.container?' · '+it(r.container):''}</div>
     <div class="meta">@${esc(r.key)}${r.doi?` · <a href="https://doi.org/${esc(r.doi)}" target="_blank" rel="noopener">DOI</a>`:''}${r.pdf?' · PDF':''}</div>
     <div style="margin-top:6px">${r.retracted?'<span class="chip r">Retracted</span>':''}<span class="chip">${esc(r.status)}</span>${(r.annotations||[]).length?`<span class="chip">✎ ${r.annotations.length} highlights</span>`:''}${r.collections.map(x=>`<span class="chip">▣ ${esc(x)}</span>`).join('')}${r.tags.map(x=>`<span class="chip">#${esc(x)}</span>`).join('')}</div>
-    <div class="row acts"><button data-a="edit" data-id="${esc(r.id)}">Edit</button><button data-a="cite" data-id="${esc(r.id)}">Cite</button><button data-a="obs" data-id="${esc(r.id)}">To Obsidian</button>${r.pdf?`<button data-a="pdf" data-id="${esc(r.id)}">Open PDF</button>`:''}<button class="d" data-a="del" data-id="${esc(r.id)}">Delete</button></div>
+    <div class="row acts"><button data-a="edit" data-id="${esc(r.id)}">Edit</button><button data-a="cite" data-id="${esc(r.id)}">Cite</button><button data-a="obs" data-id="${esc(r.id)}">To Obsidian</button>${r.pdf?`<button data-a="read" data-id="${esc(r.id)}">Read</button>`:''}<button class="d" data-a="del" data-id="${esc(r.id)}">Delete</button></div>
   </article>`).join(''):`<div class="card muted">No references yet. Use Add, or Import a .bib / .ris file from Zotero or Mendeley.</div>`;
   renderBridge();
 }
@@ -626,6 +692,7 @@ $('#form').onsubmit=async e=>{
 $('#list').onclick=async e=>{
   const b=e.target.closest('button[data-a]');if(!b)return;const r=lib.refs.find(x=>x.id===b.dataset.id);if(!r)return;
   if(b.dataset.a==='obs')return sendObs(r);
+  if(b.dataset.a==='read')return openDoc({id:r.readerDoc||r.pdf,path:r.pdf,name:baseName(r.pdf)});
   if(b.dataset.a==='edit'){loadForm(r);tab('add');scrollTo(0,0)}
   if(b.dataset.a==='del')dialog(`<h3>Delete “${esc(r.title)}”?</h3><p class="muted">It is removed from every device on the next sync.</p>`,()=>{lib.refs=lib.refs.filter(x=>x!==r);lib.deleted[r.id]=Date.now();changed()});
   if(b.dataset.a==='cite'&&$('#bstyle').value==='turabian'){
@@ -708,7 +775,7 @@ function noteBlock(r){
 ## Abstract
 ${r.abstract||'—'}
 
-## Highlights (Rectoly)
+## Highlights
 ${hlMd(r)}
 
 ## GALAXY notes
@@ -851,13 +918,12 @@ async function zsync(full){
 $('#b-zsync').onclick=()=>cfg.zUser&&cfg.zKey?zsync(false):(tab('set'),toast('Add your Zotero user ID and key first'));
 
 /* annotated PDF import (pdf.js, cached for offline) */
-const PDFJS='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/';
 async function pdfjs(){
-  if(window.pdfjsLib)return window.pdfjsLib;
-  await new Promise((res,rej)=>{const s=document.createElement('script');s.src=PDFJS+'pdf.min.js';s.onload=res;s.onerror=()=>rej(new Error('PDF reader not downloaded yet — open GALAXY once while online'));document.head.appendChild(s)});
-  const w=await(await fetch(PDFJS+'pdf.worker.min.js')).text();
-  window.pdfjsLib.GlobalWorkerOptions.workerSrc=URL.createObjectURL(new Blob([w],{type:'text/javascript'}));
-  return window.pdfjsLib;
+  if(pdfjs.L)return pdfjs.L;
+  const B='https://cdn.jsdelivr.net/npm/pdfjs-dist@6.2.108/build/';
+  let L;try{L=await import(B+'pdf.min.mjs')}catch{throw new Error('PDF reader not downloaded yet — open GALAXY once while online')}
+  L.GlobalWorkerOptions.workerSrc=B+'pdf.worker.min.mjs';
+  return pdfjs.L=L;
 }
 const hex=c=>c&&c.length>=3?'#'+[0,1,2].map(i=>Math.round(c[i]).toString(16).padStart(2,'0')).join(''):'#ffd400';
 function quads(a){
@@ -874,7 +940,7 @@ function textIn(items,rects){
   }).filter(Boolean).sort((a,b)=>a.x-b.x).map(o=>o.s).join(' ')).join(' ').replace(/(\w)- (\w)/g,'$1$2').replace(/\s+/g,' ').trim();
 }
 async function readPdf(file){
-  const L=await pdfjs();const pdf=await L.getDocument({data:new Uint8Array(await file.arrayBuffer())}).promise;
+  const L=await pdfjs();const pdf=await L.getDocument({data:new Uint8Array(await file.arrayBuffer()),standardFontDataUrl:'https://cdn.jsdelivr.net/npm/pdfjs-dist@6.2.108/standard_fonts/'}).promise;
   const out=[];let first='';
   for(let p=1;p<=pdf.numPages;p++){
     const page=await pdf.getPage(p);const anns=(await page.getAnnotations()).filter(a=>['Highlight','Underline','Squiggly','StrikeOut','Text','FreeText','Ink','Square'].includes(a.subtype));
@@ -972,6 +1038,243 @@ $('#o-index').onclick=()=>{const groups={};lib.refs.forEach(r=>(r.collections.le
   openObsidian('GALAXY Index',`# GALAXY library\nUpdated ${new Date().toLocaleString()}\n\n`+Object.entries(groups).map(([c,L])=>`## ${c}\n`+L.map(r=>`- [[${r.key}]] — ${r.title} (${r.year||'n.d.'})${(r.annotations||[]).length?` · ${r.annotations.length} highlights`:''}`).join('\n')).join('\n\n')+'\n')};
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')renderObs()});
 renderColors();
+
+/* ---------- Reader (Rectoly-style) ---------- */
+const PDFJS_BASE='https://cdn.jsdelivr.net/npm/pdfjs-dist@6.2.108/';
+async function pdfGet(id){try{const db=await idbOpen();return await new Promise((res,rej)=>{const t=db.transaction('pdf');const g=t.objectStore('pdf').get(id);g.onsuccess=()=>res(g.result||null);g.onerror=()=>rej(g.error)})}catch{return null}}
+async function pdfPut(id,blob){try{const db=await idbOpen();await new Promise((res,rej)=>{const t=db.transaction('pdf','readwrite');t.objectStore('pdf').put(blob,id);t.oncomplete=res;t.onerror=()=>rej(t.error)})}catch{}}
+const encPath=p=>p.split('/').map(encodeURIComponent).join('/');
+const baseName=p=>p.split('/').pop();
+const cleanName=n=>n.replace(/\.pdf$/i,'').replace(/[_]+/g,' ').replace(/\s+/g,' ').trim();
+const RD={doc:null,pdf:null,L:null,pages:[],zoom:store.get('galaxy.rzoom',1),mode:'page',ref:null,labels:null,n:1,sel:null,dark:store.get('galaxy.rdark',false),tfont:store.get('galaxy.rtfont',19)};
+const rpos=()=>store.get('galaxy.readpos',{});
+const pageLabel=n=>(RD.labels&&RD.labels[n-1])||String(n);
+
+/* shelf */
+async function refreshShelf(){
+  if(!ready()){$('#r-list').innerHTML='<p class="muted">Connect GitHub in Settings first. You can still open a PDF from this tablet.</p>';return}
+  if(!navigator.onLine){toast('Offline: showing your last shelf');return renderShelf()}
+  $('#r-list').innerHTML='<p class="muted">Loading shelf…</p>';
+  try{const t=await gh(`${R()}/git/trees/${encodeURIComponent(cfg.branch)}?recursive=1`);
+    store.set('galaxy.shelf',t.tree.filter(x=>x.type==='blob'&&/\.pdf$/i.test(x.path)).map(x=>({id:x.path,path:x.path,name:baseName(x.path),size:x.size})));
+  }catch(e){toast('Shelf failed: '+(e.status||e.message))}
+  renderShelf();
+}
+function docRef(d){return lib.refs.find(r=>r.readerDoc===d.id||(d.path&&r.pdf===d.path))}
+async function renderShelf(){
+  const q=($('#r-q').value||'').toLowerCase(),pos=rpos();
+  const all=[...store.get('galaxy.localdocs',[]),...store.get('galaxy.shelf',[])].filter((d,i,a)=>a.findIndex(x=>x.id===d.id)===i);
+  const L=all.filter(d=>!q||d.name.toLowerCase().includes(q)).sort((a,b)=>(pos[b.id]?.t||0)-(pos[a.id]?.t||0)||a.name.localeCompare(b.name));
+  $('#r-list').innerHTML=L.length?L.map(d=>{const r=docRef(d),p=pos[d.id];return `<div class="shelf-row"><div style="flex:1 1 200px"><b>${esc(cleanName(d.name))}</b>
+    <span class="muted">${d.size?(d.size/1048576).toFixed(1)+' MB · ':''}${p?'last read p. '+esc(p.label||p.n)+' · ':''}${r?`@${esc(r.key)} · ${(r.annotations||[]).length} highlights`:'not in library yet'}</span></div>
+    <button class="p" data-rd="${esc(d.id)}">${p?'Continue':'Read'}</button></div>`}).join(''):'<p class="muted">No PDFs found. Tap “Open a PDF” to add one.</p>';
+}
+$('#r-list').onclick=e=>{const b=e.target.closest('button[data-rd]');if(!b)return;const d=[...store.get('galaxy.localdocs',[]),...store.get('galaxy.shelf',[])].find(x=>x.id===b.dataset.rd);if(d)openDoc(d)};
+$('#r-refresh').onclick=refreshShelf;$('#r-q').oninput=renderShelf;
+$('#r-file').onchange=async e=>{
+  const f=e.target.files[0];e.target.value='';if(!f)return;
+  const d={id:'local:'+f.name+':'+f.size,name:f.name,size:f.size,path:''};
+  await pdfPut(d.id,f);
+  if(ready()){d.path=`${cfg.data}/pdfs/${f.name.replace(/[^\w.\- ]+/g,'_')}`;await qPut(d.path,{path:d.path,base64:await fileB64(f)});changed()}
+  store.set('galaxy.localdocs',[d,...store.get('galaxy.localdocs',[]).filter(x=>x.id!==d.id)]);
+  openDoc(d);
+};
+
+/* open & render */
+async function loadBytes(d){
+  const c=await pdfGet(d.id);if(c)return c;
+  if(!d.path)throw new Error('This PDF is not on this device any more. Open it again.');
+  if(!navigator.onLine)throw new Error('Not downloaded yet. Open it once while online to read it offline.');
+  if(!ready())throw new Error('Connect GitHub in Settings first.');
+  const res=await gh(`${R()}/contents/${encPath(d.path)}?ref=${encodeURIComponent(cfg.branch)}`,{},'application/vnd.github.raw+json');
+  const b=await res.blob();await pdfPut(d.id,b);return b;
+}
+async function openDoc(d){
+  RD.doc=d;RD.ref=docRef(d)||null;RD.mode='page';
+  $('#rview').classList.remove('hide');$('#rview').classList.toggle('dark',RD.dark);$('#r-dark').classList.toggle('on',RD.dark);
+  $('#rtitle').textContent=cleanName(d.name);$('#rpno').textContent='Opening…';$('#rpages').innerHTML='';$('#rtext').classList.add('hide');$('#rpages').classList.remove('hide');$('#rscroll').classList.remove('textmode');$('#r-mode').classList.remove('on');
+  try{history.pushState({reader:1},'')}catch{}
+  try{
+    const blob=await loadBytes(d);
+    RD.L=await pdfjs();
+    RD.pdf=await RD.L.getDocument({data:new Uint8Array(await blob.arrayBuffer()),cMapUrl:PDFJS_BASE+'cmaps/',cMapPacked:true,standardFontDataUrl:PDFJS_BASE+'standard_fonts/',wasmUrl:PDFJS_BASE+'wasm/'}).promise;
+    RD.labels=await RD.pdf.getPageLabels().catch(()=>null);
+    if(!RD.ref){const p1=await RD.pdf.getPage(1),tc=await p1.getTextContent(),first=tc.items.map(i=>i.str).join(' ');
+      const g=guessRef({name:d.name},{doi:(first.match(/10\.\d{4,9}\/[^\s"<>]+/)||[''])[0].replace(/[.,;)]$/,''),first});
+      if(g){RD.ref=g;g.readerDoc=d.id;if(d.path&&!g.pdf)g.pdf=d.path;store.set('galaxy.lib',lib)} RD.first=first}
+    buildPages(rpos()[d.id]?.n||1);
+  }catch(e){$('#rpno').textContent='';$('#rpages').innerHTML=`<div class="card" style="max-width:560px;margin:20px auto">${esc(e.message||e)}</div>`}
+}
+function pageWidth(){return Math.min($('#rscroll').clientWidth-16,1100)*RD.zoom}
+let rObs;
+async function buildPages(go){
+  const N=RD.pdf.numPages,p1=await RD.pdf.getPage(1),v=p1.getViewport({scale:1}),W=pageWidth(),H=W*v.height/v.width;
+  if(rObs)rObs.disconnect();
+  $('#rpages').innerHTML=Array.from({length:N},(_,i)=>`<div class="rpage" data-n="${i+1}" style="width:${W}px;height:${H}px"><div class="pno">p. ${esc(pageLabel(i+1))}</div></div>`).join('');
+  RD.pages=[...$$('#rpages .rpage')];
+  rObs=new IntersectionObserver(es=>es.forEach(en=>{const n=+en.target.dataset.n;if(en.isIntersecting)renderPage(en.target);else if(Math.abs(n-RD.n)>6)unrender(en.target)}),{root:$('#rscroll'),rootMargin:'1200px 0px'});
+  RD.pages.forEach(p=>rObs.observe(p));
+  goTo(go||1);
+}
+function unrender(div){if(div.dataset.r!=='1')return;div.dataset.r='';div.querySelectorAll('canvas,.textLayer,.hlayer').forEach(x=>x.remove())}
+async function renderPage(div){
+  if(div.dataset.r)return;div.dataset.r='busy';
+  try{
+    const n=+div.dataset.n,page=await RD.pdf.getPage(n),base=page.getViewport({scale:1}),scale=pageWidth()/base.width,vp=page.getViewport({scale});
+    div.style.width=vp.width+'px';div.style.height=vp.height+'px';div.style.setProperty('--scale-factor',scale);div.style.setProperty('--total-scale-factor',scale);
+    const dpr=Math.min(devicePixelRatio||1,2),c=document.createElement('canvas');c.width=Math.floor(vp.width*dpr);c.height=Math.floor(vp.height*dpr);
+    const hl=document.createElement('div');hl.className='hlayer';const tl=document.createElement('div');tl.className='textLayer';
+    div.append(c,hl,tl);
+    await page.render({canvas:c,canvasContext:c.getContext('2d'),viewport:vp,transform:dpr!==1?[dpr,0,0,dpr,0,0]:null}).promise;
+    await new RD.L.TextLayer({textContentSource:page.streamTextContent(),container:tl,viewport:vp}).render();
+    div.dataset.r='1';drawHL(n);
+  }catch(e){div.dataset.r='';console.error(e)}
+}
+function goTo(n){const d=RD.pages[n-1];if(d){$('#rscroll').scrollTop=d.offsetTop-12;RD.n=n;showPno()}}
+function showPno(){$('#rpno').textContent=RD.pdf?`p. ${pageLabel(RD.n)} / ${RD.pdf.numPages}`:''}
+let rTick=0;
+$('#rscroll').addEventListener('scroll',()=>{if(rTick)return;rTick=requestAnimationFrame(()=>{rTick=0;
+  const s=$('#rscroll'),y=s.scrollTop+s.clientHeight*.3;
+  const list=RD.mode==='page'?RD.pages:[...$$('#rtext .tpage')];
+  const cur=list.find(p=>p.offsetTop+p.offsetHeight>y);if(!cur)return;
+  RD.n=+cur.dataset.n;showPno();
+  const m=rpos();m[RD.doc.id]={n:RD.n,label:pageLabel(RD.n),t:Date.now()};store.set('galaxy.readpos',m);
+})});
+
+/* highlights on the page */
+const refAnns=()=>RD.ref?.annotations||[];
+function drawHL(n){
+  const d=RD.pages[n-1],hl=d&&d.querySelector('.hlayer');if(!hl)return;
+  hl.innerHTML=refAnns().filter(a=>a.pno===n&&a.rects).flatMap(a=>a.rects.map(r=>`<div style="left:${r[0]*100}%;top:${r[1]*100}%;width:${r[2]*100}%;height:${r[3]*100}%;background:${esc(a.color)}"></div>`)).join('');
+}
+function mergeRects(rs){
+  rs.sort((a,b)=>a[1]-b[1]||a[0]-b[0]);const out=[];
+  for(const r of rs){const l=out[out.length-1];
+    if(l&&Math.abs(l[1]-r[1])<Math.max(l[3],r[3])*.5&&r[0]<=l[0]+l[2]+.02){const x=Math.min(l[0],r[0]),y=Math.min(l[1],r[1]),x2=Math.max(l[0]+l[2],r[0]+r[2]),y2=Math.max(l[1]+l[3],r[1]+r[3]);l.splice(0,4,x,y,x2-x,y2-y)}
+    else out.push([...r])}
+  return out.map(r=>r.map(v=>+v.toFixed(4)));
+}
+function ensureRef(){
+  if(RD.ref)return RD.ref;
+  const d=RD.doc,doi=((RD.first||'').match(/10\.\d{4,9}\/[^\s"<>]+/)||[''])[0].replace(/[.,;)]$/,'');
+  const r=blank({title:cleanName(d.name),type:'other',doi,pdf:d.path||'',readerDoc:d.id,collections:['Thesis'],status:'reading'});
+  r.key=makeKey(r);lib.refs.push(r);RD.ref=r;
+  if(doi&&navigator.onLine)lookup(doi).then(([m])=>{if(!m)return;for(const k of['type','title','authors','year','container','volume','issue','pages','publisher','isbn','url','abstract'])if(m[k]&&(!r[k]||(Array.isArray(r[k])&&!r[k].length)))r[k]=m[k];r.mod=Date.now();changed()}).catch(()=>{});
+  toast(`Added “${r.title.slice(0,40)}” to your library`);return r;
+}
+function saveSel(ci,comment){
+  const s=RD.sel;if(!s)return;const r=ensureRef(),col=lib.colors[ci];
+  const el=s.range.startContainer.nodeType===1?s.range.startContainer:s.range.startContainer.parentElement;
+  let n,rects=null;
+  if(RD.mode==='page'){const pd=el.closest('.rpage');if(!pd)return;n=+pd.dataset.n;const pr=pd.getBoundingClientRect();
+    rects=mergeRects([...s.range.getClientRects()].filter(q=>q.width>1&&q.height>1&&q.top+q.height/2>=pr.top&&q.top+q.height/2<=pr.bottom).map(q=>[(q.left-pr.left)/pr.width,(q.top-pr.top)/pr.height,q.width/pr.width,q.height/pr.height]))}
+  else{const tp=el.closest('.tpage');if(!tp)return;n=+tp.dataset.n}
+  addAnnotations(r,[{kind:'highlight',src:'reader',page:pageLabel(n),pno:n,text:s.text,comment:comment||'',color:col.hex,rects}]);
+  try{getSelection().removeAllRanges()}catch{}RD.sel=null;hideTool();
+  if(RD.mode==='page')drawHL(n);else fillText($(`#rtext .tpage[data-n="${n}"]`),true);
+  changed();toast(`Saved · ${col.label} · p. ${pageLabel(n)}`);
+}
+/* floating colour bar */
+function hideTool(){$('#rtool').classList.add('hide')}
+function showTool(rect){
+  const t=$('#rtool');
+  t.innerHTML=lib.colors.map((c,i)=>`<button class="c" data-ci="${i}" title="${esc(c.label)}" aria-label="${esc(c.label)}" style="background:${esc(c.hex)}"></button>`).join('')+'<button class="n" data-note="1">＋ Note</button>';
+  t.classList.remove('hide');const w=t.offsetWidth,h=t.offsetHeight;
+  let top=rect.bottom+14;if(top+h>innerHeight-10)top=Math.max(10,rect.top-h-14);
+  t.style.top=top+'px';t.style.left=Math.max(8,Math.min(innerWidth-w-8,rect.left+rect.width/2-w/2))+'px';
+}
+['mousedown','touchstart','pointerdown'].forEach(ev=>$('#rtool').addEventListener(ev,e=>e.preventDefault(),{passive:false}));
+$('#rtool').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.ci!=null)return saveSel(+b.dataset.ci,'');
+  const s=RD.sel;hideTool();
+  dialog(`<h3>Highlight with a note</h3><p class="muted">“${esc(s.text.slice(0,200))}${s.text.length>200?'…':''}”</p><label>Your note</label><textarea id="rnote"></textarea><label>Colour</label><div class="row">${lib.colors.map((c,i)=>`<button data-nc="${i}" style="border-left:8px solid ${esc(c.hex)}">${esc(c.label)}</button>`).join('')}</div>`);
+  $('#dlgbody').onclick=ev=>{const c=ev.target.closest('button[data-nc]');if(!c)return;RD.sel=s;saveSel(+c.dataset.nc,$('#rnote').value.trim());$('#dlg').close();$('#dlgbody').onclick=null};
+});
+let selT;
+function checkSel(){
+  if($('#rview').classList.contains('hide'))return hideTool();
+  const sel=getSelection();if(!sel||!sel.rangeCount||sel.isCollapsed){if(!$('#dlg').open)hideTool();return}
+  const range=sel.getRangeAt(0),node=range.commonAncestorContainer,el=node.nodeType===1?node:node.parentElement;
+  if(!el||!el.closest('#rpages,#rtext'))return hideTool();
+  const text=sel.toString().replace(/\s+/g,' ').replace(/(\w)- (\w)/g,'$1$2').trim();if(text.length<2)return hideTool();
+  RD.sel={range:range.cloneRange(),text};showTool(range.getBoundingClientRect());
+}
+document.addEventListener('selectionchange',()=>{clearTimeout(selT);selT=setTimeout(checkSel,250)});
+/* tap a highlight to edit it */
+function editAnn(a){
+  let ci=catOf(a.color);
+  dialog(`<h3>p. ${esc(a.page)} · ${esc(lib.colors[ci].label)}</h3><p>“${esc(a.text||'')}”</p><label>Note</label><textarea id="rednote">${esc(a.comment||'')}</textarea><label>Colour</label>
+    <div class="row" id="redc">${lib.colors.map((c,i)=>`<button data-ec="${i}" style="border-left:8px solid ${esc(c.hex)}${i===ci?';outline:2px solid var(--acc)':''}">${esc(c.label)}</button>`).join('')}</div>
+    <div class="row" style="margin-top:12px"><button class="d" id="reddel">Delete highlight</button></div>`,()=>{
+      a.comment=$('#rednote').value.trim();a.color=lib.colors[ci].hex;touchRef()});
+  $('#redc').onclick=e=>{const b=e.target.closest('button[data-ec]');if(!b)return;ci=+b.dataset.ec;$$('#redc button').forEach(x=>x.style.outline=+x.dataset.ec===ci?'2px solid var(--acc)':'')};
+  $('#reddel').onclick=()=>{RD.ref.annotations=RD.ref.annotations.filter(x=>x!==a);$('#dlg').close();touchRef()};
+}
+function touchRef(){const r=RD.ref;if(!r)return;r.mod=Date.now();queueAnnFiles(r);markObs([r.id]);changed();
+  if(RD.mode==='page')RD.pages.forEach((_,i)=>drawHL(i+1));else $$('#rtext .tpage[data-f="1"]').forEach(p=>fillText(p,true));if(!$('#rpanel').classList.contains('hide'))showPanel()}
+$('#rpages').addEventListener('click',e=>{
+  const s=getSelection();if(s&&!s.isCollapsed)return;const pd=e.target.closest('.rpage');if(!pd)return;
+  const pr=pd.getBoundingClientRect(),x=(e.clientX-pr.left)/pr.width,y=(e.clientY-pr.top)/pr.height,n=+pd.dataset.n;
+  const a=refAnns().find(a=>a.pno===n&&a.rects&&a.rects.some(r=>x>=r[0]&&x<=r[0]+r[2]&&y>=r[1]-.004&&y<=r[1]+r[3]+.004));if(a)editAnn(a);
+});
+$('#rtext').addEventListener('click',e=>{const m=e.target.closest('mark[data-id]');if(!m)return;const s=getSelection();if(s&&!s.isCollapsed)return;const a=refAnns().find(x=>String(x.id)===m.dataset.id);if(a)editAnn(a)});
+
+/* reading mode: reflowed text, highlightable */
+function paras(tc){
+  const lines=[];let cur='';for(const it of tc.items){cur+=it.str;if(it.hasEOL){lines.push(cur.trim());cur=''}}if(cur.trim())lines.push(cur.trim());
+  const max=Math.max(...lines.map(l=>l.length),1),out=[];let p='';
+  lines.forEach((l,i)=>{if(!l){if(p){out.push(p);p=''}return}
+    p=p?(/-$/.test(p)&&/^[a-z]/.test(l)?p.slice(0,-1)+l:p+' '+l):l;
+    const nx=lines[i+1]||'';if(/[.?!:”"]$/.test(l)&&l.length<max*.8&&/^[A-Z“"(\d]/.test(nx)){out.push(p);p=''}});
+  if(p)out.push(p);return out;
+}
+function markUp(text,anns,used){
+  const norm=text,hits=[];
+  for(const a of anns){if(!a.text||used.has(a.id))continue;let t=a.text.replace(/\s+/g,' ').trim(),i=norm.indexOf(t);if(i<0&&t.length>40){t=t.slice(0,40);i=norm.indexOf(t)}if(i>=0){hits.push([i,i+t.length,a]);used.add(a.id)}}
+  hits.sort((a,b)=>a[0]-b[0]);let o='',k=0;
+  for(const[s,e,a]of hits){if(s<k)continue;o+=esc(norm.slice(k,s))+`<mark data-id="${esc(a.id)}" style="background:${esc(a.color)}66">${esc(norm.slice(s,e))}</mark>`;k=e}
+  return o+esc(norm.slice(k));
+}
+async function fillText(tp,force){
+  if(!tp||(tp.dataset.f&&!force))return;tp.dataset.f='1';const n=+tp.dataset.n;
+  if(!tp._p){const page=await RD.pdf.getPage(n);tp._p=paras(await page.getTextContent())}
+  const anns=refAnns().filter(a=>a.pno===n||String(a.page)===pageLabel(n));
+  const used=new Set();tp.innerHTML=`<div class="tpno">p. ${esc(pageLabel(n))}</div>`+(tp._p.length?tp._p.map(p=>`<p>${markUp(p,anns,used)}</p>`).join(''):'<p class="muted">(no text on this page — it may be a scan)</p>');
+}
+let tObs;
+function buildText(){
+  const N=RD.pdf.numPages;$('#rtext').style.fontSize=RD.tfont+'px';
+  $('#rtext').innerHTML=Array.from({length:N},(_,i)=>`<div class="tpage" data-n="${i+1}" style="min-height:240px"></div>`).join('');
+  if(tObs)tObs.disconnect();
+  tObs=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)fillText(en.target)}),{root:$('#rscroll'),rootMargin:'1500px 0px'});
+  $$('#rtext .tpage').forEach(t=>tObs.observe(t));
+  const tp=$(`#rtext .tpage[data-n="${RD.n}"]`);fillText(tp).then(()=>{$('#rscroll').scrollTop=tp.offsetTop-10});
+}
+$('#r-mode').onclick=()=>{if(!RD.pdf)return;RD.mode=RD.mode==='page'?'text':'page';const t=RD.mode==='text',n=RD.n;
+  $('#r-mode').classList.toggle('on',t);$('#rtext').classList.toggle('hide',!t);$('#rpages').classList.toggle('hide',t);$('#rscroll').classList.toggle('textmode',t);hideTool();
+  if(t)buildText();else{RD.pages.forEach(p=>unrender(p));goTo(n)}};
+$('#r-dark').onclick=()=>{RD.dark=!RD.dark;store.set('galaxy.rdark',RD.dark);$('#rview').classList.toggle('dark',RD.dark);$('#r-dark').classList.toggle('on',RD.dark)};
+function zoom(f){if(!RD.pdf)return;
+  if(RD.mode==='text'){RD.tfont=Math.max(14,Math.min(30,Math.round(RD.tfont*f)));store.set('galaxy.rtfont',RD.tfont);$('#rtext').style.fontSize=RD.tfont+'px';return}
+  RD.zoom=Math.max(.5,Math.min(3,RD.zoom*f));store.set('galaxy.rzoom',RD.zoom);buildPages(RD.n)}
+$('#r-zin').onclick=()=>zoom(1.15);$('#r-zout').onclick=()=>zoom(1/1.15);
+/* highlights panel */
+function showPanel(){
+  const A=[...refAnns()].sort((a,b)=>(a.pno||pnum(a.page))-(b.pno||pnum(b.page)));
+  $('#rpanel').innerHTML=`<div class="row" style="justify-content:space-between"><h3 style="margin:0">${A.length} highlights</h3><button id="rpclose">Close</button></div>
+    <p class="muted">${RD.ref?'@'+esc(RD.ref.key)+' · in Obsidian under '+esc(vaultPath())+'/'+esc(RD.ref.key)+'.md':'Make your first highlight to add this PDF to your library.'}</p>`+
+    A.map(a=>`<div class="it" style="--c:${esc(a.color)}" data-j="${esc(a.id)}"><b>p. ${esc(a.page)}</b> · ${esc(lib.colors[catOf(a.color)].label)}<br>${esc((a.text||a.comment||'').slice(0,180))}${a.text&&a.comment?`<br><i>${esc(a.comment)}</i>`:''}</div>`).join('');
+  $('#rpanel').classList.remove('hide');
+  $('#rpclose').onclick=()=>$('#rpanel').classList.add('hide');
+}
+$('#rpanel').addEventListener('click',e=>{const it=e.target.closest('[data-j]');if(!it)return;const a=refAnns().find(x=>String(x.id)===it.dataset.j);if(!a)return;$('#rpanel').classList.add('hide');
+  const n=a.pno||pnum(a.page);if(RD.mode==='page')goTo(n);else{const tp=$(`#rtext .tpage[data-n="${n}"]`);fillText(tp).then(()=>$('#rscroll').scrollTop=tp.offsetTop-10)}});
+$('#r-notes').onclick=()=>$('#rpanel').classList.contains('hide')?showPanel():$('#rpanel').classList.add('hide');
+function closeReader(){$('#rview').classList.add('hide');$('#rpanel').classList.add('hide');hideTool();if(rObs)rObs.disconnect();if(tObs)tObs.disconnect();try{RD.pdf&&RD.pdf.destroy()}catch{}RD.pdf=null;RD.pages=[];renderShelf();render()}
+$('#r-back').onclick=()=>{if(history.state&&history.state.reader)history.back();else closeReader()};
+addEventListener('popstate',()=>{if(!$('#rview').classList.contains('hide'))closeReader()});
+addEventListener('resize',()=>{if(RD.pdf&&RD.mode==='page'&&Math.abs(pageWidth()-(RD.pages[0]?.offsetWidth||0))>40)buildPages(RD.n)});
+renderShelf();
 
 /* ---------- settings ---------- */
 const S=['owner','repo','branch','data','vault','token'];

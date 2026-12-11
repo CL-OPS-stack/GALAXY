@@ -392,6 +392,20 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 <dialog id="dlg"><div id="dlgbody"></div><div class="row" style="margin-top:12px;justify-content:flex-end"><button id="dlgno">Close</button><button class="p hide" id="dlgyes">OK</button></div></dialog>
 
 <script>
+/* fill gaps in older Android web engines (needed by the PDF engine) */
+(()=>{
+  if(typeof ReadableStream!=='undefined'&&!ReadableStream.prototype[Symbol.asyncIterator]){
+    const it=async function*(){const r=this.getReader();try{for(;;){const{done,value}=await r.read();if(done)return;yield value}}finally{try{r.releaseLock()}catch{}}};
+    ReadableStream.prototype[Symbol.asyncIterator]=it;if(!ReadableStream.prototype.values)ReadableStream.prototype.values=it;
+  }
+  if(!Promise.withResolvers)Promise.withResolvers=function(){let resolve,reject;const promise=new this((a,b)=>{resolve=a;reject=b});return{promise,resolve,reject}};
+  if(!Array.prototype.at)Array.prototype.at=function(i){i=Math.trunc(i)||0;if(i<0)i+=this.length;return this[i]};
+  if(!Array.prototype.findLast)Array.prototype.findLast=function(f){for(let i=this.length-1;i>=0;i--)if(f(this[i],i,this))return this[i]};
+  if(!Object.hasOwn)Object.hasOwn=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+  if(typeof structuredClone==='undefined')window.structuredClone=v=>JSON.parse(JSON.stringify(v));
+})();
+</script>
+<script>
 {
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1452,6 +1466,7 @@ function stickyAt(pd,at){
 renderPal();
 
 /* ---------- EPUB: unzip, parse, clean, render as reflowed chapters ---------- */
+function loadPako(){return loadPako.p||(loadPako.p=new Promise((res,rej)=>{if(window.pako)return res();const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/pako@1.0.11/dist/pako_inflate.min.js';s.onload=res;s.onerror=()=>{loadPako.p=null;rej(new Error('EPUB reader not downloaded yet — open GALAXY once while online'))};document.head.appendChild(s)}))}
 async function unzip(buf){
   const u=new Uint8Array(buf),dv=new DataView(buf),files=new Map();
   let e=-1;for(let i=u.length-22;i>=Math.max(0,u.length-70000);i--)if(dv.getUint32(i,true)===0x06054b50){e=i;break}
@@ -1463,7 +1478,8 @@ async function unzip(buf){
     const name=td.decode(u.subarray(p+46,p+46+nl));p+=46+nl+xl+cl;
     files.set(name,async()=>{const ln=dv.getUint16(off+26,true),lx=dv.getUint16(off+28,true),s=off+30+ln+lx,raw=u.subarray(s,s+csize);
       if(method===0)return raw.slice();
-      const ds=new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate-raw'));return new Uint8Array(await new Response(ds).arrayBuffer())});
+      try{if(typeof DecompressionStream==='undefined')throw 0;const ds=new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate-raw'));return new Uint8Array(await new Response(ds).arrayBuffer())}
+      catch{await loadPako();return window.pako.inflateRaw(raw)}});
   }
   return files;
 }

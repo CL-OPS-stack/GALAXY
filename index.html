@@ -187,7 +187,7 @@ nav button.on{border-color:var(--acc);color:var(--acc)}
 #rbottom{position:absolute;left:0;right:0;bottom:10px;z-index:6;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none}
 #rbottom>*{pointer-events:auto}
 .chip2{display:flex;gap:6px;align-items:center;background:#eef4f0;border:0;border-radius:18px;padding:4px 12px;min-height:34px;color:#24433a;font-size:13px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
-.chip2 svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}.chip2 b{background:#f3dfb8;border-radius:10px;padding:2px 8px;font-weight:500}
+.chip2.hide{display:none}.chip2 svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}.chip2 b{background:#f3dfb8;border-radius:10px;padding:2px 8px;font-weight:500}
 .slide{display:flex;gap:10px;align-items:center;background:#eef4f0;border-radius:24px;padding:4px 16px;box-shadow:0 2px 8px rgba(0,0,0,.12);width:min(720px,72vw)}
 #r-slider{flex:1;min-height:32px;padding:0;accent-color:#2f6f5e;background:transparent;border:0}#rpno{color:#24433a;font-size:13px;white-space:nowrap;min-width:84px}
 .fab{position:absolute;right:16px;bottom:16px;z-index:6;width:58px;height:58px;min-height:58px;padding:0;border-radius:18px;background:#2f6f5e;color:#fff;border:0;display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.3)}.fab.on{background:#c77d2a}.fab.hide{display:none}
@@ -207,6 +207,33 @@ nav button.on{border-color:var(--acc);color:var(--acc)}
 #rview.dark .ib,#rview.dark #rtitle,#rview.dark #rpno,#rview.dark #r-menu button,#rview.dark .chip2{color:#dbe7e0}#rview.dark .rt{background:#2d3a33;color:#e9dfcf}#rview.dark .rt.on{background:#5ee0d0;color:#062a25}
 #rview.dark #rscroll{background:#121815}
 @media(max-width:700px){#rrail{top:auto;bottom:100px;left:8px;right:8px;flex-direction:row;overflow-x:auto;max-height:none;border-radius:32px}#rscroll{padding:64px 6px 176px}#r-pal,#r-sizepop{left:8px;bottom:170px}#rtitle{max-width:40vw}.slide{width:88vw}.fab{bottom:180px}}
+</style>
+<style>
+#rtext.epubmode{max-width:var(--ep-w,760px);background:var(--ep-bg,#fffdf8);color:var(--ep-fg,#1d1d1d);padding:48px clamp(18px,6vw,72px) 140px;border-radius:6px;box-shadow:0 2px 14px rgba(0,0,0,.18);margin:0 auto 60px}
+#rview #rtext.epubmode .tpage,#rview.dark #rtext.epubmode .tpage{background:none;box-shadow:none;padding:0;border-radius:0;margin:0;filter:none}
+#rview.dark #rtext.epubmode .tpage img,#rview.dark #rtext.epubmode .tpage svg{filter:none}
+#rtext.epubmode .tpage+.tpage{border-top:1px solid var(--ep-rule);margin-top:56px;padding-top:44px}
+#rtext.epubmode .tpno{display:none}
+#rscroll.textmode.epub,#rview.dark #rscroll.textmode.epub{background:var(--ep-desk,#d5e3da)}
+#rtext.epubmode.tcol .epubc,#rtext.epubmode.tcol .epubc *:not(mark):not(img):not(svg){color:var(--ep-fg)!important;background-color:transparent!important;border-color:var(--ep-rule)!important}
+#rtext.epubmode.ffont .epubc,#rtext.epubmode.ffont .epubc *:not(code):not(pre){font-family:var(--ep-font)!important}
+#rtext.epubmode.flh .epubc :is(p,li,div,blockquote,dd,span){line-height:var(--ep-lh)!important}
+#rtext.epubmode.fjust .epubc p{text-align:justify!important;hyphens:auto;-webkit-hyphens:auto}
+#rtext.epubmode .elink{color:#2f6f5e!important}#rtext.epubmode.tcol .elink{color:var(--ep-fg)!important;text-decoration-color:var(--ep-rule)!important}
+#rtext.epubmode sup .elink,#rtext.epubmode .elink sup{text-decoration:none;font-weight:600}
+#r-epop{left:76px;bottom:20px;flex-direction:column;align-items:stretch;width:min(380px,92vw);max-height:calc(100% - 100px);overflow:auto;gap:10px}
+#r-epop .eprow{display:flex;flex-direction:column;gap:6px}#r-epop .eprow>b{font-size:13px;font-weight:600}
+#r-epop .seg{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+#r-epop .seg button{flex:1 1 auto;min-height:40px;padding:6px 10px;font-size:14px;background:#f6e8d2;color:#3b3226;border:2px solid transparent;border-radius:10px}
+#r-epop .seg button.on{border-color:#2f6f5e}#r-epop .seg button.sw{border:2px solid #c9d6cd}#r-epop .seg button.sw.on{border-color:#2f6f5e;box-shadow:0 0 0 2px #2f6f5e}
+#r-epop #ep-zv{min-width:56px;text-align:center;font-size:14px}
+#r-epop .eptog{display:flex;gap:10px;align-items:center;font-size:14px;color:inherit;margin:0}#r-epop .eptog input{width:22px;min-height:22px;flex:none;accent-color:#2f6f5e}
+#rview.dark #r-epop .seg button:not(.sw){background:#2d3a33;color:#e9dfcf}
+#rview.immersive #rtop,#rview.immersive #rrail,#rview.immersive #rbottom,#rview.immersive .fab{opacity:0;pointer-events:none}
+#rtop,#rrail,#rbottom,.fab{transition:opacity .2s}
+#rview.immersive #rscroll{padding-top:24px}
+@media(max-width:700px){#r-epop{left:8px;right:8px;width:auto;bottom:170px}}
+@media (prefers-reduced-motion:reduce){#rtop,#rrail,#rbottom,.fab{transition:none}}
 </style>
 <div id="rview" class="hide">
   <div id="rtop">
@@ -234,6 +261,7 @@ nav button.on{border-color:var(--acc);color:var(--acc)}
     <button class="rt" id="r-size" data-ic="size" title="Text size" aria-label="Text size"></button>
   </div>
   <div id="r-pal" class="pop hide"></div>
+  <div id="r-epop" class="pop hide"></div>
   <div id="r-sizepop" class="pop hide"><button id="r-zout" aria-label="Smaller">A−</button><span id="r-zval"></span><button id="r-zin" aria-label="Bigger">A+</button></div>
   <div id="r-menu" class="pop hide">
     <button data-m="export" data-ic="share">Export annotations (.md)</button>
@@ -1330,9 +1358,9 @@ async function openDoc(d){
       if(m.title)$('#rtitle').textContent=m.title;
       if(!RD.ref){const g=guessRef({name:(m.title||d.name)+'.epub'},{doi:'',first:[m.title,...m.creators].join(' ')});if(g){RD.ref=g;g.readerDoc=d.id;if(d.path&&!g.pdf)g.pdf=d.path;store.set('galaxy.lib',lib)}}
       $('#r-mode').classList.add('hide');$('#r-pen').classList.add('hide');$('#r-area').classList.add('hide');$('#rpages').classList.add('hide');$('#rtext').classList.remove('hide');$('#rtext').classList.add('epubmode');$('#rscroll').classList.add('textmode','epub');$('#rtext').style.zoom=RD.ezoom||1;
-      RD.n=rpos()[d.id]?.n||1;buildText();showPno();return;
+      RD.n=rpos()[d.id]?.n||1;$('#r-ink').classList.add('hide');applyEp();RD.dark=EP.theme==='night';$('#rview').classList.toggle('dark',RD.dark);$('#r-dark').classList.toggle('on',RD.dark);buildText();showPno();return;
     }
-    RD.epub=null;$('#r-mode').classList.remove('hide');$('#r-pen').classList.remove('hide');$('#r-area').classList.remove('hide');$('#rtext').classList.remove('epubmode');$('#rscroll').classList.remove('epub');$('#rtext').style.zoom='';
+    RD.epub=null;$('#r-ink').classList.remove('hide');$('#r-mode').classList.remove('hide');$('#r-pen').classList.remove('hide');$('#r-area').classList.remove('hide');$('#rtext').classList.remove('epubmode');$('#rscroll').classList.remove('epub');$('#rtext').style.zoom='';
     RD.L=await pdfjs();
     RD.pdf=await RD.L.getDocument({data:new Uint8Array(await blob.arrayBuffer()),cMapUrl:PDFJS_BASE+'cmaps/',cMapPacked:true,standardFontDataUrl:PDFJS_BASE+'standard_fonts/',wasmUrl:PDFJS_BASE+'wasm/'}).promise;
     RD.labels=await RD.pdf.getPageLabels().catch(()=>null);RD.count=RD.pdf.numPages;
@@ -1370,13 +1398,13 @@ async function renderPage(div){
   }catch(e){div.dataset.r='';console.error(e)}
 }
 function goTo(n){const d=RD.pages[n-1];if(d){$('#rscroll').scrollTop=d.offsetTop-12;RD.n=n;showPno()}}
-function showPno(){$('#rpno').textContent=RD.count?`${locText(RD.n)} / ${RD.count}`:'';const sl=$('#r-slider');if(RD.count){sl.max=RD.count;if(document.activeElement!==sl)sl.value=RD.n}syncBm()}
+function showPno(){$('#rpno').textContent=!RD.count?'':RD.epub?`${chTitle(RD.n).slice(0,40)} · ${Math.round(((RD.n-1)+(RD.frac||0))/RD.count*100)}%`:`${locText(RD.n)} / ${RD.count}`;const sl=$('#r-slider');if(RD.count){sl.max=RD.count;if(document.activeElement!==sl)sl.value=RD.n}syncBm()}
 let rTick=0;
 $('#rscroll').addEventListener('scroll',()=>{if(rTick)return;rTick=requestAnimationFrame(()=>{rTick=0;
   const s=$('#rscroll'),y=s.scrollTop+s.clientHeight*.3;
   const list=RD.mode==='page'?RD.pages:[...$$('#rtext .tpage')];
   const cur=list.find(p=>p.offsetTop+p.offsetHeight>y);if(!cur)return;
-  RD.n=+cur.dataset.n;showPno();
+  RD.n=+cur.dataset.n;RD.frac=Math.max(0,Math.min(1,(s.scrollTop+90-cur.offsetTop)/Math.max(1,cur.offsetHeight)));showPno();
   const m=rpos();m[RD.doc.id]={n:RD.n,label:pageLabel(RD.n),f:+((y-cur.offsetTop)/Math.max(1,cur.offsetHeight)).toFixed(3),t:Date.now()};store.set('galaxy.readpos',m);
 })});
 
@@ -1473,11 +1501,16 @@ $('#rpages').addEventListener('click',e=>{
   if(RD.tool==='erase'){if(a)removeAnn(a);return}
   if(a&&a.kind!=='ink')editAnn(a);
 });
+$('#rscroll').addEventListener('click',e=>{
+  if(RD.mode!=='text'||RD.tool!=='select'||e.target.closest('mark,img,a,button,input,.tnote,.elink,textarea'))return;const sel=getSelection();if(sel&&!sel.isCollapsed)return;
+  const x=e.clientX/innerWidth,sc=$('#rscroll');if(EP.edges&&x<.2){sc.scrollBy({top:-(sc.clientHeight-80)});return}if(EP.edges&&x>.8){sc.scrollBy({top:sc.clientHeight-80});return}
+  $('#rview').classList.toggle('immersive');closePops();
+});
 $('#rtext').addEventListener('click',e=>{
   if(RD.tool==='erase'){const m=e.target.closest('mark[data-id],.tnote');if(m){const a=refAnns().find(x=>String(x.id)===(m.dataset.id||m.dataset.nid));if(a)removeAnn(a)}return}
   if(RD.tool==='sticky'){const tp=e.target.closest('.tpage');if(tp)stickyAt(+tp.dataset.n,null);return}
   const tn=e.target.closest('.tnote');if(tn){const a=refAnns().find(x=>String(x.id)===tn.dataset.nid);if(a)editAnn(a);return}
-  const L=e.target.closest('.elink');if(L&&RD.epub){const h=L.dataset.href;if(/^https?:/i.test(h)){window.open(h,'_blank','noopener');return}const i=RD.epub.spine.findIndex(x=>x.href===h.split('#')[0]);if(i>=0){const tp=$(`#rtext .tpage[data-n="${i+1}"]`);fillText(tp).then(()=>$('#rscroll').scrollTop=tp.offsetTop-10)}return}
+  const L=e.target.closest('.elink');if(L&&RD.epub){const h=L.dataset.href;if(/^https?:/i.test(h)){window.open(h,'_blank','noopener');return}epubNote(h).then(ok=>{if(ok)return;const i=RD.epub.spine.findIndex(x=>x.href===h.split('#')[0]);if(i>=0){const tp=$(`#rtext .tpage[data-n="${i+1}"]`);fillText(tp).then(()=>$('#rscroll').scrollTop=tp.offsetTop-10)}});return}
   const m=e.target.closest('mark[data-id]');if(!m)return;const s=getSelection();if(s&&!s.isCollapsed)return;const a=refAnns().find(x=>String(x.id)===m.dataset.id);if(a)editAnn(a)});
 
 /* reading mode: reflowed text, highlightable */
@@ -1515,7 +1548,7 @@ function buildText(){
 $('#r-mode').onclick=()=>{if(!RD.pdf)return;RD.mode=RD.mode==='page'?'text':'page';const t=RD.mode==='text',n=RD.n;
   $('#r-mode').classList.toggle('on',t);$('#rtext').classList.toggle('hide',!t);$('#rpages').classList.toggle('hide',t);$('#rscroll').classList.toggle('textmode',t);hideTool();
   if(t)buildText();else{RD.pages.forEach(p=>unrender(p));goTo(n)}};
-$('#r-dark').onclick=()=>{RD.dark=!RD.dark;store.set('galaxy.rdark',RD.dark);$('#rview').classList.toggle('dark',RD.dark);$('#r-dark').classList.toggle('on',RD.dark)};
+$('#r-dark').onclick=()=>{if(RD.epub){EP.theme=EP.theme==='night'?'paper':'night';applyEp();}RD.dark=!RD.dark;store.set('galaxy.rdark',RD.dark);$('#rview').classList.toggle('dark',RD.dark);$('#r-dark').classList.toggle('on',RD.dark)};
 function zoom(f){if(!RD.count)return;
   if(RD.epub){RD.ezoom=Math.max(.6,Math.min(2.2,(RD.ezoom||1)*f));store.set('galaxy.rezoom',RD.ezoom);$('#rtext').style.zoom=RD.ezoom;return}
   if(RD.mode==='text'){RD.tfont=Math.max(14,Math.min(30,Math.round(RD.tfont*f)));store.set('galaxy.rtfont',RD.tfont);$('#rtext').style.fontSize=RD.tfont+'px';return}
@@ -1533,7 +1566,7 @@ function showPanel(){
 $('#rpanel').addEventListener('click',e=>{const it=e.target.closest('[data-j]');if(!it)return;const a=refAnns().find(x=>String(x.id)===it.dataset.j);if(!a)return;$('#rpanel').classList.add('hide');
   const n=a.pno||pnum(a.page);if(RD.mode==='page')goTo(n);else{const tp=$(`#rtext .tpage[data-n="${n}"]`);fillText(tp).then(()=>$('#rscroll').scrollTop=tp.offsetTop-10)}});
 $('#r-notes').onclick=()=>$('#rpanel').classList.contains('hide')?showPanel():$('#rpanel').classList.add('hide');
-function closeReader(){RD.tool='select';syncRail();RD.hist=[];RD.fut=[];updHist();closePops();RD.outline=null;RD.ptext={};$('#rview').classList.add('hide');$('#rpanel').classList.add('hide');hideTool();if(rObs)rObs.disconnect();if(tObs)tObs.disconnect();try{RD.pdf&&RD.pdf.destroy()}catch{}if(RD.epub)RD.epub.urls.forEach(u=>URL.revokeObjectURL(u));$('#rtext').classList.remove('epubmode');$('#rscroll').classList.remove('epub');$('#rtext').style.zoom='';RD.pdf=null;RD.epub=null;RD.count=0;RD.pages=[];$('#r-mode').classList.remove('hide');renderShelf();render()}
+function closeReader(){$('#rview').classList.remove('immersive');RD.tool='select';syncRail();RD.hist=[];RD.fut=[];updHist();closePops();RD.outline=null;RD.ptext={};$('#rview').classList.add('hide');$('#rpanel').classList.add('hide');hideTool();if(rObs)rObs.disconnect();if(tObs)tObs.disconnect();try{RD.pdf&&RD.pdf.destroy()}catch{}if(RD.epub)RD.epub.urls.forEach(u=>URL.revokeObjectURL(u));$('#rtext').classList.remove('epubmode');$('#rscroll').classList.remove('epub');$('#rtext').style.zoom='';RD.pdf=null;RD.epub=null;RD.count=0;RD.pages=[];$('#r-mode').classList.remove('hide');renderShelf();render()}
 $('#r-back').onclick=()=>{if(history.state&&history.state.reader)history.back();else closeReader()};
 addEventListener('popstate',()=>{if(!$('#rview').classList.contains('hide'))closeReader()});
 addEventListener('resize',()=>{if(RD.pdf&&RD.mode==='page'&&Math.abs(pageWidth()-(RD.pages[0]?.offsetWidth||0))>40)buildPages(RD.n)});
@@ -1557,11 +1590,12 @@ function setTool(t){
   const tip={pen:'Pen: draw on the page. Tap the pen again to scroll.',sticky:'Sticky note: tap where the note goes.',erase:'Eraser: tap a highlight, note, drawing or figure to remove it.',area:'Figure: drag a box around a figure or table.'}[RD.tool];
   if(tip)toast(tip);else if(TEXT_T.includes(t))toast(`${t[0].toUpperCase()+t.slice(1)}: select text, then pick a colour`);
 }
-function closePops(except){['#r-pal','#r-sizepop','#r-menu'].forEach(p=>{if(p!==except)$(p).classList.add('hide')})}
+function closePops(except){['#r-pal','#r-sizepop','#r-menu','#r-epop'].forEach(p=>{if(p!==except)$(p).classList.add('hide')})}
 function renderPal(){$('#r-pal').innerHTML=lib.colors.map((c,i)=>`<button class="c${i===RD.ci?' on':''}" data-pc="${i}" title="${esc(c.label)}" aria-label="${esc(c.label)}" style="background:${esc(c.hex)}"></button>`).join('')+`<span style="font-size:13px;width:100%">${esc(lib.colors[RD.ci].label)} · used by pen, notes and figures</span>`;syncRail()}
 $('#r-pal').onclick=e=>{const b=e.target.closest('button[data-pc]');if(!b)return;RD.ci=+b.dataset.pc;store.set('galaxy.rci',RD.ci);renderPal()};
 $('#rrail').onclick=e=>{const b=e.target.closest('.rt');if(!b)return;
   if(b.id==='r-color'){closePops('#r-pal');$('#r-pal').classList.toggle('hide');return}
+  if(b.id==='r-size'&&RD.epub){closePops('#r-epop');renderEpop();$('#r-epop').classList.toggle('hide');return}
   if(b.id==='r-size'){closePops('#r-sizepop');$('#r-zval').textContent=RD.epub?Math.round((RD.ezoom||1)*100)+'%':RD.mode==='text'?RD.tfont+'px':Math.round(RD.zoom*100)+'%';$('#r-sizepop').classList.toggle('hide');return}
   const t=b.dataset.t;if(RD.epub&&(t==='pen'||t==='area'))return toast('This tool works on PDF pages');if(RD.mode==='text'&&(t==='pen'||t==='area'))return toast('Switch back to page view for this tool');setTool(t)};
 ['#r-zin','#r-zout'].forEach(id=>$(id).addEventListener('click',()=>setTimeout(()=>$('#r-zval').textContent=RD.epub?Math.round((RD.ezoom||1)*100)+'%':RD.mode==='text'?RD.tfont+'px':Math.round(RD.zoom*100)+'%',50)));
@@ -1583,7 +1617,7 @@ function removeAnn(a){const r=RD.ref;r.annotations=r.annotations.filter(x=>x!==a
 /* ink on/off, slider, jump, bookmarks */
 $('#r-ink').onclick=()=>{RD.inkOff=!RD.inkOff;$('#rview').classList.toggle('inkoff',RD.inkOff);$('#r-ink b').textContent=RD.inkOff?'Ink OFF':'Ink ON'};
 function jumpTo(n){n=Math.max(1,Math.min(RD.count||1,n));if(RD.mode==='page')return goTo(n);const tp=$(`#rtext .tpage[data-n="${n}"]`);RD.n=n;showPno();return fillText(tp).then(()=>{$('#rscroll').scrollTop=tp.offsetTop-10})}
-$('#r-slider').oninput=e=>$('#rpno').textContent=`${locText(+e.target.value)} / ${RD.count}`;
+$('#r-slider').oninput=e=>$('#rpno').textContent=RD.epub?chTitle(+e.target.value).slice(0,40):`${locText(+e.target.value)} / ${RD.count}`;
 $('#r-slider').onchange=e=>jumpTo(+e.target.value);
 const bms=()=>store.get('galaxy.bookmarks',{});
 function syncBm(){const L=(RD.doc&&bms()[RD.doc.id])||[];$('#r-bm').classList.toggle('on',L.includes(RD.n))}
@@ -1788,7 +1822,52 @@ async function fillEpub(tp,force){
   const c=tp._c.cloneNode(true);
   markDom(c,refAnns().filter(a=>a.pno===n||String(a.page)===pageLabel(n)));
   tp.innerHTML=`<div class="tpno">${esc(locText(n))}</div>`+tnotes(n);tp.appendChild(c);
-  tp.style.minHeight='';updBadge();
+  tp.style.minHeight='';if(!EP.pubstyle)tp.querySelectorAll('.epubc>style').forEach(st=>st.media='not all');updBadge();
+}
+
+/* EPUB reading settings: themes, font, spacing, width, justify, publisher styles, page turns */
+const EP_THEMES={paper:{bg:'#fffdf8',fg:'#1d1d1d',rule:'#e7e1d4',desk:'#d5e3da',label:'Paper'},sepia:{bg:'#f4ecd8',fg:'#3b2f20',rule:'#ddcfb2',desk:'#cdbf9f',label:'Sepia'},
+  sage:{bg:'#e6f0e9',fg:'#1f332b',rule:'#c6d8cc',desk:'#c3d6c9',label:'Sage'},night:{bg:'#17191c',fg:'#d8d4cc',rule:'#2c3036',desk:'#0b0c0e',label:'Night'}};
+const EP_FONTS={book:['Book',''],serif:['Serif',"Georgia,'Noto Serif','Times New Roman',serif"],sans:['Sans',"Inter,system-ui,'Segoe UI',Roboto,sans-serif"],readable:['Readable',"Verdana,'Atkinson Hyperlegible',Tahoma,sans-serif"]};
+const EP_LH={book:['Book',''],tight:['Tight','1.4'],normal:['Normal','1.7'],loose:['Loose','2']};
+const EP_W={narrow:['Narrow','620px'],medium:['Medium','760px'],wide:['Wide','980px']};
+let EP=Object.assign({theme:store.get('galaxy.rdark',false)?'night':'paper',font:'book',lh:'book',w:'medium',justify:false,pubcol:false,pubstyle:true,edges:true},store.get('galaxy.epubprefs',{}));if(!EP_LH[EP.lh])EP.lh='book';if(!EP_THEMES[EP.theme])EP.theme='paper';if(!EP_FONTS[EP.font])EP.font='book';if(!EP_W[EP.w])EP.w='medium';
+function applyEp(){
+  const t=$('#rtext'),s=$('#rscroll'),T=EP_THEMES[EP.theme]||EP_THEMES.paper;
+  for(const[k,v]of Object.entries({'--ep-bg':T.bg,'--ep-fg':T.fg,'--ep-rule':T.rule,'--ep-desk':T.desk,'--ep-font':EP_FONTS[EP.font][1]||'inherit','--ep-lh':EP_LH[EP.lh][1]||'normal','--ep-w':EP_W[EP.w][1]}))t.style.setProperty(k,v),s.style.setProperty(k,v);
+  t.classList.toggle('tcol',!EP.pubcol);t.classList.toggle('ffont',EP.font!=='book');t.classList.toggle('flh',EP.lh!=='book');t.classList.toggle('fjust',EP.justify);
+  $$('#rtext .epubc>style').forEach(st=>st.media=EP.pubstyle?'all':'not all');
+  store.set('galaxy.epubprefs',EP);
+}
+function renderEpop(){
+  const seg=(key,opts)=>`<div class="seg">${Object.entries(opts).map(([k,v])=>`<button data-ep="${key}" data-v="${k}" class="${String(EP[key])===k?'on':''}">${esc(v[0]??v.label)}</button>`).join('')}</div>`;
+  $('#r-epop').innerHTML=`<div class="eprow"><b>Theme</b><div class="seg">${Object.entries(EP_THEMES).map(([k,v])=>`<button data-ep="theme" data-v="${k}" class="sw${EP.theme===k?' on':''}" style="background:${v.bg};color:${v.fg}">${v.label}</button>`).join('')}</div></div>
+    <div class="eprow"><b>Text size</b><div class="seg"><button id="ep-zo">A−</button><span id="ep-zv">${Math.round((RD.ezoom||1)*100)}%</span><button id="ep-zi">A+</button></div></div>
+    <div class="eprow"><b>Font</b>${seg('font',EP_FONTS)}</div>
+    <div class="eprow"><b>Line spacing</b>${seg('lh',EP_LH)}</div>
+    <div class="eprow"><b>Page width</b>${seg('w',EP_W)}</div>
+    <label class="eptog"><input type="checkbox" data-ept="justify" ${EP.justify?'checked':''}> Justify text</label>
+    <label class="eptog"><input type="checkbox" data-ept="pubstyle" ${EP.pubstyle?'checked':''}> Keep the book's own layout</label>
+    <label class="eptog"><input type="checkbox" data-ept="pubcol" ${EP.pubcol?'checked':''}> Keep the book's own colours</label>
+    <label class="eptog"><input type="checkbox" data-ept="edges" ${EP.edges?'checked':''}> Tap left / right edge to turn the page</label>`;
+}
+$('#r-epop').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-ep]');if(b){EP[b.dataset.ep]=b.dataset.v;if(b.dataset.ep==='theme'){RD.dark=EP.theme==='night';store.set('galaxy.rdark',RD.dark);$('#rview').classList.toggle('dark',RD.dark);$('#r-dark').classList.toggle('on',RD.dark)}applyEp();renderEpop();return}
+  if(e.target.id==='ep-zi'||e.target.id==='ep-zo'){zoom(e.target.id==='ep-zi'?1.1:1/1.1);$('#ep-zv').textContent=Math.round((RD.ezoom||1)*100)+'%'}});
+$('#r-epop').addEventListener('change',e=>{const k=e.target.dataset.ept;if(!k)return;EP[k]=e.target.checked;applyEp()});
+/* chapter titles + progress */
+function chTitle(n){const E=RD.epub;if(!E)return '';const t=(E.toc||[]).find(x=>x.n===n);return (t&&t.title)||E.titles[n-1]||`Chapter ${n}`}
+/* footnotes pop up instead of jumping away */
+async function epubNote(h){
+  const E=RD.epub,[file,frag]=h.split('#');if(!frag)return false;
+  E.docs=E.docs||{};if(!E.docs[file]){const src=await zipText(E.z,file);if(!src)return false;let d=new DOMParser().parseFromString(src,'application/xhtml+xml');if(d.querySelector('parsererror'))d=new DOMParser().parseFromString(src,'text/html');E.docs[file]=d}
+  const d=E.docs[file];let el=d.getElementById(frag)||d.querySelector(`[name="${CSS.escape(frag)}"]`);if(!el)return false;
+  if(el.textContent.trim().length<4)el=el.closest('aside,li,p,div,section')||el;
+  const txt=el.textContent.replace(/\s+/g,' ').trim();if(!txt||txt.length>1800)return false;
+  dialog(`<h3>Note</h3><p style="font:16px/1.6 Georgia,serif">${esc(txt)}</p><div class="row"><button id="fncopy">Copy</button><button id="fngo">Go to this note</button></div>`);
+  $('#fncopy').onclick=()=>copyText(txt);
+  $('#fngo').onclick=()=>{$('#dlg').close();const i=E.spine.findIndex(x=>x.href===file);if(i>=0){const tp=$(`#rtext .tpage[data-n="${i+1}"]`);fillText(tp).then(()=>{const t=tp.querySelector(`[id="${CSS.escape(frag)}"]`);$('#rscroll').scrollTop=t?$('#rscroll').scrollTop+t.getBoundingClientRect().top-120:tp.offsetTop-10})}};
+  return true;
 }
 
 /* ---------- settings ---------- */

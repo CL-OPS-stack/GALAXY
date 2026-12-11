@@ -308,6 +308,7 @@ function catOf(hex){const a=rgb(hex);let best=lib.colors.length-1,d=1e9;lib.colo
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.remove('hide');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.add('hide'),2600)};
 const setSync=m=>$('#sync').textContent=m;
 const ready=()=>cfg.owner&&cfg.repo&&cfg.token;
+const vaultPath=()=>(lib.obsPath||cfg.vault||'vault/Literature').replace(/^\/+|\/+$/g,'');
 
 /* ---------- GitHub ---------- */
 async function gh(path,opt={},accept='application/vnd.github+json'){
@@ -347,7 +348,7 @@ function merge(a,b){
   const del={...(b.deleted||{})};for(const[k,v]of Object.entries(a.deleted||{}))del[k]=Math.max(v,del[k]||0);
   const m=new Map();for(const r of [...(b.refs||[]),...a.refs]){const o=m.get(r.id);if(!o||(r.mod||0)>=(o.mod||0))m.set(r.id,r)}
   const cb=(b.colorsMod||0)>(a.colorsMod||0)&&b.colors;
-  return {version:1,refs:[...m.values()].filter(r=>!(del[r.id]>=(r.mod||0))),deleted:del,colors:cb?b.colors:a.colors,colorsMod:Math.max(a.colorsMod||0,b.colorsMod||0)};
+  return {version:1,refs:[...m.values()].filter(r=>!(del[r.id]>=(r.mod||0))),deleted:del,colors:cb?b.colors:a.colors,colorsMod:Math.max(a.colorsMod||0,b.colorsMod||0),obsPath:(b.obsPathMod||0)>(a.obsPathMod||0)?b.obsPath:(a.obsPath||b.obsPath),obsPathMod:Math.max(a.obsPathMod||0,b.obsPathMod||0)};
 }
 /* offline queue: files waiting to be committed (IndexedDB, falls back to memory) */
 const memQ=new Map();
@@ -382,7 +383,7 @@ async function push(){
 async function pull(){
   if(!ready())return;
   setSync('Pulling…');
-  try{lib=merge(lib,await pullRemote());store.set('galaxy.lib',lib);render();setSync('Synced '+new Date().toLocaleTimeString())}
+  try{lib=merge(lib,await pullRemote());store.set('galaxy.lib',lib);render();$('#s-vault').value=vaultPath();setSync('Synced '+new Date().toLocaleTimeString())}
   catch(e){setSync('Pull failed: '+(e.status||e.message))}
 }
 
@@ -788,14 +789,14 @@ async function obsidianPush(refs,progress=()=>{}){
   let tree=[];try{tree=(await gh(`${R()}/git/trees/${cfg.branch}?recursive=1`)).tree}catch{}
   const have=new Map(tree.map(t=>[t.path,t.sha]));const files=[];let i=0;
   for(const r of refs){
-    const path=`${cfg.vault}/${r.key}.md`;let body=noteFront(r)+noteBlock(r)+'\n\n## My synthesis\n\n';
+    const path=`${vaultPath()}/${r.key}.md`;let body=noteFront(r)+noteBlock(r)+'\n\n## My synthesis\n\n';
     if(have.has(path)){const old=unb64((await gh(`${R()}/git/blobs/${have.get(path)}`)).content);const b=old.indexOf(END);body=noteFront(r)+noteBlock(r)+(b>=0?old.slice(b+END.length):'\n\n'+old)}
     files.push({path,content:body});progress(`Prepared ${++i}/${refs.length}`);
   }
   const groups={};lib.refs.forEach(r=>(r.collections.length?r.collections:['Unsorted']).forEach(c=>(groups[c]=groups[c]||[]).push(r)));
-  files.push({path:`${cfg.vault}/GALAXY Index.md`,content:`# GALAXY library\nUpdated ${new Date().toLocaleString()}\n\n`+Object.entries(groups).map(([c,L])=>`## ${c}\n`+L.map(r=>`- [[${r.key}]] — ${r.title} (${r.year||'n.d.'})${(r.annotations||[]).length?` · ${r.annotations.length} highlights`:''}${r.retracted?' ⚠':''}`).join('\n')).join('\n\n')+'\n'});
+  files.push({path:`${vaultPath()}/GALAXY Index.md`,content:`# GALAXY library\nUpdated ${new Date().toLocaleString()}\n\n`+Object.entries(groups).map(([c,L])=>`## ${c}\n`+L.map(r=>`- [[${r.key}]] — ${r.title} (${r.year||'n.d.'})${(r.annotations||[]).length?` · ${r.annotations.length} highlights`:''}${r.retracted?' ⚠':''}`).join('\n')).join('\n\n')+'\n'});
   progress('Committing…');await commit(files,`GALAXY → Obsidian: ${refs.length} literature note(s)`);
-  return `Obsidian: ${refs.length} note(s) updated in ${cfg.vault}/ at ${new Date().toLocaleTimeString()}.`;
+  return `Obsidian: ${refs.length} note(s) updated in ${vaultPath()}/ at ${new Date().toLocaleTimeString()}.`;
 }
 
 /* Zotero (Rectoly for Zotero writes highlights there) */
@@ -939,22 +940,33 @@ $('#o-vault').value=cfg.oVault;$('#o-folder').value=cfg.oFolder;
 const oSent=()=>store.get('galaxy.obsSent',{});
 const needsSend=r=>{const t=oSent()[r.id];return !t||(r.mod||0)>t};
 function openObsidian(file,content){
-  const uri=`obsidian://new?vault=${encodeURIComponent(cfg.oVault)}&file=${encodeURIComponent((cfg.oFolder?cfg.oFolder+'/':'')+file)}&content=${encodeURIComponent(content)}&overwrite=true`;
-  location.href=uri;
+  const q=`new?vault=${encodeURIComponent(cfg.oVault)}&file=${encodeURIComponent((cfg.oFolder?cfg.oFolder+'/':'')+file)}&content=${encodeURIComponent(content)}&overwrite=true`;
+  const android=/android/i.test(navigator.userAgent)&&!isNative();
+  const url=android?`intent://${q}#Intent;scheme=obsidian;package=md.obsidian;end`:'obsidian://'+q;
+  const a=document.createElement('a');a.href=url;a.rel='noopener';document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>{if(document.visibilityState==='visible')location.href=url},700);
+}
+function obsBody(r){return noteFront(r)+noteBlock(r)+`\n\n## My synthesis\nWrite your own thinking in [[${r.key} synthesis]]. GALAXY rewrites this note whenever highlights change, but never touches that one.\n`}
+async function copyObs(r){
+  const t=obsBody(r);let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch{}
+  if(!ok){const ta=document.createElement('textarea');ta.value=t;ta.style.cssText='position:fixed;left:-9999px';document.body.appendChild(ta);ta.select();try{ok=document.execCommand('copy')}catch{}ta.remove()}
+  if(ok){const m=oSent();m[r.id]=Date.now();store.set('galaxy.obsSent',m);renderObs()}
+  dialog(ok?`<h3>Copied @${esc(r.key)}</h3><p>In Obsidian: open <b>${esc(cfg.oFolder||'your vault')}</b>, create a new note named <b>${esc(r.key)}</b>, and paste.</p>`:'<h3>Copy was blocked</h3><p>Try the Send button instead.</p>');
 }
 function sendObs(r){
-  const body=noteFront(r)+noteBlock(r)+`\n\n## My synthesis\nWrite your own thinking in [[${r.key} synthesis]]. GALAXY rewrites this note whenever highlights change, but never touches that one.\n`;
+  const body=obsBody(r);
   const m=oSent();m[r.id]=Date.now();store.set('galaxy.obsSent',m);renderObs();
-  toast('Opening Obsidian…');openObsidian(r.key,body);
+  toast('Opening Obsidian… If it does not open, use Copy note');openObsidian(r.key,body);
 }
 function renderObs(){
   const L=bRefs(),m=oSent();
   $('#o-list').innerHTML=L.map(r=>`<div class="row" style="justify-content:space-between;border-top:1px solid var(--line);padding:6px 0">
     <div style="flex:1 1 200px"><b>@${esc(r.key)}</b> <span class="muted">${esc(r.title.slice(0,60))}</span><br><span class="chip">${needsSend(r)?'Updated · not sent':'Sent '+new Date(m[r.id]).toLocaleString()}</span>${(r.annotations||[]).length?`<span class="chip">✎ ${r.annotations.length}</span>`:''}</div>
-    <button data-o="${esc(r.id)}" style="min-height:38px">Send</button></div>`).join('')||'<p class="muted">No references in this scope.</p>';
+    <div class="row"><button data-o="${esc(r.id)}" style="min-height:38px">Send</button><button data-oc="${esc(r.id)}" style="min-height:38px">Copy note</button></div></div>`).join('')||'<p class="muted">No references in this scope.</p>';
   const n=L.filter(needsSend).length;$('#o-next').textContent=n?`Send next updated note (${n} left)`:'All notes sent ✓';$('#o-next').disabled=!n;
 }
-$('#o-list').onclick=e=>{const b=e.target.closest('button[data-o]');if(!b)return;const r=lib.refs.find(x=>x.id===b.dataset.o);if(r)sendObs(r)};
+$('#o-list').onclick=e=>{const c=e.target.closest('button[data-oc]');if(c){const r=lib.refs.find(x=>x.id===c.dataset.oc);if(r)copyObs(r);return}
+  const b=e.target.closest('button[data-o]');if(!b)return;const r=lib.refs.find(x=>x.id===b.dataset.o);if(r)sendObs(r)};
 $('#o-next').onclick=()=>{const r=bRefs().find(needsSend);if(r)sendObs(r)};
 $('#o-index').onclick=()=>{const groups={};lib.refs.forEach(r=>(r.collections.length?r.collections:['Unsorted']).forEach(c=>(groups[c]=groups[c]||[]).push(r)));
   openObsidian('GALAXY Index',`# GALAXY library\nUpdated ${new Date().toLocaleString()}\n\n`+Object.entries(groups).map(([c,L])=>`## ${c}\n`+L.map(r=>`- [[${r.key}]] — ${r.title} (${r.year||'n.d.'})${(r.annotations||[]).length?` · ${r.annotations.length} highlights`:''}`).join('\n')).join('\n\n')+'\n')};
@@ -963,8 +975,9 @@ renderColors();
 
 /* ---------- settings ---------- */
 const S=['owner','repo','branch','data','vault','token'];
-S.forEach(k=>$('#s-'+k).value=cfg[k]||'');
+S.forEach(k=>$('#s-'+k).value=cfg[k]||'');$('#s-vault').value=vaultPath();
 $('#s-save').onclick=async()=>{S.forEach(k=>cfg[k]=$('#s-'+k).value.trim());cfg.branch=cfg.branch||'main';cfg.data=cfg.data||'galaxy';store.set('galaxy.cfg',cfg);
+  if(cfg.vault&&cfg.vault!==lib.obsPath){lib.obsPath=cfg.vault;lib.obsPathMod=Date.now();store.set('galaxy.lib',lib)}
   $('#s-out').textContent='Checking…';
   try{const r=await gh(R());$('#s-out').textContent=`Connected to ${r.full_name} (${r.private?'private':'PUBLIC — consider making it private'}). ${r.permissions?.push===false?'Token cannot write!':''}`;await pull();if(lib.refs.length)push()}
   catch(e){$('#s-out').textContent='Could not reach repo: '+(e.status||'')+' — check owner, name and token.'}};

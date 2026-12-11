@@ -923,9 +923,10 @@ $('#b-zsync').onclick=()=>cfg.zUser&&cfg.zKey?zsync(false):(tab('set'),toast('Ad
 /* annotated PDF import (pdf.js, cached for offline) */
 async function pdfjs(){
   if(pdfjs.L)return pdfjs.L;
-  const B='https://cdn.jsdelivr.net/npm/pdfjs-dist@6.2.108/build/';
-  let L;try{L=await import(B+'pdf.min.mjs')}catch{throw new Error('PDF reader not downloaded yet — open GALAXY once while online')}
-  L.GlobalWorkerOptions.workerSrc=B+'pdf.worker.min.mjs';
+  const V='https://cdn.jsdelivr.net/npm/pdfjs-dist@6.2.108/';let L,base,err;
+  for(const b of['legacy/build/','build/']){try{L=await import(V+b+'pdf.min.mjs');base=b;break}catch(e){err=e}}
+  if(!L)throw new Error(navigator.onLine?'The PDF reader could not start on this browser ('+String(err&&err.message||err).slice(0,120)+'). Try Chrome or the GALAXY app.':'PDF reader not downloaded yet — open GALAXY once while online.');
+  L.GlobalWorkerOptions.workerSrc=V+base+'pdf.worker.min.mjs';
   return pdfjs.L=L;
 }
 const hex=c=>c&&c.length>=3?'#'+[0,1,2].map(i=>Math.round(c[i]).toString(16).padStart(2,'0')).join(''):'#ffd400';

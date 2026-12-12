@@ -1243,6 +1243,8 @@ async function refreshShelf(){
   try{const t=await gh(`${R()}/git/trees/${encodeURIComponent(cfg.branch)}?recursive=1`);
     store.set('galaxy.shelf',t.tree.filter(x=>x.type==='blob'&&/\.(pdf|epub)$/i.test(x.path)).map(x=>({id:x.path,path:x.path,name:baseName(x.path),size:x.size,sha:x.sha})));
     store.set('galaxy.folders',t.tree.filter(x=>x.type==='tree'&&x.path.startsWith('books/')&&!/^books\/annotations(\/|$)/.test(x.path)).map(x=>x.path));
+    const inRepo=new Set(t.tree.map(x=>x.path)),pending=new Set((await qAll()).map(q=>q[0]));
+    store.set('galaxy.localdocs',store.get('galaxy.localdocs',[]).filter(d=>!d.path||(!inRepo.has(d.path)&&pending.has(d.path))));
   }catch(e){toast('Shelf failed: '+(e.status||e.message))}
   renderShelf();
 }
@@ -1315,6 +1317,7 @@ async function moveFiles(pairs,msg,isFolder){
     await commit(files,msg);
     const map=new Map(moves);
     for(const r of lib.refs){let ch=false;for(const k of['pdf','readerDoc'])if(map.has(r[k])){r[k]=map.get(r[k]);ch=true}if(ch)r.mod=Date.now()}
+    store.set('galaxy.localdocs',store.get('galaxy.localdocs',[]).map(d=>map.has(d.path)?{...d,id:map.get(d.path),path:map.get(d.path),name:baseName(map.get(d.path))}:d));
     const rp=rpos();for(const[a,b]of moves){if(rp[a]){rp[b]=rp[a];delete rp[a]}const c=await pdfGet(a);if(c){await pdfPut(b,c)}}store.set('galaxy.readpos',rp);
     changed();toast('Moved. LUMEN-LIBRARIES-ARCHIVE updated.');await refreshShelf();
   }catch(e){toast('Could not move: '+(e.message||e.status))}

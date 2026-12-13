@@ -1019,7 +1019,7 @@ function hlMd(r){
     return `### ${lab}\n`+g.sort((x,y)=>pnum(x.page)-pnum(y.page)).map(a=>{
       const pg=a.page?` (${/^\d/.test(String(a.page))?'p. '+a.page:a.page})`:'',bid=' ^h'+String(a.id).replace(/[^a-z0-9]/gi,'').slice(-8);
       const sty=a.style==='underline'?' _(underlined)_':a.style==='strike'?' _(struck through)_':'';
-      let l=a.kind==='image'&&a.img?`- ![[${a.img}]]${pg}${bid}`:a.text?`- “${a.text.replace(/\s+/g,' ').trim()}”${sty}${pg}${bid}`:`- ${a.kind==='image'?'[image area]':a.kind==='ink'?'[pen drawing]':(a.comment||'').trim()}${pg}${bid}`;
+      let l=a.kind==='image'&&(a.data||a.img)?(a.data?`- ![${(a.comment||'Figure').replace(/[\[\]\n]/g,' ')}](${a.data})${pg}${bid}`:`- ![[${a.img}]]${pg}${bid}`):a.text?`- “${a.text.replace(/\s+/g,' ').trim()}”${sty}${pg}${bid}`:`- ${a.kind==='image'?'[image area]':a.kind==='ink'?'[pen drawing]':(a.comment||'').trim()}${pg}${bid}`;
       if(a.text&&a.comment)l+=`\n    - ${a.comment.replace(/\n+/g,' ')}`;
       if(cite)l+=`\n    - Footnote: ${plainT(tNote(r,a.page))}`;
       return l}).join('\n')}).filter(Boolean).join('\n\n');
@@ -1029,7 +1029,21 @@ function hlMd(r){
 const zmsg=m=>$$('.zout').forEach(e=>e.textContent=m);
 
 /* Obsidian: write notes into the repo, keeping everything below the GALAXY block */
+function figJpeg(src,max=900){return new Promise((res,rej)=>{const im=new Image();im.onload=()=>{const k=Math.min(1,max/im.naturalWidth),c=document.createElement('canvas');c.width=Math.max(1,Math.round(im.naturalWidth*k));c.height=Math.max(1,Math.round(im.naturalHeight*k));const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);res(c.toDataURL('image/jpeg',.72))};im.onerror=rej;im.src=src})}
+async function ensureFigData(refs){
+  const need=refs.flatMap(r=>(r.annotations||[]).filter(a=>a.kind==='image'&&a.img&&!a.data).map(a=>[r,a]));if(!need.length)return 0;
+  let fixed=0;for(const[r,a]of need){try{
+    if(a.thumb)a.data=await figJpeg('data:image/png;base64,'+a.thumb);
+    else{if(!ready()||!navigator.onLine)continue;
+      if(!ensureFigData.tree)ensureFigData.tree=(await gh(`${R()}/git/trees/${encodeURIComponent(cfg.branch)}?recursive=1`)).tree;
+      const t=ensureFigData.tree.find(x=>x.type==='blob'&&x.path.endsWith('/attachments/'+a.img));if(!t)continue;
+      const blob=await(await gh(`${R()}/contents/${encPath(t.path)}?ref=${encodeURIComponent(cfg.branch)}`,{},'application/vnd.github.raw+json')).blob();
+      const u=URL.createObjectURL(blob);try{a.data=await figJpeg(u)}finally{URL.revokeObjectURL(u)}}
+    r.mod=Date.now();fixed++}catch{}}
+  ensureFigData.tree=null;if(fixed){store.set('galaxy.lib',lib);changed()}return fixed;
+}
 async function obsidianPush(refs,progress=()=>{}){
+  await ensureFigData(refs);
   progress('Reading vault…');
   let tree=[];try{tree=(await gh(`${R()}/git/trees/${cfg.branch}?recursive=1`)).tree}catch{}
   const have=new Map(tree.map(t=>[t.path,t.sha]));const files=[];let i=0;
@@ -1194,13 +1208,16 @@ function openObsidian(file,content){
 }
 function obsBody(r){return noteFront(r)+noteBlock(r)+`\n\n## My synthesis\nWrite your own thinking in [[${r.key} synthesis]]. GALAXY rewrites this note whenever highlights change, but never touches that one.\n`}
 async function copyObs(r){
+  await ensureFigData([r]);
   const t=obsBody(r);let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch{}
   if(!ok){const ta=document.createElement('textarea');ta.value=t;ta.style.cssText='position:fixed;left:-9999px';document.body.appendChild(ta);ta.select();try{ok=document.execCommand('copy')}catch{}ta.remove()}
   if(ok){const m=oSent();m[r.id]=Date.now();store.set('galaxy.obsSent',m);renderObs()}
   dialog(ok?`<h3>Copied @${esc(r.key)}</h3><p>In Obsidian: open <b>${esc(cfg.oFolder||'your vault')}</b>, create a new note named <b>${esc(r.key)}</b>, and paste.</p>`:'<h3>Copy was blocked</h3><p>Try the Send button instead.</p>');
 }
-function sendObs(r){
+async function sendObs(r){
+  if((r.annotations||[]).some(a=>a.kind==='image'&&!a.data)){toast('Adding figures to the note…');await ensureFigData([r])}
   const body=obsBody(r);
+  if(body.length>700000){toast('This note is too big to send this way. Use Copy note.');return copyObs(r)}
   const m=oSent();m[r.id]=Date.now();store.set('galaxy.obsSent',m);renderObs();
   toast('Opening Obsidian… If it does not open, use Copy note');openObsidian(r.key,body);
 }
@@ -1738,10 +1755,10 @@ $('#rpages').addEventListener('pointerdown',e=>{if(RD.tool!=='area')return;const
 $('#rpages').addEventListener('pointermove',e=>{if(!box)return;box.b=ptOf(e,box.pd);const[x1,y1]=box.a,[x2,y2]=box.b;Object.assign(box.d.style,{left:Math.min(x1,x2)*100+'%',top:Math.min(y1,y2)*100+'%',width:Math.abs(x2-x1)*100+'%',height:Math.abs(y2-y1)*100+'%'})});
 async function endBox(){if(!box)return;const{pd,d,a,b}=box;box=null;d.remove();const x=Math.min(a[0],b[0]),y=Math.min(a[1],b[1]),w=Math.abs(b[0]-a[0]),h=Math.abs(b[1]-a[1]);if(w<.03||h<.02)return;
   const c=pd.querySelector('canvas'),o=document.createElement('canvas');o.width=Math.round(w*c.width);o.height=Math.round(h*c.height);o.getContext('2d').drawImage(c,x*c.width,y*c.height,o.width,o.height,0,0,o.width,o.height);
-  const b64=o.toDataURL('image/png').split(',')[1],n=+pd.dataset.n,r=ensureRef(),id=uid(),file=`${r.key}-p${String(pageLabel(n)).replace(/\W+/g,'')}-${id.slice(-5)}.png`;
+  const b64=o.toDataURL('image/png').split(',')[1],jpg=await figJpeg(o.toDataURL('image/png')),n=+pd.dataset.n,r=ensureRef(),id=uid(),file=`${r.key}-p${String(pageLabel(n)).replace(/\W+/g,'')}-${id.slice(-5)}.png`;
   const rect=[x,y,w,h].map(v=>+v.toFixed(4));
   if(ready()){const p=`${vaultPath()}/attachments/${file}`;await qPut(p,{path:p,base64:b64})}
-  addAnnotations(r,[{kind:'image',src:'reader',page:pageLabel(n),pno:n,text:'',comment:'',color:lib.colors[RD.ci].hex,rect,img:file,thumb:o.width*o.height<250000?b64:''}]);rec({t:'add',ref:r,a:lastAdded(r)});
+  addAnnotations(r,[{kind:'image',src:'reader',page:pageLabel(n),pno:n,text:'',comment:'',color:lib.colors[RD.ci].hex,rect,img:file,data:jpg,thumb:o.width*o.height<250000?b64:''}]);rec({t:'add',ref:r,a:lastAdded(r)});
   changed();drawHL(n);setTool('area');
   dialog(`<h3>Figure saved · ${esc(locText(n))}</h3><img src="data:image/png;base64,${b64}" style="max-width:100%;border-radius:6px;background:#fff"><label>Caption or note (optional)</label><textarea id="fignote"></textarea>`,()=>{const a=lastAdded(r),t=$('#fignote').value.trim();if(t){const before={comment:a.comment};a.comment=t;rec({t:'edit',ref:r,a,before,after:{comment:t}});touchRef()}});}
 $('#rpages').addEventListener('pointerup',endBox);$('#rpages').addEventListener('pointercancel',endBox);
@@ -1750,7 +1767,7 @@ $('#r-menu').onclick=async e=>{const b=e.target.closest('button[data-m]');if(!b)
   if(b.dataset.m==='note')return stickyAt(RD.n,null);
   if(b.dataset.m==='ref'){detailsDialog(RD.doc,x=>{RD.ref=x;$('#rtitle').textContent=x.title||$('#rtitle').textContent});return}
   if(!r||!(r.annotations||[]).length)return toast('No annotations in this book yet');
-  const md=`# ${r.title}\n${plainT(fmt(r,store.get('galaxy.style','turabian'),1))}\n\n${hlMd(r)}\n`;
+  await ensureFigData([r]);const md=`# ${r.title}\n${plainT(fmt(r,store.get('galaxy.style','turabian'),1))}\n\n${hlMd(r)}\n`;
   if(b.dataset.m==='export')return download(`${r.key} annotations.md`,md,'text/markdown');
   if(b.dataset.m==='copyall')return copyText(md);
   if(b.dataset.m==='figures'){const F=r.annotations.filter(a=>a.kind==='image');panel(`<h3 style="margin:0">Figures (${F.length})</h3>`+(F.map(a=>`<div class="it" style="--c:${esc(a.color)}" data-j="${esc(a.id)}"><b>${esc(fmtPage(a.page))}</b>${a.thumb?`<br><img src="data:image/png;base64,${a.thumb}" style="max-width:100%;margin-top:6px">`:` · ${esc(a.img)}`}${a.comment?`<br><i>${esc(a.comment)}</i>`:''}</div>`).join('')||'<p class="muted">Use the figure tool on the left rail to capture one.</p>'))}

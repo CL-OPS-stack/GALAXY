@@ -260,6 +260,7 @@ nav button.on{border-color:var(--acc);color:var(--acc)}
 #epc img,#epc svg,#epc figure{max-height:calc(var(--colh,80vh) - 16px);max-width:100%;object-fit:contain;break-inside:avoid}
 #epc .epubc :is(p,li,blockquote){orphans:2;widows:2}#epc .epubc :is(h1,h2,h3,h4){break-after:avoid}
 #epc .tnote{break-inside:avoid}
+.epubc img,.epubc table,.epubc svg{cursor:pointer}.epubc img.figsaved{outline:3px solid;outline-offset:3px;border-radius:2px}
 </style>
 <div id="rview" class="hide">
   <div id="rtop">
@@ -271,6 +272,7 @@ nav button.on{border-color:var(--acc);color:var(--acc)}
       <button id="r-bm" class="ib" data-ic="bookmark" title="Bookmark this page" aria-label="Bookmark this page"></button>
       <button id="r-find" class="ib" data-ic="search" title="Search in this book" aria-label="Search in this book"></button>
       <button id="r-outline" class="ib" data-ic="list" title="Contents and bookmarks" aria-label="Contents and bookmarks"></button>
+      <button id="r-addnote" class="ib eponly" data-ic="sticky" title="Add a note here" aria-label="Add a note here"></button>
       <button id="r-aa" class="ib eponly" data-ic="size" title="Reading settings" aria-label="Reading settings"></button>
       <button id="r-dark" class="ib" data-ic="moon" title="Soft dark" aria-label="Soft dark"></button>
       <button id="r-more" class="ib" data-ic="dots" title="More" aria-label="More"></button>
@@ -1019,8 +1021,9 @@ function hlMd(r){
     return `### ${lab}\n`+g.sort((x,y)=>pnum(x.page)-pnum(y.page)).map(a=>{
       const pg=a.page?` (${/^\d/.test(String(a.page))?'p. '+a.page:a.page})`:'',bid=' ^h'+String(a.id).replace(/[^a-z0-9]/gi,'').slice(-8);
       const sty=a.style==='underline'?' _(underlined)_':a.style==='strike'?' _(struck through)_':'';
-      let l=a.kind==='image'&&(a.data||a.img)?(a.data?`- ![Figure](${a.data})${pg}${bid}`:`- ![[${a.img}]]${pg}${bid}`):a.text?`- “${a.text.replace(/\s+/g,' ').trim()}”${sty}${pg}${bid}`:`- ${a.kind==='image'?'[image area]':a.kind==='ink'?'[pen drawing]':(a.comment||'').trim()}${pg}${bid}`;
-      if((a.text||a.kind==='image')&&a.comment)l+=`\n    - ${a.comment.replace(/\n+/g,' ')}`;
+      let l=a.kind==='table'?`- Table${pg}${bid}\n\n${a.text}\n`:a.kind==='image'&&(a.data||a.img)?(a.data?`- ![Figure](${a.data})${pg}${bid}`:`- ![[${a.img}]]${pg}${bid}`):a.text?`- “${a.text.replace(/\s+/g,' ').trim()}”${sty}${pg}${bid}`:`- ${a.kind==='image'?'[image area]':a.kind==='ink'?'[pen drawing]':(a.comment||'').trim()}${pg}${bid}`;
+      if(a.kind==='table'&&a.comment)l=l.replace(`- Table`,`- Table: ${a.comment.replace(/\n+/g,' ')}`);
+      else if((a.text||a.kind==='image')&&a.comment)l+=`\n    - ${a.comment.replace(/\n+/g,' ')}`;
       if(cite)l+=`\n    - Footnote: ${plainT(tNote(r,a.page))}`;
       return l}).join('\n')}).filter(Boolean).join('\n\n');
   if(r.highlights)out+=(out?'\n\n':'')+'### Pasted\n'+r.highlights.split('\n').filter(x=>x.trim()).map(x=>'- '+x.trim()).join('\n');
@@ -1460,7 +1463,7 @@ async function openDoc(d){
       if(!RD.ref){const g=guessRef({name:(m.title||d.name)+'.epub'},{doi:'',first:[m.title,...m.creators].join(' ')});if(g){RD.ref=g;g.readerDoc=d.id;if(d.path&&!g.pdf)g.pdf=d.path;store.set('galaxy.lib',lib)}}
       $('#r-mode').classList.add('hide');$('#r-pen').classList.add('hide');$('#r-area').classList.add('hide');$('#rpages').classList.add('hide');$('#rtext').classList.remove('hide');$('#rtext').classList.add('epubmode');$('#rscroll').classList.add('textmode','epub');$('#rtext').style.zoom=RD.ezoom||1;
       RD.n=rpos()[d.id]?.n||1;$('#r-ink').classList.add('hide');applyEp();RD.dark=EP.theme==='night'||EP.theme==='black';$('#rview').classList.toggle('dark',RD.dark);$('#r-dark').classList.toggle('on',RD.dark);
-      $('#rview').classList.add('epubui','immersive');$('#rview').classList.toggle('eppages',EPM());
+      $('#rview').classList.add('epubui','immersive');if(!store.get('galaxy.eptip',false)){store.set('galaxy.eptip',true);setTimeout(()=>dialog('<h3>Annotating this book</h3><p>• <b>Select text</b> (long-press) to highlight, underline, strike, copy or add a note.</p><p>• <b>Tap a picture or table</b> to save it as a figure.</p><p>• <b>Tap the middle</b> of the page for the toolbar: notes, highlights list, search, contents and Aa settings.</p><p>• <b>Tap a highlight</b> to change or delete it.</p>'),600)}$('#rview').classList.toggle('eppages',EPM());
       if(EPM()){$('#rtext').style.zoom='';await epLoad(RD.n,rpos()[d.id]?.f||0)}else buildText();showPno();return;
     }
     RD.epub=null;$('#rview').classList.remove('epubui','eppages','immersive');$('#r-ink').classList.remove('hide');$('#r-mode').classList.remove('hide');$('#r-pen').classList.remove('hide');$('#r-area').classList.remove('hide');$('#rtext').classList.remove('epubmode');$('#rscroll').classList.remove('epub');$('#rtext').style.zoom='';
@@ -1616,6 +1619,7 @@ $('#rscroll').addEventListener('click',e=>{
 $('#rtext').addEventListener('click',e=>{
   if(RD.tool==='erase'){const m=e.target.closest('mark[data-id],.tnote');if(m){const a=refAnns().find(x=>String(x.id)===(m.dataset.id||m.dataset.nid));if(a)removeAnn(a)}return}
   if(RD.tool==='sticky'){const tp=e.target.closest('.tpage');if(tp)stickyAt(+tp.dataset.n,null);return}
+  if(RD.epub&&RD.tool==='select'){const sel=getSelection(),fig=e.target.closest('.epubc img,.epubc svg,.epubc table');if(fig&&(!sel||sel.isCollapsed)&&!e.target.closest('.elink')){const sv=fig.closest('svg')||fig;epubFigure(sv.tagName.toLowerCase()==='svg'&&sv.querySelector('image')?sv:fig);return}}
   const tn=e.target.closest('.tnote');if(tn){const a=refAnns().find(x=>String(x.id)===tn.dataset.nid);if(a)editAnn(a);return}
   const L=e.target.closest('.elink');if(L&&RD.epub){const h=L.dataset.href;if(/^https?:/i.test(h)){window.open(h,'_blank','noopener');return}epubNote(h).then(ok=>{if(ok)return;const i=RD.epub.spine.findIndex(x=>x.href===h.split('#')[0]);if(i>=0){const tp=$(`#rtext .tpage[data-n="${i+1}"]`);fillText(tp).then(()=>$('#rscroll').scrollTop=tp.offsetTop-10)}});return}
   const m=e.target.closest('mark[data-id]');if(!m)return;const s=getSelection();if(s&&!s.isCollapsed)return;const a=refAnns().find(x=>String(x.id)===m.dataset.id);if(a)editAnn(a)});
@@ -1667,7 +1671,7 @@ function showPanel(){
   const A=[...refAnns()].sort((a,b)=>(a.pno||pnum(a.page))-(b.pno||pnum(b.page)));
   $('#rpanel').innerHTML=`<div class="row" style="justify-content:space-between"><h3 style="margin:0">${A.length} highlights</h3><button id="rpclose">Close</button></div>
     <p class="muted">${RD.ref?'@'+esc(RD.ref.key)+' · Obsidian note: '+esc((cfg.oFolder||vaultPath())+'/'+RD.ref.key):'Make your first highlight to add this PDF to your library.'}</p>`+
-    A.map(a=>`<div class="it" style="--c:${esc(a.color)}" data-j="${esc(a.id)}"><b>${esc(fmtPage(a.page))}</b> · ${esc(lib.colors[catOf(a.color)].label)}${a.kind==='note'?' · sticky note':a.kind==='ink'?' · pen':a.style&&a.style!=='highlight'?' · '+a.style:''}${a.kind==='image'&&(a.data||a.thumb)?`<br><img src="${esc(a.data||'data:image/png;base64,'+a.thumb)}" alt="Figure" style="max-width:100%;margin-top:6px;border-radius:6px;background:#fff">`:''}<br>${esc((a.text||a.comment||(a.kind==='ink'?'Pen drawing':'')).slice(0,180))}${a.text&&a.comment?`<br><i>${esc(a.comment)}</i>`:''}</div>`).join('');
+    A.map(a=>`<div class="it" style="--c:${esc(a.color)}" data-j="${esc(a.id)}"><b>${esc(fmtPage(a.page))}</b> · ${esc(lib.colors[catOf(a.color)].label)}${a.kind==='note'?' · sticky note':a.kind==='table'?' · table':a.kind==='image'?' · figure':a.kind==='ink'?' · pen':a.style&&a.style!=='highlight'?' · '+a.style:''}${a.kind==='image'&&(a.data||a.thumb)?`<br><img src="${esc(a.data||'data:image/png;base64,'+a.thumb)}" alt="Figure" style="max-width:100%;margin-top:6px;border-radius:6px;background:#fff">`:''}<br>${esc((a.text||a.comment||(a.kind==='ink'?'Pen drawing':'')).slice(0,180))}${a.text&&a.comment?`<br><i>${esc(a.comment)}</i>`:''}</div>`).join('');
   $('#rpanel').classList.remove('hide');
   $('#rpclose').onclick=()=>$('#rpanel').classList.add('hide');
 }
@@ -1902,7 +1906,7 @@ async function chapterHTML(i){
   const box=document.createElement('div');box.className='epubc ech'+i+' '+(body.getAttribute('class')||'');
   if(body.getAttribute('style'))box.setAttribute('style',body.getAttribute('style').replace(/position\s*:\s*fixed/gi,''));
   for(const n of [...body.childNodes])box.appendChild(document.importNode(n,true));
-  for(const img of box.querySelectorAll('img[data-src]')){const u=await zipURL(resolveP(it.href,img.dataset.src));img.removeAttribute('data-src');if(u)img.src=u;else img.remove()}
+  for(const img of box.querySelectorAll('img[data-src]')){img.dataset.zip=resolveP(it.href,img.dataset.src);const u=await zipURL(img.dataset.zip);img.removeAttribute('data-src');if(u)img.src=u;else img.remove()}
   for(const im of box.querySelectorAll('image')){const h=im.getAttribute('href')||im.getAttributeNS('http://www.w3.org/1999/xlink','href');if(!h)continue;const u=await zipURL(resolveP(it.href,h));
     if(u){im.setAttribute('href',u);im.setAttributeNS('http://www.w3.org/1999/xlink','xlink:href',u)}}
   for(const a of box.querySelectorAll('a[href]')){const h=a.getAttribute('href');a.dataset.href=/^https?:/i.test(h)?h:resolveP(it.href,h)+(h.includes('#')?'#'+h.split('#')[1]:'');a.removeAttribute('href');a.classList.add('elink')}
@@ -1930,6 +1934,7 @@ async function fillEpub(tp,force){
   if(!tp._c){try{tp._c=await chapterHTML(n-1)}catch(e){tp.innerHTML=`<p class="muted">Could not read this chapter.</p>`;return}}
   const c=tp._c.cloneNode(true);
   markDom(c,refAnns().filter(a=>a.pno===n||String(a.page)===pageLabel(n)));
+  for(const a of refAnns())if(a.kind==='image'&&a.zip&&a.pno===n)c.querySelectorAll(`img[data-zip="${CSS.escape(a.zip)}"]`).forEach(i=>{i.classList.add('figsaved');i.style.outlineColor=a.color});
   tp.innerHTML=`<div class="tpno">${esc(locText(n))}</div>`+tnotes(n);tp.appendChild(c);
   tp.style.minHeight='';if(!EP.pubstyle)tp.querySelectorAll('.epubc>style').forEach(st=>st.media='not all');updBadge();if(EPM()&&tp.closest('#epc')&&tp.dataset.lay)requestAnimationFrame(()=>epLayout(true));tp.dataset.lay='1';
 }
@@ -1967,6 +1972,7 @@ $('#r-epop').addEventListener('click',e=>{
   const b=e.target.closest('button[data-ep]');if(b){const was=EP.layout;EP[b.dataset.ep]=b.dataset.v;if(b.dataset.ep==='layout'&&was!==EP.layout){applyEp();renderEpop();return epSwitchLayout()}if(b.dataset.ep==='theme'){RD.dark=EP.theme==='night'||EP.theme==='black';store.set('galaxy.rdark',RD.dark);$('#rview').classList.toggle('dark',RD.dark);$('#r-dark').classList.toggle('on',RD.dark)}applyEp();renderEpop();return}
   if(e.target.id==='ep-zi'||e.target.id==='ep-zo'){zoom(e.target.id==='ep-zi'?1.1:1/1.1);$('#ep-zv').textContent=Math.round((RD.ezoom||1)*100)+'%'}});
 $('#r-epop').addEventListener('change',e=>{const k=e.target.dataset.ept;if(!k)return;EP[k]=e.target.checked;applyEp()});
+$('#r-addnote').onclick=()=>stickyAt(RD.n,null);
 $('#r-aa').onclick=()=>{closePops('#r-epop');renderEpop();$('#r-epop').classList.toggle('hide')};
 function epSwitchLayout(){const f=RD.frac||0;$('#rview').classList.toggle('eppages',EPM());if(EPM()){$('#rtext').style.zoom='';epLoad(RD.n,f)}else{$('#rtext').style.zoom=RD.ezoom||1;const m=rpos();if(RD.doc){m[RD.doc.id]={n:RD.n,f,t:Date.now()};store.set('galaxy.readpos',m)}buildText()}}
 /* chapter titles + progress */
@@ -2032,6 +2038,37 @@ $('#rscroll').addEventListener('touchend',e=>{if(!epSw)return;const s=epSw;epSw=
 addEventListener('keydown',e=>{if($('#rview').classList.contains('hide')||!RD.epub||/INPUT|TEXTAREA|SELECT/.test(document.activeElement?.tagName||''))return;
   if(EPM()&&(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' ')){e.preventDefault();epFlip(1)}if(EPM()&&(e.key==='ArrowLeft'||e.key==='PageUp')){e.preventDefault();epFlip(-1)}});
 let epRO=new ResizeObserver(()=>{if(EPM()&&epBox())epLayout(true)});epRO.observe($('#rscroll'));
+
+/* EPUB figures: tap a picture or a table to save it */
+function tableToMd(tb){
+  const rows=[...tb.querySelectorAll('tr')].map(tr=>[...tr.children].filter(c=>/^(td|th)$/i.test(c.tagName)).map(c=>c.textContent.replace(/\s+/g,' ').trim().replace(/\|/g,'\\|')));
+  const w=Math.max(0,...rows.map(r=>r.length));if(!w)return '';const pad=r=>[...r,...Array(w-r.length).fill('')];
+  const [h,...b]=rows.map(pad);return [`| ${h.join(' | ')} |`,`|${' --- |'.repeat(w)}`,...b.map(r=>`| ${r.join(' | ')} |`)].join('\n');
+}
+async function elToCanvas(el){
+  let src=el.currentSrc||el.src;
+  if(el.tagName.toLowerCase()==='svg'){const x=new XMLSerializer().serializeToString(el);src=URL.createObjectURL(new Blob([x],{type:'image/svg+xml'}))}
+  const im=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=src});
+  const W=im.naturalWidth||el.clientWidth||600,H=im.naturalHeight||el.clientHeight||400,k=Math.min(1,1400/W),c=document.createElement('canvas');
+  c.width=Math.round(W*k);c.height=Math.round(H*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);return c;
+}
+async function epubFigure(el){
+  const tp=el.closest('.tpage');if(!tp)return;const n=+tp.dataset.n,isT=el.tagName.toLowerCase()==='table';let ci=RD.ci,md='',png='',jpg='';
+  try{if(isT)md=tableToMd(el);else{const c=await elToCanvas(el);png=c.toDataURL('image/png').split(',')[1];jpg=await figJpeg(c.toDataURL('image/png'))}}catch{return toast('Could not read this picture')}
+  if(isT&&!md)return toast('This table is empty');
+  const cap=(el.closest('figure')?.querySelector('figcaption')?.textContent||el.getAttribute('alt')||el.getAttribute('title')||'').replace(/\s+/g,' ').trim();
+  dialog(`<h3>Save ${isT?'table':'figure'} · ${esc(locText(n))}</h3>${isT?`<div style="max-height:240px;overflow:auto;background:#fff;color:#111;border-radius:6px;padding:6px">${el.outerHTML}</div>`:`<img src="${jpg}" style="max-width:100%;max-height:300px;border-radius:6px;background:#fff">`}
+    <label>Caption or note</label><textarea id="efnote">${esc(cap)}</textarea>
+    <label>Colour</label><div class="row" id="efc">${lib.colors.map((c,i)=>`<button data-fc="${i}" style="border-left:8px solid ${esc(c.hex)}${i===ci?';outline:2px solid var(--acc)':''}">${esc(c.label)}</button>`).join('')}</div>
+    ${isT?'<div class="row" style="margin-top:8px"><button id="efcopy">Copy table</button></div>':''}`,async()=>{
+      const r=ensureRef(),id=uid(),comment=$('#efnote').value.trim();
+      if(isT){addAnnotations(r,[{kind:'table',src:'reader',page:pageLabel(n),pno:n,text:md,comment,color:lib.colors[ci].hex}])}
+      else{const file=`${r.key}-ch${n}-${id.slice(-5)}.png`;if(ready()){const p=`${vaultPath()}/attachments/${file}`;await qPut(p,{path:p,base64:png})}
+        addAnnotations(r,[{kind:'image',src:'reader',page:pageLabel(n),pno:n,text:'',comment,color:lib.colors[ci].hex,img:file,data:jpg,zip:el.dataset.zip||''}])}
+      rec({t:'add',ref:r,a:lastAdded(r)});changed();fillText(tp,true);toast(`${isT?'Table':'Figure'} saved · ${locText(n)}`)});
+  $('#efc').onclick=e=>{const b=e.target.closest('button[data-fc]');if(!b)return;ci=+b.dataset.fc;$$('#efc button').forEach(x=>x.style.outline=+x.dataset.fc===ci?'2px solid var(--acc)':'')};
+  if(isT)$('#efcopy').onclick=()=>copyText(md);
+}
 
 /* ---------- settings ---------- */
 const S=['owner','repo','branch','data','vault','token'];

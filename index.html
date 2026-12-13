@@ -1565,7 +1565,7 @@ document.addEventListener('selectionchange',()=>{clearTimeout(selT);selT=setTime
 /* tap a highlight to edit it */
 function editAnn(a){
   let ci=catOf(a.color);
-  dialog(`<h3>${esc(fmtPage(a.page))} · ${esc(lib.colors[ci].label)}${a.kind==='note'?' · sticky note':''}</h3>${a.text?`<p>“${esc(a.text)}”</p>`:''}${a.kind==='image'&&a.thumb?`<img src="data:image/png;base64,${a.thumb}" style="max-width:100%;border-radius:6px">`:''}${a.text?`<div class="row"><button id="redcp">Copy</button><button id="redcc">Copy + cite</button></div>`:''}<label>Note</label><textarea id="rednote">${esc(a.comment||'')}</textarea><label>Colour</label>
+  dialog(`<h3>${esc(fmtPage(a.page))} · ${esc(lib.colors[ci].label)}${a.kind==='note'?' · sticky note':''}</h3>${a.text?`<p>“${esc(a.text)}”</p>`:''}${a.kind==='image'&&(a.data||a.thumb)?`<img src="${esc(a.data||'data:image/png;base64,'+a.thumb)}" style="max-width:100%;border-radius:6px;background:#fff">`:''}${a.text?`<div class="row"><button id="redcp">Copy</button><button id="redcc">Copy + cite</button></div>`:''}<label>Note</label><textarea id="rednote">${esc(a.comment||'')}</textarea><label>Colour</label>
     <div class="row" id="redc">${lib.colors.map((c,i)=>`<button data-ec="${i}" style="border-left:8px solid ${esc(c.hex)}${i===ci?';outline:2px solid var(--acc)':''}">${esc(c.label)}</button>`).join('')}</div>
     <div class="row" style="margin-top:12px"><button class="d" id="reddel">Delete</button></div>`,()=>{
       const before={comment:a.comment,color:a.color},after={comment:$('#rednote').value.trim(),color:lib.colors[ci].hex};if(before.comment===after.comment&&before.color===after.color)return;Object.assign(a,after);rec({t:'edit',ref:RD.ref,a,before,after});touchRef()});
@@ -1640,10 +1640,11 @@ function zoom(f){if(!RD.count)return;
 $('#r-zin').onclick=()=>zoom(1.15);$('#r-zout').onclick=()=>zoom(1/1.15);
 /* highlights panel */
 function showPanel(){
+  if(RD.ref&&!showPanel.busy&&(RD.ref.annotations||[]).some(a=>a.kind==='image'&&!a.data)&&navigator.onLine){showPanel.busy=1;ensureFigData([RD.ref]).then(n=>{showPanel.busy=0;if(n&&!$('#rpanel').classList.contains('hide'))showPanel()})}
   const A=[...refAnns()].sort((a,b)=>(a.pno||pnum(a.page))-(b.pno||pnum(b.page)));
   $('#rpanel').innerHTML=`<div class="row" style="justify-content:space-between"><h3 style="margin:0">${A.length} highlights</h3><button id="rpclose">Close</button></div>
-    <p class="muted">${RD.ref?'@'+esc(RD.ref.key)+' · in Obsidian under '+esc(vaultPath())+'/'+esc(RD.ref.key)+'.md':'Make your first highlight to add this PDF to your library.'}</p>`+
-    A.map(a=>`<div class="it" style="--c:${esc(a.color)}" data-j="${esc(a.id)}"><b>${esc(fmtPage(a.page))}</b> · ${esc(lib.colors[catOf(a.color)].label)}${a.kind==='note'?' · sticky note':a.kind==='ink'?' · pen':a.style&&a.style!=='highlight'?' · '+a.style:''}<br>${esc((a.text||a.comment||(a.kind==='ink'?'Pen drawing':'')).slice(0,180))}${a.text&&a.comment?`<br><i>${esc(a.comment)}</i>`:''}</div>`).join('');
+    <p class="muted">${RD.ref?'@'+esc(RD.ref.key)+' · Obsidian note: '+esc((cfg.oFolder||vaultPath())+'/'+RD.ref.key):'Make your first highlight to add this PDF to your library.'}</p>`+
+    A.map(a=>`<div class="it" style="--c:${esc(a.color)}" data-j="${esc(a.id)}"><b>${esc(fmtPage(a.page))}</b> · ${esc(lib.colors[catOf(a.color)].label)}${a.kind==='note'?' · sticky note':a.kind==='ink'?' · pen':a.style&&a.style!=='highlight'?' · '+a.style:''}${a.kind==='image'&&(a.data||a.thumb)?`<br><img src="${esc(a.data||'data:image/png;base64,'+a.thumb)}" alt="Figure" style="max-width:100%;margin-top:6px;border-radius:6px;background:#fff">`:''}<br>${esc((a.text||a.comment||(a.kind==='ink'?'Pen drawing':'')).slice(0,180))}${a.text&&a.comment?`<br><i>${esc(a.comment)}</i>`:''}</div>`).join('');
   $('#rpanel').classList.remove('hide');
   $('#rpclose').onclick=()=>$('#rpanel').classList.add('hide');
 }
@@ -1770,7 +1771,7 @@ $('#r-menu').onclick=async e=>{const b=e.target.closest('button[data-m]');if(!b)
   await ensureFigData([r]);const md=`# ${r.title}\n${plainT(fmt(r,store.get('galaxy.style','turabian'),1))}\n\n${hlMd(r)}\n`;
   if(b.dataset.m==='export')return download(`${r.key} annotations.md`,md,'text/markdown');
   if(b.dataset.m==='copyall')return copyText(md);
-  if(b.dataset.m==='figures'){const F=r.annotations.filter(a=>a.kind==='image');panel(`<h3 style="margin:0">Figures (${F.length})</h3>`+(F.map(a=>`<div class="it" style="--c:${esc(a.color)}" data-j="${esc(a.id)}"><b>${esc(fmtPage(a.page))}</b>${a.thumb?`<br><img src="data:image/png;base64,${a.thumb}" style="max-width:100%;margin-top:6px">`:` · ${esc(a.img)}`}${a.comment?`<br><i>${esc(a.comment)}</i>`:''}</div>`).join('')||'<p class="muted">Use the figure tool on the left rail to capture one.</p>'))}
+  if(b.dataset.m==='figures'){const F=r.annotations.filter(a=>a.kind==='image');panel(`<h3 style="margin:0">Figures (${F.length})</h3>`+(F.map(a=>`<div class="it" style="--c:${esc(a.color)}" data-j="${esc(a.id)}"><b>${esc(fmtPage(a.page))}</b>${a.data||a.thumb?`<br><img src="${esc(a.data||'data:image/png;base64,'+a.thumb)}" style="max-width:100%;margin-top:6px;background:#fff">`:` · ${esc(a.img)}`}${a.comment?`<br><i>${esc(a.comment)}</i>`:''}</div>`).join('')||'<p class="muted">Use the figure tool on the left rail to capture one.</p>'))}
 };
 const ptOf=(e,pd)=>{const r=pd.getBoundingClientRect();return[+((e.clientX-r.left)/r.width).toFixed(4),+((e.clientY-r.top)/r.height).toFixed(4)]};
 function hitAnn(n,x,y,pd){

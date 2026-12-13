@@ -1019,8 +1019,8 @@ function hlMd(r){
     return `### ${lab}\n`+g.sort((x,y)=>pnum(x.page)-pnum(y.page)).map(a=>{
       const pg=a.page?` (${/^\d/.test(String(a.page))?'p. '+a.page:a.page})`:'',bid=' ^h'+String(a.id).replace(/[^a-z0-9]/gi,'').slice(-8);
       const sty=a.style==='underline'?' _(underlined)_':a.style==='strike'?' _(struck through)_':'';
-      let l=a.kind==='image'&&(a.data||a.img)?(a.data?`- ![${(a.comment||'Figure').replace(/[\[\]\n]/g,' ')}](${a.data})${pg}${bid}`:`- ![[${a.img}]]${pg}${bid}`):a.text?`- “${a.text.replace(/\s+/g,' ').trim()}”${sty}${pg}${bid}`:`- ${a.kind==='image'?'[image area]':a.kind==='ink'?'[pen drawing]':(a.comment||'').trim()}${pg}${bid}`;
-      if(a.text&&a.comment)l+=`\n    - ${a.comment.replace(/\n+/g,' ')}`;
+      let l=a.kind==='image'&&(a.data||a.img)?(a.data?`- ![Figure](${a.data})${pg}${bid}`:`- ![[${a.img}]]${pg}${bid}`):a.text?`- “${a.text.replace(/\s+/g,' ').trim()}”${sty}${pg}${bid}`:`- ${a.kind==='image'?'[image area]':a.kind==='ink'?'[pen drawing]':(a.comment||'').trim()}${pg}${bid}`;
+      if((a.text||a.kind==='image')&&a.comment)l+=`\n    - ${a.comment.replace(/\n+/g,' ')}`;
       if(cite)l+=`\n    - Footnote: ${plainT(tNote(r,a.page))}`;
       return l}).join('\n')}).filter(Boolean).join('\n\n');
   if(r.highlights)out+=(out?'\n\n':'')+'### Pasted\n'+r.highlights.split('\n').filter(x=>x.trim()).map(x=>'- '+x.trim()).join('\n');

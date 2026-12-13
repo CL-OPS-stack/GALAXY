@@ -1236,6 +1236,26 @@ $('#o-index').onclick=()=>{const groups={};lib.refs.forEach(r=>(r.collections.le
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')renderObs()});
 renderColors();
 
+/* some PDFs hide letters behind a shifted font (e.g. "WKH" for "the"): detect per page and undo */
+const COMMON=new Set('the of and to in is a that it as for was with be by on not this are which or his from but an we at they have has its their one all can into these there what when our also more than who will would been were'.split(' '));
+const shiftStr=(s,k)=>s.replace(/[A-Za-z]/g,c=>{const b=c<='Z'?65:97;return String.fromCharCode((c.charCodeAt(0)-b-k+26)%26+b)});
+function wordScore(s){const w=s.toLowerCase().match(/[a-z]+/g)||[];if(w.length<8)return 0;let n=0;for(const x of w)if(COMMON.has(x))n++;return n/w.length}
+function detectShift(text){
+  const letters=text.replace(/[^A-Za-z]/g,'');if(letters.length<60)return null;
+  const base=wordScore(text);if(base>.12)return null;
+  let best=0,bs=base;for(let k=1;k<26;k++){const sc=wordScore(shiftStr(text,k));if(sc>bs){bs=sc;best=k}}
+  if(!best||bs<.15||bs<base*3)return null;
+  const up=letters.replace(/[^A-Z]/g,'').length/letters.length;return{k:best,caps:up>.9};
+}
+function unshift(text,sh,state={cap:true}){
+  if(!sh)return text;let t=shiftStr(text,sh.k);if(!sh.caps)return t;
+  t=t.toLowerCase();let o='';for(const ch of t){if(state.cap&&/[a-z]/.test(ch)){o+=ch.toUpperCase();state.cap=false}else o+=ch;if(/[.?!]/.test(ch))state.cap=true}
+  return o.replace(/(^|[^a-z])i(?=[^a-z]|$)/g,'$1I');
+}
+const commonCount=s=>(s.toLowerCase().match(/[a-z]+/g)||[]).filter(w=>COMMON.has(w)).length;
+function repairPage(n,sh){if(!sh||!RD.ref)return;let ch=false;for(const a of RD.ref.annotations||[]){if(a.pno!==n)continue;
+  for(const f of['text','comment']){const v=a[f];if(!v||!/[A-Za-z]{3}/.test(v))continue;const u=unshift(v,sh,{cap:true});if(commonCount(u)>commonCount(v)){a[f]=u;ch=true}}}
+  if(ch){RD.ref.mod=Date.now();queueAnnFiles(RD.ref);markObs([RD.ref.id]);changed()}}
 /* ---------- Reader ---------- */
 const PDFJS_BASE='https://cdn.jsdelivr.net/npm/pdfjs-dist@6.2.108/';
 async function pdfGet(id){try{const db=await idbOpen();return await new Promise((res,rej)=>{const t=db.transaction('pdf');const g=t.objectStore('pdf').get(id);g.onsuccess=()=>res(g.result||null);g.onerror=()=>rej(g.error)})}catch{return null}}
@@ -1428,7 +1448,7 @@ async function loadBytes(d){
   const b=await res.blob();await pdfPut(d.id,b);return b;
 }
 async function openDoc(d){
-  RD.doc=d;RD.ref=docRef(d)||null;RD.mode='page';RD.outline=null;RD.ptext={};RD.hist=[];RD.fut=[];RD.count=0;RD.tool='select';syncRail();updHist();closePops();
+  RD.doc=d;RD.ref=docRef(d)||null;RD.mode='page';RD.shifts={};RD.outline=null;RD.ptext={};RD.hist=[];RD.fut=[];RD.count=0;RD.tool='select';syncRail();updHist();closePops();
   $('#rview').classList.remove('hide');$('#rview').classList.toggle('dark',RD.dark);$('#r-dark').classList.toggle('on',RD.dark);
   $('#rtitle').textContent=cleanName(d.name);$('#rpno').textContent='Opening…';$('#rpages').innerHTML='';$('#rtext').classList.add('hide');$('#rpages').classList.remove('hide');$('#rscroll').classList.remove('textmode');$('#r-mode').classList.remove('on');
   try{history.pushState({reader:1},'')}catch{}
@@ -1477,6 +1497,9 @@ async function renderPage(div){
     div.append(c,hl,tl,il,nl);
     await page.render({canvas:c,canvasContext:c.getContext('2d'),viewport:vp,transform:dpr!==1?[dpr,0,0,dpr,0,0]:null}).promise;
     await new RD.L.TextLayer({textContentSource:page.streamTextContent(),container:tl,viewport:vp}).render();
+    {const sp=[...tl.querySelectorAll('span')].filter(x=>!x.childElementCount);RD.shifts=RD.shifts||{};
+     if(!(n in RD.shifts))RD.shifts[n]=detectShift(sp.map(x=>x.textContent).join(' '));const sh=RD.shifts[n];
+     if(sh){const st={cap:true};for(const x of sp)x.textContent=unshift(x.textContent,sh,st);repairPage(n,sh)}}
     div.dataset.r='1';drawHL(n);
   }catch(e){div.dataset.r='';console.error(e)}
 }
@@ -1616,7 +1639,7 @@ function markUp(text,anns,used){
 async function fillText(tp,force){
   if(RD.epub)return fillEpub(tp,force);
   if(!tp||(tp.dataset.f&&!force))return;tp.dataset.f='1';const n=+tp.dataset.n;
-  if(!tp._p){const page=await RD.pdf.getPage(n);tp._p=paras(await page.getTextContent())}
+  if(!tp._p){const page=await RD.pdf.getPage(n),tc=await page.getTextContent();RD.shifts=RD.shifts||{};if(!(n in RD.shifts))RD.shifts[n]=detectShift(tc.items.map(i=>i.str).join(' '));const sh=RD.shifts[n];tp._p=paras(tc).map(p=>unshift(p,sh,{cap:true}))}
   const anns=refAnns().filter(a=>a.pno===n||String(a.page)===pageLabel(n));
   const used=new Set();tp.innerHTML=`<div class="tpno">p. ${esc(pageLabel(n))}</div>`+tnotes(n)+(tp._p.length?tp._p.map(p=>`<p>${markUp(p,anns,used)}</p>`).join(''):'<p class="muted">(no text on this page — it may be a scan)</p>');
 }
@@ -1730,7 +1753,7 @@ RD.ptext={};
 async function unitText(n){
   if(RD.ptext[n]!=null)return RD.ptext[n];
   let t='';if(RD.epub){const h=await zipText(RD.epub.z,RD.epub.spine[n-1].href)||'';t=new DOMParser().parseFromString(h,'text/html').body?.textContent||''}
-  else{const p=await RD.pdf.getPage(n);t=(await p.getTextContent()).items.map(i=>i.str+(i.hasEOL?' ':'')).join('')}
+  else{const p=await RD.pdf.getPage(n);t=(await p.getTextContent()).items.map(i=>i.str+(i.hasEOL?' ':'')).join('');RD.shifts=RD.shifts||{};if(!(n in RD.shifts))RD.shifts[n]=detectShift(t);t=unshift(t,RD.shifts[n],{cap:true})}
   return RD.ptext[n]=t.replace(/\s+/g,' ');
 }
 $('#r-find').onclick=()=>{if(!RD.count)return;panel(`<h3 style="margin:0 0 8px">Search in this book</h3><form id="rfind"><input id="rq" placeholder="Word or phrase" value="${esc(RD.lastQ||'')}"><button class="p" style="margin-top:8px;width:100%">Search</button></form><div id="rres"></div>`);

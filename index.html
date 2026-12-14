@@ -520,6 +520,34 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 </style>
 <div id="toast" class="hide"></div>
 <dialog id="dlg"><div id="dlgbody"></div><div class="row" style="margin-top:12px;justify-content:flex-end"><button id="dlgno">Close</button><button class="p hide" id="dlgyes">OK</button></div></dialog>
+<style>
+#docdlg{width:100vw;height:100dvh;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;background:#fbfaf6;color:#1d1d1d}
+#docdlg[open]{display:flex;flex-direction:column}
+#docdlg::backdrop{background:rgba(0,0,0,.5)}
+#dochead{display:flex;gap:8px;align-items:center;padding:10px 14px;border-bottom:1px solid #e4e0d6;background:#f3efe6;flex-wrap:wrap}
+#doctitle{flex:1 1 200px;font:600 16px Inter,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#dochead button,#docfoot button{min-height:40px;padding:6px 12px;font-size:14px;background:#fff;color:#24433a;border:1px solid #d8d2c4;border-radius:10px}
+#docdone{background:#2f6f5e!important;color:#fff!important;border-color:#2f6f5e!important;font-weight:600}
+#doctools{display:flex;gap:4px;overflow-x:auto;padding:8px 10px;border-bottom:1px solid #e4e0d6;background:#fbfaf6;scrollbar-width:none}
+#doctools button{flex:none;min-width:44px;min-height:40px;padding:4px 10px;font-size:15px;background:#fff;color:#24433a;border:1px solid #e0dacd;border-radius:8px}
+#doctools mark{background:#ffe58a;color:inherit;padding:0 2px}
+#docbody{flex:1;overflow:auto;display:flex;justify-content:center}
+#docta,#docprev{width:min(860px,100%);padding:22px clamp(16px,5vw,48px) 120px;font:18px/1.7 Georgia,'Times New Roman',serif;color:#1d1d1d;background:transparent;border:0;border-radius:0;resize:none;outline:none}
+#docta{height:100%;min-height:100%}#docta.hide,#docprev.hide{display:none}
+#docprev h3,#docprev h4,#docprev h5,#docprev h6{font-family:'Space Grotesk',sans-serif;margin:1em 0 .4em}#docprev blockquote{border-left:4px solid #c9b98f;margin:0 0 1em;padding:.2em 1em;color:#555}
+#docprev mark{background:#ffe58a}#docprev ul.chk{list-style:none;padding-left:.4em}#docprev a{color:#1a5fb4}#docprev .wl{color:#7a4fb0}#docprev hr{border:0;border-top:1px solid #ddd;margin:1.4em 0}
+#docfoot{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:8px 14px;border-top:1px solid #e4e0d6;background:#f3efe6;font:13px Inter,sans-serif;color:#555;flex-wrap:wrap}
+#docrestore{background:#fff3cd!important}
+.docopen{margin-top:6px;min-height:38px;padding:6px 12px;font-size:14px;background:#f6e8d2;color:#3b3226;border:0;border-radius:10px}
+.mdn p{margin:.2em 0}.mdn h3,.mdn h4,.mdn h5{margin:.4em 0 .2em;font-size:15px}.mdn ul,.mdn ol{margin:.2em 0;padding-left:1.3em}.mdn blockquote{margin:.2em 0;padding-left:.6em;border-left:3px solid #c9b98f}.mdn mark{background:#ffe58a;color:inherit}
+</style>
+<dialog id="docdlg" aria-label="Write as document">
+  <div id="dochead"><div id="doctitle"></div><button id="docrestore" class="hide">Restore unsaved draft</button><button id="docmode">Preview</button><button id="doccancel">Cancel</button><button id="docdone">Done</button></div>
+  <div id="doctools"></div>
+  <div id="docbody"><textarea id="docta" placeholder="Write freely. Use the tools above for headings, lists, bold, highlights…"></textarea><div id="docprev" class="hide"></div></div>
+  <div id="docfoot"><span id="doccount"></span><span><button id="docsmall" aria-label="Smaller text">A−</button> <button id="docbig" aria-label="Bigger text">A+</button> <button id="doccopy">Copy all</button></span></div>
+</dialog>
+
 
 <script>
 /* fill gaps in older Android web engines (needed by the PDF engine) */
@@ -841,7 +869,7 @@ function renderBridge(){
   renderObs();
 }
 $('#fnlist').onclick=e=>{const b=e.target.closest('button[data-fn]');if(!b)return;const r=lib.refs.find(x=>x.id===b.dataset.id);if(r)copyRich(b.dataset.fn==='full'?tNote(r,''):tShort(r,''))};
-function dialog(html,yes){$('#dlgbody').innerHTML=html;const y=$('#dlgyes');y.classList.toggle('hide',!yes);y.onclick=()=>{$('#dlg').close();yes&&yes()};$('#dlg').showModal()}
+function dialog(html,yes){$('#dlgbody').innerHTML=html;if(typeof enhanceNotes==='function')setTimeout(()=>enhanceNotes($('#dlgbody')),0);const y=$('#dlgyes');y.classList.toggle('hide',!yes);y.onclick=()=>{$('#dlg').close();yes&&yes()};$('#dlg').showModal()}
 $('#dlgno').onclick=()=>$('#dlg').close();
 function tab(t){$$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$$('main>section').forEach(s=>s.classList.toggle('hide',s.id!=='t-'+t));if(t==='bridge')renderBridge()}
 $('#tabs').onclick=e=>{const b=e.target.closest('button');if(b)tab(b.dataset.t)};
@@ -1021,9 +1049,11 @@ function hlMd(r){
     return `### ${lab}\n`+g.sort((x,y)=>pnum(x.page)-pnum(y.page)).map(a=>{
       const pg=a.page?` (${/^\d/.test(String(a.page))?'p. '+a.page:a.page})`:'',bid=' ^h'+String(a.id).replace(/[^a-z0-9]/gi,'').slice(-8);
       const sty=a.style==='underline'?' _(underlined)_':a.style==='strike'?' _(struck through)_':'';
-      let l=a.kind==='table'?`- Table${pg}${bid}\n\n${a.text}\n`:a.kind==='image'&&(a.data||a.img)?(a.data?`- ![Figure](${a.data})${pg}${bid}`:`- ![[${a.img}]]${pg}${bid}`):a.text?`- “${a.text.replace(/\s+/g,' ').trim()}”${sty}${pg}${bid}`:`- ${a.kind==='image'?'[image area]':a.kind==='ink'?'[pen drawing]':(a.comment||'').trim()}${pg}${bid}`;
+      let l=a.kind==='table'?`- Table${pg}${bid}\n\n${a.text}\n`:a.kind==='image'&&(a.data||a.img)?(a.data?`- ![Figure](${a.data})${pg}${bid}`:`- ![[${a.img}]]${pg}${bid}`):a.text?`- “${a.text.replace(/\s+/g,' ').trim()}”${sty}${pg}${bid}`:`- ${a.kind==='image'?'[image area]':a.kind==='ink'?'[pen drawing]':(a.comment||'').trim().includes('\n')?'**Note**':(a.comment||'').trim()}${pg}${bid}`;
+      const cm=(a.comment||'').trim(),ind=t=>t.split('\n').map(x=>x?'    '+x:'').join('\n');
+      if(!a.text&&a.kind==='note'&&cm.includes('\n'))l+=`\n\n${ind(cm)}\n`;
       if(a.kind==='table'&&a.comment)l=l.replace(`- Table`,`- Table: ${a.comment.replace(/\n+/g,' ')}`);
-      else if((a.text||a.kind==='image')&&a.comment)l+=`\n    - ${a.comment.replace(/\n+/g,' ')}`;
+      else if((a.text||a.kind==='image')&&cm)l+=cm.includes('\n')?`\n\n${ind(cm)}\n`:`\n    - ${cm}`;
       if(cite)l+=`\n    - Footnote: ${plainT(tNote(r,a.page))}`;
       return l}).join('\n')}).filter(Boolean).join('\n\n');
   if(r.highlights)out+=(out?'\n\n':'')+'### Pasted\n'+r.highlights.split('\n').filter(x=>x.trim()).map(x=>'- '+x.trim()).join('\n');
@@ -1671,7 +1701,7 @@ function showPanel(){
   const A=[...refAnns()].sort((a,b)=>(a.pno||pnum(a.page))-(b.pno||pnum(b.page)));
   $('#rpanel').innerHTML=`<div class="row" style="justify-content:space-between"><h3 style="margin:0">${A.length} highlights</h3><button id="rpclose">Close</button></div>
     <p class="muted">${RD.ref?'@'+esc(RD.ref.key)+' · Obsidian note: '+esc((cfg.oFolder||vaultPath())+'/'+RD.ref.key):'Make your first highlight to add this PDF to your library.'}</p>`+
-    A.map(a=>`<div class="it" style="--c:${esc(a.color)}" data-j="${esc(a.id)}"><b>${esc(fmtPage(a.page))}</b> · ${esc(lib.colors[catOf(a.color)].label)}${a.kind==='note'?' · sticky note':a.kind==='table'?' · table':a.kind==='image'?' · figure':a.kind==='ink'?' · pen':a.style&&a.style!=='highlight'?' · '+a.style:''}${a.kind==='image'&&(a.data||a.thumb)?`<br><img src="${esc(a.data||'data:image/png;base64,'+a.thumb)}" alt="Figure" style="max-width:100%;margin-top:6px;border-radius:6px;background:#fff">`:''}<br>${esc((a.text||a.comment||(a.kind==='ink'?'Pen drawing':'')).slice(0,180))}${a.text&&a.comment?`<br><i>${esc(a.comment)}</i>`:''}</div>`).join('');
+    A.map(a=>`<div class="it" style="--c:${esc(a.color)}" data-j="${esc(a.id)}"><b>${esc(fmtPage(a.page))}</b> · ${esc(lib.colors[catOf(a.color)].label)}${a.kind==='note'?' · sticky note':a.kind==='table'?' · table':a.kind==='image'?' · figure':a.kind==='ink'?' · pen':a.style&&a.style!=='highlight'?' · '+a.style:''}${a.kind==='image'&&(a.data||a.thumb)?`<br><img src="${esc(a.data||'data:image/png;base64,'+a.thumb)}" alt="Figure" style="max-width:100%;margin-top:6px;border-radius:6px;background:#fff">`:''}${a.text?`<br>${esc(a.text.slice(0,180))}`:a.kind==='note'?`<div class="mdn" style="max-height:180px;overflow:hidden">${mdLite(a.comment)}</div>`:a.kind==='ink'?'<br>Pen drawing':''}${a.comment&&(a.text||a.kind==='image'||a.kind==='table')?`<div class="mdn" style="max-height:180px;overflow:hidden;margin-top:4px">${mdLite(a.comment)}</div>`:''}</div>`).join('');
   $('#rpanel').classList.remove('hide');
   $('#rpclose').onclick=()=>$('#rpanel').classList.add('hide');
 }
@@ -1914,7 +1944,7 @@ async function chapterHTML(i){
   const h=box.querySelector('h1,h2,h3');E.titles[i]=(h?h.textContent:'').replace(/\s+/g,' ').trim().slice(0,80);
   return box;
 }
-const tnotes=n=>refAnns().filter(a=>a.kind==='note'&&a.pno===n).map(a=>`<div class="tnote" data-nid="${esc(a.id)}" style="border-left:6px solid ${esc(a.color)}">${esc(a.comment)}</div>`).join('');
+const tnotes=n=>refAnns().filter(a=>a.kind==='note'&&a.pno===n).map(a=>`<div class="tnote" data-nid="${esc(a.id)}" style="border-left:6px solid ${esc(a.color)}"><div class="mdn">${mdLite(a.comment)}</div></div>`).join('');
 function markDom(root,anns){
   const used=new Set();
   for(const a of anns){if(!a.text||used.has(a.id))continue;
@@ -2070,6 +2100,76 @@ async function epubFigure(el){
   if(isT)$('#efcopy').onclick=()=>copyText(md);
 }
 
+/* mini documents: full-screen markdown writing for every note */
+function mdInline(s){return esc(s).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<b>$1</b>').replace(/(^|[^*])\*([^*\n]+)\*/g,'$1<i>$2</i>').replace(/(^|\W)_([^_\n]+)_(?=\W|$)/g,'$1<i>$2</i>')
+  .replace(/~~([^~]+)~~/g,'<s>$1</s>').replace(/==([^=]+)==/g,'<mark>$1</mark>').replace(/&lt;u&gt;(.+?)&lt;\/u&gt;/g,'<u>$1</u>').replace(/\[\[([^\]]+)\]\]/g,'<span class="wl">$1</span>')
+  .replace(/\[([^\]]+)\]\((https?:[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>')}
+function mdLite(src){
+  const L=String(src||'').split('\n'),out=[];let list=null;const close=()=>{if(list){out.push(`</${list}>`);list=null}};
+  for(const raw of L){const l=raw.replace(/\s+$/,'');let m;
+    if(!l.trim()){close();continue}
+    if((m=/^(#{1,4})\s+(.*)/.exec(l))){close();out.push(`<h${m[1].length+2}>${mdInline(m[2])}</h${m[1].length+2}>`);continue}
+    if(/^(-{3,}|\*{3,})$/.test(l.trim())){close();out.push('<hr>');continue}
+    if((m=/^>\s?(.*)/.exec(l))){close();out.push(`<blockquote>${mdInline(m[1])}</blockquote>`);continue}
+    if((m=/^\s*[-*]\s+\[([ xX])\]\s+(.*)/.exec(l))){if(list!=='ul')close(),out.push('<ul class="chk">'),list='ul';out.push(`<li><input type="checkbox" disabled ${m[1]!==' '?'checked':''}> ${mdInline(m[2])}</li>`);continue}
+    if((m=/^\s*[-*]\s+(.*)/.exec(l))){if(list!=='ul')close(),out.push('<ul>'),list='ul';out.push(`<li>${mdInline(m[1])}</li>`);continue}
+    if((m=/^\s*\d+[.)]\s+(.*)/.exec(l))){if(list!=='ol')close(),out.push('<ol>'),list='ol';out.push(`<li>${mdInline(m[1])}</li>`);continue}
+    close();out.push(`<p>${mdInline(l)}</p>`)}
+  close();return out.join('');
+}
+const DOCBTN=[['undo','↶','Undo'],['redo','↷','Redo'],['h1','H1','Heading'],['h2','H2','Subheading'],['b','<b>B</b>','Bold'],['i','<i>I</i>','Italic'],['u','<u>U</u>','Underline'],['s','<s>S</s>','Strikethrough'],['hl','<mark>H</mark>','Highlight'],
+  ['ul','• List','Bullet list'],['ol','1. List','Numbered list'],['task','☐ To-do','Checklist'],['quote','❝','Quote'],['link','Link','Link'],['hr','—','Divider'],['in','→','Indent'],['out','←','Outdent']];
+let docRes=null;
+function docEdit(text,title){
+  return new Promise(res=>{docRes=res;const d=$('#docdlg');
+    $('#doctitle').textContent=title||'Note';const ta=$('#docta');ta.value=text||'';ta.style.fontSize=store.get('galaxy.docfont',18)+'px';
+    $('#docprev').classList.add('hide');ta.classList.remove('hide');$('#docmode').textContent='Preview';
+    const dr=store.get('galaxy.docdraft',null);if(dr&&dr.title===title&&dr.text&&dr.text!==text&&dr.t>Date.now()-864e5){$('#docrestore').classList.remove('hide');$('#docrestore').onclick=()=>{ta.value=dr.text;$('#docrestore').classList.add('hide');docCount()}}else $('#docrestore').classList.add('hide');
+    docCount();d.showModal();setTimeout(()=>{ta.focus();ta.setSelectionRange(ta.value.length,ta.value.length)},60)});
+}
+function docClose(val){const d=$('#docdlg');d.close();store.set('galaxy.docdraft',null);const r=docRes;docRes=null;r&&r(val)}
+function docCount(){const t=$('#docta').value,w=(t.match(/\S+/g)||[]).length;$('#doccount').textContent=`${w} word${w===1?'':'s'} · ${t.length} characters`;
+  store.set('galaxy.docdraft',{title:$('#doctitle').textContent,text:t,t:Date.now()})}
+function insertAt(ta,str,selFrom,selTo){ta.focus();if(!document.execCommand('insertText',false,str)){const s=ta.selectionStart;ta.setRangeText(str,s,ta.selectionEnd,'end')}
+  if(selFrom!=null){const base=ta.selectionEnd-str.length;ta.setSelectionRange(base+selFrom,base+(selTo??selFrom))}}
+function wrapSel(ta,pre,post,ph){const s=ta.selectionStart,e=ta.selectionEnd,t=ta.value.slice(s,e)||ph;insertAt(ta,pre+t+post,pre.length,pre.length+t.length)}
+function lineOp(ta,fn){const v=ta.value,col=ta.selectionStart===ta.selectionEnd,s=v.lastIndexOf('\n',ta.selectionStart-1)+1,e0=v.indexOf('\n',ta.selectionEnd),e=e0<0?v.length:e0;
+  const lines=v.slice(s,e).split('\n'),next=lines.map((l,i)=>fn(l,i)).join('\n');ta.focus();ta.setSelectionRange(s,e);insertAt(ta,next);if(col)ta.setSelectionRange(s+next.length,s+next.length);else ta.setSelectionRange(s,s+next.length)}
+function togglePrefix(ta,re,make){lineOp(ta,(l,i)=>re.test(l)?l.replace(re,''):make(i)+l.replace(/^(\s*)([-*]\s+(\[[ xX]\]\s+)?|\d+[.)]\s+|>\s?|#{1,4}\s+)/,'$1'))}
+function docCmd(c){const ta=$('#docta');ta.focus();
+  ({undo:()=>document.execCommand('undo'),redo:()=>document.execCommand('redo'),
+    h1:()=>togglePrefix(ta,/^#\s+/,()=>'# '),h2:()=>togglePrefix(ta,/^##\s+/,()=>'## '),
+    b:()=>wrapSel(ta,'**','**','bold text'),i:()=>wrapSel(ta,'*','*','italic text'),u:()=>wrapSel(ta,'<u>','</u>','underlined'),s:()=>wrapSel(ta,'~~','~~','struck'),hl:()=>wrapSel(ta,'==','==','highlighted'),
+    ul:()=>togglePrefix(ta,/^\s*[-*]\s+(?!\[)/,()=>'- '),ol:()=>togglePrefix(ta,/^\s*\d+[.)]\s+/,i=>`${i+1}. `),task:()=>togglePrefix(ta,/^\s*[-*]\s+\[[ xX]\]\s+/,()=>'- [ ] '),quote:()=>togglePrefix(ta,/^>\s?/,()=>'> '),
+    link:()=>{const s=ta.value.slice(ta.selectionStart,ta.selectionEnd)||'link text';insertAt(ta,`[${s}](https://)`,s.length+3,s.length+11)},
+    hr:()=>insertAt(ta,(ta.selectionStart&&ta.value[ta.selectionStart-1]!=='\n'?'\n':'')+'\n---\n'),
+    in:()=>lineOp(ta,l=>'    '+l),out:()=>lineOp(ta,l=>l.replace(/^( {1,4}|\t)/,''))})[c]?.();docCount()}
+function initDoc(){
+  $('#doctools').innerHTML=DOCBTN.map(([k,l,t])=>`<button data-dc="${k}" title="${t}" aria-label="${t}">${l}</button>`).join('');
+  $('#doctools').addEventListener('mousedown',e=>e.preventDefault());
+  $('#doctools').onclick=e=>{const b=e.target.closest('button[data-dc]');if(b)docCmd(b.dataset.dc)};
+  const ta=$('#docta');ta.addEventListener('input',docCount);
+  ta.addEventListener('keydown',e=>{
+    if(e.key==='Enter'&&!e.shiftKey){const v=ta.value,s=ta.selectionStart,ls=v.lastIndexOf('\n',s-1)+1,line=v.slice(ls,s),m=/^(\s*)([-*]\s+\[[ xX]\]\s+|[-*]\s+|(\d+)([.)])\s+|>\s?)/.exec(line);
+      if(m){e.preventDefault();if(line.trim()===m[0].trim()){ta.setRangeText('',ls,s,'end');ta.dispatchEvent(new Event('input'));return}
+        const nx=m[3]?`${m[1]}${+m[3]+1}${m[4]} `:m[1]+m[2].replace(/\[[xX]\]/,'[ ]');insertAt(ta,'\n'+nx);docCount()}}
+    if((e.ctrlKey||e.metaKey)&&/^[bi]$/i.test(e.key)){e.preventDefault();docCmd(e.key.toLowerCase())}});
+  $('#docmode').onclick=()=>{const p=$('#docprev'),on=p.classList.contains('hide');p.innerHTML=mdLite(ta.value)||'<p class="muted">Nothing written yet.</p>';p.classList.toggle('hide',!on);ta.classList.toggle('hide',on);$('#docmode').textContent=on?'Write':'Preview'};
+  $('#docbig').onclick=()=>{const f=Math.min(28,store.get('galaxy.docfont',18)+2);store.set('galaxy.docfont',f);ta.style.fontSize=f+'px'};
+  $('#docsmall').onclick=()=>{const f=Math.max(13,store.get('galaxy.docfont',18)-2);store.set('galaxy.docfont',f);ta.style.fontSize=f+'px'};
+  $('#doccopy').onclick=()=>copyText(ta.value);
+  $('#docdone').onclick=()=>docClose(ta.value);
+  $('#doccancel').onclick=()=>docClose(null);
+  $('#docdlg').addEventListener('cancel',e=>{e.preventDefault();docClose(ta.value)});
+}
+initDoc();
+/* every note box in a dialog gets a "Write as document" button; notes preview as formatted text */
+const NOTE_IDS=['rnote','rednote','stnote','fignote','efnote'];
+function enhanceNotes(root){for(const id of NOTE_IDS){const ta=root.querySelector('#'+id);if(!ta||ta.dataset.doc)continue;ta.dataset.doc='1';ta.style.minHeight='120px';
+  const b=document.createElement('button');b.type='button';b.className='docopen';b.innerHTML='⤢ Write as document';
+  b.onclick=async()=>{const h=root.querySelector('h3')?.textContent||'Note';const v=await docEdit(ta.value,h);if(v!=null){ta.value=v;ta.dispatchEvent(new Event('input'))}};
+  ta.insertAdjacentElement('afterend',b)}}
+NOTE_IDS.push('f-notes','f-abstract');enhanceNotes($('#form'));
 /* ---------- settings ---------- */
 const S=['owner','repo','branch','data','vault','token'];
 S.forEach(k=>$('#s-'+k).value=cfg[k]||'');$('#s-vault').value=vaultPath();

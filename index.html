@@ -378,7 +378,7 @@ nav button.on{border-color:var(--acc);color:var(--acc)}
 .fn p{margin:4px 0;font-size:15px}
 .fn button{min-height:36px;padding:4px 10px;font-size:13px}
 .chk{display:flex;gap:10px;align-items:center;font-size:15px;color:var(--ink);margin-top:12px}
-.lostb{color:#d98a00;font-weight:600}.crow{display:flex;gap:10px;align-items:center}.crow input[type=color]{width:52px;min-height:44px;padding:2px;flex:none}
+.shchk{padding-left:4px;list-style:none;margin:8px 0}.shchk li{margin:4px 0}.lostb{color:#d98a00;font-weight:600}.crow{display:flex;gap:10px;align-items:center}.crow input[type=color]{width:52px;min-height:44px;padding:2px;flex:none}
 .chk input{width:22px;min-height:22px;flex:none;accent-color:var(--acc)}
 .sw{flex:none;width:40px;height:40px;border-radius:10px}
 .q{border-left:3px solid var(--acc);padding-left:8px;margin:6px 0;font-size:14px}
@@ -641,7 +641,7 @@ function mergeRef(x,y){
   const anns=[...m.values()].filter(a=>!(adel[a.id]>(a.m||0)));
   const ids=new Set((newer.annotations||[]).map(a=>a.id));
   if(anns.length!==ids.size||anns.some(a=>!ids.has(a.id)))fromOld=true;
-  const out={...older,...newer,annotations:anns,adel};if(!Object.keys(adel).length)delete out.adel;
+  const out={...newer,annotations:anns,adel};if(!Object.keys(adel).length)delete out.adel;
   if(fromOld)out.mod=Math.max(Date.now(),(newer.mod||0)+1);
   return out;
 }
@@ -1490,8 +1490,8 @@ async function renderShelf(){
   for(const d of all){const g=d.path?dirOf(d.path):'(on this tablet)';(groups[g]=groups[g]||[]).push(d)}
   const keys=Object.keys(groups).sort((a,b)=>(a==='books')-(b==='books')||shelfName(a).localeCompare(shelfName(b)));
   const row=d=>{const r=docRef(d),p=pos[d.id];return `<div class="shelf-row"><div style="flex:1 1 200px"><b>${esc(cleanName(d.name))}</b>${r&&r.title&&r.authors.length?`<span class="muted" style="display:block;font-size:13px">${esc(shortAuthors(r.authors))}${r.year?', '+esc(r.year):''} · ${esc(r.title.slice(0,80))}</span>`:''}
-    <span class="muted">${/\.epub$/i.test(d.name)?'EPUB':'PDF'} · ${d.size?(d.size/1048576).toFixed(1)+' MB · ':''}${p?'last read '+esc(fmtPage(p.label||p.n))+' · ':''}${r?`${(r.annotations||[]).length} highlights`:'no highlights yet'}</span></div>
-    <div class="row"><button data-dt="${esc(d.id)}">Details</button>${d.path?`<button data-mv="${esc(d.id)}" aria-label="Move or rename">Move / rename</button>`:''}<button class="p" data-rd="${esc(d.id)}">${p?'Continue':'Read'}</button></div></div>`};
+    <span class="muted">${/\.epub$/i.test(d.name)?'EPUB':'PDF'} · ${d.size?(d.size/1048576).toFixed(1)+' MB · ':''}${p?'last read '+esc(fmtPage(p.label||p.n))+' · ':''}${r?`${(r.annotations||[]).length} highlights`:'no highlights yet'}${r&&r.compressed?` · shrunk (${esc(SHRINK_PRESETS[r.compressed.preset]?.label||r.compressed.preset)}, ${esc(r.compressed.date)})`:''}</span></div>
+    <div class="row"><button data-dt="${esc(d.id)}">Details</button><button data-sh="${esc(d.id)}" title="Make the file smaller">Shrink</button>${d.path?`<button data-mv="${esc(d.id)}" aria-label="Move or rename">Move / rename</button>`:''}<button class="p" data-rd="${esc(d.id)}">${p?'Continue':'Read'}</button></div></div>`};
   const html=keys.map(k=>{const L=groups[k].filter(d=>!q||d.name.toLowerCase().includes(q)).sort((a,b)=>a.name.localeCompare(b.name));
     if(q&&!L.length)return '';const open=q||shelfOpen[k]!==false;
     return `<details class="fold" data-dir="${esc(k)}" ${open?'open':''}><summary><b>${esc(shelfName(k))}</b> <span class="muted">${groups[k].length}</span>${k.startsWith('books/')?`<button class="fren" data-fr="${esc(k)}">Rename folder</button>`:''}</summary>${L.map(row).join('')||'<p class="muted">Empty folder</p>'}</details>`}).join('');
@@ -1501,6 +1501,7 @@ $('#r-list').addEventListener('toggle',e=>{const d=e.target.closest('details.fol
 $('#r-list').onclick=e=>{
   const fr=e.target.closest('button[data-fr]');if(fr){e.preventDefault();return renameFolder(fr.dataset.fr)}
   const dt=e.target.closest('button[data-dt]');if(dt){const d=shelfDocs().find(x=>x.id===dt.dataset.dt);if(d)detailsDialog(d);return}
+  const shb=e.target.closest('button[data-sh]');if(shb){const d=shelfDocs().find(x=>x.id===shb.dataset.sh);if(d)shrinkDialog(d);return}
   const mv=e.target.closest('button[data-mv]');if(mv){const d=shelfDocs().find(x=>x.id===mv.dataset.mv);if(d)moveDialog(d);return}
   const b=e.target.closest('button[data-rd]');if(!b)return;const d=shelfDocs().find(x=>x.id===b.dataset.rd);if(d)openDoc(d)};
 $('#r-refresh').onclick=refreshShelf;$('#r-q').oninput=renderShelf;
@@ -1617,7 +1618,7 @@ function detailsDialog(d,onDone){
     <label>Authors (one per line, Family, Given)</label><textarea id="dd-authors" style="min-height:70px">${esc(r.authors.map(a=>a.given?`${a.family}, ${a.given}`:a.family).join('\n'))}</textarea>
     <div class="grid">${f('year','Year',r.year)}${f('container','Journal / book title',r.container)}${f('editors','Editors',r.editors)}${f('publisher','Publisher / university',r.publisher)}${f('place','Place',r.place,'e.g. Quezon City')}${f('volume','Volume',r.volume)}${f('issue','Issue',r.issue)}${f('pages','Pages',r.pages)}${f('doi','DOI',r.doi)}${f('isbn','ISBN',r.isbn)}${f('url','URL',r.url)}${f('genre','Thesis / report kind',r.genre)}</div>
     ${d.path?`<label class="chk"><input type="checkbox" id="dd-rename"> Rename the file to “Year - Author - Title” (in LUMEN-LIBRARIES-ARCHIVE too)</label>`:''}
-    <p class="muted" id="dd-prev"></p>`,async()=>{
+    <p class="muted" id="dd-prev"></p><div id="dd-orig"></div>`,async()=>{
       const v=id=>($('#dd-'+id)?.value||'').trim();
       readLegal('dd',r,v('type'));Object.assign(r,{type:v('type'),title:v('title')||r.title,authors:parseAuthors($('#dd-authors').value),year:v('year'),container:v('container'),editors:v('editors'),publisher:v('publisher'),place:v('place'),volume:v('volume'),issue:v('issue'),pages:v('pages'),doi:v('doi').replace(/^https?:\/\/(dx\.)?doi\.org\//,''),isbn:v('isbn'),url:v('url'),genre:v('genre')});
       if(/^anon/.test(r.key)&&r.authors.length){const old=r.key;r.key='';r.key=makeKey(r);if(old!==r.key)toast(`Citekey updated: @${r.key}`)}
@@ -1628,6 +1629,7 @@ function detailsDialog(d,onDone){
   const prev=()=>{const ext=(d.path||'').match(/\.(pdf|epub)$/i)?.[0]||'';$('#dd-prev').textContent=d.path?`New file name: ${safeName(`${$('#dd-year').value||'n.d.'} - ${shortAuthors(parseAuthors($('#dd-authors').value))||'Unknown'} - ${$('#dd-title').value}`)}${ext}`:''};
   ['#dd-year','#dd-authors','#dd-title'].forEach(s=>$(s).addEventListener('input',prev));prev();
   legalBox('dd',r);$('#dd-type').addEventListener('change',()=>legalBox('dd',r));
+  origDo('get',d.id).then(v=>{if(v&&$('#dd-orig'))$('#dd-orig').innerHTML=`<p class="muted">Shrunk on ${new Date(v.date).toLocaleDateString()} (${mb(v.size)} before). The original stays on this device until ${new Date(v.date+ORIG_DAYS*864e5).toLocaleDateString()}.</p><button id="dd-restore">Restore original</button>`;const b=$('#dd-restore');if(b)b.onclick=()=>{$('#dlg').close();restoreOrig(d)}}).catch(()=>{});
   $('#dd-look').onclick=async()=>{const q=$('#dd-q').value.trim();if(!q)return;if(!navigator.onLine)return $('#dd-msg').textContent='Needs the internet.';$('#dd-msg').textContent='Looking up…';
     try{const[x]=await lookup(q);if(!x)throw new Error('Nothing found');
       for(const k of['title','year','container','publisher','volume','issue','pages','doi','isbn','url'])if(x[k]&&$('#dd-'+k))$('#dd-'+k).value=x[k];
@@ -2337,6 +2339,230 @@ function enhanceNotes(root){for(const id of NOTE_IDS){const ta=root.querySelecto
   b.onclick=async()=>{const h=root.querySelector('h3')?.textContent||'Note';const v=await docEdit(ta.value,h);if(v!=null){ta.value=v;ta.dispatchEvent(new Event('input'))}};
   ta.insertAdjacentElement('afterend',b)}}
 NOTE_IDS.push('f-notes','f-abstract');enhanceNotes($('#form'));
+/* ---------- Phase 1B: shrink scanned books (PDF + EPUB) ---------- */
+const PDFLIB_URL='https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js',PAKO_URL='https://cdn.jsdelivr.net/npm/pako@1.0.11/dist/pako_inflate.min.js';
+const SAFE_MB=50,ORIG_DAYS=7;
+const SHRINK_PRESETS={readable:{label:'Readable',note:'150 DPI · colour',dpi:150,q:.7,mode:'color',max:1600},small:{label:'Small',note:'120 DPI · grayscale',dpi:120,q:.6,mode:'gray',max:1200},text:{label:'Text only',note:'150 DPI · black and white',dpi:150,q:.75,mode:'bw',max:1400}};
+/* The engine. It runs inside a Web Worker (or on the page if workers can't draw). It only replaces pictures; text, fonts, pages, bookmarks and metadata are copied as they are. */
+async function pdfShrinkCore(bytes,opt,post,env){
+  const{PDFDocument,PDFName,PDFRawStream,PDFDict,PDFArray,PDFRef,PDFNumber,PDFBool}=env.PDFLib;const N=PDFName.of.bind(PDFName);
+  const doc=await PDFDocument.load(bytes,{updateMetadata:false});
+  const jobs=[],seen=new Set(),skip={},bump=k=>skip[k]=(skip[k]||0)+1;
+  const nameList=v=>v instanceof PDFName?[v.decodeText?v.decodeText():v.asString().slice(1)]:v instanceof PDFArray?v.asArray().map(x=>doc.context.lookup(x)).map(x=>x instanceof PDFName?(x.decodeText?x.decodeText():x.asString().slice(1)):'?'):[];
+  const num=(d,k)=>{const v=d.lookup(N(k));return v instanceof PDFNumber?v.asNumber():0};
+  function collect(res,w,h,pi,depth){if(!(res instanceof PDFDict)||depth>4)return;const xo=res.lookup(N('XObject'));if(!(xo instanceof PDFDict))return;
+    for(const[,v]of xo.entries()){const ref=v instanceof PDFRef?v:null,o=ref?doc.context.lookup(ref):v;if(!(o instanceof PDFRawStream))continue;
+      const sub=o.dict.lookup(N('Subtype'));if(sub===N('Form')){collect(o.dict.lookup(N('Resources')),w,h,pi,depth+1);continue}
+      if(sub!==N('Image')||!ref)continue;const key=ref.toString();if(seen.has(key))continue;seen.add(key);jobs.push({ref,o,w,h,pi})}}
+  doc.getPages().forEach((p,pi)=>{const{width,height}=p.getSize();collect(p.node.Resources(),width,height,pi,0)});
+  /* which pictures can be redone */
+  const ok=[];let imgBytes=0;
+  for(const j of jobs){const d=j.o.dict,f=nameList(d.lookup(N('Filter'))),len=j.o.contents.length;imgBytes+=len;
+    if(f.some(x=>/JBIG2|CCITT/.test(x))){bump(f.find(x=>/JBIG2|CCITT/.test(x)));continue}
+    if(f.includes('JPXDecode')){bump('JPEG 2000');continue}
+    if(d.lookup(N('ImageMask'))===PDFBool.True||d.lookup(N('Mask'))||d.lookup(N('Decode'))){bump('masked');continue}
+    if(f.length>1||(f.length&&!['DCTDecode','FlateDecode'].includes(f[0]))){bump('other format');continue}
+    if(num(d,'BitsPerComponent')!==8){bump('1-bit or 16-bit');continue}
+    let cs=d.lookup(N('ColorSpace')),comps=0;
+    if(cs===N('DeviceRGB')||cs===N('CalRGB'))comps=3;else if(cs===N('DeviceGray')||cs===N('CalGray'))comps=1;
+    else if(cs instanceof PDFArray&&doc.context.lookup(cs.get(0))===N('ICCBased')){const s=doc.context.lookup(cs.get(1));comps=s&&s.dict?num(s.dict,'N'):0}
+    if(comps!==1&&comps!==3){bump(cs===N('DeviceCMYK')?'CMYK':'other colour space');continue}
+    if(len<(opt.minKB||0)*1024){bump('smaller than your limit');continue}
+    ok.push({...j,f:f[0]||'',comps})}
+  let list=ok;if(opt.sample){const n=Math.min(opt.sample,ok.length),step=ok.length/n;list=Array.from({length:n},(_,i)=>ok[Math.floor(i*step)])}
+  const okBytes=ok.reduce((n,j)=>n+j.o.contents.length,0);let before=0,after=0,done=0,changed=0;
+  for(const j of list){
+    if(env.cancelled&&env.cancelled())throw new Error('cancelled');
+    const d=j.o.dict,W=num(d,'Width'),H=num(d,'Height'),old=j.o.contents;before+=old.length;
+    try{
+      let bmp;
+      if(j.f==='DCTDecode')bmp=await createImageBitmap(new Blob([old],{type:'image/jpeg'}));
+      else{let raw=j.f==='FlateDecode'?await env.inflate(old):old;const dp=d.lookup(N('DecodeParms'));
+        if(dp instanceof PDFDict&&num(dp,'Predictor')>=10)raw=pngUnfilter(raw,W*j.comps,H);
+        else if(dp instanceof PDFDict&&num(dp,'Predictor')===2)throw new Error('tiff predictor');
+        if(raw.length<W*H*j.comps)throw new Error('short image');
+        const id=new ImageData(W,H),px=id.data;
+        if(j.comps===3)for(let i=0,k=0;i<W*H;i++,k+=3){px[i*4]=raw[k];px[i*4+1]=raw[k+1];px[i*4+2]=raw[k+2];px[i*4+3]=255}
+        else for(let i=0;i<W*H;i++){px[i*4]=px[i*4+1]=px[i*4+2]=raw[i];px[i*4+3]=255}
+        bmp=await createImageBitmap(id)}
+      const sc=Math.min(1,opt.dpi*(j.w/72)/W,opt.dpi*(j.h/72)/H),tw=Math.max(1,Math.round(W*sc)),th=Math.max(1,Math.round(H*sc));
+      const c=env.canvas(tw,th),x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,tw,th);x.imageSmoothingQuality='high';x.drawImage(bmp,0,0,tw,th);bmp.close&&bmp.close();
+      let neu;
+      if(opt.mode==='bw'){const px=x.getImageData(0,0,tw,th).data,row=Math.ceil(tw/8),bits=new Uint8Array(row*th);
+        let sum=0;for(let i=0;i<px.length;i+=4)sum+=px[i]*.3+px[i+1]*.59+px[i+2]*.11;const thr=Math.min(200,Math.max(90,sum/(px.length/4)*.75));
+        for(let y=0;y<th;y++)for(let xx=0;xx<tw;xx++){const i=(y*tw+xx)*4;if(px[i]*.3+px[i+1]*.59+px[i+2]*.11>thr)bits[y*row+(xx>>3)]|=128>>(xx&7)}
+        neu=doc.context.flateStream(bits,{Type:'XObject',Subtype:'Image',Width:tw,Height:th,ColorSpace:'DeviceGray',BitsPerComponent:1})}
+      else{if(opt.mode==='gray'){const id=x.getImageData(0,0,tw,th),px=id.data;for(let i=0;i<px.length;i+=4){const g=px[i]*.3+px[i+1]*.59+px[i+2]*.11;px[i]=px[i+1]=px[i+2]=g}x.putImageData(id,0,0)}
+        const blob=c.convertToBlob?await c.convertToBlob({type:'image/jpeg',quality:opt.q}):await new Promise(r=>c.toBlob(r,'image/jpeg',opt.q));
+        neu=doc.context.stream(new Uint8Array(await blob.arrayBuffer()),{Type:'XObject',Subtype:'Image',Width:tw,Height:th,ColorSpace:'DeviceRGB',BitsPerComponent:8,Filter:'DCTDecode'})}
+      const sm=d.get(N('SMask'));if(sm)neu.dict.set(N('SMask'),sm);
+      c.width=c.height=1;
+      if(neu.contents.length<old.length*.9){after+=neu.contents.length;if(!opt.sample){doc.context.assign(j.ref,neu);changed++}}else after+=old.length;
+    }catch(e){after+=old.length;bump('could not read')}
+    done++;if(done%3===0||done===list.length)post({p:done/list.length,msg:`${opt.sample?'Estimating':'Shrinking pictures'} ${done}/${list.length}`});
+  }
+  const st={images:jobs.length,eligible:ok.length,changed,skip,imgBytes,okBytes,before,after,total:bytes.length};
+  if(opt.sample){const ratio=before?after/before:1;st.estimate=Math.round(bytes.length-okBytes+okBytes*ratio);return{st}}
+  post({p:1,msg:'Writing the new file…'});
+  const out=await doc.save({useObjectStreams:false,addDefaultPage:false,updateFieldAppearances:false});
+  return{st,out};
+}
+function pngUnfilter(raw,rowBytes,h){const out=new Uint8Array(rowBytes*h),bpp=1;let ip=0;
+  for(let y=0;y<h;y++){const t=raw[ip++],o=y*rowBytes,pr=o-rowBytes;
+    for(let i=0;i<rowBytes;i++){const a=i>=bpp?out[o+i-bpp]:0,b=y?out[pr+i]:0,c=y&&i>=bpp?out[pr+i-bpp]:0;let v=raw[ip++];
+      if(t===1)v+=a;else if(t===2)v+=b;else if(t===3)v+=(a+b)>>1;else if(t===4){const p=a+b-c,pa=Math.abs(p-a),pb=Math.abs(p-b),pc=Math.abs(p-c);v+=pa<=pb&&pa<=pc?a:pb<=pc?b:c}
+      out[o+i]=v&255}}return out}
+/* worker wrapper: heavy work off the page so the tablet stays responsive; terminate() cancels */
+function shrinkWorkerURL(){return shrinkWorkerURL.u||(shrinkWorkerURL.u=URL.createObjectURL(new Blob([`
+${pngUnfilter.toString()}
+${pdfShrinkCore.toString()}
+async function inflate(u){if(typeof DecompressionStream!=='undefined'){try{return new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer())}catch(e){}}
+  if(!self.pako)importScripts('${PAKO_URL}');return self.pako.inflate(u)}
+self.onmessage=async e=>{const{bytes,opt}=e.data;try{importScripts('${PDFLIB_URL}');
+  if(typeof OffscreenCanvas==='undefined')throw new Error('no-offscreen');
+  const r=await pdfShrinkCore(new Uint8Array(bytes),opt,m=>postMessage(m),{PDFLib:self.PDFLib,canvas:(w,h)=>new OffscreenCanvas(w,h),inflate});
+  postMessage({done:1,st:r.st,out:r.out},r.out?[r.out.buffer]:[])}catch(err){postMessage({error:String(err&&err.message||err)})}};`],{type:'text/javascript'})))}
+function loadPdfLib(){return loadPdfLib.p||(loadPdfLib.p=new Promise((res,rej)=>{if(window.PDFLib)return res();const s=document.createElement('script');s.src=PDFLIB_URL;s.onload=res;s.onerror=()=>{loadPdfLib.p=null;rej(new Error('Could not load the PDF tools — check the internet once.'))};document.head.appendChild(s)}))}
+function runShrink(bytes,opt,onMsg,ctl){
+  const viaPage=async()=>{await loadPdfLib();const inflate=async u=>{try{return new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer())}catch{await loadPako();return window.pako.inflate(u)}};
+    return pdfShrinkCore(new Uint8Array(bytes),opt,onMsg,{PDFLib:window.PDFLib,canvas:(w,h)=>Object.assign(document.createElement('canvas'),{width:w,height:h}),inflate,cancelled:()=>ctl.stop})};
+  if(typeof Worker==='undefined')return viaPage();
+  return new Promise((res,rej)=>{let w;try{w=new Worker(shrinkWorkerURL())}catch{return viaPage().then(res,rej)}
+    ctl.kill=()=>{w.terminate();rej(new Error('cancelled'))};
+    w.onmessage=e=>{const m=e.data;if(m.error){w.terminate();if(/no-offscreen|importScripts|NetworkError|Failed to execute/i.test(m.error))viaPage().then(res,rej);else rej(new Error(m.error))}
+      else if(m.done){w.terminate();res({st:m.st,out:m.out})}else onMsg(m)};
+    w.onerror=e=>{e.preventDefault&&e.preventDefault();w.terminate();viaPage().then(res,rej)};
+    const copy=bytes.slice(0);w.postMessage({bytes:copy,opt},[copy])})}
+/* fallback: redraw every page as a picture (loses selectable text — user is warned first) */
+async function rasterRebuild(bytes,opt,onMsg,ctl){await loadPdfLib();const L=await pdfjs();
+  const task=L.getDocument({data:new Uint8Array(bytes.slice(0))}),src=await task.promise,out=await window.PDFLib.PDFDocument.create();
+  try{for(let n=1;n<=src.numPages;n++){if(ctl.stop)throw new Error('cancelled');const pg=await src.getPage(n),v1=pg.getViewport({scale:1}),vp=pg.getViewport({scale:opt.dpi/72});
+    const c=document.createElement('canvas');c.width=Math.ceil(vp.width);c.height=Math.ceil(vp.height);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);
+    await pg.render({canvas:c,canvasContext:x,viewport:vp}).promise;
+    if(opt.mode!=='color'){const id=x.getImageData(0,0,c.width,c.height),px=id.data;for(let i=0;i<px.length;i+=4){let g=px[i]*.3+px[i+1]*.59+px[i+2]*.11;if(opt.mode==='bw')g=g>170?255:0;px[i]=px[i+1]=px[i+2]=g}x.putImageData(id,0,0)}
+    const jpg=await new Promise(r=>c.toBlob(r,'image/jpeg',opt.q)),im=await out.embedJpg(new Uint8Array(await jpg.arrayBuffer()));
+    out.addPage([v1.width,v1.height]).drawImage(im,{x:0,y:0,width:v1.width,height:v1.height});c.width=c.height=1;pg.cleanup();onMsg({p:n/src.numPages,msg:`Redrawing page ${n}/${src.numPages}`})}
+  }finally{try{task.destroy()}catch{}}
+  const o=await out.save();return{st:{raster:1,total:bytes.byteLength},out:o}}
+
+/* must-open checks: the new file replaces nothing unless every check passes */
+async function pageLook(pdf,n){const pg=await pdf.getPage(n),v=pg.getViewport({scale:1}),vp=pg.getViewport({scale:300/v.width}),c=document.createElement('canvas');c.width=Math.ceil(vp.width);c.height=Math.ceil(vp.height);
+  const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);await pg.render({canvas:c,canvasContext:x,viewport:vp}).promise;
+  const px=x.getImageData(0,0,c.width,c.height).data;let s=0,s2=0,k=0;for(let i=0;i<px.length;i+=16){const g=px[i]*.3+px[i+1]*.59+px[i+2]*.11;s+=g;s2+=g*g;k++}
+  const tc=await pg.getTextContent(),text=tc.items.map(i=>i.str).join(' ');pg.cleanup();return{varc:s2/k-(s/k)**2,chars:text.replace(/\s/g,'').length,text,img:c.toDataURL('image/jpeg',.7)}}
+async function verifyPdf(origBytes,newBytes,ref){
+  const L=await pdfjs(),checks=[],add=(ok,label)=>checks.push({ok,label});let A,B,tA,tB;
+  try{tA=L.getDocument({data:new Uint8Array(origBytes.slice(0))});A=await tA.promise;
+    try{tB=L.getDocument({data:new Uint8Array(newBytes.slice(0))});B=await tB.promise;add(true,'Opens without errors')}catch(e){add(false,'Opens without errors — '+(e.message||e));return{checks,ok:false}}
+    add(A.numPages===B.numPages,`Page count unchanged (${A.numPages} → ${B.numPages})`);if(A.numPages!==B.numPages)return{checks,ok:false};
+    const N=A.numPages,pick=[...new Set([1,Math.ceil(N/2),N])];let blank=[],textLoss=[],prev=null;
+    for(const n of pick){const a=await pageLook(A,n),b=await pageLook(B,n);if(n===pick[Math.floor(pick.length/2)])prev={a:a.img,b:b.img,n};
+      if(a.varc>20&&b.varc<5)blank.push(n);if(a.chars>20&&b.chars<a.chars*.95)textLoss.push(`p. ${n}: ${b.chars}/${a.chars}`)}
+    add(!blank.length,blank.length?`Pages turned blank: ${blank.join(', ')}`:`First, middle and last pages show content`);
+    const hadText=(await Promise.all(pick.map(async n=>(await(await A.getPage(n)).getTextContent()).items.length))).some(x=>x>0);
+    if(hadText)add(!textLoss.length,textLoss.length?`Selectable text lost (${textLoss.join('; ')})`:'Selectable text kept (≥95%)');else add(true,'No text layer in the original (scan) — nothing to keep');
+    let bad=0;for(let n=1;n<=N;n++){const a=(await A.getPage(n)).getViewport({scale:1}),b=(await B.getPage(n)).getViewport({scale:1});if(Math.abs(a.width-b.width)>.5||Math.abs(a.height-b.height)>.5)bad++}
+    add(!bad,bad?`${bad} page sizes changed`:'Page sizes match (within 0.5 pt)');
+    const H=(ref?.annotations||[]).filter(a=>a.src==='reader'&&a.kind==='highlight'&&a.text&&a.pno>0&&a.pno<=N);
+    if(H.length){let lost=0;const by={};H.forEach(a=>(by[a.pno]=by[a.pno]||[]).push(a));
+      const colOf=async(D,n)=>{const raw=(await(await D.getPage(+n)).getTextContent()).items.map(i=>i.str).join(' '),sh=detectShift(raw);return squash(sh?unshift(raw,sh,{cap:true}):raw)};
+      for(const[n,list]of Object.entries(by)){const ca=await colOf(A,n),cb=await colOf(B,n);
+        for(const a of list)if(!(a.rects&&a.rects.length)&&findQuote(ca,a)&&!findQuote(cb,a))lost++}
+      add(!lost,lost?`${lost} of ${H.length} highlights can't be placed any more`:`All ${H.length} highlights stay in place`)}
+    return{checks,ok:checks.every(c=>c.ok),prev}
+  }finally{try{tA&&tA.destroy()}catch{}try{tB&&tB.destroy()}catch{}}}
+
+/* EPUB: shrink pictures inside, re-zip with mimetype first and uncompressed */
+async function deflateRaw(u){try{if(typeof CompressionStream==='undefined')throw 0;return new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new CompressionStream('deflate-raw'))).arrayBuffer())}catch{return null}}
+function zipFiles(list){ /* [{name,data,deflated?,size,crc}] — mimetype stored first */
+  const enc=new TextEncoder(),parts=[],cen=[];let off=0;
+  for(const f of list){const name=enc.encode(f.name),meth=f.def?8:0,body=f.def||f.data,crc=crc32(f.data);
+    const h=new DataView(new ArrayBuffer(30));h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(8,meth,true);h.setUint32(14,crc,true);h.setUint32(18,body.length,true);h.setUint32(22,f.data.length,true);h.setUint16(26,name.length,true);
+    parts.push(h.buffer,name,body);const c=new DataView(new ArrayBuffer(46));c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x0800,true);c.setUint16(10,meth,true);c.setUint32(16,crc,true);c.setUint32(20,body.length,true);c.setUint32(24,f.data.length,true);c.setUint16(28,name.length,true);c.setUint32(42,off,true);
+    cen.push(c.buffer,name);off+=30+name.length+body.length}
+  const cs=cen.reduce((n,x)=>n+(x.byteLength??x.length),0),e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,list.length,true);e.setUint16(10,list.length,true);e.setUint32(12,cs,true);e.setUint32(16,off,true);
+  return new Blob([...parts,...cen,e.buffer],{type:'application/epub+zip'})}
+async function epubShrink(blob,opt,onMsg,ctl){
+  const z=await unzip(await blob.arrayBuffer()),names=[...z.keys()],imgs=names.filter(n=>/\.(jpe?g|png)$/i.test(n)),list=[];let before=0,after=0,changed=0;
+  const order=['mimetype',...names.filter(n=>n!=='mimetype')];let i=0;
+  for(const n of order){if(ctl.stop)throw new Error('cancelled');let data=await z.get(n)();
+    if(imgs.includes(n)&&data.length>(opt.minKB||0)*1024&&!opt.sample){before+=data.length;
+      try{const png=/png$/i.test(n),bm=await createImageBitmap(new Blob([data],{type:png?'image/png':'image/jpeg'})),sc=Math.min(1,opt.max/Math.max(bm.width,bm.height)),w=Math.max(1,Math.round(bm.width*sc)),h=Math.max(1,Math.round(bm.height*sc));
+        const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');if(!png){x.fillStyle='#fff';x.fillRect(0,0,w,h)}x.drawImage(bm,0,0,w,h);bm.close&&bm.close();
+        if(opt.mode!=='color'){const id=x.getImageData(0,0,w,h),px=id.data;for(let k=0;k<px.length;k+=4){let g=px[k]*.3+px[k+1]*.59+px[k+2]*.11;if(opt.mode==='bw')g=g>170?255:0;px[k]=px[k+1]=px[k+2]=g}x.putImageData(id,0,0)}
+        const nb=new Uint8Array(await(await new Promise(r=>c.toBlob(r,png?'image/png':'image/jpeg',opt.q))).arrayBuffer());c.width=c.height=1;
+        if(nb.length<data.length*.9){data=nb;changed++}}catch{}after+=data.length}
+    const def=n==='mimetype'||/\.(jpe?g|png|gif|woff2?)$/i.test(n)?null:await deflateRaw(data);
+    list.push({name:n,data,def:def&&def.length<data.length?def:null});i++;if(i%10===0)onMsg({p:i/order.length,msg:`Repacking ${i}/${order.length}`});await new Promise(r=>setTimeout(r))}
+  return{st:{images:imgs.length,changed,before,after,total:blob.size},out:zipFiles(list)}}
+async function verifyEpub(oldBlob,newBlob){const checks=[],add=(ok,label)=>checks.push({ok,label});const keep=RD.epub;let prev=null;
+  try{const A=await openEpubData(oldBlob);let B;try{B=await openEpubData(newBlob);add(true,'Opens in GALAXY’s EPUB reader')}catch(e){add(false,'Opens — '+(e.message||e));return{checks,ok:false}}
+    B.titles=[];add(B.spine.length===A.spine.length&&B.spine.length>0,`Chapters load (${B.spine.length} of ${A.spine.length})`);
+    const N=B.spine.length,pick=[...new Set([0,Math.floor(N/3),Math.floor(2*N/3),N-1])].filter(i=>i>=0&&i<N);let bad=[];
+    for(const i of pick){try{RD.epub=B;const el=await chapterHTML(i);const t=(el.textContent||'').trim().length,im=el.querySelectorAll('img,svg image').length;if(!t&&!im)bad.push(i+1)}catch{bad.push(i+1)}}
+    add(!bad.length,bad.length?`Chapters ${bad.join(', ')} show nothing`:`Cover and ${pick.length-1} sample chapters render`);
+  }finally{RD.epub=keep}return{checks,ok:checks.every(c=>c.ok),prev}}
+
+/* originals kept on this device for 7 days */
+async function origDB(){return new Promise((res,rej)=>{const r=indexedDB.open('galaxy-orig',1);r.onupgradeneeded=()=>r.result.createObjectStore('o');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+async function origDo(mode,key,val){const db=await origDB();return new Promise((res,rej)=>{const t=db.transaction('o',mode==='get'||mode==='keys'?'readonly':'readwrite'),s=t.objectStore('o');
+  const q=mode==='get'?s.get(key):mode==='put'?s.put(val,key):mode==='del'?s.delete(key):s.getAllKeys();q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)})}
+async function purgeOrig(){try{for(const k of await origDo('keys')){const v=await origDo('get',k);if(!v||Date.now()-v.date>ORIG_DAYS*864e5)await origDo('del',k)}}catch{}}
+setTimeout(purgeOrig,5000);
+const mb=n=>(n/1048576).toFixed(n<10485760?2:1)+' MB';
+
+async function shrinkDialog(d){
+  const epub=/\.epub$/i.test(d.name);let blob;
+  try{toast('Getting the file…');blob=await loadBytes(d)}catch(e){return toast(e.message||String(e))}
+  const ctl={},bytes=epub?null:await blob.arrayBuffer();let preset='readable',est={};
+  dialog(`<h3>Shrink “${esc(cleanName(d.name).slice(0,60))}”</h3><p>Now: <b>${mb(blob.size)}</b>${blob.size>SAFE_MB*1048576?` · over the ${SAFE_MB} MB upload limit`:''}</p>
+    <div id="sh-pre">${Object.entries(SHRINK_PRESETS).map(([k,p])=>`<label class="chk"><input type="radio" name="shp" value="${k}"${k===preset?' checked':''}> <b>${p.label}</b> — ${p.note} <span class="muted" data-est="${k}">${epub?'':'· estimating…'}</span></label>`).join('')}</div>
+    <label class="chk"><input type="checkbox" id="sh-minon"> Only shrink pictures bigger than <input id="sh-min" type="number" min="0" value="200" style="width:90px;display:inline-block"> KB</label>
+    <div id="sh-info" class="muted" style="margin-top:6px"></div><div id="sh-prog" class="muted"></div>
+    <p class="muted" style="font-size:13px">Pages, text, bookmarks and your highlights stay as they are; only pictures are made lighter. Nothing is replaced until it passes the checks and you tap Replace.</p>`,()=>{});
+  const yes=$('#dlgyes');yes.textContent='Shrink';yes.classList.remove('hide');yes.onclick=()=>go();
+  $('#dlg').addEventListener('close',()=>{if(!ctl.done){ctl.stop=1;ctl.kill&&ctl.kill();ctl.est&&ctl.est.kill&&ctl.est.kill()}},{once:true});
+  $('#sh-pre').onchange=e=>{if(e.target.name==='shp')preset=e.target.value};
+  const opts=()=>({...SHRINK_PRESETS[preset],minKB:$('#sh-minon').checked?+$('#sh-min').value||0:0});
+  if(!epub)(async()=>{for(const k of Object.keys(SHRINK_PRESETS)){if(ctl.stop||ctl.busy)return;try{const c={};ctl.est=c;const r=await runShrink(bytes,{...SHRINK_PRESETS[k],sample:6},()=>{},c);est[k]=r.st;
+      const el=$(`[data-est="${k}"]`);if(el)el.textContent=r.st.eligible?`· about ${mb(r.st.estimate)}`:'· nothing to shrink';
+      if(k==='readable'){const sk=Object.entries(r.st.skip).map(([a,b])=>`${b} ${a}`).join(', ');$('#sh-info').textContent=`${r.st.images} pictures, ${r.st.eligible} can be shrunk${sk?` · skipped: ${sk}`:''}.`;
+        if(!r.st.eligible)$('#sh-info').textContent+=' This book’s pictures use formats GALAXY leaves alone (often already small), so it can’t shrink much.'}}
+    catch(e){const el=$(`[data-est="${k}"]`);if(el)el.textContent='· (estimate failed)'}}})();
+  async function go(){if(ctl.busy)return;ctl.busy=1;ctl.stop=0;yes.classList.add('hide');const P=m=>$('#sh-prog').textContent=m.msg+(m.p!=null?` (${Math.round(m.p*100)}%)`:'');const o=opts();
+    try{let r,raster=false;
+      if(epub)r=await epubShrink(blob,o,P,ctl);
+      else{try{r=await runShrink(bytes,o,P,ctl)}catch(e){if(/cancel/i.test(e.message))throw e;
+          if(!confirm2(`Couldn’t shrink the pictures in place (${e.message}).\n\nGALAXY can instead redraw every page as a picture. That REMOVES the selectable text, so copying and search stop working in this book. Do it?`))throw new Error('Stopped — original kept');
+          raster=true;r=await rasterRebuild(bytes,o,P,ctl)}}
+      const nb=r.out instanceof Blob?r.out:new Blob([r.out],{type:'application/pdf'});
+      if(nb.size>=blob.size*.95){$('#sh-prog').textContent=`Only ${mb(blob.size)} → ${mb(nb.size)}. Not worth replacing; your original is kept.`+(r.st.skip?' '+Object.entries(r.st.skip).map(([a,b])=>`${b} ${a}`).join(', '):'');ctl.busy=0;return}
+      P({msg:'Checking the new file opens correctly…'});
+      const v=epub?await verifyEpub(blob,nb):await verifyPdf(bytes,await nb.arrayBuffer(),docRef(d));
+      ctl.done=1;showResult(d,blob,nb,v,o,preset,raster)}
+    catch(e){$('#sh-prog').textContent=/cancel/i.test(e.message)?'Cancelled — nothing changed.':'Stopped: '+e.message+' — your original is untouched.';yes.classList.remove('hide');ctl.busy=0}}
+}
+function confirm2(t){try{return confirm(t)}catch{return false}}
+function showResult(d,oldB,newB,v,o,preset,raster){
+  const over=newB.size>SAFE_MB*1048576;
+  dialog(`<h3>${v.ok?'Ready to replace':'Not replaced — a check failed'}</h3><p><b>${mb(oldB.size)} → ${mb(newB.size)}</b> (${Math.round(100-newB.size/oldB.size*100)}% smaller)${raster?' · <b>text layer removed</b>':''}</p>
+    ${v.prev?`<div class="row" style="gap:8px;align-items:flex-start"><figure style="margin:0;flex:1"><img src="${v.prev.a}" style="width:100%;border:1px solid var(--line)"><figcaption class="muted">Before · p. ${v.prev.n}</figcaption></figure><figure style="margin:0;flex:1"><img src="${v.prev.b}" style="width:100%;border:1px solid var(--line)"><figcaption class="muted">After</figcaption></figure></div>`:''}
+    <ul class="shchk">${v.checks.map(c=>`<li>${c.ok?'✅':'❌'} ${esc(c.label)}</li>`).join('')}</ul>
+    ${v.ok?(over?`<p>Still over ${SAFE_MB} MB, so it won’t upload. Try a smaller preset, or split the book by chapter.</p>`:`<p class="muted">The original stays on this device for ${ORIG_DAYS} days (Details → Restore original).</p>`):'<p>Your original is kept. Try another preset.</p>'}`,v.ok?()=>replaceDoc(d,oldB,newB,preset,over):null);
+  if(v.ok)$('#dlgyes').textContent=over?'Replace on this device only':'Replace';
+}
+async function replaceDoc(d,oldB,newB,preset,localOnly){
+  try{await origDo('put',d.id,{blob:oldB,date:Date.now(),name:d.name,size:oldB.size})}catch{toast('Could not keep a copy of the original — cancelled');return}
+  await pdfPut(d.id,newB);const r=docRef(d);
+  if(r){r.compressed={preset,date:new Date().toISOString().slice(0,10),before:oldB.size,after:newB.size,...(localOnly?{thisDeviceOnly:true}:{})};r.mod=Date.now()}
+  if(d.path&&!localOnly&&ready()){await qPut(d.path,{path:d.path,base64:await fileB64(newB)});const sh=store.get('galaxy.shelf',[]);const e=sh.find(x=>x.id===d.id);if(e){e.size=newB.size;store.set('galaxy.shelf',sh)}}
+  changed();renderShelf();toast(localOnly?'Replaced on this device (too big to upload)':navigator.onLine?'Replaced — uploading':'Replaced — uploads when online');
+}
+async function restoreOrig(d){const v=await origDo('get',d.id).catch(()=>null);if(!v)return toast('No original kept for this book');
+  await pdfPut(d.id,v.blob);const r=docRef(d);if(r){delete r.compressed;r.mod=Date.now()}
+  if(d.path&&ready())await qPut(d.path,{path:d.path,base64:await fileB64(v.blob)});await origDo('del',d.id);
+  const sh=store.get('galaxy.shelf',[]),e=sh.find(x=>x.id===d.id);if(e){e.size=v.blob.size;store.set('galaxy.shelf',sh)}changed();renderShelf();toast('Original restored')}
+
 /* ---------- highlight anchors: page/chapter + position + quoted text ---------- */
 const squash=t=>String(t||'').replace(/\s+/g,'');
 function colNodes(root){const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),nodes=[];let full='';
@@ -2415,7 +2641,7 @@ function phCite(r,{pin='',form='full'}={}){
   return esc(r.title)}
 const phEnd=h=>/\.$/.test(plainT(h))?h:h+'.';
 
-if(location.protocol==='file:')window.__G={get lib(){return lib},get RD(){return RD},set lib(v){lib=v},changed,push,pull,phCite,tNote,tShort,tBib,fmt,citeWithPage,hlMd,findQuote,squash,mergeRef,merge,backupZip,zipStore,palOf};
+if(location.protocol==='file:')window.__G={get lib(){return lib},get RD(){return RD},verifyPdf,pageLook,set lib(v){lib=v},changed,push,pull,phCite,tNote,tShort,tBib,fmt,citeWithPage,hlMd,findQuote,squash,mergeRef,merge,backupZip,zipStore,palOf};
 /* ---------- settings ---------- */
 const S=['owner','repo','branch','data','vault','token'];
 S.forEach(k=>$('#s-'+k).value=cfg[k]||'');$('#s-vault').value=vaultPath();

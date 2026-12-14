@@ -265,7 +265,7 @@ nav button.on{border-color:var(--acc);color:var(--acc)}
 </style>
 <div id="rview" class="hide">
   <div id="rtop">
-    <div class="pill"><button id="r-back" class="ib" data-ic="back" title="Back to shelf" aria-label="Back to shelf"></button><div id="rtitle"></div></div>
+    <div class="pill"><button id="r-back" class="ib" data-ic="back" title="Back to shelf" aria-label="Back to shelf"></button><div id="rtitle"></div><span id="rbadge" class="ubadge hide">Unofficial translation</span></div>
     <div class="pill">
       <button id="r-undo" class="ib" data-ic="undo" title="Undo" aria-label="Undo" disabled></button>
       <button id="r-redo" class="ib" data-ic="redo" title="Redo" aria-label="Redo" disabled></button>
@@ -380,7 +380,7 @@ nav button.on{border-color:var(--acc);color:var(--acc)}
 .fn p{margin:4px 0;font-size:15px}
 .fn button{min-height:36px;padding:4px 10px;font-size:13px}
 .chk{display:flex;gap:10px;align-items:center;font-size:15px;color:var(--ink);margin-top:12px}
-.shchk{padding-left:4px;list-style:none;margin:8px 0}.shchk li{margin:4px 0}.cmpgrid{display:grid;gap:8px;overflow-x:auto}.cmph{font-weight:700;position:sticky;top:0;background:var(--card,#141833);padding:6px 4px;z-index:1}.cmpc{border:1px solid var(--line,#2a2f55);border-radius:10px;padding:8px;font-size:14px;line-height:1.5}.cmpt ins{background:#2e7d3240;color:inherit;text-decoration:none;border-radius:3px;padding:0 2px}.cmpt del,.it del{background:#c6282840;text-decoration:line-through;opacity:.8;border-radius:3px;padding:0 2px}.it ins{background:#2e7d3240;text-decoration:none}button.sm{min-height:32px;padding:4px 10px;font-size:13px;margin-left:4px}.wbsec{display:grid;grid-template-columns:1fr 320px;gap:12px;border-top:1px solid var(--line,#2a2f55);padding-top:10px;margin-top:10px}.wbside{border-left:3px solid var(--acc);padding-left:10px}@media(max-width:820px){.wbsec{grid-template-columns:1fr}.wbside{border-left:0;border-top:2px solid var(--acc);padding:8px 0 0}}.chip{display:inline-block;font-size:12px;padding:1px 8px;border-radius:10px;background:var(--line,#2a2f55);margin:2px}.lostb{color:#d98a00;font-weight:600}.crow{display:flex;gap:10px;align-items:center}.crow input[type=color]{width:52px;min-height:44px;padding:2px;flex:none}
+.shchk{padding-left:4px;list-style:none;margin:8px 0}.shchk li{margin:4px 0}.cmpgrid{display:grid;gap:8px;overflow-x:auto}.cmph{font-weight:700;position:sticky;top:0;background:var(--card,#141833);padding:6px 4px;z-index:1}.cmpc{border:1px solid var(--line,#2a2f55);border-radius:10px;padding:8px;font-size:14px;line-height:1.5}.cmpt ins{background:#2e7d3240;color:inherit;text-decoration:none;border-radius:3px;padding:0 2px}.cmpt del,.it del{background:#c6282840;text-decoration:line-through;opacity:.8;border-radius:3px;padding:0 2px}.it ins{background:#2e7d3240;text-decoration:none}button.sm{min-height:32px;padding:4px 10px;font-size:13px;margin-left:4px}.wbsec{display:grid;grid-template-columns:1fr 320px;gap:12px;border-top:1px solid var(--line,#2a2f55);padding-top:10px;margin-top:10px}.wbside{border-left:3px solid var(--acc);padding-left:10px}@media(max-width:820px){.wbsec{grid-template-columns:1fr}.wbside{border-left:0;border-top:2px solid var(--acc);padding:8px 0 0}}.chip{display:inline-block;font-size:12px;padding:1px 8px;border-radius:10px;background:var(--line,#2a2f55);margin:2px}.ubadge{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:8px;background:#e0a80033;color:#d98a00;border:1px solid #d98a0066;vertical-align:middle}.obadge{display:inline-block;font-size:11px;padding:1px 7px;border-radius:8px;border:1px solid var(--line,#2a2f55);color:var(--mut,#9aa);vertical-align:middle}table.mx{border-collapse:collapse;min-width:100%}table.mx th,table.mx td{border:1px solid var(--line,#2a2f55);padding:6px 8px;vertical-align:top;text-align:left;font-size:14px}table.mx thead th{position:sticky;top:0;background:var(--card,#141833)}.tline .tl{display:flex;gap:10px;padding:4px 0;border-left:2px solid var(--acc);padding-left:10px}.tly{font-weight:700;min-width:44px}.lostb{color:#d98a00;font-weight:600}.crow{display:flex;gap:10px;align-items:center}.crow input[type=color]{width:52px;min-height:44px;padding:2px;flex:none}
 .chk input{width:22px;min-height:22px;flex:none;accent-color:var(--acc)}
 .sw{flex:none;width:40px;height:40px;border-radius:10px}
 .q{border-left:3px solid var(--acc);padding-left:8px;margin:6px 0;font-size:14px}
@@ -661,7 +661,8 @@ function merge(a,b){
     lcolors:pick('lcolors')||LPAL.map(([hex,label])=>({hex,label})),lcolorsMod:Math.max(a.lcolorsMod||0,b.lcolorsMod||0),
     obsPath:(b.obsPathMod||0)>(a.obsPathMod||0)?b.obsPath:(a.obsPath||b.obsPath),obsPathMod:Math.max(a.obsPathMod||0,b.obsPathMod||0),updated:a.updated,
     topics:pick('topics')||a.topics,topicsMod:Math.max(a.topicsMod||0,b.topicsMod||0),draftFolder:pick('draftFolder'),draftFolderMod:Math.max(a.draftFolderMod||0,b.draftFolderMod||0),
-    compared:[...new Set([...(a.compared||[]),...(b.compared||[])])].slice(-60),drafts:b.drafts?mergeDrafts(a.drafts,b.drafts):a.drafts,draftsMod:a.draftsMod};
+    compared:[...new Set([...(a.compared||[]),...(b.compared||[])])].slice(-60),topicsV2:a.topicsV2||b.topicsV2,
+    jurDel:{...(b.jurDel||{}),...(a.jurDel||{})},mxDel:{...(b.mxDel||{}),...(a.mxDel||{})},jurs:mergeList(a.jurs,b.jurs,{...(b.jurDel||{}),...(a.jurDel||{})}),matrices:mergeList(a.matrices,b.matrices,{...(b.mxDel||{}),...(a.mxDel||{})}),drafts:b.drafts?mergeDrafts(a.drafts,b.drafts):a.drafts,draftsMod:a.draftsMod};
 }
 /* offline queue: files waiting to be committed (IndexedDB, falls back to memory) */
 const memQ=new Map();
@@ -742,13 +743,13 @@ async function readRemote(){
 function remoteLib(rm){if(!rm.idx)return null;const loc=new Map(lib.refs.map(r=>[r.id,r]));const{refs,...meta}=rm.idx;
   return{...meta,refs:(refs||[]).map(x=>rm.refs.get(x.id)||loc.get(x.id)||{...x,annotations:[]})}}
 function idxEntry(r){const{annotations,adel,...m}=r;return{...m,n:(annotations||[]).length}}
-const metaOf=L=>JSON.stringify([L.colors,L.lcolors,L.obsPath,L.deleted,L.topics,L.draftFolder,L.compared,L.draftsMod||0]);
+const metaOf=L=>JSON.stringify([L.colors,L.lcolors,L.obsPath,L.deleted,L.topics,L.draftFolder,L.compared,L.draftsMod||0,L.jurs,L.matrices,L.jurDel,L.mxDel]);
 function splitFiles(L,idx){
   const rem=new Map((idx?.refs||[]).map(x=>[x.id,x.mod||0])),out=[];
   for(const r of L.refs)if(!rem.has(r.id)||rem.get(r.id)!==(r.mod||0))out.push({path:refPath(r.id),content:JSON.stringify(r)});
   const now=new Set(L.refs.map(r=>r.id));for(const id of rem.keys())if(!now.has(id))out.push({path:refPath(id),del:true});
   if(!idx||out.length||metaOf(L)!==metaOf(idx)||(idx.refs||[]).length!==L.refs.length)
-    out.unshift({path:IDX,content:JSON.stringify({version:2,updated:Date.now(),colors:L.colors,colorsMod:L.colorsMod||0,lcolors:L.lcolors,lcolorsMod:L.lcolorsMod||0,obsPath:L.obsPath,obsPathMod:L.obsPathMod||0,deleted:L.deleted,topics:L.topics,topicsMod:L.topicsMod||0,draftFolder:L.draftFolder,draftFolderMod:L.draftFolderMod||0,compared:L.compared||[],draftsMod:L.draftsMod||0,refs:L.refs.map(idxEntry)},null,1)});
+    out.unshift({path:IDX,content:JSON.stringify({version:2,updated:Date.now(),colors:L.colors,colorsMod:L.colorsMod||0,lcolors:L.lcolors,lcolorsMod:L.lcolorsMod||0,obsPath:L.obsPath,obsPathMod:L.obsPathMod||0,deleted:L.deleted,topics:L.topics,topicsMod:L.topicsMod||0,draftFolder:L.draftFolder,draftFolderMod:L.draftFolderMod||0,compared:L.compared||[],draftsMod:L.draftsMod||0,topicsV2:L.topicsV2||0,jurs:L.jurs||[],jurDel:L.jurDel||{},matrices:L.matrices||[],mxDel:L.mxDel||{},refs:L.refs.map(idxEntry)},null,1)});
   return out;
 }
 /* deleted highlights leave a dated marker so another device can't bring them back */
@@ -828,7 +829,7 @@ const initials=g=>(g||'').split(/[\s.]+/).filter(Boolean).map(x=>x.split('-').ma
 function makeKey(r){
   if(isLegal(r)){const ab={'Republic Act':'ra','Act':'act','Commonwealth Act':'ca','Batas Pambansa':'bp','Presidential Decree':'pd','Executive Order':'eo','Proclamation':'proc','Administrative Order':'ao','Memorandum Circular':'mc','Memorandum Order':'mo'};
     const w=(r.title||'').normalize('NFD').toLowerCase().split(/[^a-z0-9]+/).filter(x=>x&&!['the','of','v','vs','and','an','act'].includes(x));
-    let k=r.type==='constitution'?'const'+(lyear(r)||''):r.type==='case'?(w[0]||'case')+(lyear(r)||''):r.type==='irr'?'irr'+(w.find(x=>x.length>3)||'')+(lyear(r)||''):(ab[r.lkind]||(r.type==='statute'?'ra':'eo'))+(r.lnum||'').replace(/\W/g,'')+(r.type==='executive'&&r.lseries?'s'+r.lseries:'');
+    let k=r.type==='constitution'?(jurOf(r)&&jurOf(r)!=='PH'?jurOf(r).toLowerCase():'')+'const'+(lyear(r)||''):r.type==='case'?(w[0]||'case')+(lyear(r)||''):r.type==='irr'?'irr'+(w.find(x=>x.length>3)||'')+(lyear(r)||''):(ab[r.lkind]||(r.type==='statute'?'ra':'eo'))+(r.lnum||'').replace(/\W/g,'')+(r.type==='executive'&&r.lseries?'s'+r.lseries:'');
     let n=k,i=1;const used=new Set(lib.refs.filter(x=>x.id!==r.id).map(x=>x.key));while(used.has(n))n=k+String.fromCharCode(96+ ++i);return n}
   const fam=(r.authors[0]?.family||'anon').normalize('NFD').replace(/[^\w]/g,'').toLowerCase();
   const w=(r.title||'').toLowerCase().split(/\W+/).find(x=>x.length>3&&!['with','from','that','this','into','about'].includes(x))||'ref';
@@ -1017,8 +1018,8 @@ function render(){
   const by={added:(a,b)=>b.added-a.added,year:(a,b)=>(b.year||'').localeCompare(a.year||''),author:(a,b)=>(a.authors[0]?.family||'').localeCompare(b.authors[0]?.family||''),title:(a,b)=>a.title.localeCompare(b.title)};
   L.sort(by[so]);
   $('#list').innerHTML=L.length?L.map(r=>`<article class="card ref">
-    <h3>${esc(r.title)}</h3>
-    <div class="meta">${esc(r.authors.slice(0,3).map(a=>a.family).join(', '))}${r.authors.length>3?' et al.':''} · ${esc(r.year||'n.d.')}${r.container?' · '+it(r.container):''}</div>
+    <h3>${esc(r.title)} ${ubadge(r)}</h3>
+    <div class="meta">${isLegal(r)&&jurOf(r)!=='PH'?esc(jurName(jurOf(r)))+' · ':''}${esc(r.authors.slice(0,3).map(a=>a.family).join(', '))}${r.authors.length>3?' et al.':''} · ${esc(r.year||'n.d.')}${r.container?' · '+it(r.container):''}</div>
     <div class="meta">@${esc(r.key)}${r.doi?` · <a href="https://doi.org/${esc(r.doi)}" target="_blank" rel="noopener">DOI</a>`:''}${r.pdf?' · PDF':''}</div>
     <div style="margin-top:6px">${r.retracted?'<span class="chip r">Retracted</span>':''}<span class="chip">${esc(r.status)}</span>${(r.annotations||[]).length?`<span class="chip">✎ ${r.annotations.length} highlights</span>`:''}${r.collections.map(x=>`<span class="chip">▣ ${esc(x)}</span>`).join('')}${r.tags.map(x=>`<span class="chip">#${esc(x)}</span>`).join('')}</div>
     <div class="row acts"><button data-a="edit" data-id="${esc(r.id)}">Edit</button><button data-a="cite" data-id="${esc(r.id)}">Cite</button><button data-a="obs" data-id="${esc(r.id)}">To Obsidian</button>${r.pdf?`<button data-a="read" data-id="${esc(r.id)}">Read</button>`:''}<button class="d" data-a="del" data-id="${esc(r.id)}">Delete</button></div>
@@ -1167,6 +1168,8 @@ status: ${r.status}
 collections: [${r.collections.map(yq).join(', ')}]
 tags: [${r.tags.map(t=>yq(t.replace(/\s+/g,'-'))).join(', ')}]
 highlights: ${(r.annotations||[]).length}
+jurisdiction: ${yq(jurName(jurOf(r)))}
+text_status: ${statusOf(r)}
 galaxy_id: ${r.id}
 ---
 `}
@@ -1211,6 +1214,9 @@ const pnum=p=>parseFloat(String(p).replace(/[^\d.]/g,''))||0;
 function hlMd(r){
   const PV=(r.annotations||[]).filter(isProv),A=(r.annotations||[]).filter(a=>!isProv(a));
   if(!A.length&&!PV.length&&!r.highlights)return '—';
+  if(statusOf(r)==='unofficial translation')return '> [!warning] Unofficial translation — not an official text.\n\n'+hlMdBody(r,PV,A);
+  return hlMdBody(r,PV,A)}
+function hlMdBody(r,PV,A){
   const pal=palOf(r),groups=pal.map(()=>[]);A.forEach(a=>groups[catOf(a.color,pal)].push(a));
   let out=groups.map((g,i)=>{if(!g.length)return '';const lab=pal[i].label,cite=/cite/i.test(lab);
     return `### ${lab}\n`+g.sort((x,y)=>pnum(x.page)-pnum(y.page)).map(a=>{
@@ -1504,7 +1510,7 @@ async function renderShelf(){
   const groups={};for(const f of store.get('galaxy.folders',[]))groups[f]=[];
   for(const d of all){const g=d.path?dirOf(d.path):'(on this tablet)';(groups[g]=groups[g]||[]).push(d)}
   const keys=Object.keys(groups).sort((a,b)=>(a==='books')-(b==='books')||shelfName(a).localeCompare(shelfName(b)));
-  const row=d=>{const r=docRef(d),p=pos[d.id];return `<div class="shelf-row"><div style="flex:1 1 200px"><b>${esc(cleanName(d.name))}</b>${r&&r.title&&r.authors.length?`<span class="muted" style="display:block;font-size:13px">${esc(shortAuthors(r.authors))}${r.year?', '+esc(r.year):''} · ${esc(r.title.slice(0,80))}</span>`:''}
+  const row=d=>{const r=docRef(d),p=pos[d.id];return `<div class="shelf-row"><div style="flex:1 1 200px"><b>${esc(cleanName(d.name))}</b> ${r?ubadge(r):''}${r&&r.title&&r.authors.length?`<span class="muted" style="display:block;font-size:13px">${esc(shortAuthors(r.authors))}${r.year?', '+esc(r.year):''} · ${esc(r.title.slice(0,80))}</span>`:''}
     <span class="muted">${isClip(d.name)?'Clipped page':/\.epub$/i.test(d.name)?'EPUB':'PDF'} · ${d.size?(d.size/1048576).toFixed(1)+' MB · ':''}${p?'last read '+esc(fmtPage(p.label||p.n))+' · ':''}${r?`${(r.annotations||[]).length} highlights`:'no highlights yet'}${r&&r.compressed?` · shrunk (${esc(SHRINK_PRESETS[r.compressed.preset]?.label||r.compressed.preset)}, ${esc(r.compressed.date)})`:''}</span></div>
     <div class="row"><button data-dt="${esc(d.id)}">Details</button>${isClip(d.name)?'':`<button data-sh="${esc(d.id)}" title="Make the file smaller">Shrink</button>`}${d.path?`<button data-mv="${esc(d.id)}" aria-label="Move or rename">Move / rename</button>`:''}<button class="p" data-rd="${esc(d.id)}">${p?'Continue':'Read'}</button></div></div>`};
   const html=keys.map(k=>{const L=groups[k].filter(d=>!q||d.name.toLowerCase().includes(q)).sort((a,b)=>a.name.localeCompare(b.name));
@@ -1918,7 +1924,7 @@ function setTool(t){
   if(tip)toast(tip);else if(TEXT_T.includes(t))toast(`${t[0].toUpperCase()+t.slice(1)}: select text, then pick a colour`);
 }
 function closePops(except){['#r-pal','#r-sizepop','#r-menu','#r-epop'].forEach(p=>{if(p!==except)$(p).classList.add('hide')})}
-function renderPal(){if(RD.ci>=P().length)RD.ci=0;$('#r-pal').innerHTML=P().map((c,i)=>`<button class="c${i===RD.ci?' on':''}" data-pc="${i}" title="${esc(c.label)}" aria-label="${esc(c.label)}" style="background:${esc(c.hex)}"></button>`).join('')+`<span style="font-size:13px;width:100%">${esc(lib.colors[RD.ci].label)} · used by pen, notes and figures</span>`;syncRail()}
+function renderPal(){if(RD.ci>=P().length)RD.ci=0;$('#rbadge')&&$('#rbadge').classList.toggle('hide',statusOf(RD.ref)!=='unofficial translation');$('#r-pal').innerHTML=P().map((c,i)=>`<button class="c${i===RD.ci?' on':''}" data-pc="${i}" title="${esc(c.label)}" aria-label="${esc(c.label)}" style="background:${esc(c.hex)}"></button>`).join('')+`<span style="font-size:13px;width:100%">${esc(lib.colors[RD.ci].label)} · used by pen, notes and figures</span>`;syncRail()}
 $('#r-pal').onclick=e=>{const b=e.target.closest('button[data-pc]');if(!b)return;RD.ci=+b.dataset.pc;store.set('galaxy.rci',RD.ci);renderPal()};
 $('#rrail').onclick=e=>{const b=e.target.closest('.rt');if(!b)return;
   if(b.id==='r-color'){closePops('#r-pal');$('#r-pal').classList.toggle('hide');return}
@@ -2355,6 +2361,199 @@ function enhanceNotes(root){for(const id of NOTE_IDS){const ta=root.querySelecto
   b.onclick=async()=>{const h=root.querySelector('h3')?.textContent||'Note';const v=await docEdit(ta.value,h);if(v!=null){ta.value=v;ta.dispatchEvent(new Event('input'))}};
   ta.insertAdjacentElement('afterend',b)}}
 NOTE_IDS.push('f-notes','f-abstract');enhanceNotes($('#form'));
+/* ---------- Phase 4A: jurisdictions + comparative constitutions ---------- */
+/* Topic labels from Constitute (constituteproject.org), Comparative Constitutions Project, CC BY-NC — used for personal, non-commercial study */
+const CTOPIC_CATS=["Amendment", "Culture and Identity", "Elections", "Executive", "Federalism", "International Law", "Judiciary", "Legislature", "Principles and Symbols", "Regulation and Oversight", "Rights and Duties", "Special Sections"];
+const CTOPICS={"amend":[0,"Constitution amendment procedure"],"unamend":[0,"Unamendable provisions"],"indcit":[10,"Citizenship of indigenous groups"],"citrev":[1,"Conditions for revoking citizenship"],"equalgr2":[10,"Equality regardless of nationality"],"equalgr3":[10,"Equality regardless of origin"],"citdep":[1,"Power to deport citizens"],"citizen":[1,"Requirements for birthright citizenship"],"natcit":[1,"Requirements for naturalization"],"resenex":[1,"Restrictions on entry or exit"],"citren":[10,"Right to renounce citizenship"],"indpolgr4":[10,"Indigenous right not to pay taxes"],"indpolgr5":[10,"Indigenous right to illegal activities"],"indpolgr3":[10,"Indigenous right to political parties"],"indpolgr2":[10,"Indigenous right to representation"],"indpolgr6":[10,"Indigenous right to self governance"],"indpolgr1":[10,"Indigenous right to vote"],"equalgr5":[10,"Equality regardless of language"],"lang":[1,"Official or national languages"],"langprot":[1,"Protection of language use"],"trilang":[10,"Trial in native language of accused"],"equalgr4":[10,"Equality regardless of race"],"equalgr14":[10,"Equality regardless of tribe or clan"],"ethincl":[1,"Integration of ethnic communities"],"opgroup":[1,"Provisions for wealth redistribution"],"equalgr11":[10,"Equality regardless of creed or belief"],"equalgr6":[10,"Equality regardless of religion"],"judcrts8":[6,"Establishment of religious courts"],"freerel":[10,"Freedom of religion"],"god":[1,"God or other deities"],"offrel":[1,"Official religion"],"seprel":[1,"Separation of church and state"],"rellaw":[1,"Status of religious law"],"reltax":[1,"Tax status of religious organizations"],"ecage":[9,"Age restrictions on electoral court judges"],"ecom":[9,"Electoral commission"],"ecpow":[9,"Electoral court powers"],"ecrdet":[9,"Electoral court removal"],"ecsel":[9,"Electoral court selection"],"ecterm":[9,"Electoral court term length"],"ecterml":[9,"Electoral court term limits"],"ecres":[9,"Eligibility for electoral court judges"],"camppubf":[2,"Campaign financing"],"census":[2,"Census"],"district":[2,"Electoral districts"],"electsch":[2,"Scheduling of elections"],"freeelec":[2,"Secret ballot"],"prtyduty":[10,"Duty to join a political party"],"equalgr15":[10,"Equality regardless of political party"],"partprf":[2,"Preferred political parties"],"partprh":[2,"Prohibited political parties"],"partunco":[9,"Regulation of political parties"],"partreg":[2,"Restrictions on political parties"],"partrght":[2,"Right to form political parties"],"initiat":[2,"Legislative initiatives by citizens"],"referen":[2,"Referenda"],"voteun":[10,"Claim of universal suffrage"],"compvote":[2,"Compulsory voting"],"voteres":[2,"Restrictions on voting"],"cabdiss":[3,"Cabinet removal"],"cabsel":[3,"Cabinet selection"],"cabrest":[3,"Eligibility for cabinet"],"cabinet":[3,"Establishment of cabinet/ministers"],"cabpow":[3,"Powers of cabinet"],"execindp":[3,"Claim of executive independence"],"comchief":[3,"Designation of commander in chief"],"hogdec":[3,"Head of government decree power"],"hogimm":[3,"Head of government immunity"],"hogpow":[3,"Head of government powers"],"hogdiss":[3,"Head of government removal"],"hosdec":[3,"Head of state decree power"],"hospow":[3,"Head of state powers"],"hosdiss":[3,"Head of state removal"],"invexe":[7,"Legislative oversight of the executive"],"hogdlim":[3,"Limits on removing head of government"],"pardon":[3,"Power to pardon"],"hogage":[3,"Age restrictions on head of government"],"hogrest":[3,"Eligibility for head of government"],"hogsucc":[3,"Head of government replacement"],"hogelect":[3,"Head of government selection"],"hogterm":[3,"Head of government term length"],"hogterml":[3,"Head of government term limits"],"hoglegr":[3,"Head of government's role in the legislature"],"hosstaff":[3,"Advisory bodies to the head of state"],"hosage":[3,"Age restrictions on head of state"],"hosrest":[3,"Eligibility for head of state"],"hosimm":[3,"Head of state immunity"],"hossucc":[3,"Head of state replacement"],"hoselect":[3,"Head of state selection"],"hosterm":[3,"Head of state term length"],"hosterml":[3,"Head of state term limits"],"milserv":[10,"Duty to serve in the military"],"em":[3,"Emergency provisions"],"judcrts4":[6,"Establishment of military courts"],"war":[5,"Power to declare/approve war"],"civilmil":[3,"Restrictions on minister of defense"],"milrest":[3,"Restrictions on the armed forces"],"milcom":[3,"Selection of active-duty commanders"],"terror":[3,"Terrorism"],"atgen":[3,"Attorney general"],"depexec":[3,"Deputy executive"],"execnum":[3,"Name/structure of executive(s)"],"fedrev":[4,"Federal review of subnational legislation"],"fedsep":[4,"National vs subnational laws"],"access":[4,"Accession of territory"],"seccess":[4,"Secession of territory"],"mun":[4,"Municipal government"],"sub":[4,"Subsidiary unit government"],"custlaw":[5,"Customary international law"],"intrght":[5,"International human rights treaties"],"intlaw":[5,"International law"],"intorgs":[5,"International organizations"],"headforn":[5,"Foreign affairs representative"],"treatcon":[5,"Legal status of treaties"],"treat":[5,"Treaty ratification"],"adsel":[6,"Administrative court selection"],"adterm":[6,"Administrative court term length"],"adtermn":[6,"Administrative court term limits"],"adage":[6,"Age restrictions on administrative judges"],"adres":[6,"Eligibility for administrative  judges"],"judcrts1":[6,"Establishment of administrative courts"],"illadmin":[6,"Ultra-vires administrative actions"],"conage":[6,"Age restrictions on constitutional court judges"],"concop":[6,"Constitutional court opinions"],"conpow":[6,"Constitutional court powers"],"conrem":[6,"Constitutional court removal"],"consel":[6,"Constitutional court selection"],"conterm":[6,"Constitutional court term length"],"conlim":[6,"Constitutional court term limits"],"conres":[6,"Eligibility for const court judges"],"judcrts2":[6,"Establishment of constitutional court"],"interp":[6,"Constitutional interpretation"],"uncon":[6,"Constitutionality of legislation"],"judind":[6,"Judicial independence"],"judprec":[6,"Judicial precedence"],"judretir":[6,"Mandatory retirement age for judges"],"judsal":[6,"Protection of judges' salaries"],"suppow":[6,"Supreme court powers"],"jrem":[6,"Supreme/ordinary court judge removal"],"amparo":[10,"Right to amparo"],"ordage":[6,"Age restrictions on ordinary court judges"],"ordres":[6,"Eligibility for ordinary court judges"],"ordsel":[6,"Ordinary court selection"],"ordterm":[6,"Ordinary court term length"],"ordterml":[6,"Ordinary court term limits"],"judcrts5":[6,"Courts for judging public officials"],"judcrts3":[10,"Establishment of courts of amparo"],"jc":[9,"Establishment of judicial council"],"judcrts7":[6,"Establishment of labor courts"],"judcrts6":[6,"Establishment of tax courts"],"levjud":[6,"Structure of the courts"],"hocage":[6,"Age restrictions on supreme court judges"],"hocres":[6,"Eligibility for supreme court judges"],"hocsize":[6,"Number of supreme court judges"],"hocop":[6,"Supreme court opinions"],"hocsel":[6,"Supreme court selection"],"hocterm":[6,"Supreme court term length"],"hocterml":[6,"Supreme court term limits"],"lhage":[7,"Age restrictions on first chamber"],"lhrest":[7,"Eligibility for first chamber"],"lhquota":[7,"First chamber representation quotas"],"lhspleg":[7,"First chamber reserved policy areas"],"lhselect":[7,"First chamber selection"],"lhlead":[7,"Leader of first chamber"],"lhseats":[7,"Size of first chamber"],"lhterm":[7,"Term length for first chamber"],"lhtrmlim":[7,"Term limits for first chamber"],"legapp":[7,"Approval or veto of general legislation"],"divhouse":[7,"Division of labor between chambers"],"legini":[7,"Initiation of general legislation"],"legsupr":[7,"Supermajority required for legislation"],"override":[7,"Veto override procedure"],"legdiss":[7,"Dismissal of the legislature"],"immunity":[7,"Immunity of legislators"],"remleg":[7,"Removal of individual legislators"],"legrep":[7,"Replacement of legislators"],"attend":[7,"Attendance by legislators"],"income":[7,"Compensation of legislators"],"assets":[7,"Earnings disclosure requirement"],"exsess":[7,"Extraordinary legislative sessions"],"legjoint":[7,"Joint meetings of legislative chambers"],"session":[7,"Length of legislative sessions"],"profleg":[7,"Outside professions of legislators"],"pubmeet":[7,"Public or private sessions"],"pubmin":[7,"Publication of deliberations"],"quorum":[7,"Quorum for legislative sessions"],"recvote":[7,"Secrecy of legislative votes"],"uhage":[7,"Age restrictions on second chamber"],"uhrest":[7,"Eligibility for second chamber"],"uhlead":[7,"Leader of second chamber"],"uhquota":[7,"Second chamber representation quotas"],"uhspleg":[7,"Second chamber reserved policy areas"],"uhselect":[7,"Second chamber selection"],"uhseats":[7,"Size of second chamber"],"uhterm":[7,"Term length of second chamber"],"uhtrmlim":[7,"Term limits of second chamber"],"balbudgt":[7,"Balanced budget"],"budget":[7,"Budget bills"],"econplan":[7,"Economic plans"],"finance":[7,"Finance bills"],"orglaw":[7,"Organic laws"],"spend":[7,"Spending bills"],"tax":[7,"Tax bills"],"commit":[7,"Legislative committees"],"stdcom":[7,"Standing committees"],"housenum":[7,"Structure of legislative chamber(s)"],"civil":[8,"Civil service recruitment"],"colony":[8,"Colonies"],"prevlead":[8,"Crimes of the previous regime"],"motive":[8,"Motives for writing constitution"],"oath":[8,"Oaths to abide by constitution"],"resrce":[8,"Ownership of natural resources"],"figures":[8,"Political theorists/figures"],"artists":[8,"Reference to art"],"prevcond":[8,"Reference to country's history"],"solid":[8,"Reference to fraternity/solidarity"],"science":[8,"Reference to science"],"region":[8,"Regional group(s)"],"auth":[8,"Source of constitutional authority"],"system":[8,"Type of government envisioned"],"anthem":[8,"National anthem"],"capital":[8,"National capital"],"flag":[8,"National flag"],"motto":[8,"National motto"],"bank":[9,"Central bank"],"cc":[9,"Counter corruption commission"],"hr":[10,"Human rights commission"],"medcom":[9,"Media commission"],"ombuds":[10,"Ombudsman"],"truthcom":[9,"Truth and reconciliation commission"],"radio":[9,"Radio"],"govmed":[9,"State operation of the media"],"telecom":[9,"Telecommunications"],"tv":[9,"Television"],"illsub":[9,"Drugs, alcohol, and illegal substances"],"taxes":[10,"Duty to pay taxes"],"work":[10,"Duty to work"],"assem":[10,"Freedom of assembly"],"assoc":[10,"Freedom of association"],"express":[10,"Freedom of expression"],"freemove":[10,"Freedom of movement"],"opinion":[10,"Freedom of opinion/thought/conscience"],"press":[10,"Freedom of press"],"dignity":[10,"Human dignity"],"civmar":[10,"Provision for civil marriage"],"marriage":[10,"Regulation of marriage"],"petition":[10,"Right of petition"],"acfree":[10,"Right to academic freedom"],"arms":[10,"Right to bear arms"],"nomil":[10,"Right to conscientious objection"],"devlpers":[10,"Right to development of personality"],"fndfam":[10,"Right to found a family"],"infoacc":[10,"Right to information"],"overthrw":[10,"Right to overthrow government"],"privacy":[10,"Right to privacy"],"libel":[10,"Right to protect one's reputation"],"childpro":[10,"Rights of children"],"debtors":[10,"Rights of debtors"],"parents":[10,"Rights or duties of parents"],"exprop":[10,"Protection from expropriation"],"intprop":[10,"Provisions for intellectual property"],"occupate":[10,"Right to choose occupation"],"freecomp":[10,"Right to competitive marketplace"],"busines":[10,"Right to establish a business"],"proprght":[10,"Right to own property"],"transfer":[10,"Right to transfer property"],"inalrght":[10,"Inalienable rights"],"equalgr9":[10,"Equality for persons with disabilities"],"equalgr8":[10,"Equality regardless of age"],"equalgr13":[10,"Equality regardless of financial status"],"equalgr1":[10,"Equality regardless of gender"],"equalgr16":[10,"Equality regardless of parentage"],"equalgr7":[10,"Equality regardless of sexual orientation"],"equalgr10":[10,"Equality regardless of skin color"],"equalgr12":[10,"Equality regardless of social status"],"equal":[10,"General guarantee of equality"],"socclas":[10,"Mentions of social class"],"asylum":[10,"Protection of stateless persons"],"matequal":[10,"Provision for matrimonial equality"],"rightres":[10,"Restrictions on rights of groups"],"cultrght":[10,"Right to culture"],"selfdet":[10,"Right to self determination"],"binding":[10,"Binding effect of const rights"],"abide":[10,"Duty to obey the constitution"],"excrim":[10,"Extradition procedure"],"dueproc":[10,"Guarantee of due process"],"jury":[10,"Jury trials required"],"presinoc":[10,"Presumption of innocence in trials"],"wolaw":[10,"Principle of no punishment without law"],"prisonrg":[10,"Prison registry"],"juvenile":[10,"Privileges for juveniles in criminal process"],"doubjep":[10,"Prohibition of double jeopardy"],"expost":[10,"Protection from ex post facto laws"],"falseimp":[10,"Protection from false imprisonment"],"miranda":[10,"Protection from self-incrimination"],"habcorp":[10,"Protection from unjustified restraint"],"vicright":[10,"Protection of victim's rights"],"evidence":[10,"Regulation of evidence collection"],"appeal":[10,"Right to appeal judicial decisions"],"couns":[10,"Right to counsel"],"examwit":[10,"Right to examine evidence/witnesses"],"fairtri":[10,"Right to fair trial"],"prerel":[10,"Right to pre-trial release"],"pubtri":[10,"Right to public trial"],"speedtri":[10,"Right to speedy trial"],"cappun":[10,"Prohibition of capital punishment"],"corppun":[10,"Prohibition of corporal punishment"],"cruelty":[10,"Prohibition of cruel treatment"],"slave":[10,"Prohibition of slavery"],"torture":[10,"Prohibition of torture"],"life":[10,"Right to life"],"achighed":[10,"Access to higher education"],"edcomp":[10,"Compulsory education"],"edfree":[10,"Free education"],"childwrk":[10,"Limits on employment of children"],"conright":[10,"Protection of consumers"],"env":[10,"Protection of environment"],"scifree":[10,"Right to enjoy the benefits of science"],"health":[10,"Right to health care"],"jointrde":[10,"Right to join trade unions"],"remuner":[10,"Right to just remuneration"],"standliv":[10,"Right to reasonable standard of living"],"leisure":[10,"Right to rest and leisure"],"safework":[10,"Right to safe work environment"],"shelter":[10,"Right to shelter"],"strike":[10,"Right to strike"],"water":[10,"Right to water"],"provwork":[10,"Right to work"],"finsup4":[10,"State support for children"],"finsup3":[10,"State support for the disabled"],"finsup1":[10,"State support for the elderly"],"finsup2":[10,"State support for the unemployed"],"preamble":[11,"Preamble"],"tranprov":[11,"Transitional provisions"]};
+const ctopicName=k=>{const t=CTOPICS[k];return t?`${CTOPIC_CATS[t[0]]} > ${t[1]}`:''};
+const CT_STARTER=['em','amend','unamend','express','press','freerel','dueproc','privacy','assem','assoc','life','torture','treat','war','comchief','pardon','infoacc','env','health','hosterm','hosterml','hogterm','citizen','suppow','judind','intlaw','hr','equal'].filter(k=>CTOPICS[k]);
+if(!lib.topicsV2){lib.topics=[...new Set([...(lib.topics||[]),...CTOPIC_CATS,...CT_STARTER.map(ctopicName)])];lib.topicsV2=1;lib.topicsMod=Math.max(lib.topicsMod||0,1)}
+const FAMILIES=['civil','common','mixed','Islamic','customary'];
+const TSTAT=['official','official translation','unofficial translation'];
+lib.jurs=lib.jurs||[{id:'PH',name:'Philippines',families:['mixed','civil','common'],current:'1987 Constitution',year:'1987',past:['1899 Malolos Constitution','1935 Constitution','1943 Constitution','1973 Constitution','1986 Freedom Constitution'],langs:['Filipino','English'],events:[],mod:1}];
+lib.matrices=lib.matrices||[];
+function jurOf(r){return r?.jur||(isLegal(r)?'PH':'')}
+function jurById(id){return(lib.jurs||[]).find(j=>j.id===id)}
+function jurName(id){return jurById(id)?.name||id||''}
+function statusOf(r,p){return(p&&p.textStatus)||r?.textStatus||'official'}
+function ubadge(r,p){const s=statusOf(r,p);return s==='unofficial translation'?'<span class="ubadge" title="Not an official text — check against the official language version">Unofficial translation</span>':s==='official translation'?'<span class="obadge">Official translation</span>':''}
+const jurAndStatusMd=r=>statusOf(r)==='unofficial translation'?' (unofficial translation)':'';
+function mergeList(a,b,del={}){const m=new Map();for(const x of b||[])m.set(x.id,x);for(const x of a||[]){const o=m.get(x.id);if(!o||(x.mod||0)>=(o.mod||0))m.set(x.id,x)}return[...m.values()].filter(x=>!(del[x.id]>=(x.mod||0)))}
+function jurTouch(){lib.jursMod=Date.now();changed()}
+/* jurisdiction + text status fields, shown for every reference */
+function jurHTML(p,r){return`<h3 style="margin:14px 0 4px">Jurisdiction &amp; text</h3><div class="grid"><div><label>Jurisdiction</label><select id="${p}-jur"><option value="">—</option>${lib.jurs.map(j=>`<option value="${esc(j.id)}"${jurOf(r)===j.id?' selected':''}>${esc(j.name)}</option>`).join('')}</select></div>
+  <div><label>Text status</label><select id="${p}-tstat">${TSTAT.map(s=>`<option value="${s}"${statusOf(r)===s?' selected':''}>${s[0].toUpperCase()+s.slice(1)}</option>`).join('')}</select></div></div>`}
+function readJur(p,r){const j=$(`#${p}-jur`),t=$(`#${p}-tstat`);if(j)r.jur=j.value;if(t)r.textStatus=t.value}
+
+/* ---- Constitute import ---- */
+const CT_KW=[['em',/\b(state of (emergency|siege|war)|martial law|emergency powers|national emergency|public emergency)\b/i],['amend',/\bamendments? (to|of) this constitution|propos\w* (an )?amendments?|revision of this constitution|constitutional convention\b/i],
+  ['express',/freedom of (speech|expression)|abridging the freedom of speech/i],['press',/freedom of the press|freedom of press/i],['freerel',/free exercise (and enjoyment )?of religio|freedom of (religion|conscience)|establishment of religion/i],
+  ['dueproc',/due process/i],['privacy',/\bprivacy\b|unreasonable searches/i],['assem',/peaceably to assemble|freedom of assembly/i],['assoc',/form (unions, )?associations|freedom of association/i],['habcorp',/habeas corpus/i],
+  ['life',/right to life/i],['torture',/\btorture\b/i],['treat',/\btreat(y|ies)\b[^.]{0,120}\b(concurr|ratif)|ratif\w+ (of )?treat/i],['war',/declare (the existence of a state of )?war|declaration of war/i],['comchief',/commander-in-chief|commander in chief/i],
+  ['pardon',/\bpardons?\b|reprieves?|amnest/i],['infoacc',/information on matters of public concern|access to (official )?information/i],['env',/\b(ecology|environment)\b/i],['health',/right to health/i]].filter(([k])=>CTOPICS[k]);
+const kwTopics=t=>CT_KW.filter(([,re])=>re.test(t)).map(([k])=>ctopicName(k));
+function ctLabel(head,anc){const o={};let m;
+  for(const t of[...anc,head]){
+    if((m=/^(?:ARTICLE|Art\.?)\s+([IVXLC]+|\d+[A-Za-z]*)\b\.?\s*(.*)$/i.exec(t))){o.art=/^\d/.test(m[1])?m[1]:m[1].toUpperCase();if(m[2])o.title=titleCase(m[2])}
+    else if((m=/^(?:SECTION|Sec\.?)\s*(\d+[A-Za-z]*)\b\.?\s*(.*)$/i.exec(t))){o.sec=m[1];if(m[2])o.heading=m[2]}
+    else if(t===head&&(m=/^(\d+[A-Za-z]*)\.\s+(.*)$/.exec(t))){o.sec=m[1];o.heading=m[2]}
+    else if((m=/^(CHAPTER|PART|TITLE)\s+([IVXLC\d]+[A-Z]?)\b\.?\s*(.*)$/i.exec(t))){o.chap=`${titleCase(m[1])} ${m[2]}`;if(m[3])o.title=titleCase(m[3])}
+    else if(/^preamble$/i.test(t))o.pre=true}
+  return o}
+function parseConstitute(html){
+  if(/^\s*\{/.test(html)){try{html=JSON.parse(html).html||html}catch{}}
+  const doc=new DOMParser().parseFromString(html,'text/html');if(!doc.querySelector('div.section'))return null;
+  const title=(doc.querySelector('h1')?.textContent||'').replace(/\s+/g,' ').trim();
+  const root=doc.querySelector('.constitution-content__copy')||doc.querySelector('.constitution-content')||doc.body;
+  const ownH=s=>[...s.children].find(c=>/^H[1-6]$/.test(c.tagName));const units=[];
+  for(const s of root.querySelectorAll('div.section')){const h=ownH(s);if(!h||[...s.querySelectorAll('div.section')].some(ownH))continue;
+    const head=h.textContent.replace(/\s+/g,' ').trim(),anc=[];for(let q=s.parentElement;q&&q!==root.parentElement;q=q.parentElement)if(q.classList?.contains('section')){const hh=ownH(q);if(hh)anc.unshift(hh.textContent.replace(/\s+/g,' ').trim())}
+    const topics=new Set();[s,...s.querySelectorAll('div.section')].forEach(x=>(x.getAttribute('data-topics')||'').split(',').map(u=>u.trim().split('/').pop()).filter(Boolean).forEach(k=>topics.add(k)));
+    const blocks=[...s.querySelectorAll('p,li,td')].filter(e=>!e.querySelector('p,li')).map(e=>e.textContent.replace(/\s+/g,' ').trim()).filter(Boolean);
+    const text=blocks.join('\n');if(!text)continue;const L=ctLabel(head,anc);
+    units.push({head,anc,text,L,ct:[...topics].map(ctopicName).filter(Boolean)})}
+  const clean=root.cloneNode(true);clean.querySelectorAll('*').forEach(e=>{for(const a of[...e.attributes])if(!['href','colspan','rowspan'].includes(a.name))e.removeAttribute(a.name)});
+  const walker=doc.createTreeWalker(clean,NodeFilter.SHOW_COMMENT);const cm=[];for(let n;(n=walker.nextNode());)cm.push(n);cm.forEach(n=>n.remove());
+  return{title,units,html:clean.innerHTML.replace(/<div>\s*<\/div>/g,'').trim()}}
+async function pdfPages(blob){const L=await pdfjs(),task=L.getDocument({data:new Uint8Array(await blob.arrayBuffer())}),pdf=await task.promise,out=[];
+  try{for(let n=1;n<=pdf.numPages;n++){const tc=await(await pdf.getPage(n)).getTextContent();const lines=[];let cur='',y=null;for(const it of tc.items){const yy=it.transform?it.transform[5]:y;if(y!==null&&Math.abs(yy-y)>2&&cur.trim()){lines.push(cur.trim());cur=''}cur+=it.str;y=yy;if(it.hasEOL){if(cur.trim())lines.push(cur.trim());cur=''}}if(cur.trim())lines.push(cur.trim());out.push({n,blocks:lines})}}finally{try{task.destroy()}catch{}}return out}
+async function ctFetch(path){const url='https://www.constituteproject.org/service/'+path;
+  if(isNative()){const r=await plug('CapacitorHttp').request({url,method:'GET',headers:{Accept:'application/json'},responseType:'json'});if(r.status>=400)throw new Error('Constitute answered '+r.status);return typeof r.data==='string'?JSON.parse(r.data):r.data}
+  const r=await fetch(url);if(!r.ok)throw new Error('Constitute answered '+r.status);return r.json()}
+function importDialog(){
+  dialog(`<h3>Import a constitution</h3><p class="muted" style="margin-top:0">From Constitute (constituteproject.org) or any saved page, PDF or text. Constitute texts are CC BY-NC — fine for your own study.</p>
+    <label>Constitute ID or address</label><div class="row"><input id="im-id" placeholder="Japan_1946 or https://www.constituteproject.org/constitution/Japan_1946" style="flex:1 1 220px"><button id="im-fetch">Fetch</button><button id="im-browse">Browse</button></div>
+    <div id="im-list" style="max-height:220px;overflow:auto"></div>
+    <label>Or a file (Constitute page / .json / .html / .mhtml / PDF)</label><input type="file" id="im-file" accept=".html,.htm,.json,.mhtml,.mht,.pdf,text/html,application/json,application/pdf">
+    <details><summary class="muted">Paste text or HTML</summary><textarea id="im-paste"></textarea><button id="im-use">Use pasted text</button></details>
+    <div id="im-msg" class="muted"></div><div id="im-form"></div>`,null);
+  const msg=t=>$('#im-msg').textContent=t;
+  const idOf=v=>(v.match(/constitution\/([A-Za-z0-9_]+)/)||v.match(/cons_id=([A-Za-z0-9_]+)/)||[,v.trim()])[1];
+  $('#im-fetch').onclick=async()=>{const id=idOf($('#im-id').value);if(!id)return msg('Type a Constitute ID such as Japan_1946');if(!navigator.onLine)return msg('You are offline.');msg('Fetching from Constitute…');
+    try{const j=await ctFetch(`html?cons_id=${encodeURIComponent(id)}&lang=en`);imShow({html:j.html||'',src:`https://www.constituteproject.org/constitution/${id}`,cid:id})}
+    catch(e){msg((isNative()?'Could not fetch ('+e.message+').':'This browser can’t reach Constitute directly.')+' On constituteproject.org you can download the constitution as PDF and choose it above.')}};
+  $('#im-browse').onclick=async()=>{msg('Loading the list…');try{const L=await ctFetch('constitutions?lang=en');msg('');const draw=q=>$('#im-list').innerHTML=L.filter(c=>!q||(c.title||c.id).toLowerCase().includes(q)).slice(0,80).map(c=>`<button class="sm" data-cid="${esc(c.id)}" style="margin:3px">${esc(c.title||c.id)}</button>`).join('');draw('');
+      $('#im-id').oninput=()=>draw($('#im-id').value.toLowerCase());$('#im-list').onclick=e=>{const b=e.target.closest('[data-cid]');if(b){$('#im-id').value=b.dataset.cid;$('#im-fetch').click()}}}
+    catch(e){msg('Could not load the list'+(isNative()?' ('+e.message+')':' in a browser')+'. Type the ID instead, or use a file.')}};
+  $('#im-file').onchange=async()=>{const f=$('#im-file').files[0];if(!f)return;if(/\.pdf$/i.test(f.name)||f.type==='application/pdf'){msg('Reading the PDF…');imShow({pdf:f,pages:await pdfPages(f),src:''})}else{const t=await f.text(),mh=fromMHTML(t);imShow({html:mh.html,src:mh.url})}};
+  $('#im-use').onclick=()=>{const t=$('#im-paste').value;if(t.trim())imShow(/<[a-z][\s\S]*>/i.test(t)?{html:t,src:''}:{text:t,src:''})};
+}
+let IM=null;
+function imShow(x){const msg=t=>$('#im-msg').textContent=t;let units=[],title='',page='',kind='html',ct=false;
+  if(x.html){const c=parseConstitute(x.html);
+    if(c){ct=true;title=c.title;page=c.html;units=c.units.map(u=>({label:u.L.pre?'Preamble':provLabel({art:u.L.art||'',sec:u.L.sec||'',label:''})!=='Provision'?provLabel({art:u.L.art||'',sec:u.L.sec||'',label:''}):(u.head||u.L.chap||'Provision'),
+      art:u.L.art||'',sec:u.L.sec||'',heading:u.L.heading||'',n:1,text:u.text,sug:[...new Set([...u.ct,...(u.L.title?[u.L.title]:[]),...kwTopics(u.text).filter(t=>!u.ct.includes(t))])],ctN:u.ct.length}))}
+    else{const X=clipExtract(x.html,x.src);title=X.title;page=X.html;units=provParse([{n:1,blocks:X.blocks}],'constitution').map(p=>({...p,sug:[...new Set([...(p.tags||[]),...kwTopics(p.text)])],ctN:0}))}}
+  else if(x.pdf){kind='pdf';units=provParse(x.pages,'constitution').map(p=>({...p,sug:[...new Set([...(p.tags||[]),...kwTopics(p.text)])],ctN:0}));title=cleanName(x.pdf.name)}
+  else{const blocks=x.text.split(/\n\s*\n|\n/).map(s=>s.trim()).filter(Boolean);units=provParse([{n:1,blocks}],'constitution').map(p=>({...p,sug:[...new Set([...(p.tags||[]),...kwTopics(p.text)])],ctN:0}));page=blocks.map(b=>`<p>${esc(b)}</p>`).join('\n');title='Constitution'}
+  if(!units.length)return msg('No Articles or Sections were recognised in that text.');
+  const cm=/^(.*?)['’]s Constitution of (\d{4})/.exec(title)||/^(.+?)\s+(\d{4})\b/.exec(title)||[];const country=(cm[1]||'').trim(),year=(cm[2]||(title.match(/\b(1[789]\d\d|20\d\d)\b/)||[])[1]||'');
+  const jur=lib.jurs.find(j=>country&&nrm(j.name)===nrm(country));
+  IM={x,kind,units,page,title,ct};msg('');
+  $('#im-form').innerHTML=`<h3 style="margin:14px 0 4px">${esc(title||'Constitution')} · ${units.length} provisions</h3>
+    <div class="grid"><div><label>Country / jurisdiction</label><input id="im-country" value="${esc(jur?jur.name:country)}" list="im-jurs"><datalist id="im-jurs">${lib.jurs.map(j=>`<option>${esc(j.name)}</option>`).join('')}</datalist></div>
+    <div><label>Year</label><input id="im-year" value="${esc(year)}"></div><div><label>Text status</label><select id="im-tstat">${TSTAT.map(s=>`<option${s===((jur?.langs||[]).some(l=>/english/i.test(l))?'official':'unofficial translation')?' selected':''}>${s}</option>`).join('')}</select></div>
+    <div><label>In force?</label><select id="im-force"><option value="1">Current constitution</option><option value="">Past / historical</option></select></div></div>
+    <p class="muted" style="font-size:13px">Tick the topics to keep. <b>Constitute</b> topics come from the source; others are GALAXY’s suggestions.</p>
+    <div class="row"><button class="sm" id="im-all">Tick all topics</button><button class="sm" id="im-none">Untick all</button></div>
+    <div id="im-units" style="max-height:45vh;overflow:auto">${units.map((u,i)=>`<div class="it" style="--c:#8c8c8c"><b>${esc(u.label)}</b>${u.heading?` <span class="muted">${esc(u.heading)}</span>`:''}<div style="font-size:13px">${esc(u.text.slice(0,180))}${u.text.length>180?'…':''}</div>${u.sug.map((t,k)=>`<label class="chip" style="cursor:pointer"><input type="checkbox" data-iu="${i}" data-it="${k}" checked style="width:auto;min-height:0;margin:0 4px 0 0">${esc(t)}${k<u.ctN?' ·C':''}</label>`).join('')}</div>`).join('')}</div>`;
+  $('#im-all').onclick=()=>$$('#im-units [data-iu]').forEach(c=>c.checked=true);$('#im-none').onclick=()=>$$('#im-units [data-iu]').forEach(c=>c.checked=false);
+  $('#dlgyes').classList.remove('hide');$('#dlgyes').textContent='Import';$('#dlgyes').onclick=()=>imSave()}
+async function imSave(){const v=id=>($('#'+id)?.value||'').trim(),country=v('im-country')||'Unknown',year=v('im-year'),tstat=v('im-tstat'),inForce=!!v('im-force');
+  let j=lib.jurs.find(x=>nrm(x.name)===nrm(country));if(!j){const w=country.match(/[A-Za-z]+/g)||['X'];let id=(w.length>1?w.map(x=>x[0]).join(''):w[0].slice(0,3)).toUpperCase().slice(0,4),k0=2;while(jurById(id))id=id.replace(/\d+$/,'')+k0++;j={id,name:country,families:[],current:'',year:'',past:[],langs:[],events:[],mod:Date.now()};lib.jurs.push(j);lib.jursMod=Date.now()}
+  const keep=IM.units.map((u,i)=>({...u,tags:u.sug.filter((t,k)=>$(`[data-iu="${i}"][data-it="${k}"]`)?.checked)}));
+  for(const t of new Set(keep.flatMap(u=>u.tags)))if(!lib.topics.some(x=>nrm(x)===nrm(t))){lib.topics.push(t);lib.topicsMod=Date.now()}
+  const dir=`books/Constitutions/${safeName(country)}`,nm=safeName(`${year||'n.d.'} - Constitution of ${country}`),isPdf=IM.kind==='pdf';
+  const taken=new Set(shelfDocs().map(d=>d.path));let path=`${dir}/${nm}.${isPdf?'pdf':'html'}`,k=2;while(taken.has(path))path=`${dir}/${nm} (${k++}).${isPdf?'pdf':'html'}`;
+  const src=IM.x.src||'';let blob;
+  if(isPdf)blob=IM.x.pdf;else blob=new Blob([`<!DOCTYPE html>\n<html><head><meta charset="utf-8"><title>${esc(IM.title)}</title><meta name="galaxy-source" content="${esc(src)}"></head>\n<body><h1 align="center">${esc(IM.title||'Constitution of '+country)}</h1>\n${IM.page}\n<p><small>${IM.ct||src.includes('constituteproject')?'Source: Constitute (constituteproject.org), Comparative Constitutions Project — CC BY-NC. ':''}${esc(src)}</small></p></body></html>`],{type:'text/html'});
+  const d={id:path,path,name:baseName(path),size:blob.size};await pdfPut(path,blob);
+  if(ready())await qPut(path,isPdf?{path,base64:await fileB64(blob)}:{path,content:await blob.text()});
+  const r=blank({type:'constitution',title:!IM.title||/^[A-Za-z .'-]+ \d{4}\b/.test(IM.title)?`Constitution of ${country}${year?` (${year})`:''}`:IM.title,year,jur:j.id,textStatus:tstat,url:src,publisher:IM.ct||src.includes('constituteproject')?'Constitute Project':'',pdf:path,readerDoc:path,collections:['Constitutions'],status:'to-read',inForce});r.key=makeKey(r);
+  lib.refs.push(r);
+  addAnnotations(r,keep.map(u=>({kind:'provision',src:'reader',...PROV_STYLE,page:isPdf?String(u.n):'',pno:u.n||1,rects:null,text:u.text,art:u.art||'',grp:u.grp||'',sec:u.sec||'',par:'',label:u.label,heading:u.heading||'',tags:u.tags,comment:''})));
+  if(inForce){j.current=`${year} Constitution`;j.year=year;j.mod=Date.now();lib.jursMod=Date.now()}
+  store.set('galaxy.localdocs',[d,...store.get('galaxy.localdocs',[]).filter(x=>x.id!==d.id)]);
+  $('#dlg').close();changed();renderShelf();toast(`Imported ${keep.length} provisions · ${country} ${year}`);if(WB.v)renderWB()}
+
+/* ---- Jurisdictions + timeline ---- */
+function wbJur(){$('#wb-body').innerHTML=`<div class="row"><button class="p" id="jr-add">＋ Jurisdiction</button><button id="jr-imp">Import a constitution</button></div>
+  ${lib.jurs.map(j=>{const C=lib.refs.filter(r=>r.type==='constitution'&&jurOf(r)===j.id).sort((a,b)=>refYear(a)-refYear(b)),other=lib.refs.filter(r=>isLegal(r)&&r.type!=='constitution'&&jurOf(r)===j.id).length;
+    return`<div class="card" style="margin-top:12px"><div class="row" style="justify-content:space-between"><h3 style="margin:0">${esc(j.name)} <span class="muted">(${esc(j.id)})</span></h3><span><button class="sm" data-jr="tl" data-j="${esc(j.id)}">Timeline</button><button class="sm" data-jr="edit" data-j="${esc(j.id)}">Edit</button><button class="sm d" data-jr="del" data-j="${esc(j.id)}">Delete</button></span></div>
+      <div>${(j.families||[]).map(f=>`<span class="chip">${esc(f)} law</span>`).join('')||'<span class="muted">Legal family not set</span>'} ${(j.langs||[]).length?`· <span class="muted">Languages: ${esc(j.langs.join(', '))}</span>`:''}</div>
+      <p style="margin:6px 0">Current: <b>${esc(j.current||'—')}</b>${j.year?` (${esc(j.year)})`:''}${(j.past||[]).length?` · Past: ${esc(j.past.join('; '))}`:''}</p>
+      <div class="muted" style="font-size:13px">In your library: ${C.map(r=>`${esc(colName(r))} ${ubadge(r)} (${(r.annotations||[]).filter(isProv).length} provisions)`).join(' · ')||'no constitution yet'}${other?` · ${other} other laws`:''}</div>
+      <div id="tl-${esc(j.id)}"></div></div>`}).join('')}`;
+  $('#jr-add').onclick=()=>jurDialog(null);$('#jr-imp').onclick=()=>importDialog()}
+$('#t-wb').addEventListener('click',e=>{const b=e.target.closest('[data-jr]');if(!b)return;const j=jurById(b.dataset.j);if(!j)return;
+  if(b.dataset.jr==='edit')return jurDialog(j);
+  if(b.dataset.jr==='del')return dialog(`<h3>Delete ${esc(j.name)}?</h3><p class="muted">Its references keep their text; they just lose this jurisdiction.</p>`,()=>{lib.jurDel=lib.jurDel||{};lib.jurDel[j.id]=Date.now();lib.jurs=lib.jurs.filter(x=>x!==j);jurTouch();wbJur()});
+  if(b.dataset.jr==='tl')return jurTimeline(j)});
+function jurDialog(j){const J=j||{id:'',name:'',families:[],current:'',year:'',past:[],langs:[],events:[]};
+  dialog(`<h3>${j?'Edit':'New'} jurisdiction</h3><div class="grid"><div><label>Name</label><input id="jd-name" value="${esc(J.name)}" placeholder="Japan"></div><div><label>Short code</label><input id="jd-id" value="${esc(J.id)}" placeholder="JP"${j?' disabled':''}></div>
+    <div><label>Current constitution</label><input id="jd-cur" value="${esc(J.current)}" placeholder="1946 Constitution"></div><div><label>Year</label><input id="jd-year" value="${esc(J.year)}"></div></div>
+    <label>Legal family (tick all that apply)</label><div class="row">${FAMILIES.map(f=>`<label class="chk" style="margin:0"><input type="checkbox" data-fam="${f}"${(J.families||[]).includes(f)?' checked':''}> ${f}</label>`).join('')}</div>
+    <label>Official language(s), comma-separated</label><input id="jd-langs" value="${esc((J.langs||[]).join(', '))}">
+    <label>Past constitutions (one per line)</label><textarea id="jd-past">${esc((J.past||[]).join('\n'))}</textarea>
+    <label>Amendments and other events (one per line, “YEAR — what happened”)</label><textarea id="jd-ev" placeholder="1940 — Amendments to the 1935 Constitution">${esc((J.events||[]).join('\n'))}</textarea>`,()=>{
+      const v=id=>($('#'+id)?.value||'').trim(),lines=id=>v(id).split('\n').map(s=>s.trim()).filter(Boolean);
+      const o={name:v('jd-name')||'Unnamed',current:v('jd-cur'),year:v('jd-year'),families:$$('[data-fam]:checked').map(c=>c.dataset.fam),langs:v('jd-langs').split(',').map(s=>s.trim()).filter(Boolean),past:lines('jd-past'),events:lines('jd-ev'),mod:Date.now()};
+      if(j)Object.assign(j,o);else{const id=(v('jd-id')||o.name.slice(0,3)).toUpperCase().replace(/[^A-Z0-9]/g,'')||'J'+lib.jurs.length;if(jurById(id))return toast('That code is taken');lib.jurs.push({id,...o})}
+      jurTouch();wbJur()})}
+function jurTimeline(j){const box=$('#tl-'+CSS.escape(j.id));if(!box)return;
+  const C=lib.refs.filter(r=>r.type==='constitution'&&jurOf(r)===j.id).sort((a,b)=>refYear(a)-refYear(b));
+  const yearOf=s=>+((String(s).match(/\b(1[5-9]\d\d|20\d\d)\b/)||[])[1]||0);
+  const ev=[...C.map(r=>({y:refYear(r),t:`<b>${esc(colName(r))}</b> ${ubadge(r)} — in your library, ${(r.annotations||[]).filter(isProv).length} provisions`,lib:1})),
+    ...(j.past||[]).filter(p=>!C.some(r=>refYear(r)===yearOf(p))).map(p=>({y:yearOf(p),t:esc(p)+' <span class="muted">(not in your library)</span>'})),
+    ...(j.events||[]).map(e=>({y:yearOf(e),t:'Amendment / event: '+esc(e)})),
+    ...lib.refs.filter(r=>(r.amends||[]).some(id=>C.some(c=>c.id===id))).map(r=>({y:refYear(r),t:`Amends the constitution: ${esc(plainT(phCite(r,{form:'full'})))}`}))].sort((a,b)=>a.y-b.y);
+  const cur=C[C.length-1],P=cur?(cur.annotations||[]).filter(isProv).sort(provSort):[];
+  box.innerHTML=`<h4 style="margin:12px 0 6px">Timeline</h4><div class="tline">${ev.map(e=>`<div class="tl"><span class="tly">${e.y||'?'}</span><span>${e.t}</span></div>`).join('')||'<p class="muted">No events yet.</p>'}</div>
+    ${P.length&&C.length>1?`<h4 style="margin:12px 0 6px">Provision history</h4><select id="ph-${esc(j.id)}"><option value="">Pick a provision of the ${esc(colName(cur))}…</option>${P.map(p=>`<option value="${esc(p.id)}">${esc(provLabel(p))} — ${esc((p.text||'').slice(0,70))}</option>`).join('')}</select><div id="phout-${esc(j.id)}"></div>`:''}`;
+  const sel=$('#ph-'+CSS.escape(j.id));if(sel)sel.onchange=()=>{const p=P.find(x=>String(x.id)===sel.value);if(!p)return;const chain=[{r:cur,u:{p,body:p.text}}];
+    for(let i=C.length-2;i>=0;i--){const prev=chain[0].u.body;let best=null,bs=.32;for(const q of(C[i].annotations||[]).filter(isProv))for(const u of units(C[i],q)){const s=sim(u.body,prev);if(s>bs){bs=s;best=u}}if(best)chain.unshift({r:C[i],u:best});else chain.unshift({r:C[i],u:null})}
+    $('#phout-'+CSS.escape(j.id)).innerHTML=chain.map((c,i)=>{const prev=chain.slice(0,i).reverse().find(x=>x.u);return`<div class="it" style="--c:#8c8c8c"><b>${esc(colName(c.r))}</b> ${c.u?`· ${esc(provLabel(c.u.p))}${c.u.par?` (${esc(c.u.par)})`:''}`:''} ${ubadge(c.r)}<div class="cmpt" style="font-size:14px">${c.u?(prev?wordDiff(prev.u.body,c.u.body):esc(c.u.body)):'<span class="muted">No matching provision.</span>'}</div></div>`}).join('')}}
+
+/* ---- Comparison matrix ---- */
+function wbMatrix(){const R=provRefs().filter(r=>r.type==='constitution');if(!R.length){$('#wb-body').innerHTML='<p class="muted">Import or clip some constitutions first.</p>';return}
+  const M=lib.matrices.find(m=>m.id===WB.mx),on=WB.mxCols||M?.cols||R.map(r=>r.id).slice(-4),q=WB.mxQ??M?.filter??'';
+  const C=R.filter(r=>on.includes(r.id));
+  const topics=[...new Set(C.flatMap(r=>(r.annotations||[]).filter(isProv).flatMap(p=>p.tags||[])))].map(t=>lib.topics.find(x=>nrm(x)===nrm(t))||t);
+  const rows=[...new Set(topics.map(nrm))].map(n=>topics.find(t=>nrm(t)===n)).filter(t=>!q||q.toLowerCase().split(/\s+/).every(w=>t.toLowerCase().includes(w))).sort((a,b)=>a.localeCompare(b));
+  WB.mxSel=WB.mxSel||[];
+  $('#wb-body').innerHTML=`<div class="row"><select id="mx-saved"><option value="">— new matrix —</option>${lib.matrices.map(m=>`<option value="${esc(m.id)}"${m.id===WB.mx?' selected':''}>${esc(m.name)}</option>`).join('')}</select><button id="mx-save">Save matrix</button>${M?'<button class="d" id="mx-del">Delete</button>':''}</div>
+    <div class="row" style="margin-top:6px">${R.map(r=>`<label class="chk" style="margin:0"><input type="checkbox" data-mxc="${esc(r.id)}"${on.includes(r.id)?' checked':''}> ${esc(jurName(jurOf(r)))} ${esc(String(refYear(r)||''))}${srcTag(r)}</label>`).join('')}</div>
+    <div class="row" style="margin-top:6px"><input id="mx-q" placeholder="Filter topics, e.g. emergency" value="${esc(q)}" style="flex:1 1 200px"><button class="p" id="mx-cmp">Compare ticked cells (${WB.mxSel.length})</button></div>
+    <div style="overflow-x:auto;margin-top:8px"><table class="mx"><thead><tr><th>Topic</th>${C.map(r=>`<th>${esc(jurName(jurOf(r)))} ${esc(String(refYear(r)||''))}${srcTag(r)} ${ubadge(r)}</th>`).join('')}</tr></thead><tbody>
+    ${rows.map(t=>`<tr><th>${esc(t)}</th>${C.map(r=>{const P=(r.annotations||[]).filter(p=>isProv(p)&&topicHas(p,t)).sort(provSort),key=r.id+'|'+t;
+      return`<td>${P.length?`<label class="chk" style="margin:0 0 4px"><input type="checkbox" data-mxs="${esc(key)}"${WB.mxSel.includes(key)?' checked':''}> <span class="muted">select</span></label>`+P.map(p=>`<div><a href="#" data-mxp="${esc(r.id)}|${esc(p.id)}">${esc(provLabel(p))}</a>${p.heading?` <span class="muted">${esc(p.heading)}</span>`:''}</div>`).join(''):'<span class="muted">no provision</span>'}</td>`}).join('')}</tr>`).join('')||`<tr><td colspan="${C.length+1}" class="muted">No topics match.</td></tr>`}</tbody></table></div><div id="mx-diff"></div>`;
+  $('#wb-body').querySelectorAll('[data-mxc]').forEach(c=>c.onchange=()=>{WB.mxCols=$$('[data-mxc]:checked').map(x=>x.dataset.mxc);wbMatrix()});
+  $('#mx-q').onchange=()=>{WB.mxQ=$('#mx-q').value;wbMatrix()};
+  $('#mx-saved').onchange=()=>{WB.mx=$('#mx-saved').value;WB.mxCols=null;WB.mxQ=null;WB.mxSel=[];wbMatrix()};
+  $('#mx-save').onclick=()=>dialog(`<h3>Save matrix</h3><label>Name</label><input id="mx-name" value="${esc(M?.name||(q?titleCase(q):'Matrix')+' — '+C.map(r=>jurName(jurOf(r))).join(', '))}">`,()=>{const o={name:$('#mx-name').value.trim()||'Matrix',cols:C.map(r=>r.id),filter:q,mod:Date.now()};
+    if(M)Object.assign(M,o);else{const m={id:uid(),...o};lib.matrices.push(m);WB.mx=m.id}lib.matricesMod=Date.now();changed();wbMatrix();toast('Matrix saved')});
+  if($('#mx-del'))$('#mx-del').onclick=()=>{lib.mxDel=lib.mxDel||{};lib.mxDel[M.id]=Date.now();lib.matrices=lib.matrices.filter(x=>x!==M);lib.matricesMod=Date.now();WB.mx='';changed();wbMatrix()};
+  $('#wb-body').querySelectorAll('[data-mxs]').forEach(c=>c.onchange=()=>{const k=c.dataset.mxs;WB.mxSel=c.checked?[...new Set([...WB.mxSel,k])]:WB.mxSel.filter(x=>x!==k);$('#mx-cmp').textContent=`Compare ticked cells (${WB.mxSel.length})`;if(WB.mxSel.length>=2)mxDiff()});
+  $('#mx-cmp').onclick=()=>WB.mxSel.length<2?toast('Tick at least 2 cells'):mxDiff();
+  $('#wb-body').querySelector('table.mx').onclick=e=>{const a=e.target.closest('[data-mxp]');if(!a)return;e.preventDefault();const[rid,pid]=a.dataset.mxp.split('|'),r=lib.refs.find(x=>x.id===rid),p=r&&(r.annotations||[]).find(x=>String(x.id)===pid);if(!p)return;
+    dialog(`<h3>${esc(provLabel(p))} · ${esc(colName(r))} ${ubadge(r)}</h3><p class="muted">${esc(provCite(r,p))}</p><div style="white-space:pre-wrap">${esc(p.text)}</div>`,null)};
+  if(WB.mxSel.length>=2)mxDiff()}
+function mxDiff(){const sel=WB.mxSel.map(k=>{const i=k.indexOf('|');return{r:lib.refs.find(x=>x.id===k.slice(0,i)),t:k.slice(i+1)}}).filter(x=>x.r).sort((a,b)=>refYear(a.r)-refYear(b.r));
+  const cols=sel.map(({r,t})=>(r.annotations||[]).filter(p=>isProv(p)&&topicHas(p,t)).sort(provSort).flatMap(p=>units(r,p)));
+  $('#mx-diff').innerHTML=`<h3 style="margin:16px 0 6px">Side by side</h3>`+cmpGridHTML(sel.map(({r,t})=>`${colName(r)} · ${t} ${ubadge(r)}`),sel.map(x=>x.r),cols);bindCmp($('#mx-diff'))}
+
+/* Obsidian: jurisdiction + matrix notes */
+async function exportComparative(F,rel,keep,src){
+  const jurLink=j=>`[[${rel?rel+'/':''}Jurisdictions/${fileSafe(j.name)}|${j.name}]]`,mxLink=m=>`[[${rel?rel+'/':''}Matrix/${fileSafe(m.name)}|${m.name}]]`;
+  for(const j of lib.jurs){const C=lib.refs.filter(r=>r.type==='constitution'&&jurOf(r)===j.id).sort((a,b)=>refYear(a)-refYear(b));C.forEach(r=>src.add(r));
+    const M=lib.matrices.filter(m=>m.cols.some(id=>C.some(r=>r.id===id)));
+    await keep(`${F}/Jurisdictions/${fileSafe(j.name)}.md`,`---\ntype: jurisdiction\ncode: ${j.id}\nlegal_family: [${(j.families||[]).join(', ')}]\nlanguages: [${(j.langs||[]).join(', ')}]\n---\n# ${j.name}\n\n${START}\n- **Legal family:** ${(j.families||[]).join(', ')||'—'}\n- **Official language(s):** ${(j.langs||[]).join(', ')||'—'}\n- **Current constitution:** ${j.current||'—'}${j.year?` (${j.year})`:''}\n- **Past constitutions:** ${(j.past||[]).join('; ')||'—'}\n\n## Constitutions in my library\n${C.map(r=>`- [[${r.key}|${colName(r)}]]${jurAndStatusMd(r)} — ${(r.annotations||[]).filter(isProv).length} provisions`).join('\n')||'- none yet'}\n\n## Timeline\n${[...C.map(r=>`${refYear(r)} — [[${r.key}|${colName(r)}]]`),...(j.events||[])].sort().map(x=>'- '+x).join('\n')||'- —'}\n\n## Matrices\n${M.map(m=>'- '+mxLink(m)).join('\n')||'- none'}\n`)}
+  for(const m of lib.matrices){const C=m.cols.map(id=>lib.refs.find(r=>r.id===id)).filter(Boolean);C.forEach(r=>src.add(r));
+    const topics=[...new Set(C.flatMap(r=>(r.annotations||[]).filter(isProv).flatMap(p=>p.tags||[])).map(t=>lib.topics.find(x=>nrm(x)===nrm(t))||t))].filter(t=>!m.filter||m.filter.toLowerCase().split(/\s+/).every(w=>t.toLowerCase().includes(w))).sort();
+    const cell=(r,t)=>{const P=(r.annotations||[]).filter(p=>isProv(p)&&topicHas(p,t)).sort(provSort);return P.map(p=>`[[${r.key}#^${bidOf(p)}\\|${provLabel(p)}]]`).join(', ')||'no provision'};
+    await keep(`${F}/Matrix/${fileSafe(m.name)}.md`,`---\ntype: comparison-matrix\n---\n# ${m.name}\n\n${START}\nColumns: ${C.map(r=>`${jurLink(jurById(jurOf(r))||{name:jurOf(r)})} [[${r.key}|${refYear(r)}]]${jurAndStatusMd(r)}`).join(' · ')}\n\n| Topic | ${C.map(r=>`${jurName(jurOf(r))} ${refYear(r)}`).join(' | ')} |\n|---|${C.map(()=>'---').join('|')}|\n${topics.map(t=>`| ${t} | ${C.map(r=>cell(r,t)).join(' | ')} |`).join('\n')}\n`)}
+  return{jurLink,mxLink}}
+
 /* ---------- Phase 3: Constitution Workbench ---------- */
 const TOPICS0=['Preamble','National Territory','Declaration of Principles and State Policies','Bill of Rights','Bill of Rights > Due Process and Equal Protection','Bill of Rights > Searches and Seizures','Bill of Rights > Free Speech','Bill of Rights > Religion','Bill of Rights > Right to Information','Bill of Rights > Rights of the Accused','Citizenship','Suffrage','Legislative','Executive','Executive > Term Limits','Executive > Emergency Powers','Judiciary','Constitutional Commissions','Local Government','Accountability of Public Officers','National Economy and Patrimony','Social Justice and Human Rights','Education, Science and Culture','Family','General Provisions','Amendment Procedure','Emergency Powers','Foreign Relations','Foreign Relations > Treaty Ratification','Transitory Provisions'];
 lib.topics=lib.topics||TOPICS0.slice();
@@ -2366,6 +2565,7 @@ const bidOf=a=>(isProv(a)?'p':'h')+String(a.id).replace(/[^a-z0-9]/gi,'').slice(
 const refYear=r=>+(lyear(r)||r.year||0)||0;
 const provRefs=()=>lib.refs.filter(r=>(r.annotations||[]).some(isProv)).sort((a,b)=>refYear(a)-refYear(b)||a.title.localeCompare(b.title));
 const colName=r=>r.type==='constitution'?`${lyear(r)||r.year} Constitution`:plainT(phCite(r,{form:'short'}))||r.title;
+const srcTag=r=>r.publisher==='Constitute Project'?' · Constitute':'';
 function draftsTouch(){lib.drafts.mod=Date.now();lib.draftsMod=lib.drafts.mod;changed()}
 /* merging drafts from two devices: per article, then per section */
 function mergeDrafts(a,b){if(!b)return a;if(!a)return b;
@@ -2401,17 +2601,18 @@ function alignCols(cols){ /* cols: [[unit]] oldest→newest; rows: [{c:{i:unit}}
   return rows}
 
 function wbHTML(){return `<div class="card"><div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">Constitution Workbench</h2>
-  <div class="row" id="wb-tabs">${[['cmp','Compare'],['draft','My draft'],['tag','Tag provisions'],['topics','Topics']].map(([k,l])=>`<button data-w="${k}"${WB.v===k?' class="on"':''}>${l}</button>`).join('')}</div></div><div id="wb-body" style="margin-top:12px"></div></div>`}
+  <div class="row" id="wb-tabs">${[['cmp','Compare'],['mx','Matrix'],['draft','My draft'],['tag','Tag provisions'],['topics','Topics'],['jur','Jurisdictions']].map(([k,l])=>`<button data-w="${k}"${WB.v===k?' class="on"':''}>${l}</button>`).join('')}</div></div><div id="wb-body" style="margin-top:12px"></div></div>`}
 const WB={v:store.get('galaxy.wbv','cmp')};
-function renderWB(){$('#t-wb').innerHTML=wbHTML();({cmp:wbCompare,draft:wbDraft,tag:wbTag,topics:wbTopics}[WB.v]||wbCompare)()}
+function renderWB(){$('#t-wb').innerHTML=wbHTML();({cmp:wbCompare,mx:wbMatrix,draft:wbDraft,tag:wbTag,topics:wbTopics,jur:wbJur}[WB.v]||wbCompare)()}
 $('#t-wb').addEventListener('click',e=>{const b=e.target.closest('#wb-tabs [data-w]');if(b){WB.v=b.dataset.w;store.set('galaxy.wbv',WB.v);renderWB()}});
 
 /* Topics */
 function wbTopics(){const count=T=>lib.refs.reduce((n,r)=>n+(r.annotations||[]).filter(p=>isProv(p)&&topicHas(p,T)).length,0);
   $('#wb-body').innerHTML=`<p class="muted">Your topic list. Use “Parent > Child” for sub-topics; a parent also finds its children when comparing.</p>
-    <div class="row"><input id="tp-new" placeholder="e.g. Executive > Term Limits" style="flex:1 1 220px"><button class="p" id="tp-add">Add topic</button></div>
+    <div class="row"><input id="tp-new" placeholder="e.g. Executive > Term Limits" style="flex:1 1 220px"><button class="p" id="tp-add">Add topic</button><button id="tp-ct">Add all ${Object.keys(CTOPICS).length} Constitute topics</button></div><p class="muted" style="font-size:12px">Constitute topic labels: Comparative Constitutions Project, CC BY-NC.</p>
     <div id="tp-list">${lib.topics.map((t,i)=>`<div class="row it" style="align-items:center"><input data-ti="${i}" value="${esc(t)}" style="flex:1 1 200px"><span class="muted">${count(t)} provisions</span><button class="d" data-td="${i}">Remove</button></div>`).join('')}</div>`;
   const save=()=>{lib.topicsMod=Date.now();changed();wbTopics()};
+  $('#tp-ct').onclick=()=>{const add=Object.keys(CTOPICS).map(ctopicName).filter(t=>!lib.topics.some(x=>nrm(x)===nrm(t)));lib.topics=[...lib.topics,...add].sort((a,b)=>a.localeCompare(b));toast(`Added ${add.length} topics`);save()};
   $('#tp-add').onclick=()=>{const v=$('#tp-new').value.trim().replace(/\s*>\s*/g,' > ');if(!v||lib.topics.some(t=>nrm(t)===nrm(v)))return;lib.topics.push(v);lib.topics.sort((a,b)=>a.localeCompare(b));save()};
   $('#tp-list').onchange=e=>{const i=e.target.dataset.ti;if(i==null)return;const old=lib.topics[i],v=e.target.value.trim().replace(/\s*>\s*/g,' > ');if(!v||v===old)return;
     lib.topics[i]=v;for(const r of lib.refs){let ch=false;for(const p of(r.annotations||[]).filter(isProv)){const nt=(p.tags||[]).map(t=>nrm(t)===nrm(old)?v:nrm(t).startsWith(nrm(old)+' > ')?v+t.slice(old.length):t);if(JSON.stringify(nt)!==JSON.stringify(p.tags)){p.tags=nt;p.m=Date.now();ch=true}}if(ch)r.mod=Date.now()}
@@ -2422,6 +2623,7 @@ function wbTopics(){const count=T=>lib.refs.reduce((n,r)=>n+(r.annotations||[]).
 function wbTag(){const R=provRefs();if(!R.length){$('#wb-body').innerHTML='<p class="muted">No provisions yet. Open a Constitution or law, then ⋮ → Provisions → Find automatically.</p>';return}
   const sel=WB.tagRef&&R.find(r=>r.id===WB.tagRef)?WB.tagRef:R[R.length-1].id,r=R.find(x=>x.id===sel),P=(r.annotations||[]).filter(isProv).sort(provSort);
   $('#wb-body').innerHTML=`<div class="row"><select id="tg-ref">${R.map(x=>`<option value="${esc(x.id)}"${x.id===sel?' selected':''}>${esc(colName(x))}</option>`).join('')}</select><input id="tg-q" placeholder="Filter by words or label" style="flex:1 1 160px" value="${esc(WB.tagQ||'')}"></div>
+    <div class="row" style="margin-top:8px"><label style="margin:0" class="muted">Copy topics from</label><select id="tg-from"><option value="">another constitution…</option>${R.filter(x=>x.id!==sel).map(x=>`<option value="${esc(x.id)}">${esc(jurName(jurOf(x)))} · ${esc(colName(x))}</option>`).join('')}</select><button id="tg-borrow">Copy matching topics</button></div>
     <div class="row" style="margin-top:8px"><select id="tg-topic">${allTags().map(t=>`<option>${esc(t)}</option>`).join('')}</select><button class="p" id="tg-add">Add topic to ticked</button><button id="tg-rm">Remove from ticked</button></div>
     <div id="tg-list">${P.map(p=>`<label class="it chk" data-txt="${esc((provLabel(p)+' '+p.text).toLowerCase().slice(0,800))}" style="display:block"><input type="checkbox" data-tp="${esc(p.id)}"> <b>${esc(provLabel(p))}</b> ${(p.tags||[]).map(t=>`<span class="chip">${esc(t)}</span>`).join(' ')}<br><span style="font-size:13px">${esc((p.text||'').slice(0,200))}</span></label>`).join('')}</div>`;
   const filt=()=>{const q=$('#tg-q').value.toLowerCase().trim();WB.tagQ=q;$$('#tg-list [data-txt]').forEach(el=>el.classList.toggle('hide',!!q&&!q.split(/\s+/).every(w=>el.dataset.txt.includes(w))))};filt();
@@ -2429,7 +2631,14 @@ function wbTag(){const R=provRefs();if(!R.length){$('#wb-body').innerHTML='<p cl
   const apply=add=>{const T=$('#tg-topic').value,ids=$$('#tg-list [data-tp]:checked').filter(c=>!c.closest('.hide')).map(c=>c.dataset.tp);if(!ids.length)return toast('Tick some provisions first');
     for(const p of(r.annotations||[]).filter(a=>ids.includes(String(a.id)))){p.tags=p.tags||[];const has=p.tags.some(t=>nrm(t)===nrm(T));if(add&&!has)p.tags.push(T);if(!add)p.tags=p.tags.filter(t=>nrm(t)!==nrm(T));p.m=Date.now()}
     r.mod=Date.now();queueAnnFiles(r);markObs([r.id]);changed();toast(`${add?'Added':'Removed'} “${T}” · ${ids.length} provisions`);WB.tagRef=r.id;wbTag()};
-  $('#tg-add').onclick=()=>apply(true);$('#tg-rm').onclick=()=>apply(false)}
+  $('#tg-add').onclick=()=>apply(true);$('#tg-rm').onclick=()=>apply(false);
+  $('#tg-borrow').onclick=()=>{const S=lib.refs.find(x=>x.id===$('#tg-from').value);if(!S)return toast('Pick a constitution to copy from');
+    const SU=(S.annotations||[]).filter(isProv).flatMap(q=>units(S,q).map(u=>({u,tags:q.tags||[]})));let n=0,t=0;const plan=[];
+    for(const p of P){let best=null,bs=.5;for(const x of SU){const v=sim(x.u.body,(p.text||'').replace(/^\s*(?:SECTION|SEC\.?)\s*\d+[A-Z]?\s*\.?\s*/i,''));if(v>bs){bs=v;best=x}}
+      if(best){const add=best.tags.filter(g=>!(p.tags||[]).some(h=>nrm(h)===nrm(g)));if(add.length){plan.push([p,add]);n++;t+=add.length}}}
+    if(!plan.length)return toast('No matching provisions found');
+    dialog(`<h3>Copy topics from ${esc(colName(S))}?</h3><p>${n} provisions here match provisions there and would get ${t} topics, e.g.:</p>${plan.slice(0,6).map(([p,a])=>`<div class="it"><b>${esc(provLabel(p))}</b> ← ${a.map(x=>`<span class="chip">${esc(x)}</span>`).join('')}</div>`).join('')}`,()=>{
+      for(const[p,a]of plan){p.tags=[...(p.tags||[]),...a];p.m=Date.now()}r.mod=Date.now();queueAnnFiles(r);markObs([r.id]);changed();toast(`Copied topics to ${n} provisions`);wbTag()})}}
 
 /* Compare */
 function wbCompare(){const R=provRefs();if(!R.length){$('#wb-body').innerHTML='<p class="muted">No provisions yet. Clip or open the 1935, 1973 and 1987 Constitutions, then ⋮ → Provisions → Find automatically in each.</p>';return}
@@ -2444,11 +2653,13 @@ function wbCompare(){const R=provRefs();if(!R.length){$('#wb-body').innerHTML='<
   const C=R.filter(r=>on.includes(r.id));if(!C.length)return $('#cp-out').innerHTML='<p class="muted">Tick at least one column.</p>';
   const cols=C.map(r=>(r.annotations||[]).filter(p=>isProv(p)&&topicHas(p,T)).sort(provSort).flatMap(p=>units(r,p)));
   if(!cols.some(c=>c.length))return $('#cp-out').innerHTML=`<p class="muted">No provisions are tagged “${esc(T)}” yet. Use <b>Tag provisions</b> to add it.</p>`;
-  const rows=alignCols(cols);WB.lastRows={T,C,rows};
-  $('#cp-out').innerHTML=`<div class="cmpgrid" style="grid-template-columns:repeat(${C.length},minmax(240px,1fr))">${C.map(r=>`<div class="cmph">${esc(colName(r))}</div>`).join('')}
-    ${rows.map(row=>C.map((r,ci)=>{const u=row.c[ci];if(!u)return'<div class="cmpc muted">—</div>';let prev=null;for(let k=ci-1;k>=0;k--)if(row.c[k]){prev=row.c[k];break}
-      return`<div class="cmpc"><div class="row" style="justify-content:space-between;align-items:center"><b>${esc(provLabel(u.p))}${u.par?` (${esc(u.par)})`:''}</b><span><button class="sm" data-cpa="cite" data-r="${esc(r.id)}" data-p="${esc(u.p.id)}">Cite</button><button class="sm" data-cpa="link" data-r="${esc(r.id)}" data-p="${esc(u.p.id)}">＋ Draft</button></span></div><div class="cmpt">${prev?wordDiff(prev.body,u.body):esc(u.body)}</div></div>`}).join('')).join('')}</div>`;
-  $('#cp-out').onclick=e=>{const b=e.target.closest('[data-cpa]');if(!b)return;const r=lib.refs.find(x=>x.id===b.dataset.r),p=r&&(r.annotations||[]).find(a=>String(a.id)===b.dataset.p);if(!p)return;
+  $('#cp-out').innerHTML=cmpGridHTML(C.map(r=>esc(colName(r))+' '+ubadge(r)),C,cols);bindCmp($('#cp-out'))}
+function cmpGridHTML(heads,C,cols){let rows=alignCols(cols);
+  const matched=rows.filter(r=>Object.keys(r.c).length>1).length;if(cols.length>1&&matched<Math.min(...cols.map(c=>c.length||1))*.3){const n=Math.max(...cols.map(c=>c.length));rows=Array.from({length:n},(_,i)=>({c:Object.fromEntries(cols.map((c,ci)=>[ci,c[i]]).filter(x=>x[1])),loose:1}))}
+  return`<div class="cmpgrid" style="grid-template-columns:repeat(${C.length},minmax(240px,1fr))">${heads.map(h=>`<div class="cmph">${h}</div>`).join('')}
+    ${rows.map(row=>C.map((r,ci)=>{const u=row.c[ci];if(!u)return'<div class="cmpc muted">—</div>';let prev=null;for(let k=ci-1;k>=0;k--)if(row.c[k]){prev=row.c[k];break}if(row.loose&&prev&&sim(prev.body,u.body)<.32)prev=null;
+      return`<div class="cmpc"><div class="row" style="justify-content:space-between;align-items:center"><b>${esc(provLabel(u.p))}${u.par?` (${esc(u.par)})`:''} ${ubadge(r,u.p)}</b><span><button class="sm" data-cpa="cite" data-r="${esc(r.id)}" data-p="${esc(u.p.id)}">Cite</button><button class="sm" data-cpa="link" data-r="${esc(r.id)}" data-p="${esc(u.p.id)}">＋ Draft</button></span></div><div class="cmpt">${prev?wordDiff(prev.body,u.body):esc(u.body)}</div></div>`}).join('')).join('')}</div>`}
+function bindCmp(box){box.onclick=e=>{const b=e.target.closest('[data-cpa]');if(!b)return;const r=lib.refs.find(x=>x.id===b.dataset.r),p=r&&(r.annotations||[]).find(a=>String(a.id)===b.dataset.p);if(!p)return;
     if(b.dataset.cpa==='cite')return copyText(`“${p.text.replace(/\s+/g,' ').trim()}” ${provCite(r,p)}`);pickSection(s=>{addLink(s,{k:'prov',ref:r.id,ann:p.id});toast('Linked to '+secName(s))})}}
 
 /* Draft */
@@ -2464,7 +2675,7 @@ function wbDraft(){const D=lib.drafts;
       ${A.secs.map(s=>`<div class="wbsec"><div><div class="row" style="justify-content:space-between"><b>Section ${esc(s.num)}${s.heading?'. '+esc(s.heading):''}</b><span class="muted" style="font-size:12px">${(s.versions||[]).length} versions</span></div>
         <div class="mdn">${s.text?mdLite(s.text):'<span class="muted">Not written yet.</span>'}</div>
         <div class="row"><button class="p" data-da="write" data-s="${esc(s.id)}">Write</button><button data-da="link" data-s="${esc(s.id)}">Link sources</button><button data-da="vers" data-s="${esc(s.id)}">Versions</button><button data-da="sedit" data-s="${esc(s.id)}">Rename</button><button class="d" data-da="sdel" data-s="${esc(s.id)}">Delete</button></div></div>
-        <aside class="wbside"><b>Sources (${(s.links||[]).length})</b>${(s.links||[]).map((l,i)=>{const{r,a}=linkFind(l);return`<div class="it" style="--c:${esc(a?.color||'#888')}"><div style="font-size:13px"><b>${esc(linkCite(l))}</b></div>${a?`<div style="font-size:13px">${esc((a.text||a.comment||'').slice(0,220))}</div>`:''}<div class="row"><button class="sm" data-da="open" data-s="${esc(s.id)}" data-i="${i}">Open</button><button class="sm d" data-da="unlink" data-s="${esc(s.id)}" data-i="${i}">Unlink</button></div></div>`}).join('')||'<p class="muted" style="font-size:13px">Link provisions, highlights or notes that this section draws on.</p>'}</aside></div>`).join('')||'<p class="muted">No sections yet.</p>'}</div>`).join('')||'<p class="muted" style="margin-top:12px">Start with ＋ Article (e.g. Article III — Bill of Rights).</p>'}`;
+        <aside class="wbside"><b>Sources (${(s.links||[]).length})</b>${(s.links||[]).map((l,i)=>{const{r,a}=linkFind(l);return`<div class="it" style="--c:${esc(a?.color||'#888')}"><div style="font-size:13px"><b>${esc(linkCite(l))}</b> ${r?ubadge(r,a):''}</div>${a?`<div style="font-size:13px">${esc((a.text||a.comment||'').slice(0,220))}</div>`:''}<div class="row"><button class="sm" data-da="open" data-s="${esc(s.id)}" data-i="${i}">Open</button><button class="sm d" data-da="unlink" data-s="${esc(s.id)}" data-i="${i}">Unlink</button></div></div>`}).join('')||'<p class="muted" style="font-size:13px">Link provisions, highlights or notes that this section draws on.</p>'}</aside></div>`).join('')||'<p class="muted">No sections yet.</p>'}</div>`).join('')||'<p class="muted" style="margin-top:12px">Start with ＋ Article (e.g. Article III — Bill of Rights).</p>'}`;
   $('#dr-folder').onchange=()=>{lib.draftFolder=$('#dr-folder').value.trim().replace(/\/+$/,'')||'vault/SALIGAN';lib.draftFolderMod=Date.now();changed()};
   $('#dr-art').onclick=()=>artDialog(null);$('#dr-exp').onclick=()=>exportDraft();
 }
@@ -2499,7 +2710,7 @@ function linkDialog(s){
     s.mod=Date.now();draftsTouch();wbDraft()});
   const draw=()=>{const q=$('#ld-q').value.toLowerCase().trim(),k=$('#ld-k').value;WB.ldShown=new Set();
     const L=pool.map((x,i)=>[x,i]).filter(([x])=>(!k||x.k===k)&&(!q||q.split(/\s+/).every(w=>((isProv(x.a)?provLabel(x.a):'')+' '+(x.a.text||'')+' '+(x.a.comment||'')+' '+x.r.title+' '+colName(x.r)+' '+(x.a.tags||[]).join(' ')).toLowerCase().includes(w)))).slice(0,120);
-    $('#ld-list').innerHTML=L.map(([x,i])=>{WB.ldShown.add(x.r.id+'|'+x.a.id);return`<label class="it chk" style="display:block;--c:${esc(x.a.color||'#888')}"><input type="checkbox" data-li="${i}"${has.has(x.r.id+'|'+x.a.id)?' checked':''}> <b>${esc(x.k==='prov'?provCite(x.r,x.a):citeWithPage(x.r,x.a.page,x.a.text))}</b> <span class="muted">${x.k==='prov'?'provision':x.k==='note'?'note':'highlight'}</span><br><span style="font-size:13px">${esc((x.a.text||x.a.comment||'').slice(0,200))}</span></label>`}).join('')||'<p class="muted">Nothing matches.</p>'};
+    $('#ld-list').innerHTML=L.map(([x,i])=>{WB.ldShown.add(x.r.id+'|'+x.a.id);return`<label class="it chk" style="display:block;--c:${esc(x.a.color||'#888')}"><input type="checkbox" data-li="${i}"${has.has(x.r.id+'|'+x.a.id)?' checked':''}> <b>${esc(x.k==='prov'?provCite(x.r,x.a):citeWithPage(x.r,x.a.page,x.a.text))}</b> <span class="muted">${x.k==='prov'?'provision':x.k==='note'?'note':'highlight'}</span> ${ubadge(x.r,x.a)}<br><span style="font-size:13px">${esc((x.a.text||x.a.comment||'').slice(0,200))}</span></label>`}).join('')||'<p class="muted">Nothing matches.</p>'};
   $('#ld-q').oninput=draw;$('#ld-k').onchange=draw;draw()}
 function versDialog(A,s){const V=[...(s.versions||[])].reverse();
   dialog(`<h3>Versions · Art. ${esc(A.num)}, Sec. ${esc(s.num)}</h3>${V.map((v,i)=>`<div class="it"><b>${new Date(v.d).toLocaleString()}</b> — ${esc(v.reason||'')}<div style="font-size:13px;margin:4px 0">${(V[i+1]?wordDiff(V[i+1].text,v.text):esc(v.text)).slice(0,1500)}</div><button class="sm" data-vr="${(s.versions.length-1-i)}">Restore this version</button></div>`).join('')||'<p class="muted">No versions yet. Each time you tap Write and save, a version is kept with your reason.</p>'}`,null);
@@ -2516,8 +2727,11 @@ async function exportDraft(){if(!needOnline())return;const out=m=>$('#dr-out')&&
   let tree=[];try{tree=(await gh(`${R()}/git/trees/${encodeURIComponent(cfg.branch)}?recursive=1`)).tree}catch{}const have=new Map(tree.map(t=>[t.path,t.sha]));
   const keep=async(path,body)=>{let tail='\n\n## My notes\n\n';if(have.has(path)){const old=unb64((await gh(`${R()}/git/blobs/${have.get(path)}`)).content),k=old.indexOf(END);if(k>=0)tail=old.slice(k+END.length)}files.push({path,content:body+'\n'+END+tail})};
   out('Preparing notes…');
-  for(const A of D.arts){const body=`---\ntype: draft-article\narticle: "${A.num}"\nupdated: ${new Date().toISOString().slice(0,10)}\n---\n# Article ${A.num}${A.title?' — '+A.title:''}\n\n${START}\n_My draft. Made in GALAXY’s Workbench; this part is replaced on every export. Write your own notes below._\n\n`+
+  const cmp=await exportComparative(F,rel,keep,src);
+  for(const A of D.arts){const lr=[...new Set(A.secs.flatMap(s=>(s.links||[]).map(l=>linkFind(l).r).filter(Boolean)))],js=[...new Set(lr.map(jurOf).filter(Boolean))].map(jurById).filter(Boolean),ms=lib.matrices.filter(m=>m.cols.some(id=>lr.some(x=>x.id===id)));
+    const body=`---\ntype: draft-article\narticle: "${A.num}"\nupdated: ${new Date().toISOString().slice(0,10)}\n---\n# Article ${A.num}${A.title?' — '+A.title:''}\n\n${START}\n_My draft. Made in GALAXY’s Workbench; this part is replaced on every export. Write your own notes below._\n\n`+
     A.secs.map(s=>`## Section ${s.num}${s.heading?'. '+s.heading:''}\n\n${(s.text||'_(not written yet)_').trim()}\n\n**Sources**\n${(s.links||[]).map(l=>{const{a}=linkFind(l);return`- ${wl(l)}${a?` — “${(a.text||a.comment||'').replace(/\s+/g,' ').trim().slice(0,200)}”`:''}`}).join('\n')||'- none yet'}\n\n**History**\n${(s.versions||[]).map(v=>`- ${v.d.slice(0,10)} — ${v.reason||''}`).join('\n')||'- (no saved versions)'}\n`).join('\n')+
+    `\n**Comparative sources**: ${[...js.map(cmp.jurLink),...ms.map(cmp.mxLink)].join(' · ')||'—'}\n`+
     `\n**Topics**: ${[...new Set(A.secs.flatMap(s=>(s.links||[]).flatMap(l=>{const{a}=linkFind(l);return isProv(a)?(a.tags||[]):[]})))].map(t=>topicLink(lib.topics.find(x=>nrm(x)===nrm(t))||t)).join(' · ')||'—'}\n`;
     await keep(artNote(A)+'.md',body)}
   const usedBy=(r,p)=>D.arts.flatMap(A=>A.secs.filter(s=>(s.links||[]).some(l=>l.ref===r.id&&String(l.ann)===String(p.id))).map(s=>`${artLink(A)} §${s.num}`));
@@ -2525,10 +2739,10 @@ async function exportDraft(){if(!needOnline())return;const out=m=>$('#dr-out')&&
       return`## ${colName(r)}\n\n`+P.map(p=>`- [[${r.key}#^${bidOf(p)}|${provLabel(p)}]] — ${provCite(r,p)}${usedBy(r,p).length?` · used in ${usedBy(r,p).join(', ')}`:''}\n\n    > ${(p.text||'').trim().split('\n').join('\n    > ')}\n`).join('\n')}).filter(Boolean);
     if(!parts.length)continue;
     await keep(topicNote(T)+'.md',`---\ntype: topic-comparison\ntopic: "${T}"\nupdated: ${new Date().toISOString().slice(0,10)}\n---\n# ${T}\n\n${START}\n_Provisions on this topic, oldest first. Made in GALAXY’s Workbench._\n\n`+parts.join('\n'))}
-  files.push({path:`${F}/SALIGAN.md`,content:`# SALIGAN — my draft constitution\nUpdated ${new Date().toLocaleString()}\n\n## Draft\n${D.arts.map(A=>`- ${artLink(A)} (${A.secs.length} sections)`).join('\n')||'- (none yet)'}\n\n## Compared topics\n${[...usedTopics].map(T=>`- ${topicLink(T)}`).join('\n')||'- (none yet)'}\n`});
+  files.push({path:`${F}/SALIGAN.md`,content:`# SALIGAN — my draft constitution\nUpdated ${new Date().toLocaleString()}\n\n## Draft\n${D.arts.map(A=>`- ${artLink(A)} (${A.secs.length} sections)`).join('\n')||'- (none yet)'}\n\n## Compared topics\n${[...usedTopics].map(T=>`- ${topicLink(T)}`).join('\n')||'- (none yet)'}\n\n## Jurisdictions\n${lib.jurs.map(j=>'- '+cmp.jurLink(j)).join('\n')}\n\n## Matrices\n${lib.matrices.map(m=>'- '+cmp.mxLink(m)).join('\n')||'- (none yet)'}\n`});
   try{if(src.size){out('Updating the source notes…');await obsidianPush([...src])}
     out('Writing draft notes…');await commit(files,`GALAXY Workbench → Obsidian: ${D.arts.length} article note(s), ${usedTopics.size} topic note(s)`);
-    out(`Exported ${D.arts.length} article note(s) and ${files.length-1-D.arts.length} topic note(s) to ${F}/ at ${new Date().toLocaleTimeString()}. Pull in Obsidian (Git Pad) to see them.`)}
+    out(`Exported ${D.arts.length} draft article(s), ${usedTopics.size} topic, ${lib.jurs.length} jurisdiction and ${lib.matrices.length} matrix note(s) to ${F}/ at ${new Date().toLocaleTimeString()}. Pull in Obsidian (Git Pad) to see them.`)}
   catch(e){out('Export failed: '+(e.status||'')+' '+(e.message||'').slice(0,120))}}
 
 /* ---------- Phase 2: provisions ---------- */
@@ -2564,9 +2778,10 @@ function provDialog(a,seed={}){
     <div class="grid">${isC?`<div><label>Article (e.g. III)</label><input id="pv-art" value="${esc(v.art||'')}"></div>`:''}<div><label>Section</label><input id="pv-sec" value="${esc(v.sec||'')}" inputmode="numeric"></div><div><label>Paragraph (e.g. 1 or a)</label><input id="pv-par" value="${esc(v.par||'')}"></div><div><label>Label</label><input id="pv-label" value="${esc(a?.label||'')}" placeholder="auto"></div></div>
     <p class="muted" style="margin:6px 0">Cites as: <b id="pv-cite"></b></p>
     <label>Text</label><textarea id="pv-text" style="min-height:120px">${esc(v.text||'')}</textarea>
+    <div class="grid"><div><label>Text status</label><select id="pv-tstat"><option value="">Same as the reference (${esc(statusOf(r))})</option>${TSTAT.map(x=>`<option${v.textStatus===x?' selected':''}>${x}</option>`).join('')}</select></div><div><label>Jurisdiction</label><select id="pv-jur"><option value="">Same as the reference (${esc(jurName(jurOf(r))||'—')})</option>${lib.jurs.map(j=>`<option value="${esc(j.id)}"${v.jur===j.id?' selected':''}>${esc(j.name)}</option>`).join('')}</select></div></div>
     <label>Tags (comma)</label><input id="pv-tags" value="${esc((v.tags||[]).join(', '))}" placeholder="Bill of Rights, Free Speech">
     <label>Your notes</label><textarea id="pvnote">${esc(a?.comment||'')}</textarea>`,()=>{
-      const val=id=>($('#'+id)?.value||'').trim(),o={art:val('pv-art').toUpperCase(),sec:val('pv-sec'),par:val('pv-par'),label:val('pv-label'),text:val('pv-text'),tags:val('pv-tags').split(',').map(x=>x.trim()).filter(Boolean),comment:val('pvnote')};
+      const val=id=>($('#'+id)?.value||'').trim(),o={art:val('pv-art').toUpperCase(),sec:val('pv-sec'),par:val('pv-par'),label:val('pv-label'),text:val('pv-text'),tags:val('pv-tags').split(',').map(x=>x.trim()).filter(Boolean),comment:val('pvnote'),textStatus:val('pv-tstat'),jur:val('pv-jur')};
       o.grp=(a?a.grp:seed.grp)||'';      if(!o.label)o.label=provLabel({...o,label:''});if(o.art)RD.lastArt=o.art;
       if(a){Object.assign(a,o,{m:Date.now()});touchRef();toast('Provision updated')}
       else{const R=ensureRef();addAnnotations(R,[{kind:'provision',src:'reader',...PROV_STYLE,page:pageLabel(seed.n),pno:seed.n,rects:seed.rects||null,...o}]);rec({t:'add',ref:R,a:lastAdded(R)});changed();toast(`Saved ${o.label} · ${provCite(R,o)}`)}
@@ -2580,7 +2795,7 @@ function showProvs(){
   panel(`<h3 style="margin:0">Provisions (${L.length})</h3>
     ${!isLegal(r)?'<p class="muted">Set this book’s type to Constitution, statute, executive issuance, case or IRR (⋮ → Edit reference details) to mark provisions.</p>':
     `<p class="muted">Select text, then tap <b>§ Provision</b>.${can?'':''}</p>${can?`<button id="pv-auto" class="p">Find Articles and Sections automatically</button>`:''}`}
-    <div id="pv-list">${L.map(p=>`<div class="it" style="--c:#8c8c8c"><div data-j="${esc(p.id)}"><b>${esc(provLabel(p))}</b> <span class="muted">${p.page?'· '+esc(fmtPage(p.page)):''}${p.lost?' · <span class="lostb">⚠ text not found</span>':''}</span><br>${esc((p.text||'').slice(0,160))}${(p.text||'').length>160?'…':''}${p.tags?.length?`<br><span class="muted">#${p.tags.map(esc).join(' #')}</span>`:''}${p.comment?`<div class="mdn">${mdLite(p.comment)}</div>`:''}</div>
+    <div id="pv-list">${L.map(p=>`<div class="it" style="--c:#8c8c8c"><div data-j="${esc(p.id)}"><b>${esc(provLabel(p))}</b> ${ubadge(r,p)} <span class="muted">${p.page?'· '+esc(fmtPage(p.page)):''}${p.lost?' · <span class="lostb">⚠ text not found</span>':''}</span><br>${esc((p.text||'').slice(0,160))}${(p.text||'').length>160?'…':''}${p.tags?.length?`<br><span class="muted">#${p.tags.map(esc).join(' #')}</span>`:''}${p.comment?`<div class="mdn">${mdLite(p.comment)}</div>`:''}</div>
       <div class="row" style="margin-top:6px"><button data-pva="cite" data-pid="${esc(p.id)}">Copy + cite</button><button data-pva="cref" data-pid="${esc(p.id)}">Citation</button><button data-pva="edit" data-pid="${esc(p.id)}">Edit</button><button class="d" data-pva="del" data-pid="${esc(p.id)}">Delete</button></div></div>`).join('')}</div>`);
   $('#rpanel').dataset.k='provs';
   const au=$('#pv-auto');if(au)au.onclick=()=>provAuto();
@@ -2601,13 +2816,13 @@ async function provBlocks(){
     out.push({n,blocks:lines.map(p=>sh?unshift(p,sh,{cap:true}):p),lines:true});$('#pv-prog')&&($('#pv-prog').textContent=`Reading page ${n}/${RD.count}…`)}
   return out}
 function provParse(pages,type){
-  const isC=type==='constitution',L=[],ART=/^ARTICLE\s+([IVXLC]+)\b\.?\s*([^]*)$/i,SEC=/^(?:SECTION|SEC\.?)\s*(\d+[A-Z]?)\s*[.:]/i,PRE=/^PREAMBLE\b\s*([^]*)$/i,HEAD=/^(CHAPTER|TITLE|BOOK|PART|RULE|ORDINANCE)\s+[IVXLC\d]+\b/i,STOP=/^(Approved[,:]|\(Sgd\.?\)|Done in the City|IN WITNESS WHEREOF|Lapsed into law|This Act which is a consolidation|Adopted by the Constitutional Commission|The foregoing proposed Constitution|Adopted:?\s*$|Attested by|Source:|MEMBERS OF THE CONSTITUTIONAL COMMISSION)/i,ORD=/^ORDINANCE\b/i;
+  const isC=type==='constitution',L=[],ART=/^ARTICLE\s+([IVXLC]+|\d+[A-Z]?)\b\.?\s*([^]*)$/i,SEC=/^(?:SECTION|SEC\.?)\s*(\d+[A-Z]?)\s*[.:]/i,PRE=/^PREAMBLE\b\s*([^]*)$/i,HEAD=/^(CHAPTER|TITLE|BOOK|PART|RULE|ORDINANCE)\s+[IVXLC\d]+\b/i,STOP=/^(Approved[,:]|\(Sgd\.?\)|Done in the City|IN WITNESS WHEREOF|Lapsed into law|This Act which is a consolidation|Adopted by the Constitutional Commission|The foregoing proposed Constitution|Adopted:?\s*$|Attested by|Source:|MEMBERS OF THE CONSTITUTIONAL COMMISSION)/i,ORD=/^ORDINANCE\b/i;
   let art='',grp='',head='',cur=null,stopped=false,wantTitle=false;
   const close=()=>{if(cur&&cur.text.trim())L.push(cur);cur=null};
   const feed=(t,n)=>{
     let m;
     if(isC&&ORD.test(t)){close();art='';grp='Ordinance';head='Ordinance';stopped=false;return}
-    if(isC&&(m=ART.exec(t))){close();art=m[1].toUpperCase();grp='';let rest=m[2]||'';const k=rest.search(/(?:SECTION|SEC\.)\s*\d+[A-Z]?\s*\./i);let tail='';if(k>=0){tail=rest.slice(k);rest=rest.slice(0,k)}head=titleCase(rest.split('\n')[0].trim().replace(/[.:]$/,''));wantTitle=!head;stopped=false;
+    if(isC&&(m=ART.exec(t))){close();art=/^\d/.test(m[1])?m[1]:m[1].toUpperCase();grp='';let rest=m[2]||'';const k=rest.search(/(?:SECTION|SEC\.)\s*\d+[A-Z]?\s*\./i);let tail='';if(k>=0){tail=rest.slice(k);rest=rest.slice(0,k)}head=titleCase(rest.split('\n')[0].trim().replace(/[.:]$/,''));wantTitle=!head;stopped=false;
       cur={art,sec:'',n,text:'',tags:head?[head]:[]};if(tail)feed(tail.trim(),n);return}
     if(wantTitle){wantTitle=false;if(t.length<120&&t===t.toUpperCase()&&/[A-Z]{3}/.test(t)&&!SEC.test(t)){head=titleCase(t.replace(/[.:]$/,''));if(cur)cur.tags=[head];return}}
     if((m=PRE.exec(t))){close();cur={label:'Preamble',n,text:m[1]?m[1]+'\n':'',tags:['Preamble']};stopped=false;return}
@@ -3015,15 +3230,15 @@ function legalHTML(p,r,type){const F=LFIELDS[type];if(!F)return '';
     if(k==='amends'||k==='repeals')return`<div><label>${l}</label><select id="${p}-${k}" multiple size="${Math.min(5,Math.max(2,others.length))}">${opt(k)}</select>${others.length?'':'<div class="muted" style="font-size:12px">Add the other laws to your library to link them.</div>'}</div>`;
     const dt=k[0]==='d'&&k!=='division';return`<div><label>${l}</label><input id="${p}-${k}"${dt?' type="date"':''} value="${esc(r[k]||(k==='court'?'Supreme Court':''))}"></div>`};
   return`<h3 style="margin:14px 0 4px">${esc(LEGAL[type])} details</h3><div class="grid">${Object.entries(F).map(([k,l])=>box(k,l)).join('')}</div><p class="muted" style="font-size:12px;margin:6px 0 0">Cites as: <span id="${p}-lprev"></span></p>`}
-function readLegal(p,r,type){const F=LFIELDS[type];if(!F)return;
+function readLegal(p,r,type){readJur(p,r);const F=LFIELDS[type];if(!F)return;
   for(const k of Object.keys(F)){const el=$(`#${p}-${k}`);if(!el)continue;r[k]=el.multiple?[...el.selectedOptions].map(o=>o.value):el.value.trim()}}
-function legalBox(p,r){const box=$(`#${p}-legalbox`),type=$(`#${p}-type`).value;if(!box)return;box.innerHTML=legalHTML(p,r,type);
+function legalBox(p,r){const box=$(`#${p}-legalbox`),type=$(`#${p}-type`).value;if(!box)return;box.innerHTML=legalHTML(p,r,type)+jurHTML(p,r);
   const legal=!!LFIELDS[type];['container','volume','issue','pages','publisher','place','editors','genre','date','doi','isbn'].forEach(k=>{const el=$(`#${p}-${k}`);if(el)el.closest('div').classList.toggle('hide',legal)});
   const prev=()=>{const pv=$(`#${p}-lprev`);if(!pv)return;const t={...r,type,title:($(`#${p}-title`)?.value||r.title)};readLegal(p,t,type);pv.innerHTML=phEnd(phCite(t,{form:'full'}))};
   box.oninput=prev;box.onchange=prev;prev()}
 function phCite(r,{pin='',form='full'}={}){
   const y=lyear(r),P=pin?', '+esc(pin):'';
-  if(r.type==='constitution')return`Const.${y&&y!=='1987'?` (${esc(y)})`:''}${P}`;
+  if(r.type==='constitution'){const J=jurOf(r);if(J&&J!=='PH')return`Constitution of ${esc(jurName(J))}${y?` (${esc(y)})`:''}${P}`;return`Const.${y&&y!=='1987'?` (${esc(y)})`:''}${P}`}
   if(r.type==='statute'||r.type==='executive'){if(form==='short'&&r.lshort)return esc(r.lshort)+P;
     const num=`${esc(r.lkind||LKINDS[r.type][0])} No. ${esc(r.lnum||'___')}`,yy=r.type==='executive'&&r.lseries?r.lseries:y;
     return`${num}${yy?` (${esc(yy)})`:''}${P}${form==='full'&&r.lshort?', '+esc(r.lshort):''}`}

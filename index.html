@@ -59,6 +59,7 @@ nav button.on{border-color:var(--acc);color:var(--acc)}
     <button data-t="read">Read</button>
     <button data-t="add">Add</button>
     <button data-t="bridge">Thesis Bridge</button>
+    <button data-t="wb">Workbench</button>
     <button data-t="io">Import / Export</button>
     <button data-t="set">Settings</button>
   </nav>
@@ -379,11 +380,12 @@ nav button.on{border-color:var(--acc);color:var(--acc)}
 .fn p{margin:4px 0;font-size:15px}
 .fn button{min-height:36px;padding:4px 10px;font-size:13px}
 .chk{display:flex;gap:10px;align-items:center;font-size:15px;color:var(--ink);margin-top:12px}
-.shchk{padding-left:4px;list-style:none;margin:8px 0}.shchk li{margin:4px 0}.lostb{color:#d98a00;font-weight:600}.crow{display:flex;gap:10px;align-items:center}.crow input[type=color]{width:52px;min-height:44px;padding:2px;flex:none}
+.shchk{padding-left:4px;list-style:none;margin:8px 0}.shchk li{margin:4px 0}.cmpgrid{display:grid;gap:8px;overflow-x:auto}.cmph{font-weight:700;position:sticky;top:0;background:var(--card,#141833);padding:6px 4px;z-index:1}.cmpc{border:1px solid var(--line,#2a2f55);border-radius:10px;padding:8px;font-size:14px;line-height:1.5}.cmpt ins{background:#2e7d3240;color:inherit;text-decoration:none;border-radius:3px;padding:0 2px}.cmpt del,.it del{background:#c6282840;text-decoration:line-through;opacity:.8;border-radius:3px;padding:0 2px}.it ins{background:#2e7d3240;text-decoration:none}button.sm{min-height:32px;padding:4px 10px;font-size:13px;margin-left:4px}.wbsec{display:grid;grid-template-columns:1fr 320px;gap:12px;border-top:1px solid var(--line,#2a2f55);padding-top:10px;margin-top:10px}.wbside{border-left:3px solid var(--acc);padding-left:10px}@media(max-width:820px){.wbsec{grid-template-columns:1fr}.wbside{border-left:0;border-top:2px solid var(--acc);padding:8px 0 0}}.chip{display:inline-block;font-size:12px;padding:1px 8px;border-radius:10px;background:var(--line,#2a2f55);margin:2px}.lostb{color:#d98a00;font-weight:600}.crow{display:flex;gap:10px;align-items:center}.crow input[type=color]{width:52px;min-height:44px;padding:2px;flex:none}
 .chk input{width:22px;min-height:22px;flex:none;accent-color:var(--acc)}
 .sw{flex:none;width:40px;height:40px;border-radius:10px}
 .q{border-left:3px solid var(--acc);padding-left:8px;margin:6px 0;font-size:14px}
 </style>
+<section id="t-wb" class="hide"></section>
 <section id="t-bridge" class="hide">
   <h1 style="font-size:clamp(28px,6vw,44px)">Thesis Bridge</h1>
   <div class="track">
@@ -644,7 +646,9 @@ function mergeRef(x,y){
   if(anns.length!==ids.size||anns.some(a=>!ids.has(a.id)))fromOld=true;
   const out={...newer,annotations:anns,adel};if(!Object.keys(adel).length)delete out.adel;
   if(fromOld)out.mod=Math.max(Date.now(),(newer.mod||0)+1);
-  return out;
+  /* keep the local object itself (the open book, undo history and screens hold on to it) */
+  for(const k of Object.keys(x))if(!(k in out))delete x[k];
+  return Object.assign(x,out);
 }
 function merge(a,b){
   if(!b)return a;
@@ -655,7 +659,9 @@ function merge(a,b){
   return {version:2,refs:[...m.values()].filter(r=>!(del[r.id]>=(r.mod||0))),deleted:del,
     colors:pick('colors')||ZPAL.map(([hex,label])=>({hex,label})),colorsMod:Math.max(a.colorsMod||0,b.colorsMod||0),
     lcolors:pick('lcolors')||LPAL.map(([hex,label])=>({hex,label})),lcolorsMod:Math.max(a.lcolorsMod||0,b.lcolorsMod||0),
-    obsPath:(b.obsPathMod||0)>(a.obsPathMod||0)?b.obsPath:(a.obsPath||b.obsPath),obsPathMod:Math.max(a.obsPathMod||0,b.obsPathMod||0),updated:a.updated};
+    obsPath:(b.obsPathMod||0)>(a.obsPathMod||0)?b.obsPath:(a.obsPath||b.obsPath),obsPathMod:Math.max(a.obsPathMod||0,b.obsPathMod||0),updated:a.updated,
+    topics:pick('topics')||a.topics,topicsMod:Math.max(a.topicsMod||0,b.topicsMod||0),draftFolder:pick('draftFolder'),draftFolderMod:Math.max(a.draftFolderMod||0,b.draftFolderMod||0),
+    compared:[...new Set([...(a.compared||[]),...(b.compared||[])])].slice(-60),drafts:b.drafts?mergeDrafts(a.drafts,b.drafts):a.drafts,draftsMod:a.draftsMod};
 }
 /* offline queue: files waiting to be committed (IndexedDB, falls back to memory) */
 const memQ=new Map();
@@ -685,7 +691,7 @@ async function push(){
           lib=merge(lib,remoteLib(rm));
           const old=rm.legacy&&(rm.legacy.refs||[]).length;
           if(old)lib=merge(lib,rm.legacy);
-          const files=splitFiles(lib,rm.idx);
+          const dw=draftsSync(rm);const files=splitFiles(lib,rm.idx);if(dw)files.push({path:DDIR+'/drafts.json',content:JSON.stringify(lib.drafts)});
           if(old)files.push({path:legacyPath(),content:JSON.stringify(STUB,null,1)});
           if(files.length||q.length)await commit([...files,...q.map(x=>x[1])],`GALAXY: update library (${files.filter(f=>f.path.startsWith(DDIR+'/refs/')).length} refs changed${q.length?`, ${q.length} files`:''})`,rm.head);
         }
@@ -704,7 +710,7 @@ async function pull(){
   if(!ready())return;
   setSync('Pulling…');
   try{const rm=await readRemote();annDiff();
-    if(rm.idx){store.set('galaxy.split',true);lib=merge(lib,remoteLib(rm))}
+    if(rm.idx){store.set('galaxy.split',true);lib=merge(lib,remoteLib(rm));draftsSync(rm)}
     if(rm.legacy&&(rm.legacy.refs||[]).length)lib=merge(lib,rm.legacy);
     annSnap();store.set('galaxy.lib',lib);render();$('#s-vault').value=vaultPath();setSync('Synced '+new Date().toLocaleTimeString());
     if(!rm.idx&&rm.legacy&&!store.get('galaxy.split',false))setTimeout(offerUpgrade,800)}
@@ -715,6 +721,11 @@ async function pull(){
 const DDIR='data',IDX=DDIR+'/index.json',refPath=id=>`${DDIR}/refs/${String(id).replace(/[^\w-]/g,'_')}.json`;
 const legacyPath=()=>`${cfg.data}/library.json`;
 const STUB={version:1,moved:'data/index.json',note:'GALAXY now keeps your library in the data folder. Update GALAXY on every device.',refs:[],deleted:{}};
+function draftsSync(rm){ /* returns true when drafts.json must be written */
+  const remMod=rm.idx?.draftsMod||0;lib.drafts=lib.drafts||{arts:[],del:{}};
+  if(rm.drafts){lib.drafts=mergeDrafts(lib.drafts,rm.drafts);if(JSON.stringify(lib.drafts)===JSON.stringify(rm.drafts)){lib.draftsMod=remMod;return false}lib.draftsMod=Date.now();return true}
+  if((lib.draftsMod||0)!==remMod&&(lib.drafts.arts.length||Object.keys(lib.drafts.del||{}).length)){if(!lib.draftsMod)lib.draftsMod=Date.now();return true}
+  if(!lib.draftsMod&&remMod)lib.draftsMod=remMod;return false}
 async function rawAt(path,head){try{const r=await gh(`${R()}/contents/${encPath(path)}?ref=${encodeURIComponent(head)}`,{},'application/vnd.github.raw+json');return await r.text()}catch(e){if(e.status===404)return null;throw e}}
 async function pool(items,n,fn){let i=0;await Promise.all(Array.from({length:Math.min(n,items.length)},async()=>{while(i<items.length){const k=i++;await fn(items[k],k)}}))}
 async function readRemote(){
@@ -722,6 +733,7 @@ async function readRemote(){
   const out={head,idx:null,legacy:null,refs:new Map()};if(!head)return out;
   const it=await rawAt(IDX,head);if(it)out.idx=JSON.parse(it);
   const lt=await rawAt(legacyPath(),head);if(lt){try{out.legacy=JSON.parse(lt)}catch{}}
+  if(out.idx&&(out.idx.draftsMod||0)&&(out.idx.draftsMod||0)!==(lib.draftsMod||0)){const t=await rawAt(DDIR+'/drafts.json',head);if(t)out.drafts=JSON.parse(t)}
   if(out.idx){const have=new Map(lib.refs.map(r=>[r.id,r.mod||0]));
     const need=(out.idx.refs||[]).filter(x=>have.get(x.id)!==(x.mod||0));
     await pool(need,4,async x=>{const t=await rawAt(refPath(x.id),head);if(t)out.refs.set(x.id,JSON.parse(t))})}
@@ -730,13 +742,13 @@ async function readRemote(){
 function remoteLib(rm){if(!rm.idx)return null;const loc=new Map(lib.refs.map(r=>[r.id,r]));const{refs,...meta}=rm.idx;
   return{...meta,refs:(refs||[]).map(x=>rm.refs.get(x.id)||loc.get(x.id)||{...x,annotations:[]})}}
 function idxEntry(r){const{annotations,adel,...m}=r;return{...m,n:(annotations||[]).length}}
-const metaOf=L=>JSON.stringify([L.colors,L.lcolors,L.obsPath,L.deleted]);
+const metaOf=L=>JSON.stringify([L.colors,L.lcolors,L.obsPath,L.deleted,L.topics,L.draftFolder,L.compared,L.draftsMod||0]);
 function splitFiles(L,idx){
   const rem=new Map((idx?.refs||[]).map(x=>[x.id,x.mod||0])),out=[];
   for(const r of L.refs)if(!rem.has(r.id)||rem.get(r.id)!==(r.mod||0))out.push({path:refPath(r.id),content:JSON.stringify(r)});
   const now=new Set(L.refs.map(r=>r.id));for(const id of rem.keys())if(!now.has(id))out.push({path:refPath(id),del:true});
   if(!idx||out.length||metaOf(L)!==metaOf(idx)||(idx.refs||[]).length!==L.refs.length)
-    out.unshift({path:IDX,content:JSON.stringify({version:2,updated:Date.now(),colors:L.colors,colorsMod:L.colorsMod||0,lcolors:L.lcolors,lcolorsMod:L.lcolorsMod||0,obsPath:L.obsPath,obsPathMod:L.obsPathMod||0,deleted:L.deleted,refs:L.refs.map(idxEntry)},null,1)});
+    out.unshift({path:IDX,content:JSON.stringify({version:2,updated:Date.now(),colors:L.colors,colorsMod:L.colorsMod||0,lcolors:L.lcolors,lcolorsMod:L.lcolorsMod||0,obsPath:L.obsPath,obsPathMod:L.obsPathMod||0,deleted:L.deleted,topics:L.topics,topicsMod:L.topicsMod||0,draftFolder:L.draftFolder,draftFolderMod:L.draftFolderMod||0,compared:L.compared||[],draftsMod:L.draftsMod||0,refs:L.refs.map(idxEntry)},null,1)});
   return out;
 }
 /* deleted highlights leave a dated marker so another device can't bring them back */
@@ -1026,7 +1038,7 @@ function renderBridge(){
 $('#fnlist').onclick=e=>{const b=e.target.closest('button[data-fn]');if(!b)return;const r=lib.refs.find(x=>x.id===b.dataset.id);if(r)copyRich(b.dataset.fn==='full'?tNote(r,''):tShort(r,''))};
 function dialog(html,yes){$('#dlgbody').innerHTML=html;if(typeof enhanceNotes==='function')setTimeout(()=>enhanceNotes($('#dlgbody')),0);const y=$('#dlgyes');y.classList.toggle('hide',!yes);y.onclick=()=>{$('#dlg').close();yes&&yes()};$('#dlg').showModal()}
 $('#dlgno').onclick=()=>$('#dlg').close();
-function tab(t){$$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$$('main>section').forEach(s=>s.classList.toggle('hide',s.id!=='t-'+t));if(t==='bridge')renderBridge()}
+function tab(t){$$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$$('main>section').forEach(s=>s.classList.toggle('hide',s.id!=='t-'+t));if(t==='bridge')renderBridge();if(t==='wb')renderWB()}
 $('#tabs').onclick=e=>{const b=e.target.closest('button');if(b)tab(b.dataset.t)};
 ['#q','#fcol','#fstat','#fsort'].forEach(s=>$(s).addEventListener('input',render));
 ['#bscope','#bstyle'].forEach(s=>$(s).addEventListener('input',renderBridge));
@@ -1773,7 +1785,7 @@ function showTool(rect){
 }
 ['mousedown','touchstart','pointerdown'].forEach(ev=>$('#rtool').addEventListener(ev,e=>e.preventDefault(),{passive:false}));
 $('#rtool').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.cp){const s=RD.sel;if(!s)return;if(b.dataset.cp==='1')return copyText(s.text);if(b.dataset.cp==='prov')return provFromSel(s);const el=s.range.startContainer.nodeType===1?s.range.startContainer:s.range.startContainer.parentElement,pd=el.closest('.rpage,.tpage'),n=pd?+pd.dataset.n:RD.n,r=RD.ref||ensureRef();return copyText(`“${s.text}” (${citeWithPage(r,pageLabel(n))})`)}
+  if(b.dataset.cp){const s=RD.sel;if(!s)return;if(b.dataset.cp==='1')return copyText(s.text);if(b.dataset.cp==='prov')return provFromSel(s);const el=s.range.startContainer.nodeType===1?s.range.startContainer:s.range.startContainer.parentElement,pd=el.closest('.rpage,.tpage'),n=pd?+pd.dataset.n:RD.n,r=RD.ref||ensureRef();return copyText(`“${s.text}” (${citeWithPage(r,pageLabel(n),s.text)})`)}
   if(b.dataset.st){RD.style=b.dataset.st;store.set('galaxy.rstyle',RD.style);$$('#rtool .st').forEach(x=>x.classList.toggle('on',x.dataset.st===RD.style));return}
   if(b.dataset.ci!=null)return saveSel(+b.dataset.ci,'');
   const s=RD.sel;hideTool();
@@ -1797,7 +1809,7 @@ function editAnn(a){
     <div class="row" id="redc">${P().map((c,i)=>`<button data-ec="${i}" style="border-left:8px solid ${esc(c.hex)}${i===ci?';outline:2px solid var(--acc)':''}">${esc(c.label)}</button>`).join('')}</div>
     <div class="row" style="margin-top:12px"><button class="d" id="reddel">Delete</button></div>`,()=>{
       const before={comment:a.comment,color:a.color},after={comment:$('#rednote').value.trim(),color:PC(ci).hex};if(before.comment===after.comment&&before.color===after.color)return;Object.assign(a,after);a.m=Date.now();rec({t:'edit',ref:RD.ref,a,before,after});touchRef()});
-  if($('#redcp')){$('#redcp').onclick=()=>copyText(a.text);$('#redcc').onclick=()=>copyText(`“${a.text}” (${citeWithPage(RD.ref,a.page)})`)}
+  if($('#redcp')){$('#redcp').onclick=()=>copyText(a.text);$('#redcc').onclick=()=>copyText(`“${a.text}” (${citeWithPage(RD.ref,a.page,a.text)})`)}
   $('#redc').onclick=e=>{const b=e.target.closest('button[data-ec]');if(!b)return;ci=+b.dataset.ec;$$('#redc button').forEach(x=>x.style.outline=+x.dataset.ec===ci?'2px solid var(--acc)':'')};
   $('#reddel').onclick=()=>{$('#dlg').close();removeAnn(a)};
 }
@@ -1976,8 +1988,8 @@ $('#rpanel').addEventListener('click',async e=>{const h=e.target.closest('[data-
 async function copyText(t){let ok=false;try{await navigator.clipboard.writeText(t);ok=true}catch{}
   if(!ok){const ta=document.createElement('textarea');ta.value=t;ta.style.cssText='position:fixed;left:-9999px';document.body.appendChild(ta);ta.select();try{ok=document.execCommand('copy')}catch{}ta.remove()}
   toast(ok?'Copied':'Copy was blocked');return ok}
-function citeWithPage(r,page){const st=store.get('galaxy.style','turabian');
-  if(isLegal(r))return plainT(phCite(r,{form:'full'}));
+function citeWithPage(r,page,text){const st=store.get('galaxy.style','turabian');
+  if(isLegal(r)){const q=text&&squash(text).slice(0,120),pv=q&&q.length>6&&(r.annotations||[]).filter(isProv).find(p=>squash(p.text).includes(q));return pv?provCite(r,pv).replace(/\.$/,''):plainT(phCite(r,{form:'full'}))}
   if(st==='turabian'||st==='ph')return plainT(tShort(r,page)).replace(/\.[”"]?$/,m=>m.length>1?'”':'');if(st==='ieee')return plainT(intext(r,st,1));
   const c=plainT(intext(r,st,1)),pg=/^\d/.test(String(page))?`p. ${page}`:String(page||'');return pg?c.replace(/\)$/,`, ${pg})`):c}
 /* figures (area capture) */
@@ -2343,6 +2355,182 @@ function enhanceNotes(root){for(const id of NOTE_IDS){const ta=root.querySelecto
   b.onclick=async()=>{const h=root.querySelector('h3')?.textContent||'Note';const v=await docEdit(ta.value,h);if(v!=null){ta.value=v;ta.dispatchEvent(new Event('input'))}};
   ta.insertAdjacentElement('afterend',b)}}
 NOTE_IDS.push('f-notes','f-abstract');enhanceNotes($('#form'));
+/* ---------- Phase 3: Constitution Workbench ---------- */
+const TOPICS0=['Preamble','National Territory','Declaration of Principles and State Policies','Bill of Rights','Bill of Rights > Due Process and Equal Protection','Bill of Rights > Searches and Seizures','Bill of Rights > Free Speech','Bill of Rights > Religion','Bill of Rights > Right to Information','Bill of Rights > Rights of the Accused','Citizenship','Suffrage','Legislative','Executive','Executive > Term Limits','Executive > Emergency Powers','Judiciary','Constitutional Commissions','Local Government','Accountability of Public Officers','National Economy and Patrimony','Social Justice and Human Rights','Education, Science and Culture','Family','General Provisions','Amendment Procedure','Emergency Powers','Foreign Relations','Foreign Relations > Treaty Ratification','Transitory Provisions'];
+lib.topics=lib.topics||TOPICS0.slice();
+lib.drafts=lib.drafts||{arts:[],del:{}};
+const nrm=t=>String(t||'').toLowerCase().replace(/\s*>\s*/g,' > ').replace(/\s+/g,' ').trim();
+const topicHas=(p,T)=>{const t=nrm(T);return(p.tags||[]).some(x=>{x=nrm(x);return x===t||x.startsWith(t+' > ')})};
+const allTags=()=>[...new Set([...lib.topics,...lib.refs.flatMap(r=>(r.annotations||[]).filter(isProv).flatMap(p=>p.tags||[]))].map(t=>t.trim()).filter(Boolean))].sort((a,b)=>a.localeCompare(b));
+const bidOf=a=>(isProv(a)?'p':'h')+String(a.id).replace(/[^a-z0-9]/gi,'').slice(-8);
+const refYear=r=>+(lyear(r)||r.year||0)||0;
+const provRefs=()=>lib.refs.filter(r=>(r.annotations||[]).some(isProv)).sort((a,b)=>refYear(a)-refYear(b)||a.title.localeCompare(b.title));
+const colName=r=>r.type==='constitution'?`${lyear(r)||r.year} Constitution`:plainT(phCite(r,{form:'short'}))||r.title;
+function draftsTouch(){lib.drafts.mod=Date.now();lib.draftsMod=lib.drafts.mod;changed()}
+/* merging drafts from two devices: per article, then per section */
+function mergeDrafts(a,b){if(!b)return a;if(!a)return b;
+  const del={...(b.del||{})};for(const[k,v]of Object.entries(a.del||{}))del[k]=Math.max(v,del[k]||0);
+  const byId=(x,y)=>{const m=new Map();for(const s of y||[])m.set(s.id,s);for(const s of x||[]){const o=m.get(s.id);if(!o||(s.mod||0)>=(o.mod||0))m.set(s.id,s)}return[...m.values()].filter(s=>!(del[s.id]>=(s.mod||0)))};
+  const arts=new Map();for(const A of b.arts||[])arts.set(A.id,A);
+  for(const A of a.arts||[]){const o=arts.get(A.id);if(!o){arts.set(A.id,A);continue}const top=(A.mod||0)>=(o.mod||0)?A:o;arts.set(A.id,{...top,secs:byId(A.secs,o.secs)})}
+  return{arts:[...arts.values()].filter(A=>!(del[A.id]>=(A.mod||0))).map(A=>({...A,secs:(A.secs||[]).filter(s=>!(del[s.id]>=(s.mod||0)))})),del,mod:Math.max(a.mod||0,b.mod||0)}}
+/* word-level differences */
+const toks=s=>String(s||'').match(/\S+/g)||[];
+const wkey=w=>w.toLowerCase().replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu,'');
+function wordDiff(a,b){const A=toks(a),B=toks(b);if(A.length*B.length>400000)return esc(b);
+  const n=A.length,m=B.length,KA=A.map(wkey),KB=B.map(wkey),L=Array.from({length:n+1},()=>new Uint16Array(m+1));
+  for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)L[i][j]=KA[i]===KB[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+  const out=[];let i=0,j=0;const push=(t,k)=>{const l=out[out.length-1];if(l&&l[1]===k)l[0].push(t);else out.push([[t],k])};
+  while(i<n&&j<m){if(KA[i]===KB[j]){push(B[j],0);i++;j++}else if(L[i+1][j]>=L[i][j+1]){push(A[i],-1);i++}else{push(B[j],1);j++}}
+  while(i<n)push(A[i++],-1);while(j<m)push(B[j++],1);
+  return out.map(([w,k])=>k===0?esc(w.join(' ')):k>0?`<ins>${esc(w.join(' '))}</ins>`:`<del>${esc(w.join(' '))}</del>`).join(' ')}
+const simWords=s=>new Set(toks(s).map(wkey).filter(x=>x.length>3));
+function sim(a,b){const A=simWords(a),B=simWords(b);if(!A.size||!B.size)return 0;let k=0;for(const x of A)if(B.has(x))k++;return k/Math.min(A.size,B.size)*.6+k/(A.size+B.size-k)*.4}
+/* a provision split into its numbered paragraphs, so 1935's long Sec. 1 can line up with 1987's separate sections */
+function units(r,p){const parts=String(p.text||'').split(/\n(?=\s*(?:\(\d+[a-z]?\)|\d+\.)\s)/);
+  const strip=t=>t.replace(/^\s*(?:SECTION|SEC\.?)\s*\d+[A-Z]?\s*\.?\s*/i,'').replace(/^\s*(?:\(\d+[a-z]?\)|\d+\.)\s*/,'').trim();
+  const U=parts.map((t,i)=>{const pm=/^\s*(?:\((\d+[a-z]?)\)|(\d+)\.)\s/.exec(parts.length>1?t.replace(/^\s*(?:SECTION|SEC\.?)\s*\d+[A-Z]?\s*\.?\s*/i,''):'');
+    return{r,p,par:parts.length>1?(pm?pm[1]||pm[2]:String(i+1)):'',raw:t.trim(),body:strip(t)}});
+  return U.filter(u=>u.body)}
+function alignCols(cols){ /* cols: [[unit]] oldest→newest; rows: [{c:{i:unit}}] */
+  const base=cols.length-1,rows=(cols[base]||[]).map(u=>({c:{[base]:u}}));
+  for(let ci=base-1;ci>=0;ci--){const used=new Set(),list=cols[ci];
+    for(const row of rows){const ref=row.c[ci+1]||row.c[base]||Object.values(row.c)[0];if(!ref)continue;let best=-1,bs=.32;
+      list.forEach((u,k)=>{if(used.has(k))return;const s=sim(u.body,ref.body);if(s>bs){bs=s;best=k}});if(best>=0){row.c[ci]=list[best];used.add(best)}}
+    let last=-1;list.forEach((u,k)=>{if(used.has(k)){last=rows.findIndex(rw=>rw.c[ci]===u);return}const nr={c:{[ci]:u}};rows.splice(last+1,0,nr);last=last+1})}
+  return rows}
+
+function wbHTML(){return `<div class="card"><div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">Constitution Workbench</h2>
+  <div class="row" id="wb-tabs">${[['cmp','Compare'],['draft','My draft'],['tag','Tag provisions'],['topics','Topics']].map(([k,l])=>`<button data-w="${k}"${WB.v===k?' class="on"':''}>${l}</button>`).join('')}</div></div><div id="wb-body" style="margin-top:12px"></div></div>`}
+const WB={v:store.get('galaxy.wbv','cmp')};
+function renderWB(){$('#t-wb').innerHTML=wbHTML();({cmp:wbCompare,draft:wbDraft,tag:wbTag,topics:wbTopics}[WB.v]||wbCompare)()}
+$('#t-wb').addEventListener('click',e=>{const b=e.target.closest('#wb-tabs [data-w]');if(b){WB.v=b.dataset.w;store.set('galaxy.wbv',WB.v);renderWB()}});
+
+/* Topics */
+function wbTopics(){const count=T=>lib.refs.reduce((n,r)=>n+(r.annotations||[]).filter(p=>isProv(p)&&topicHas(p,T)).length,0);
+  $('#wb-body').innerHTML=`<p class="muted">Your topic list. Use “Parent > Child” for sub-topics; a parent also finds its children when comparing.</p>
+    <div class="row"><input id="tp-new" placeholder="e.g. Executive > Term Limits" style="flex:1 1 220px"><button class="p" id="tp-add">Add topic</button></div>
+    <div id="tp-list">${lib.topics.map((t,i)=>`<div class="row it" style="align-items:center"><input data-ti="${i}" value="${esc(t)}" style="flex:1 1 200px"><span class="muted">${count(t)} provisions</span><button class="d" data-td="${i}">Remove</button></div>`).join('')}</div>`;
+  const save=()=>{lib.topicsMod=Date.now();changed();wbTopics()};
+  $('#tp-add').onclick=()=>{const v=$('#tp-new').value.trim().replace(/\s*>\s*/g,' > ');if(!v||lib.topics.some(t=>nrm(t)===nrm(v)))return;lib.topics.push(v);lib.topics.sort((a,b)=>a.localeCompare(b));save()};
+  $('#tp-list').onchange=e=>{const i=e.target.dataset.ti;if(i==null)return;const old=lib.topics[i],v=e.target.value.trim().replace(/\s*>\s*/g,' > ');if(!v||v===old)return;
+    lib.topics[i]=v;for(const r of lib.refs){let ch=false;for(const p of(r.annotations||[]).filter(isProv)){const nt=(p.tags||[]).map(t=>nrm(t)===nrm(old)?v:nrm(t).startsWith(nrm(old)+' > ')?v+t.slice(old.length):t);if(JSON.stringify(nt)!==JSON.stringify(p.tags)){p.tags=nt;p.m=Date.now();ch=true}}if(ch)r.mod=Date.now()}
+    toast('Topic renamed everywhere');save()};
+  $('#tp-list').onclick=e=>{const i=e.target.dataset.td;if(i==null)return;lib.topics.splice(+i,1);save()}}
+
+/* Tag provisions */
+function wbTag(){const R=provRefs();if(!R.length){$('#wb-body').innerHTML='<p class="muted">No provisions yet. Open a Constitution or law, then ⋮ → Provisions → Find automatically.</p>';return}
+  const sel=WB.tagRef&&R.find(r=>r.id===WB.tagRef)?WB.tagRef:R[R.length-1].id,r=R.find(x=>x.id===sel),P=(r.annotations||[]).filter(isProv).sort(provSort);
+  $('#wb-body').innerHTML=`<div class="row"><select id="tg-ref">${R.map(x=>`<option value="${esc(x.id)}"${x.id===sel?' selected':''}>${esc(colName(x))}</option>`).join('')}</select><input id="tg-q" placeholder="Filter by words or label" style="flex:1 1 160px" value="${esc(WB.tagQ||'')}"></div>
+    <div class="row" style="margin-top:8px"><select id="tg-topic">${allTags().map(t=>`<option>${esc(t)}</option>`).join('')}</select><button class="p" id="tg-add">Add topic to ticked</button><button id="tg-rm">Remove from ticked</button></div>
+    <div id="tg-list">${P.map(p=>`<label class="it chk" data-txt="${esc((provLabel(p)+' '+p.text).toLowerCase().slice(0,800))}" style="display:block"><input type="checkbox" data-tp="${esc(p.id)}"> <b>${esc(provLabel(p))}</b> ${(p.tags||[]).map(t=>`<span class="chip">${esc(t)}</span>`).join(' ')}<br><span style="font-size:13px">${esc((p.text||'').slice(0,200))}</span></label>`).join('')}</div>`;
+  const filt=()=>{const q=$('#tg-q').value.toLowerCase().trim();WB.tagQ=q;$$('#tg-list [data-txt]').forEach(el=>el.classList.toggle('hide',!!q&&!q.split(/\s+/).every(w=>el.dataset.txt.includes(w))))};filt();
+  $('#tg-q').oninput=filt;$('#tg-ref').onchange=()=>{WB.tagRef=$('#tg-ref').value;wbTag()};
+  const apply=add=>{const T=$('#tg-topic').value,ids=$$('#tg-list [data-tp]:checked').filter(c=>!c.closest('.hide')).map(c=>c.dataset.tp);if(!ids.length)return toast('Tick some provisions first');
+    for(const p of(r.annotations||[]).filter(a=>ids.includes(String(a.id)))){p.tags=p.tags||[];const has=p.tags.some(t=>nrm(t)===nrm(T));if(add&&!has)p.tags.push(T);if(!add)p.tags=p.tags.filter(t=>nrm(t)!==nrm(T));p.m=Date.now()}
+    r.mod=Date.now();queueAnnFiles(r);markObs([r.id]);changed();toast(`${add?'Added':'Removed'} “${T}” · ${ids.length} provisions`);WB.tagRef=r.id;wbTag()};
+  $('#tg-add').onclick=()=>apply(true);$('#tg-rm').onclick=()=>apply(false)}
+
+/* Compare */
+function wbCompare(){const R=provRefs();if(!R.length){$('#wb-body').innerHTML='<p class="muted">No provisions yet. Clip or open the 1935, 1973 and 1987 Constitutions, then ⋮ → Provisions → Find automatically in each.</p>';return}
+  const tags=allTags(),T=WB.topic&&tags.includes(WB.topic)?WB.topic:(tags.find(t=>nrm(t)==='bill of rights')||tags[0]);
+  const on=WB.cols||R.filter(r=>r.type==='constitution').map(r=>r.id);
+  $('#wb-body').innerHTML=`<div class="row"><label style="margin:0">Topic</label><select id="cp-topic">${tags.map(t=>`<option${t===T?' selected':''}>${esc(t)}</option>`).join('')}</select></div>
+    <div class="row" style="margin-top:6px">${R.map(r=>`<label class="chk" style="margin:0"><input type="checkbox" data-col="${esc(r.id)}"${on.includes(r.id)?' checked':''}> ${esc(colName(r))}</label>`).join('')}</div>
+    <p class="muted" style="font-size:13px">Each column shows <ins>words added</ins> and <del>words removed</del> compared with the column before it.</p><div id="cp-out"></div>`;
+  $('#cp-topic').onchange=()=>{WB.topic=$('#cp-topic').value;wbCompare()};
+  $('#wb-body').querySelectorAll('[data-col]').forEach(c=>c.onchange=()=>{WB.cols=$$('[data-col]:checked').map(x=>x.dataset.col);wbCompare()});
+  WB.topic=T;if(!(lib.compared||[]).includes(T)){lib.compared=[...(lib.compared||[]),T].slice(-60);store.set('galaxy.lib',lib)}
+  const C=R.filter(r=>on.includes(r.id));if(!C.length)return $('#cp-out').innerHTML='<p class="muted">Tick at least one column.</p>';
+  const cols=C.map(r=>(r.annotations||[]).filter(p=>isProv(p)&&topicHas(p,T)).sort(provSort).flatMap(p=>units(r,p)));
+  if(!cols.some(c=>c.length))return $('#cp-out').innerHTML=`<p class="muted">No provisions are tagged “${esc(T)}” yet. Use <b>Tag provisions</b> to add it.</p>`;
+  const rows=alignCols(cols);WB.lastRows={T,C,rows};
+  $('#cp-out').innerHTML=`<div class="cmpgrid" style="grid-template-columns:repeat(${C.length},minmax(240px,1fr))">${C.map(r=>`<div class="cmph">${esc(colName(r))}</div>`).join('')}
+    ${rows.map(row=>C.map((r,ci)=>{const u=row.c[ci];if(!u)return'<div class="cmpc muted">—</div>';let prev=null;for(let k=ci-1;k>=0;k--)if(row.c[k]){prev=row.c[k];break}
+      return`<div class="cmpc"><div class="row" style="justify-content:space-between;align-items:center"><b>${esc(provLabel(u.p))}${u.par?` (${esc(u.par)})`:''}</b><span><button class="sm" data-cpa="cite" data-r="${esc(r.id)}" data-p="${esc(u.p.id)}">Cite</button><button class="sm" data-cpa="link" data-r="${esc(r.id)}" data-p="${esc(u.p.id)}">＋ Draft</button></span></div><div class="cmpt">${prev?wordDiff(prev.body,u.body):esc(u.body)}</div></div>`}).join('')).join('')}</div>`;
+  $('#cp-out').onclick=e=>{const b=e.target.closest('[data-cpa]');if(!b)return;const r=lib.refs.find(x=>x.id===b.dataset.r),p=r&&(r.annotations||[]).find(a=>String(a.id)===b.dataset.p);if(!p)return;
+    if(b.dataset.cpa==='cite')return copyText(`“${p.text.replace(/\s+/g,' ').trim()}” ${provCite(r,p)}`);pickSection(s=>{addLink(s,{k:'prov',ref:r.id,ann:p.id});toast('Linked to '+secName(s))})}}
+
+/* Draft */
+const secName=s=>{const A=lib.drafts.arts.find(a=>a.secs.includes(s));return`Art. ${A?A.num:'?'}, Sec. ${s.num}`};
+const linkFind=l=>{const r=lib.refs.find(x=>x.id===l.ref),a=r&&(r.annotations||[]).find(x=>String(x.id)===String(l.ann));return{r,a}};
+function linkCite(l){const{r,a}=linkFind(l);if(!r||!a)return'(source removed)';return isProv(a)?provCite(r,a):citeWithPage(r,a.page,a.text)}
+function addLink(s,l){s.links=s.links||[];if(!s.links.some(x=>x.ref===l.ref&&String(x.ann)===String(l.ann)))s.links.push(l);s.mod=Date.now();draftsTouch();if(WB.v==='draft'&&!$('#t-wb').classList.contains('hide'))wbDraft()}
+function pickSection(cb){const S=lib.drafts.arts.flatMap(A=>A.secs.map(s=>[A,s]));if(!S.length)return toast('Add an Article and a Section in “My draft” first');
+  dialog(`<h3>Link to which draft section?</h3><select id="ps-s">${S.map(([A,s],i)=>`<option value="${i}">Art. ${esc(A.num)}${A.title?' — '+esc(A.title):''}, Sec. ${esc(s.num)}${s.heading?' — '+esc(s.heading):''}</option>`).join('')}</select>`,()=>cb(S[+$('#ps-s').value][1]))}
+function wbDraft(){const D=lib.drafts;
+  $('#wb-body').innerHTML=`<div class="row"><button class="p" id="dr-art">＋ Article</button><button id="dr-exp">Export to Obsidian</button><label style="margin:0" class="muted">Folder</label><input id="dr-folder" value="${esc(lib.draftFolder||'vault/SALIGAN')}" style="width:200px"></div><div id="dr-out" class="muted"></div>
+    ${D.arts.map(A=>`<div class="card dart" style="margin-top:12px"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Article ${esc(A.num)}${A.title?' — '+esc(A.title):''}</h3><span><button data-da="aedit" data-a="${esc(A.id)}">Rename</button><button data-da="sadd" data-a="${esc(A.id)}">＋ Section</button><button class="d" data-da="adel" data-a="${esc(A.id)}">Delete</button></span></div>
+      ${A.secs.map(s=>`<div class="wbsec"><div><div class="row" style="justify-content:space-between"><b>Section ${esc(s.num)}${s.heading?'. '+esc(s.heading):''}</b><span class="muted" style="font-size:12px">${(s.versions||[]).length} versions</span></div>
+        <div class="mdn">${s.text?mdLite(s.text):'<span class="muted">Not written yet.</span>'}</div>
+        <div class="row"><button class="p" data-da="write" data-s="${esc(s.id)}">Write</button><button data-da="link" data-s="${esc(s.id)}">Link sources</button><button data-da="vers" data-s="${esc(s.id)}">Versions</button><button data-da="sedit" data-s="${esc(s.id)}">Rename</button><button class="d" data-da="sdel" data-s="${esc(s.id)}">Delete</button></div></div>
+        <aside class="wbside"><b>Sources (${(s.links||[]).length})</b>${(s.links||[]).map((l,i)=>{const{r,a}=linkFind(l);return`<div class="it" style="--c:${esc(a?.color||'#888')}"><div style="font-size:13px"><b>${esc(linkCite(l))}</b></div>${a?`<div style="font-size:13px">${esc((a.text||a.comment||'').slice(0,220))}</div>`:''}<div class="row"><button class="sm" data-da="open" data-s="${esc(s.id)}" data-i="${i}">Open</button><button class="sm d" data-da="unlink" data-s="${esc(s.id)}" data-i="${i}">Unlink</button></div></div>`}).join('')||'<p class="muted" style="font-size:13px">Link provisions, highlights or notes that this section draws on.</p>'}</aside></div>`).join('')||'<p class="muted">No sections yet.</p>'}</div>`).join('')||'<p class="muted" style="margin-top:12px">Start with ＋ Article (e.g. Article III — Bill of Rights).</p>'}`;
+  $('#dr-folder').onchange=()=>{lib.draftFolder=$('#dr-folder').value.trim().replace(/\/+$/,'')||'vault/SALIGAN';lib.draftFolderMod=Date.now();changed()};
+  $('#dr-art').onclick=()=>artDialog(null);$('#dr-exp').onclick=()=>exportDraft();
+}
+$('#t-wb').addEventListener('click',async e=>{const b=e.target.closest('[data-da]');if(!b)return;const D=lib.drafts;
+  const A=D.arts.find(a=>a.id===b.dataset.a)||D.arts.find(a=>a.secs.some(s=>s.id===b.dataset.s)),s=A&&A.secs.find(x=>x.id===b.dataset.s);const k=b.dataset.da;
+  if(k==='aedit')return artDialog(A);
+  if(k==='adel')return dialog(`<h3>Delete Article ${esc(A.num)} and its ${A.secs.length} sections?</h3>`,()=>{D.del=D.del||{};D.del[A.id]=Date.now();A.secs.forEach(x=>D.del[x.id]=Date.now());D.arts=D.arts.filter(x=>x!==A);draftsTouch();wbDraft()});
+  if(k==='sadd')return secDialog(A,null);
+  if(k==='sedit')return secDialog(A,s);
+  if(k==='sdel')return dialog(`<h3>Delete Section ${esc(s.num)}?</h3>`,()=>{D.del=D.del||{};D.del[s.id]=Date.now();A.secs=A.secs.filter(x=>x!==s);A.mod=Date.now();draftsTouch();wbDraft()});
+  if(k==='write'){const t=await docEdit(s.text||'',`Article ${A.num}, Section ${s.num}`);if(t==null||t===s.text)return;
+    dialog(`<h3>Save this version</h3><label>Reason for the change (optional)</label><input id="dv-why" placeholder="e.g. tightened the exception clause">`,()=>{saveVersion(s,t,$('#dv-why').value.trim()||((s.versions||[]).length?'Edited':'First draft'));wbDraft()});
+    setTimeout(()=>$('#dv-why')?.focus(),50);return}
+  if(k==='link')return linkDialog(s);
+  if(k==='vers')return versDialog(A,s);
+  if(k==='unlink'){s.links.splice(+b.dataset.i,1);s.mod=Date.now();draftsTouch();return wbDraft()}
+  if(k==='open'){const{r,a}=linkFind(s.links[+b.dataset.i]);if(!r||!a)return toast('That source is gone');const d=shelfDocs().find(x=>x.id===r.readerDoc||x.path===r.pdf);if(!d)return copyText(`“${a.text||a.comment}” ${linkCite(s.links[+b.dataset.i])}`);
+    tab('read');await openDoc(d);setTimeout(()=>{Promise.resolve(jumpTo(a.pno||pnum(a.page)||1)).then(()=>{const m=$(`#rtext mark[data-id="${a.id}"]`);if(m)revealEl(m)})},900)}});
+function saveVersion(s,text,reason){s.versions=s.versions||[];s.versions.push({d:new Date().toISOString(),reason,text});s.text=text;s.mod=Date.now();draftsTouch()}
+function artDialog(A){dialog(`<h3>${A?'Rename article':'New article'}</h3><div class="grid"><div><label>Number</label><input id="ad-num" value="${esc(A?.num||'')}" placeholder="III"></div><div><label>Title</label><input id="ad-title" value="${esc(A?.title||'')}" placeholder="Bill of Rights"></div></div>`,()=>{
+  const num=$('#ad-num').value.trim().toUpperCase()||String(lib.drafts.arts.length+1),title=$('#ad-title').value.trim();
+  if(A)Object.assign(A,{num,title,mod:Date.now()});else lib.drafts.arts.push({id:uid(),num,title,mod:Date.now(),secs:[]});lib.drafts.arts.sort((x,y)=>rnum(x.num)-rnum(y.num));draftsTouch();wbDraft()})}
+function secDialog(A,s){dialog(`<h3>${s?'Rename section':'New section in Article '+esc(A.num)}</h3><div class="grid"><div><label>Number</label><input id="sd-num" value="${esc(s?.num||String(A.secs.length+1))}"></div><div><label>Heading (optional)</label><input id="sd-h" value="${esc(s?.heading||'')}" placeholder="Freedom of expression"></div></div>`,()=>{
+  const num=$('#sd-num').value.trim()||String(A.secs.length+1),heading=$('#sd-h').value.trim();
+  if(s)Object.assign(s,{num,heading,mod:Date.now()});else A.secs.push({id:uid(),num,heading,text:'',links:[],versions:[],mod:Date.now()});A.secs.sort((x,y)=>(parseInt(x.num)||0)-(parseInt(y.num)||0));A.mod=Date.now();draftsTouch();wbDraft()})}
+function linkDialog(s){
+  const pool=lib.refs.flatMap(r=>(r.annotations||[]).filter(a=>isProv(a)||((a.kind==='highlight'||a.kind==='note'||a.kind==='table')&&(a.text||a.comment))).map(a=>({r,a,k:isProv(a)?'prov':a.kind==='note'?'note':'hl'})));
+  const has=new Set((s.links||[]).map(l=>l.ref+'|'+l.ann));
+  dialog(`<h3>Link sources to ${esc(secName(s))}</h3><div class="row"><input id="ld-q" placeholder="Search words, labels, books" style="flex:1 1 180px"><select id="ld-k"><option value="">All</option><option value="prov">Provisions</option><option value="hl">Highlights</option><option value="note">Notes</option></select></div><div id="ld-list" style="max-height:55vh;overflow:auto;margin-top:8px"></div>`,()=>{
+    const pick=$$('#ld-list [data-li]:checked').map(c=>pool[+c.dataset.li]),keep=new Set(pick.map(x=>x.r.id+'|'+x.a.id));
+    s.links=(s.links||[]).filter(l=>keep.has(l.ref+'|'+l.ann)||!WB.ldShown?.has(l.ref+'|'+l.ann));for(const x of pick)if(!s.links.some(l=>l.ref===x.r.id&&String(l.ann)===String(x.a.id)))s.links.push({k:x.k,ref:x.r.id,ann:x.a.id});
+    s.mod=Date.now();draftsTouch();wbDraft()});
+  const draw=()=>{const q=$('#ld-q').value.toLowerCase().trim(),k=$('#ld-k').value;WB.ldShown=new Set();
+    const L=pool.map((x,i)=>[x,i]).filter(([x])=>(!k||x.k===k)&&(!q||q.split(/\s+/).every(w=>((isProv(x.a)?provLabel(x.a):'')+' '+(x.a.text||'')+' '+(x.a.comment||'')+' '+x.r.title+' '+colName(x.r)+' '+(x.a.tags||[]).join(' ')).toLowerCase().includes(w)))).slice(0,120);
+    $('#ld-list').innerHTML=L.map(([x,i])=>{WB.ldShown.add(x.r.id+'|'+x.a.id);return`<label class="it chk" style="display:block;--c:${esc(x.a.color||'#888')}"><input type="checkbox" data-li="${i}"${has.has(x.r.id+'|'+x.a.id)?' checked':''}> <b>${esc(x.k==='prov'?provCite(x.r,x.a):citeWithPage(x.r,x.a.page,x.a.text))}</b> <span class="muted">${x.k==='prov'?'provision':x.k==='note'?'note':'highlight'}</span><br><span style="font-size:13px">${esc((x.a.text||x.a.comment||'').slice(0,200))}</span></label>`}).join('')||'<p class="muted">Nothing matches.</p>'};
+  $('#ld-q').oninput=draw;$('#ld-k').onchange=draw;draw()}
+function versDialog(A,s){const V=[...(s.versions||[])].reverse();
+  dialog(`<h3>Versions · Art. ${esc(A.num)}, Sec. ${esc(s.num)}</h3>${V.map((v,i)=>`<div class="it"><b>${new Date(v.d).toLocaleString()}</b> — ${esc(v.reason||'')}<div style="font-size:13px;margin:4px 0">${(V[i+1]?wordDiff(V[i+1].text,v.text):esc(v.text)).slice(0,1500)}</div><button class="sm" data-vr="${(s.versions.length-1-i)}">Restore this version</button></div>`).join('')||'<p class="muted">No versions yet. Each time you tap Write and save, a version is kept with your reason.</p>'}`,null);
+  $('#dlgbody').onclick=e=>{const b=e.target.closest('[data-vr]');if(!b)return;const v=s.versions[+b.dataset.vr];saveVersion(s,v.text,`Restored version of ${new Date(v.d).toLocaleDateString()}`);$('#dlg').close();wbDraft();toast('Restored')}}
+
+/* Obsidian export: one note per draft article, one per compared topic, all linked */
+const fileSafe=t=>String(t).replace(/[\\/:*?"<>|#^[\]]/g,'').replace(/\s+/g,' ').trim();
+async function exportDraft(){if(!needOnline())return;const out=m=>$('#dr-out')&&($('#dr-out').textContent=m);
+  const F=(lib.draftFolder||'vault/SALIGAN').replace(/\/+$/,''),rel=F.replace(/^vault\/?/,''),D=lib.drafts;
+  const artNote=A=>`${F}/Draft/Article ${fileSafe(A.num)}${A.title?' - '+fileSafe(A.title):''}`,artLink=A=>`[[${rel?rel+'/':''}Draft/Article ${fileSafe(A.num)}${A.title?' - '+fileSafe(A.title):''}|Article ${A.num}${A.title?' — '+A.title:''}]]`;
+  const topicNote=T=>`${F}/Compare/${fileSafe(T.replace(/\s*>\s*/g,' - '))}`,topicLink=T=>`[[${rel?rel+'/':''}Compare/${fileSafe(T.replace(/\s*>\s*/g,' - '))}|${T}]]`;
+  const src=new Set(),usedTopics=new Set(lib.compared||[]),files=[];
+  const wl=l=>{const{r,a}=linkFind(l);if(!r||!a)return'(source removed)';src.add(r);if(isProv(a))(a.tags||[]).forEach(t=>{const T=lib.topics.find(x=>nrm(x)===nrm(t))||t;usedTopics.add(T)});return`[[${r.key}#^${bidOf(a)}|${linkCite(l)}]]`};
+  let tree=[];try{tree=(await gh(`${R()}/git/trees/${encodeURIComponent(cfg.branch)}?recursive=1`)).tree}catch{}const have=new Map(tree.map(t=>[t.path,t.sha]));
+  const keep=async(path,body)=>{let tail='\n\n## My notes\n\n';if(have.has(path)){const old=unb64((await gh(`${R()}/git/blobs/${have.get(path)}`)).content),k=old.indexOf(END);if(k>=0)tail=old.slice(k+END.length)}files.push({path,content:body+'\n'+END+tail})};
+  out('Preparing notes…');
+  for(const A of D.arts){const body=`---\ntype: draft-article\narticle: "${A.num}"\nupdated: ${new Date().toISOString().slice(0,10)}\n---\n# Article ${A.num}${A.title?' — '+A.title:''}\n\n${START}\n_My draft. Made in GALAXY’s Workbench; this part is replaced on every export. Write your own notes below._\n\n`+
+    A.secs.map(s=>`## Section ${s.num}${s.heading?'. '+s.heading:''}\n\n${(s.text||'_(not written yet)_').trim()}\n\n**Sources**\n${(s.links||[]).map(l=>{const{a}=linkFind(l);return`- ${wl(l)}${a?` — “${(a.text||a.comment||'').replace(/\s+/g,' ').trim().slice(0,200)}”`:''}`}).join('\n')||'- none yet'}\n\n**History**\n${(s.versions||[]).map(v=>`- ${v.d.slice(0,10)} — ${v.reason||''}`).join('\n')||'- (no saved versions)'}\n`).join('\n')+
+    `\n**Topics**: ${[...new Set(A.secs.flatMap(s=>(s.links||[]).flatMap(l=>{const{a}=linkFind(l);return isProv(a)?(a.tags||[]):[]})))].map(t=>topicLink(lib.topics.find(x=>nrm(x)===nrm(t))||t)).join(' · ')||'—'}\n`;
+    await keep(artNote(A)+'.md',body)}
+  const usedBy=(r,p)=>D.arts.flatMap(A=>A.secs.filter(s=>(s.links||[]).some(l=>l.ref===r.id&&String(l.ann)===String(p.id))).map(s=>`${artLink(A)} §${s.num}`));
+  for(const T of usedTopics){const C=provRefs();const parts=C.map(r=>{const P=(r.annotations||[]).filter(p=>isProv(p)&&topicHas(p,T)).sort(provSort);if(!P.length)return'';src.add(r);
+      return`## ${colName(r)}\n\n`+P.map(p=>`- [[${r.key}#^${bidOf(p)}|${provLabel(p)}]] — ${provCite(r,p)}${usedBy(r,p).length?` · used in ${usedBy(r,p).join(', ')}`:''}\n\n    > ${(p.text||'').trim().split('\n').join('\n    > ')}\n`).join('\n')}).filter(Boolean);
+    if(!parts.length)continue;
+    await keep(topicNote(T)+'.md',`---\ntype: topic-comparison\ntopic: "${T}"\nupdated: ${new Date().toISOString().slice(0,10)}\n---\n# ${T}\n\n${START}\n_Provisions on this topic, oldest first. Made in GALAXY’s Workbench._\n\n`+parts.join('\n'))}
+  files.push({path:`${F}/SALIGAN.md`,content:`# SALIGAN — my draft constitution\nUpdated ${new Date().toLocaleString()}\n\n## Draft\n${D.arts.map(A=>`- ${artLink(A)} (${A.secs.length} sections)`).join('\n')||'- (none yet)'}\n\n## Compared topics\n${[...usedTopics].map(T=>`- ${topicLink(T)}`).join('\n')||'- (none yet)'}\n`});
+  try{if(src.size){out('Updating the source notes…');await obsidianPush([...src])}
+    out('Writing draft notes…');await commit(files,`GALAXY Workbench → Obsidian: ${D.arts.length} article note(s), ${usedTopics.size} topic note(s)`);
+    out(`Exported ${D.arts.length} article note(s) and ${files.length-1-D.arts.length} topic note(s) to ${F}/ at ${new Date().toLocaleTimeString()}. Pull in Obsidian (Git Pad) to see them.`)}
+  catch(e){out('Export failed: '+(e.status||'')+' '+(e.message||'').slice(0,120))}}
+
 /* ---------- Phase 2: provisions ---------- */
 const isProv=a=>a&&a.kind==='provision';
 const ROMV={I:1,V:5,X:10,L:50,C:100};

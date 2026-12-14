@@ -2960,7 +2960,7 @@ async function saveClip(X){
 
 /* ---------- Phase 1B: shrink scanned books (PDF + EPUB) ---------- */
 const PDFLIB_URL='https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js',PAKO_URL='https://cdn.jsdelivr.net/npm/pako@1.0.11/dist/pako_inflate.min.js';
-const SAFE_MB=50,ORIG_DAYS=7;
+const SAFE_MB=95,ORIG_DAYS=7;
 const SHRINK_PRESETS={readable:{label:'Readable',note:'150 DPI · colour',dpi:150,q:.7,mode:'color',max:1600},small:{label:'Small',note:'120 DPI · grayscale',dpi:120,q:.6,mode:'gray',max:1200},text:{label:'Text only',note:'150 DPI · black and white',dpi:150,q:.75,mode:'bw',max:1400}};
 /* The engine. It runs inside a Web Worker (or on the page if workers can't draw). It only replaces pictures; text, fonts, pages, bookmarks and metadata are copied as they are. */
 async function pdfShrinkCore(bytes,opt,post,env){

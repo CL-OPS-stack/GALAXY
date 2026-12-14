@@ -325,7 +325,7 @@ nav button.on{border-color:var(--acc);color:var(--acc)}
     <h2 id="ftitle">New reference</h2>
     <input type="hidden" id="f-id">
     <div class="grid">
-      <div><label>Type</label><select id="f-type"><option value="article">Journal article</option><option value="book">Book</option><option value="chapter">Book chapter</option><option value="conference">Conference paper</option><option value="thesis">Thesis</option><option value="report">Report</option><option value="web">Web page</option><option value="other">Other</option><optgroup label="Philippine law"><option value="constitution">Constitution</option><option value="statute">Republic Act / statute</option><option value="executive">Executive issuance</option><option value="case">Case</option><option value="irr">Implementing rules (IRR)</option></optgroup><optgroup label="Foreign law"><option value="fstatute">Foreign statute</option><option value="fcase">Foreign case</option></optgroup></select></div>
+      <div><label>Type</label><select id="f-type"><option value="article">Journal article</option><option value="book">Book</option><option value="chapter">Book chapter</option><option value="conference">Conference paper</option><option value="thesis">Thesis</option><option value="report">Report</option><option value="web">Web page</option><option value="other">Other</option><optgroup label="Philippine law"><option value="constitution">Constitution</option><option value="statute">Republic Act / statute</option><option value="executive">Executive issuance</option><option value="case">Case</option><option value="irr">Implementing rules (IRR)</option></optgroup><optgroup label="Foreign law"><option value="fstatute">Foreign statute</option><option value="fcase">Foreign case</option></optgroup><optgroup label="International"><option value="treaty">Treaty</option><option value="policy">Policy statement</option></optgroup></select></div>
       <div><label>Citekey</label><input id="f-key" placeholder="auto"></div>
       <div><label>Status</label><select id="f-status"><option>to-read</option><option>reading</option><option>read</option><option>cited</option></select></div>
     </div>
@@ -497,6 +497,12 @@ nav button.on{border-color:var(--acc);color:var(--acc)}
     <div id="bk-info" class="muted" style="font-size:12px;margin-top:6px"></div>
   </div>
   <div class="card" style="margin-top:12px">
+    <h2>Repo health</h2>
+    <p class="muted">Size of LUMEN-LIBRARIES-ARCHIVE, the biggest files, what is waiting to upload, and highlights that lost their place.</p>
+    <div class="row"><button class="p" id="hl-go">Check now</button><button id="hl-sync">Sync now</button></div>
+    <div id="hl-out" style="margin-top:8px"></div>
+  </div>
+  <div class="card" style="margin-top:12px">
     <h2>Obsidian on this device</h2>
     <p class="muted">Where “Send to Obsidian” saves notes. Type the vault and folder names exactly as Obsidian shows them, emoji included.</p>
     <div class="grid">
@@ -590,7 +596,7 @@ const ZPAL=[['#ffd400','Claim'],['#ff6666','Objection'],['#5fb236','Definition']
 lib.colors=lib.colors||ZPAL.map(([hex,label])=>({hex,label}));
 const LPAL=[['#2bb5a6','Definition of Terms'],['#3d6fe0','Operative Rule'],['#d9363e','Penalty'],['#e0a800','Effectivity'],['#8e5bd6','Repeal/Amendment'],['#e86fb0','Policy Declaration']];
 lib.lcolors=lib.lcolors||LPAL.map(([hex,label])=>({hex,label}));
-const LEGAL={constitution:'Constitution',statute:'Republic Act / statute',executive:'Executive issuance',case:'Case',irr:'Implementing rules (IRR)',fstatute:'Foreign statute',fcase:'Foreign case'};
+const LEGAL={constitution:'Constitution',statute:'Republic Act / statute',executive:'Executive issuance',case:'Case',irr:'Implementing rules (IRR)',fstatute:'Foreign statute',fcase:'Foreign case',treaty:'Treaty',policy:'Policy statement'};
 const isLegal=r=>!!(r&&LEGAL[r.type]);
 const palOf=r=>isLegal(r)?lib.lcolors:lib.colors;
 const rgb=h=>{const m=/^#?([0-9a-f]{6})$/i.exec(h||'');const n=m?parseInt(m[1],16):0xaaaaaa;return[n>>16,n>>8&255,n&255]};
@@ -671,7 +677,7 @@ function merge(a,b){
     obsPath:(b.obsPathMod||0)>(a.obsPathMod||0)?b.obsPath:(a.obsPath||b.obsPath),obsPathMod:Math.max(a.obsPathMod||0,b.obsPathMod||0),updated:a.updated,
     topics:pick('topics')||a.topics,topicsMod:Math.max(a.topicsMod||0,b.topicsMod||0),draftFolder:pick('draftFolder'),draftFolderMod:Math.max(a.draftFolderMod||0,b.draftFolderMod||0),
     compared:[...new Set([...(a.compared||[]),...(b.compared||[])])].slice(-60),topicsV2:a.topicsV2||b.topicsV2,
-    jurDel:{...(b.jurDel||{}),...(a.jurDel||{})},mxDel:{...(b.mxDel||{}),...(a.mxDel||{})},qDel:{...(b.qDel||{}),...(a.qDel||{})},questions:mergeList(a.questions,b.questions,{...(b.qDel||{}),...(a.qDel||{})}),jurs:mergeList(a.jurs,b.jurs,{...(b.jurDel||{}),...(a.jurDel||{})}),matrices:mergeList(a.matrices,b.matrices,{...(b.mxDel||{}),...(a.mxDel||{})}),drafts:b.drafts?mergeDrafts(a.drafts,b.drafts):a.drafts,draftsMod:a.draftsMod};
+    jurDel:{...(b.jurDel||{}),...(a.jurDel||{})},mxDel:{...(b.mxDel||{}),...(a.mxDel||{})},ptlDel:{...(b.ptlDel||{}),...(a.ptlDel||{})},ptl:mergeList(a.ptl,b.ptl,{...(b.ptlDel||{}),...(a.ptlDel||{})}),qDel:{...(b.qDel||{}),...(a.qDel||{})},questions:mergeList(a.questions,b.questions,{...(b.qDel||{}),...(a.qDel||{})}),jurs:mergeList(a.jurs,b.jurs,{...(b.jurDel||{}),...(a.jurDel||{})}),matrices:mergeList(a.matrices,b.matrices,{...(b.mxDel||{}),...(a.mxDel||{})}),drafts:b.drafts?mergeDrafts(a.drafts,b.drafts):a.drafts,draftsMod:a.draftsMod};
 }
 /* offline queue: files waiting to be committed (IndexedDB, falls back to memory) */
 const memQ=new Map();
@@ -752,13 +758,13 @@ async function readRemote(){
 function remoteLib(rm){if(!rm.idx)return null;const loc=new Map(lib.refs.map(r=>[r.id,r]));const{refs,...meta}=rm.idx;
   return{...meta,refs:(refs||[]).map(x=>rm.refs.get(x.id)||loc.get(x.id)||{...x,annotations:[]})}}
 function idxEntry(r){const{annotations,adel,...m}=r;return{...m,n:(annotations||[]).length}}
-const metaOf=L=>JSON.stringify([L.colors,L.lcolors,L.obsPath,L.deleted,L.topics,L.draftFolder,L.compared,L.draftsMod||0,L.jurs,L.matrices,L.jurDel,L.mxDel,L.questions,L.qDel]);
+const metaOf=L=>JSON.stringify([L.colors,L.lcolors,L.obsPath,L.deleted,L.topics,L.draftFolder,L.compared,L.draftsMod||0,L.jurs,L.matrices,L.jurDel,L.mxDel,L.questions,L.qDel,L.ptl,L.ptlDel]);
 function splitFiles(L,idx){
   const rem=new Map((idx?.refs||[]).map(x=>[x.id,x.mod||0])),out=[];L.refs=L.refs.filter(r=>r&&r.id);
   for(const r of L.refs)if(!rem.has(r.id)||rem.get(r.id)!==(r.mod||0))out.push({path:refPath(r.id),content:JSON.stringify(r)});
   const now=new Set(L.refs.map(r=>r.id));for(const id of rem.keys())if(!now.has(id))out.push({path:refPath(id),del:true});
   if(!idx||out.length||metaOf(L)!==metaOf(idx)||(idx.refs||[]).length!==L.refs.length)
-    out.unshift({path:IDX,content:JSON.stringify({version:2,updated:Date.now(),colors:L.colors,colorsMod:L.colorsMod||0,lcolors:L.lcolors,lcolorsMod:L.lcolorsMod||0,obsPath:L.obsPath,obsPathMod:L.obsPathMod||0,deleted:L.deleted,topics:L.topics,topicsMod:L.topicsMod||0,draftFolder:L.draftFolder,draftFolderMod:L.draftFolderMod||0,compared:L.compared||[],draftsMod:L.draftsMod||0,topicsV2:L.topicsV2||0,jurs:L.jurs||[],jurDel:L.jurDel||{},matrices:L.matrices||[],mxDel:L.mxDel||{},questions:L.questions||[],qDel:L.qDel||{},refs:L.refs.map(idxEntry)},null,1)});
+    out.unshift({path:IDX,content:JSON.stringify({version:2,updated:Date.now(),colors:L.colors,colorsMod:L.colorsMod||0,lcolors:L.lcolors,lcolorsMod:L.lcolorsMod||0,obsPath:L.obsPath,obsPathMod:L.obsPathMod||0,deleted:L.deleted,topics:L.topics,topicsMod:L.topicsMod||0,draftFolder:L.draftFolder,draftFolderMod:L.draftFolderMod||0,compared:L.compared||[],draftsMod:L.draftsMod||0,topicsV2:L.topicsV2||0,jurs:L.jurs||[],jurDel:L.jurDel||{},matrices:L.matrices||[],mxDel:L.mxDel||{},questions:L.questions||[],qDel:L.qDel||{},ptl:L.ptl||[],ptlDel:L.ptlDel||{},refs:L.refs.map(idxEntry)},null,1)});
   return out;
 }
 /* deleted highlights leave a dated marker so another device can't bring them back */
@@ -838,7 +844,7 @@ const initials=g=>(g||'').split(/[\s.]+/).filter(Boolean).map(x=>x.split('-').ma
 function makeKey(r){
   if(isLegal(r)){const ab={'Republic Act':'ra','Act':'act','Commonwealth Act':'ca','Batas Pambansa':'bp','Presidential Decree':'pd','Executive Order':'eo','Proclamation':'proc','Administrative Order':'ao','Memorandum Circular':'mc','Memorandum Order':'mo'};
     const w=(r.title||'').normalize('NFD').toLowerCase().split(/[^a-z0-9]+/).filter(x=>x&&!['the','of','v','vs','and','an','act'].includes(x));
-    if(r.type==='fstatute'||r.type==='fcase'){const k0=(r.type==='fcase'?(w[0]||'case'):(w.filter(x=>!/^\d+$/.test(x)).slice(0,2).join('')||'statute'))+(lyear(r)||'');let n=k0,i=1;const used=new Set(lib.refs.filter(x=>x.id!==r.id).map(x=>x.key));while(used.has(n))n=k0+String.fromCharCode(96+ ++i);return n}
+    if(['fstatute','fcase','treaty','policy'].includes(r.type)){const k0=(r.type==='fcase'?(w[0]||'case'):(w.filter(x=>!/^\d+$/.test(x)).slice(0,2).join('')||'statute'))+(lyear(r)||'');let n=k0,i=1;const used=new Set(lib.refs.filter(x=>x.id!==r.id).map(x=>x.key));while(used.has(n))n=k0+String.fromCharCode(96+ ++i);return n}
     let k=r.type==='constitution'?(jurOf(r)&&jurOf(r)!=='PH'?jurOf(r).toLowerCase():'')+'const'+(lyear(r)||''):r.type==='case'?(w[0]||'case')+(lyear(r)||''):r.type==='irr'?'irr'+(w.find(x=>x.length>3)||'')+(lyear(r)||''):(ab[r.lkind]||(r.type==='statute'?'ra':'eo'))+(r.lnum||'').replace(/\W/g,'')+(r.type==='executive'&&r.lseries?'s'+r.lseries:'');
     let n=k,i=1;const used=new Set(lib.refs.filter(x=>x.id!==r.id).map(x=>x.key));while(used.has(n))n=k+String.fromCharCode(96+ ++i);return n}
   const fam=(r.authors[0]?.family||'anon').normalize('NFD').replace(/[^\w]/g,'').toLowerCase();
@@ -935,12 +941,12 @@ function biblio(refs,style){
 }
 
 /* ---------- formats ---------- */
-const T2BIB={fstatute:'misc',fcase:'misc',article:'article',book:'book',chapter:'incollection',conference:'inproceedings',thesis:'phdthesis',report:'techreport',web:'misc',other:'misc',constitution:'misc',statute:'misc',executive:'misc',case:'misc',irr:'misc'};
+const T2BIB={treaty:'misc',policy:'misc',fstatute:'misc',fcase:'misc',article:'article',book:'book',chapter:'incollection',conference:'inproceedings',thesis:'phdthesis',report:'techreport',web:'misc',other:'misc',constitution:'misc',statute:'misc',executive:'misc',case:'misc',irr:'misc'};
 const BIB2T={article:'article',book:'book',incollection:'chapter',inbook:'chapter',inproceedings:'conference',conference:'conference',phdthesis:'thesis',mastersthesis:'thesis',techreport:'report',online:'web',misc:'other'};
-const T2RIS={fstatute:'STAT',fcase:'CASE',article:'JOUR',book:'BOOK',chapter:'CHAP',conference:'CONF',thesis:'THES',report:'RPRT',web:'ELEC',other:'GEN',constitution:'STAT',statute:'STAT',executive:'GOVDOC',case:'CASE',irr:'GOVDOC'};
+const T2RIS={treaty:'GEN',policy:'GEN',fstatute:'STAT',fcase:'CASE',article:'JOUR',book:'BOOK',chapter:'CHAP',conference:'CONF',thesis:'THES',report:'RPRT',web:'ELEC',other:'GEN',constitution:'STAT',statute:'STAT',executive:'GOVDOC',case:'CASE',irr:'GOVDOC'};
 const RIS2T={JOUR:'article',JFULL:'article',MGZN:'article',BOOK:'book',CHAP:'chapter',CONF:'conference',CPAPER:'conference',THES:'thesis',RPRT:'report',ELEC:'web',WEB:'web'};
 const T2CSL={article:'article-journal',book:'book',chapter:'chapter',conference:'paper-conference',thesis:'thesis',report:'report',web:'webpage',other:'document'};
-const CSL2T=Object.fromEntries(Object.entries(T2CSL).map(([a,b])=>[b,a]));Object.assign(T2CSL,{fstatute:'legislation',fcase:'legal_case',constitution:'legislation',statute:'legislation',executive:'legislation',case:'legal_case',irr:'regulation'});CSL2T.legislation='statute';CSL2T.legal_case='case';
+const CSL2T=Object.fromEntries(Object.entries(T2CSL).map(([a,b])=>[b,a]));Object.assign(T2CSL,{treaty:'treaty',policy:'speech',fstatute:'legislation',fcase:'legal_case',constitution:'legislation',statute:'legislation',executive:'legislation',case:'legal_case',irr:'regulation'});CSL2T.legislation='statute';CSL2T.legal_case='case';
 function toBib(refs){return refs.map(r=>{
   const f={title:`{${r.title}}`,author:r.authors.map(a=>a.given?`${a.family}, ${a.given}`:a.family).join(' and '),year:r.year,
    [r.type==='article'?'journal':r.type==='book'||r.type==='report'||r.type==='other'||r.type==='web'?'':'booktitle']:r.container,
@@ -1414,6 +1420,24 @@ $('#lcolors').addEventListener('change',e=>{const i=e.target.dataset.ci??e.targe
  $('#bk-stop').onclick=()=>{bk.stop=true;$('#bk-out').textContent='Cancelling…'};
  $('#bk-upg').onclick=()=>{offerUpgrade.shown=0;offerUpgrade()};}
 $('#r-clip').onclick=()=>clipDialog();
+$('#hl-sync').onclick=()=>{if(needOnline())push()};
+$('#hl-go').onclick=async()=>{const o=$('#hl-out'),mbs=n=>(n/1048576).toFixed(n<1048576?2:1)+' MB';o.innerHTML='<p class="muted">Checking…</p>';
+  const refs=lib.refs,anns=refs.flatMap(r=>(r.annotations||[]).map(a=>({r,a}))),provs=anns.filter(x=>isProv(x.a)).length,hls=anns.filter(x=>!isProv(x.a)).length;
+  const lost=anns.filter(x=>x.a.lost),byBook={};lost.forEach(x=>(byBook[x.r.title]=(byBook[x.r.title]||0)+1));
+  let q=[];try{q=await qAll()}catch{}const qb=q.reduce((n,[,v])=>n+(v.base64?v.base64.length*.75:(v.content||'').length),0),tb=store.get('galaxy.toobig',[]),ls=store.get('galaxy.lastsync',0);
+  let repo='',big='';
+  if(ready()&&navigator.onLine){try{const R0=await gh(R()),t=await gh(`${R()}/git/trees/${encodeURIComponent(cfg.branch)}?recursive=1`),B=t.tree.filter(x=>x.type==='blob'),tot=B.reduce((n,x)=>n+(x.size||0),0),books=B.filter(x=>x.path.startsWith('books/')).reduce((n,x)=>n+(x.size||0),0),vault=B.filter(x=>x.path.startsWith('vault/')).reduce((n,x)=>n+(x.size||0),0);
+      const warn=tot>4.5e9?'⚠ close to GitHub’s 5 GB strong limit':tot>1e9?'over 1 GB — GitHub recommends staying under 1 GB; consider shrinking big scans':'healthy';
+      repo=`<tr><th>Repo size</th><td><b>${mbs(tot)}</b> in ${B.length} files (books ${mbs(books)}, vault ${mbs(vault)}) · GitHub reports ${mbs((R0.size||0)*1024)} with history · ${warn}${t.truncated?' · list truncated':''}</td></tr>`;
+      big=`<h3 style="margin:14px 0 4px">Largest files</h3>${B.sort((a,b)=>b.size-a.size).slice(0,10).map(x=>`<div class="row" style="justify-content:space-between"><span style="font-size:13px">${esc(x.path)}</span><b style="font-size:13px">${mbs(x.size)}</b></div>`).join('')}`}catch(e){repo=`<tr><th>Repo</th><td>Could not reach GitHub (${esc(String(e.status||e.message))})</td></tr>`}}
+  else repo='<tr><th>Repo</th><td class="muted">Offline — connect to see sizes.</td></tr>';
+  o.innerHTML=`<table class="mx"><tbody>${repo}
+    <tr><th>Library</th><td>${refs.length} references · ${provs} provisions · ${refs.filter(r=>r.type==='treaty').length} treaties · ${refs.filter(r=>r.type==='policy').length} policy statements · ${hls} highlights &amp; notes · ${lib.jurs.length} jurisdictions</td></tr>
+    <tr><th>Last successful sync</th><td>${ls?new Date(ls).toLocaleString():'never'} · storage: ${store.get('galaxy.split',false)?'data/ folder':'old single file (upgrade in Backup)'}</td></tr>
+    <tr><th>Waiting to upload</th><td>${q.length?`${q.length} change${q.length>1?'s':''} (${mbs(qb)}): ${q.slice(0,6).map(([k])=>esc(baseName(String(k)))).join(', ')}${q.length>6?'…':''}`:'nothing — all saved to GitHub'}</td></tr>
+    <tr><th>Too big to upload</th><td>${tb.length?tb.map(x=>`${esc(baseName(x.path))} (${mbs(x.size)})`).join(', ')+' — tap Shrink on them in Read':'none'}</td></tr>
+    <tr><th>Highlights that lost their place</th><td>${lost.length?Object.entries(byBook).map(([t,n])=>`${esc(t)}: ${n}`).join(' · ')+' — open the book, Highlights shows them with ⚠':'none'}</td></tr>
+    <tr><th>Upload limits</th><td>warn above ${WARN_MB} MB · blocked above ${SAFE_MB} MB (GitHub’s limit is 100 MB per file)</td></tr></tbody></table>${big}`};
 const ZS=[['z-user','zUser'],['z-key','zKey']];
 ZS.forEach(([id,k])=>$('#'+id).value=cfg[k]||'');$('#z-auto').checked=cfg.zAuto!==false;$('#z-notes').checked=cfg.zNotes!==false;
 const zcfg=()=>{ZS.forEach(([id,k])=>cfg[k]=$('#'+id).value.trim());cfg.zAuto=$('#z-auto').checked;cfg.zNotes=$('#z-notes').checked;store.set('galaxy.cfg',cfg)};
@@ -1629,7 +1653,9 @@ $('#r-file').onchange=async e=>{
         docs.push(d);
       }
       store.set('galaxy.localdocs',[...docs,...store.get('galaxy.localdocs',[]).filter(x=>!docs.some(d=>d.id===x.id))]);
-      const big=docs.filter(d=>d.size>SAFE_MB*1048576);if(big.length)setTimeout(()=>dialog(`<h3>Too big to upload</h3><p><b>${esc(big.map(d=>d.name).join(', '))}</b> ${big.length>1?'are':'is'} over ${SAFE_MB} MB, so GitHub won’t take ${big.length>1?'them':'it'}. ${big.length>1?'They stay':'It stays'} readable on this device.</p><p>Tap <b>Shrink</b> on ${big.length>1?'each one':'it'} in Read; once it’s under ${SAFE_MB} MB it uploads by itself.</p>`,null),900);
+      const big=docs.filter(d=>d.size>SAFE_MB*1048576),mid=docs.filter(d=>d.size>WARN_MB*1048576&&d.size<=SAFE_MB*1048576);
+      if(mid.length&&!big.length)setTimeout(()=>dialog(`<h3>Large file${mid.length>1?'s':''}</h3><p><b>${esc(mid.map(d=>`${d.name} (${(d.size/1048576).toFixed(1)} MB)`).join(', '))}</b> ${mid.length>1?'are':'is'} over ${WARN_MB} MB. ${mid.length>1?'They':'It'} will upload, but slowly, and fill your repo faster.</p><p>Tip: tap <b>Shrink</b> on ${mid.length>1?'each one':'it'} in Read — scanned books usually get 50–80% smaller and keep their text and highlights.</p>`,null),900);
+      if(big.length)setTimeout(()=>dialog(`<h3>Too big to upload</h3><p><b>${esc(big.map(d=>d.name).join(', '))}</b> ${big.length>1?'are':'is'} over ${SAFE_MB} MB, so GitHub won’t take ${big.length>1?'them':'it'}. ${big.length>1?'They stay':'It stays'} readable on this device.</p><p>Tap <b>Shrink</b> on ${big.length>1?'each one':'it'} in Read; once it’s under ${SAFE_MB} MB it uploads by itself.</p>`,null),900);
       changed();renderShelf();toast(ready()?(navigator.onLine?`Uploading ${docs.length} to LUMEN-LIBRARIES-ARCHIVE…`:'Saved. Uploads when you are back online.'):'Saved on this tablet. Connect GitHub in Settings to store it in your repo.');
       if($('#addopen').checked&&docs[0])openDoc(docs[0]);
     });
@@ -2372,6 +2398,73 @@ function enhanceNotes(root){for(const id of NOTE_IDS){const ta=root.querySelecto
   b.onclick=async()=>{const h=root.querySelector('h3')?.textContent||'Note';const v=await docEdit(ta.value,h);if(v!=null){ta.value=v;ta.dispatchEvent(new Event('input'))}};
   ta.insertAdjacentElement('afterend',b)}}
 NOTE_IDS.push('f-notes','f-abstract');enhanceNotes($('#form'));
+/* ---------- Phase 4C: treaties, policy statements, foreign policy timeline ---------- */
+const LSELECT={tkind:['bilateral','multilateral'],tstatus:['in force','not yet in force','terminated','withdrawn'],occasion:['SONA','speech','joint statement','note verbale','press statement','interview','other']};
+const LAREA=new Set(['reserv','ptext']);
+const MON_BB=['Jan.','Feb.','Mar.','Apr.','May','June','July','Aug.','Sept.','Oct.','Nov.','Dec.'];
+const dOS=v=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||'');return m?`${+m[3]} ${MONTHS[+m[2]-1]} ${m[1]}`:String(v||'')};
+const dBB=v=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||'');return m?`${MON_BB[+m[2]-1]} ${+m[3]}, ${m[1]}`:String(v||'')};
+const partyList=r=>String(r.parties||'').split(/[,;]+/).map(x=>x.trim()).filter(Boolean);
+function partyAbbr(n){const J=lib.jurs.find(j=>nrm(j.name)===nrm(n)||nrm(j.id)===nrm(n));if(J?.abbr)return J.abbr;if(/philippines/i.test(n))return'Phil.';return n}
+function treatyCite(r,{pin='',form='full',prov=null}={}){const st=fstyle(),P0=fpin(pin,st,prov),pn=x=>P0?x+esc(P0):'',t=esc(r.lshort&&form==='short'?r.lshort:r.title||'Untitled treaty');
+  if(form==='short')return it(t)+pn(', ');
+  const multi=(r.tkind||'')==='multilateral'||partyList(r).length>2;
+  if(st==='oscola'){const ev=[r.dsigned&&`${multi?'adopted':'signed'} ${dOS(r.dsigned)}`,r.dforce&&`entered into force ${dOS(r.dforce)}`].filter(Boolean).join(', ');
+    return`${t}${ev?` (${esc(ev)})`:''}${r.tcite?' '+esc(r.tcite.replace(/U\.N\.T\.S\./g,'UNTS')):''}${pn(', ')}`}
+  const ps=!multi&&partyList(r).length?', '+partyList(r).map(partyAbbr).map(esc).join('-'):'';
+  return`${t}${ps}${r.dsigned?', '+esc(dBB(r.dsigned)):''}${r.tcite?', '+esc(r.tcite.replace(/\bUNTS\b/g,'U.N.T.S.')):''}${pn(', ')}`}
+function policyCite(r,{form='full'}={}){const st=fstyle(),d=r.dapproved?(st==='oscola'?dOS(r.dapproved):dBB(r.dapproved)):(r.year||'n.d.');
+  if(form==='short')return`${esc(r.pspeaker||'')}${r.pspeaker?', ':''}${esc(r.lshort||r.title)}`;
+  return`${esc(r.pspeaker||'')}${r.poffice?', '+esc(r.poffice):''}${r.pspeaker||r.poffice?', ':''}${esc(r.title||'Statement')} (${[esc(r.occasion||''),esc(d)].filter(Boolean).join(', ')})`}
+/* constitutional basis: pick provisions inline (works inside the Add form and the Details window) */
+function provPickHTML(p,r){return`<div><label>Constitutional basis (provisions this relies on)</label><div id="${p}-plchips">${plChips(r)}</div><input id="${p}-plq" placeholder="Search, e.g. art VII sec 21, or ‘treaty’"><div id="${p}-plres"></div></div>`}
+function plChips(r){return(r.provLinks||[]).map((l,i)=>{const{r:R,a}=linkFind(l);return`<span class="chip">${esc(R&&a?provCite(R,a):'(removed)')} <a href="#" data-plx="${i}">×</a></span>`}).join('')||'<span class="muted" style="font-size:13px">None yet.</span>'}
+function bindProvPick(p,r){const q=$(`#${p}-plq`);if(!q)return;const res=$(`#${p}-plres`),chips=$(`#${p}-plchips`);
+  const norm=t=>String(t||'').toLowerCase().replace(/[.,§()]/g,' ').replace(/\barticle\b/g,'art').replace(/\bsection\b/g,'sec').replace(/\s+/g,' ').trim();
+  q.oninput=()=>{const w=norm(q.value).split(' ').filter(Boolean);if(!w.length){res.innerHTML='';return}
+    const lw=t=>` ${norm(t)} `,L=lib.refs.flatMap(R=>(R.annotations||[]).filter(isProv).map(a=>({R,a}))).map(({R,a})=>{const lab=lw(provLabel(a)+' '+colName(R)),h=norm(provLabel(a)+' '+colName(R)+' '+(a.tags||[]).join(' ')+' '+a.text);return{R,a,s:w.every(x=>lab.includes(` ${x} `))?2:w.every(x=>h.includes(x))?1:0}}).filter(x=>x.s).sort((x,y)=>y.s-x.s).slice(0,8);
+    res.innerHTML=L.map(({R,a})=>`<button type="button" class="sm" data-pla="${esc(R.id)}|${esc(a.id)}" style="margin:3px">＋ ${esc(provCite(R,a))}</button>`).join('')||'<span class="muted" style="font-size:13px">No provision matches.</span>'};
+  res.onclick=e=>{const b=e.target.closest('[data-pla]');if(!b)return;const[ref,ann]=b.dataset.pla.split('|');r.provLinks=r.provLinks||[];if(!r.provLinks.some(l=>l.ref===ref&&String(l.ann)===ann))r.provLinks.push({ref,ann});chips.innerHTML=plChips(r);q.value='';res.innerHTML=''};
+  chips.onclick=e=>{const x=e.target.closest('[data-plx]');if(!x)return;e.preventDefault();r.provLinks.splice(+x.dataset.plx,1);chips.innerHTML=plChips(r)}}
+
+/* foreign policy timeline */
+lib.ptl=lib.ptl||[];
+function fpEvents(f={}){const ev=[];const tok=nrm(f.topic||'').split(' ').filter(Boolean),C=nrm(f.country||'');
+  const hay=r=>nrm([r.title,r.lshort,(r.tags||[]).join(' '),r.abstract,r.ptext,r.reserv,r.parties,r.notes,jurName(jurOf(r))].join(' '));
+  const ok=r=>(!C||hay(r).includes(C)||partyList(r).some(p=>nrm(p)===C)||nrm(jurName(jurOf(r)))===C)&&(!tok.length||tok.every(t=>hay(r).includes(t))||(r.tags||[]).some(t=>nrm(t)===nrm(f.topic)));
+  for(const r of lib.refs){if(!ok(r))continue;
+    if(r.type==='treaty'){[['dsigned','Signed'],['dconcur',`Senate concurrence${r.sres?` (Res. No. ${r.sres})`:''}`],['dratified','Ratified by the Philippines'],['dforce','Entered into force']].forEach(([k,l])=>{if(r[k])ev.push({d:r[k],r,kind:'treaty',what:l})})}
+    else if(r.type==='policy'&&r.dapproved)ev.push({d:r.dapproved,r,kind:'statement',what:r.occasion||'statement'});
+    else if(['statute','executive','irr','fstatute'].includes(r.type)&&r.dapproved&&f.laws!==false)ev.push({d:r.dapproved,r,kind:'law',what:LEGAL[r.type]});
+    else if(['case','fcase'].includes(r.type)&&r.dapproved&&f.laws!==false)ev.push({d:r.dapproved,r,kind:'case',what:'decided'})}
+  return ev.sort((a,b)=>a.d.localeCompare(b.d))}
+function wbFP(){const T=lib.ptl.find(t=>t.id===WB.ptl),f=WB.fpf||(T?{country:T.country,topic:T.topic}:{country:'',topic:''});WB.fpf=f;
+  const countries=[...new Set([...lib.jurs.map(j=>j.name),...lib.refs.filter(r=>r.type==='treaty').flatMap(partyList)])].sort();
+  const E=fpEvents(f),treaties=lib.refs.filter(r=>r.type==='treaty'),stm=lib.refs.filter(r=>r.type==='policy');
+  $('#wb-body').innerHTML=`<p class="muted">Treaties, policy statements, laws and cases in date order. Add treaties and statements with <b>Add</b> → type <b>Treaty</b> or <b>Policy statement</b>.</p>
+    <div class="row"><select id="fp-saved"><option value="">— new timeline —</option>${lib.ptl.map(t=>`<option value="${esc(t.id)}"${t.id===WB.ptl?' selected':''}>${esc(t.name)}</option>`).join('')}</select><button id="fp-save">Save timeline</button>${T?'<button class="d" id="fp-del">Delete</button>':''}</div>
+    <div class="row" style="margin-top:6px"><input id="fp-country" list="fp-cl" placeholder="Country (e.g. China, United States)" value="${esc(f.country)}" style="flex:1 1 180px"><datalist id="fp-cl">${countries.map(c=>`<option>${esc(c)}</option>`).join('')}</datalist>
+      <input id="fp-topic" placeholder="Topic (e.g. West Philippine Sea, ASEAN)" value="${esc(f.topic)}" style="flex:1 1 200px"><button class="p" id="fp-go">Show</button></div>
+    <p class="muted" style="font-size:13px">${treaties.length} treaties · ${stm.length} statements in your library · ${E.length} events shown</p>
+    <div class="tline">${E.map(e=>`<div class="tl"><span class="tly" style="min-width:92px">${esc(e.d)}</span><span><span class="chip">${e.kind}</span> <b>${esc(plainT(phEnd(phCite(e.r,{form:'full'}))))}</b> — ${esc(e.what)}${e.r.type==='treaty'&&e.r.tstatus?` <span class="muted">(${esc(e.r.tstatus)})</span>`:''}${(e.r.provLinks||[]).length?`<br><span class="muted" style="font-size:13px">Relies on: ${e.r.provLinks.map(l=>{const{r,a}=linkFind(l);return r&&a?esc(provCite(r,a)):''}).filter(Boolean).join('; ')}</span>`:''}${e.r.type==='policy'&&(e.r.rtreaties||[]).length?`<br><span class="muted" style="font-size:13px">Related treaties: ${e.r.rtreaties.map(id=>lib.refs.find(x=>x.id===id)).filter(Boolean).map(x=>esc(x.lshort||x.title)).join('; ')}</span>`:''}</span></div>`).join('')||'<p class="muted">Nothing matches. Try fewer words, or add treaties and statements.</p>'}</div>`;
+  const go=()=>{WB.fpf={country:$('#fp-country').value.trim(),topic:$('#fp-topic').value.trim()};wbFP()};$('#fp-go').onclick=go;['#fp-topic','#fp-country'].forEach(id=>$(id).onkeydown=e=>{if(e.key==='Enter')go()});
+  $('#fp-saved').onchange=()=>{WB.ptl=$('#fp-saved').value;WB.fpf=null;wbFP()};
+  $('#fp-save').onclick=()=>dialog(`<h3>Save timeline</h3><label>Name</label><input id="fp-name" value="${esc(T?.name||[f.topic,f.country].filter(Boolean).join(' — ')||'Foreign policy timeline')}">`,()=>{const o={name:$('#fp-name').value.trim()||'Timeline',country:f.country,topic:f.topic,mod:Date.now()};
+    if(T)Object.assign(T,o);else{const t={id:uid(),...o};lib.ptl.push(t);WB.ptl=t.id}lib.ptlMod=Date.now();changed();wbFP();toast('Timeline saved')});
+  if($('#fp-del'))$('#fp-del').onclick=()=>{lib.ptlDel=lib.ptlDel||{};lib.ptlDel[T.id]=Date.now();lib.ptl=lib.ptl.filter(x=>x!==T);lib.ptlMod=Date.now();WB.ptl='';WB.fpf=null;changed();wbFP()}}
+async function exportForeignPolicy(F,rel,keep,src,cmp){
+  const tName=r=>fileSafe(r.lshort||r.title).slice(0,90),tLink=r=>`[[${rel?rel+'/':''}Treaties/${tName(r)}|${r.lshort||r.title}]]`,tlLink=t=>`[[${rel?rel+'/':''}Timelines/${fileSafe(t.name)}|${t.name}]]`;
+  const plink=l=>{const{r,a}=linkFind(l);if(!r||!a)return'(removed)';src.add(r);return`[[${r.key}#^${bidOf(a)}|${provCite(r,a)}]]`};
+  const usedIn=r=>lib.drafts.arts.flatMap(A=>A.secs.filter(s=>(s.links||[]).some(l=>l.ref===r.id)).map(s=>`[[${rel?rel+'/':''}Draft/Article ${fileSafe(A.num)}${A.title?' - '+fileSafe(A.title):''}|Art. ${A.num}, Sec. ${s.num}]]`));
+  for(const r of lib.refs.filter(r=>r.type==='treaty')){src.add(r);const stm=lib.refs.filter(x=>x.type==='policy'&&(x.rtreaties||[]).includes(r.id));stm.forEach(x=>src.add(x));
+    const impl=(r.impl||[]).map(id=>lib.refs.find(x=>x.id===id)).filter(Boolean);impl.forEach(x=>src.add(x));
+    const tls=lib.ptl.filter(t=>fpEvents(t).some(e=>e.r===r));
+    await keep(`${F}/Treaties/${tName(r)}.md`,`---\ntype: treaty\nkind: ${r.tkind||''}\nstatus: ${r.tstatus||''}\nsigned: ${r.dsigned||''}\nentry_into_force: ${r.dforce||''}\n---\n# ${r.title}\n\n${START}\n**Cite (${fstyle()==='oscola'?'OSCOLA':'Bluebook style'}):** ${plainT(phEnd(treatyCite(r)))}\n\n| | |\n|---|---|\n| Type | ${r.tkind||'—'} |\n| Parties | ${partyList(r).join(', ')||'—'} |\n| Signed | ${r.dsigned||'—'}${r.tplace?' · '+r.tplace:''} |\n| Senate concurrence | ${r.dconcur||'—'}${r.sres?` · Resolution No. ${r.sres}`:''} |\n| PH ratification | ${r.dratified||'—'} |\n| Entry into force | ${r.dforce||'—'} |\n| Status | ${r.tstatus||'—'} |\n| UN registration | ${r.unts||'—'} |\n| Source | ${r.url||'—'} |\n\n**Reservations / declarations:** ${r.reserv||'—'}\n\n## Constitutional basis\n${(r.provLinks||[]).map(l=>'- '+plink(l)).join('\n')||'- —'}\n\n## Implementing Philippine laws\n${impl.map(x=>`- [[${x.key}|${plainT(phEnd(phCite(x,{form:'full'})))}]]`).join('\n')||'- —'}\n\n## Policy statements\n${stm.map(x=>`- [[${x.key}|${plainT(policyCite(x))}]]`).join('\n')||'- —'}\n\n## In my work\n- Draft: ${usedIn(r).join(' · ')||'—'}\n- Timelines: ${tls.map(tlLink).join(' · ')||'—'}\n- Literature note: [[${r.key}]]\n`)}
+  for(const t of lib.ptl){const E=fpEvents(t);E.forEach(e=>src.add(e.r));
+    await keep(`${F}/Timelines/${fileSafe(t.name)}.md`,`---\ntype: foreign-policy-timeline\ncountry: "${t.country||''}"\ntopic: "${t.topic||''}"\n---\n# ${t.name}\n\n${START}\n_Filter: ${[t.country&&'country = '+t.country,t.topic&&'topic = '+t.topic].filter(Boolean).join(', ')||'everything'}. Made in GALAXY’s Workbench._\n\n`+
+      E.map(e=>`- **${e.d}** · ${e.kind} — ${e.r.type==='treaty'?tLink(e.r):`[[${e.r.key}|${plainT(phEnd(phCite(e.r,{form:'full'})))}]]`} — ${e.what}${(e.r.provLinks||[]).length?`\n    - relies on ${e.r.provLinks.map(plink).join(', ')}`:''}`).join('\n')+'\n')}
+  return{tLink,tlLink}}
+
 /* ---------- Phase 4B: comparative questions ---------- */
 lib.questions=lib.questions||[];
 const STOPW=new Set('how what when where which who why does do is are was were the a an of in on for to by and or with without under from into this that these those be been being it its as at can could should would may might must shall will protect protected protection'.split(' '));
@@ -2676,9 +2769,9 @@ function alignCols(cols){ /* cols: [[unit]] oldest→newest; rows: [{c:{i:unit}}
   return rows}
 
 function wbHTML(){return `<div class="card"><div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">Constitution Workbench</h2>
-  <div class="row" id="wb-tabs">${[['cmp','Compare'],['mx','Matrix'],['q','Questions'],['draft','My draft'],['tag','Tag provisions'],['topics','Topics'],['jur','Jurisdictions']].map(([k,l])=>`<button data-w="${k}"${WB.v===k?' class="on"':''}>${l}</button>`).join('')}</div></div><div class="row" style="margin-top:6px;align-items:center"><span class="muted" style="font-size:13px">Foreign sources cite in</span><select id="wb-fst" style="width:auto"><option value="oscola"${fstyle()==='oscola'?' selected':''}>OSCOLA</option><option value="bluebook"${fstyle()==='bluebook'?' selected':''}>Bluebook style</option></select><span class="muted" style="font-size:13px">· Philippine sources always use the SC Stylebook</span></div><div id="wb-body" style="margin-top:12px"></div></div>`}
+  <div class="row" id="wb-tabs">${[['cmp','Compare'],['mx','Matrix'],['q','Questions'],['fp','Foreign policy'],['draft','My draft'],['tag','Tag provisions'],['topics','Topics'],['jur','Jurisdictions']].map(([k,l])=>`<button data-w="${k}"${WB.v===k?' class="on"':''}>${l}</button>`).join('')}</div></div><div class="row" style="margin-top:6px;align-items:center"><span class="muted" style="font-size:13px">Foreign sources cite in</span><select id="wb-fst" style="width:auto"><option value="oscola"${fstyle()==='oscola'?' selected':''}>OSCOLA</option><option value="bluebook"${fstyle()==='bluebook'?' selected':''}>Bluebook style</option></select><span class="muted" style="font-size:13px">· Philippine sources always use the SC Stylebook</span></div><div id="wb-body" style="margin-top:12px"></div></div>`}
 const WB={v:store.get('galaxy.wbv','cmp')};
-function renderWB(){$('#t-wb').innerHTML=wbHTML();({cmp:wbCompare,mx:wbMatrix,q:wbQ,draft:wbDraft,tag:wbTag,topics:wbTopics,jur:wbJur}[WB.v]||wbCompare)();
+function renderWB(){$('#t-wb').innerHTML=wbHTML();({cmp:wbCompare,mx:wbMatrix,q:wbQ,fp:wbFP,draft:wbDraft,tag:wbTag,topics:wbTopics,jur:wbJur}[WB.v]||wbCompare)();
   const fs=$('#wb-fst');if(fs)fs.onchange=()=>{store.set('galaxy.fstyle',fs.value);toast('Foreign sources now cite in '+(fs.value==='oscola'?'OSCOLA':'Bluebook style'));renderWB()}}
 $('#t-wb').addEventListener('click',e=>{const b=e.target.closest('#wb-tabs [data-w]');if(b){WB.v=b.dataset.w;store.set('galaxy.wbv',WB.v);renderWB()}});
 
@@ -2740,8 +2833,8 @@ function bindCmp(box){box.onclick=e=>{const b=e.target.closest('[data-cpa]');if(
 
 /* Draft */
 const secName=s=>{const A=lib.drafts.arts.find(a=>a.secs.includes(s));return`Art. ${A?A.num:'?'}, Sec. ${s.num}`};
-const linkFind=l=>{const r=lib.refs.find(x=>x.id===l.ref),a=r&&(r.annotations||[]).find(x=>String(x.id)===String(l.ann));return{r,a}};
-function linkCite(l){const{r,a}=linkFind(l);if(!r||!a)return'(source removed)';return isProv(a)?provCite(r,a):citeWithPage(r,a.page,a.text)}
+const linkFind=l=>{const r=lib.refs.find(x=>x.id===l.ref),a=r&&l.ann!=null&&l.ann!==''?(r.annotations||[]).find(x=>String(x.id)===String(l.ann)):null;return{r,a}};
+function linkCite(l){const{r,a}=linkFind(l);if(!r)return'(source removed)';if(!a)return plainT(isLegal(r)?phEnd(phCite(r,{form:'full'})):tNote(r,''));return isProv(a)?provCite(r,a):citeWithPage(r,a.page,a.text)}
 function addLink(s,l){s.links=s.links||[];if(!s.links.some(x=>x.ref===l.ref&&String(x.ann)===String(l.ann)))s.links.push(l);s.mod=Date.now();draftsTouch();if(WB.v==='draft'&&!$('#t-wb').classList.contains('hide'))wbDraft()}
 function pickSection(cb){const S=lib.drafts.arts.flatMap(A=>A.secs.map(s=>[A,s]));if(!S.length)return toast('Add an Article and a Section in “My draft” first');
   dialog(`<h3>Link to which draft section?</h3><select id="ps-s">${S.map(([A,s],i)=>`<option value="${i}">Art. ${esc(A.num)}${A.title?' — '+esc(A.title):''}, Sec. ${esc(s.num)}${s.heading?' — '+esc(s.heading):''}</option>`).join('')}</select>`,()=>cb(S[+$('#ps-s').value][1]))}
@@ -2768,7 +2861,7 @@ $('#t-wb').addEventListener('click',async e=>{const b=e.target.closest('[data-da
   if(k==='link')return linkDialog(s);
   if(k==='vers')return versDialog(A,s);
   if(k==='unlink'){s.links.splice(+b.dataset.i,1);s.mod=Date.now();draftsTouch();return wbDraft()}
-  if(k==='open'){const{r,a}=linkFind(s.links[+b.dataset.i]);if(!r||!a)return toast('That source is gone');const d=shelfDocs().find(x=>x.id===r.readerDoc||x.path===r.pdf);if(!d)return copyText(`“${a.text||a.comment}” ${linkCite(s.links[+b.dataset.i])}`);
+  if(k==='open'){const{r,a}=linkFind(s.links[+b.dataset.i]);if(!r)return toast('That source is gone');const d=shelfDocs().find(x=>x.id===r.readerDoc||x.path===r.pdf);if(!a){if(d){tab('read');return openDoc(d)}return copyText(linkCite(s.links[+b.dataset.i]))}if(!d)return copyText(`“${a.text||a.comment}” ${linkCite(s.links[+b.dataset.i])}`);
     tab('read');await openDoc(d);setTimeout(()=>{Promise.resolve(jumpTo(a.pno||pnum(a.page)||1)).then(()=>{const m=$(`#rtext mark[data-id="${a.id}"]`);if(m)revealEl(m)})},900)}});
 function saveVersion(s,text,reason){s.versions=s.versions||[];s.versions.push({d:new Date().toISOString(),reason,text});s.text=text;s.mod=Date.now();draftsTouch()}
 function artDialog(A){dialog(`<h3>${A?'Rename article':'New article'}</h3><div class="grid"><div><label>Number</label><input id="ad-num" value="${esc(A?.num||'')}" placeholder="III"></div><div><label>Title</label><input id="ad-title" value="${esc(A?.title||'')}" placeholder="Bill of Rights"></div></div>`,()=>{
@@ -2778,15 +2871,18 @@ function secDialog(A,s){dialog(`<h3>${s?'Rename section':'New section in Article
   const num=$('#sd-num').value.trim()||String(A.secs.length+1),heading=$('#sd-h').value.trim();
   if(s)Object.assign(s,{num,heading,mod:Date.now()});else A.secs.push({id:uid(),num,heading,text:'',links:[],versions:[],mod:Date.now()});A.secs.sort((x,y)=>(parseInt(x.num)||0)-(parseInt(y.num)||0));A.mod=Date.now();draftsTouch();wbDraft()})}
 function linkDialog(s){
-  const pool=lib.refs.flatMap(r=>(r.annotations||[]).filter(a=>isProv(a)||((a.kind==='highlight'||a.kind==='note'||a.kind==='table')&&(a.text||a.comment))).map(a=>({r,a,k:isProv(a)?'prov':a.kind==='note'?'note':'hl'})));
-  const has=new Set((s.links||[]).map(l=>l.ref+'|'+l.ann));
-  dialog(`<h3>Link sources to ${esc(secName(s))}</h3><div class="row"><input id="ld-q" placeholder="Search words, labels, books" style="flex:1 1 180px"><select id="ld-k"><option value="">All</option><option value="prov">Provisions</option><option value="hl">Highlights</option><option value="note">Notes</option></select></div><div id="ld-list" style="max-height:55vh;overflow:auto;margin-top:8px"></div>`,()=>{
-    const pick=$$('#ld-list [data-li]:checked').map(c=>pool[+c.dataset.li]),keep=new Set(pick.map(x=>x.r.id+'|'+x.a.id));
-    s.links=(s.links||[]).filter(l=>keep.has(l.ref+'|'+l.ann)||!WB.ldShown?.has(l.ref+'|'+l.ann));for(const x of pick)if(!s.links.some(l=>l.ref===x.r.id&&String(l.ann)===String(x.a.id)))s.links.push({k:x.k,ref:x.r.id,ann:x.a.id});
+  const pool=[...lib.refs.filter(r=>isLegal(r)&&r.type!=='constitution').map(r=>({r,a:null,k:r.type==='treaty'?'treaty':r.type==='policy'?'policy':'law'})),
+    ...lib.refs.flatMap(r=>(r.annotations||[]).filter(a=>isProv(a)||((a.kind==='highlight'||a.kind==='note'||a.kind==='table')&&(a.text||a.comment))).map(a=>({r,a,k:isProv(a)?'prov':a.kind==='note'?'note':'hl'})))];
+  const key=x=>x.r.id+'|'+(x.a?x.a.id:''),lkey=l=>l.ref+'|'+(l.ann??'');
+  const has=new Set((s.links||[]).map(lkey));
+  dialog(`<h3>Link sources to ${esc(secName(s))}</h3><div class="row"><input id="ld-q" placeholder="Search words, labels, books" style="flex:1 1 180px"><select id="ld-k"><option value="">All</option><option value="prov">Provisions</option><option value="hl">Highlights</option><option value="note">Notes</option><option value="treaty">Treaties</option><option value="policy">Policy statements</option><option value="law">Laws and cases</option></select></div><div id="ld-list" style="max-height:55vh;overflow:auto;margin-top:8px"></div>`,()=>{
+    const pick=$$('#ld-list [data-li]:checked').map(c=>pool[+c.dataset.li]),keep=new Set(pick.map(key));
+    s.links=(s.links||[]).filter(l=>keep.has(lkey(l))||!WB.ldShown?.has(lkey(l)));for(const x of pick)if(!s.links.some(l=>lkey(l)===key(x)))s.links.push(x.a?{k:x.k,ref:x.r.id,ann:x.a.id}:{k:x.k,ref:x.r.id});
     s.mod=Date.now();draftsTouch();wbDraft()});
+  const lab={prov:'provision',note:'note',hl:'highlight',treaty:'treaty',policy:'policy statement',law:'law / case'};
   const draw=()=>{const q=$('#ld-q').value.toLowerCase().trim(),k=$('#ld-k').value;WB.ldShown=new Set();
-    const L=pool.map((x,i)=>[x,i]).filter(([x])=>(!k||x.k===k)&&(!q||q.split(/\s+/).every(w=>((isProv(x.a)?provLabel(x.a):'')+' '+(x.a.text||'')+' '+(x.a.comment||'')+' '+x.r.title+' '+colName(x.r)+' '+(x.a.tags||[]).join(' ')).toLowerCase().includes(w)))).slice(0,120);
-    $('#ld-list').innerHTML=L.map(([x,i])=>{WB.ldShown.add(x.r.id+'|'+x.a.id);return`<label class="it chk" style="display:block;--c:${esc(x.a.color||'#888')}"><input type="checkbox" data-li="${i}"${has.has(x.r.id+'|'+x.a.id)?' checked':''}> <b>${esc(x.k==='prov'?provCite(x.r,x.a):citeWithPage(x.r,x.a.page,x.a.text))}</b> <span class="muted">${x.k==='prov'?'provision':x.k==='note'?'note':'highlight'}</span> ${ubadge(x.r,x.a)}<br><span style="font-size:13px">${esc((x.a.text||x.a.comment||'').slice(0,200))}</span></label>`}).join('')||'<p class="muted">Nothing matches.</p>'};
+    const L=pool.map((x,i)=>[x,i]).filter(([x])=>(!k||x.k===k)&&(!q||q.split(/\s+/).every(w=>((x.a&&isProv(x.a)?provLabel(x.a):'')+' '+(x.a?.text||'')+' '+(x.a?.comment||'')+' '+x.r.title+' '+(x.r.lshort||'')+' '+colName(x.r)+' '+((x.a?x.a.tags:x.r.tags)||[]).join(' ')).toLowerCase().includes(w)))).slice(0,120);
+    $('#ld-list').innerHTML=L.map(([x,i])=>{WB.ldShown.add(key(x));const l=x.a?{ref:x.r.id,ann:x.a.id}:{ref:x.r.id};return`<label class="it chk" style="display:block;--c:${esc(x.a?.color||'#888')}"><input type="checkbox" data-li="${i}"${has.has(key(x))?' checked':''}> <b>${esc(linkCite(l))}</b> <span class="muted">${lab[x.k]}</span> ${ubadge(x.r,x.a)}<br><span style="font-size:13px">${esc((x.a?(x.a.text||x.a.comment||''):(x.r.ptext||x.r.title||'')).slice(0,200))}</span></label>`}).join('')||'<p class="muted">Nothing matches.</p>'};
   $('#ld-q').oninput=draw;$('#ld-k').onchange=draw;draw()}
 function versDialog(A,s){const V=[...(s.versions||[])].reverse();
   dialog(`<h3>Versions · Art. ${esc(A.num)}, Sec. ${esc(s.num)}</h3>${V.map((v,i)=>`<div class="it"><b>${new Date(v.d).toLocaleString()}</b> — ${esc(v.reason||'')}<div style="font-size:13px;margin:4px 0">${(V[i+1]?wordDiff(V[i+1].text,v.text):esc(v.text)).slice(0,1500)}</div><button class="sm" data-vr="${(s.versions.length-1-i)}">Restore this version</button></div>`).join('')||'<p class="muted">No versions yet. Each time you tap Write and save, a version is kept with your reason.</p>'}`,null);
@@ -2799,11 +2895,11 @@ async function exportDraft(){if(!needOnline())return;const out=m=>$('#dr-out')&&
   const artNote=A=>`${F}/Draft/Article ${fileSafe(A.num)}${A.title?' - '+fileSafe(A.title):''}`,artLink=A=>`[[${rel?rel+'/':''}Draft/Article ${fileSafe(A.num)}${A.title?' - '+fileSafe(A.title):''}|Article ${A.num}${A.title?' — '+A.title:''}]]`;
   const topicNote=T=>`${F}/Compare/${fileSafe(T.replace(/\s*>\s*/g,' - '))}`,topicLink=T=>`[[${rel?rel+'/':''}Compare/${fileSafe(T.replace(/\s*>\s*/g,' - '))}|${T}]]`;
   const src=new Set(),usedTopics=new Set(lib.compared||[]),files=[];
-  const wl=l=>{const{r,a}=linkFind(l);if(!r||!a)return'(source removed)';src.add(r);if(isProv(a))(a.tags||[]).forEach(t=>{const T=lib.topics.find(x=>nrm(x)===nrm(t))||t;usedTopics.add(T)});return`[[${r.key}#^${bidOf(a)}|${linkCite(l)}]]`};
+  const wl=l=>{const{r,a}=linkFind(l);if(!r)return'(source removed)';src.add(r);if(!a)return r.type==='treaty'?`[[${rel?rel+'/':''}Treaties/${fileSafe(r.lshort||r.title).slice(0,90)}|${linkCite(l)}]]`:`[[${r.key}|${linkCite(l)}]]`;if(isProv(a))(a.tags||[]).forEach(t=>{const T=lib.topics.find(x=>nrm(x)===nrm(t))||t;usedTopics.add(T)});return`[[${r.key}#^${bidOf(a)}|${linkCite(l)}]]`};
   let tree=[];try{tree=(await gh(`${R()}/git/trees/${encodeURIComponent(cfg.branch)}?recursive=1`)).tree}catch{}const have=new Map(tree.map(t=>[t.path,t.sha]));
   const keep=async(path,body)=>{let tail='\n\n## My notes\n\n';if(have.has(path)){const old=unb64((await gh(`${R()}/git/blobs/${have.get(path)}`)).content),k=old.indexOf(END);if(k>=0)tail=old.slice(k+END.length)}files.push({path,content:body+'\n'+END+tail})};
   out('Preparing notes…');
-  const cmp=await exportComparative(F,rel,keep,src),qx=await exportQuestions(F,rel,keep,src,cmp);
+  const cmp=await exportComparative(F,rel,keep,src),qx=await exportQuestions(F,rel,keep,src,cmp),fx=await exportForeignPolicy(F,rel,keep,src,cmp);
   for(const A of D.arts){const lr=[...new Set(A.secs.flatMap(s=>(s.links||[]).map(l=>linkFind(l).r).filter(Boolean)))],js=[...new Set(lr.map(jurOf).filter(Boolean))].map(jurById).filter(Boolean),ms=lib.matrices.filter(m=>m.cols.some(id=>lr.some(x=>x.id===id)));
     const body=`---\ntype: draft-article\narticle: "${A.num}"\nupdated: ${new Date().toISOString().slice(0,10)}\n---\n# Article ${A.num}${A.title?' — '+A.title:''}\n\n${START}\n_My draft. Made in GALAXY’s Workbench; this part is replaced on every export. Write your own notes below._\n\n`+
     A.secs.map(s=>`## Section ${s.num}${s.heading?'. '+s.heading:''}\n\n${(s.text||'_(not written yet)_').trim()}\n\n**Sources**\n${(s.links||[]).map(l=>{const{a}=linkFind(l);return`- ${wl(l)}${a?` — “${(a.text||a.comment||'').replace(/\s+/g,' ').trim().slice(0,200)}”`:''}`}).join('\n')||'- none yet'}\n\n**History**\n${(s.versions||[]).map(v=>`- ${v.d.slice(0,10)} — ${v.reason||''}`).join('\n')||'- (no saved versions)'}\n`).join('\n')+
@@ -2816,10 +2912,10 @@ async function exportDraft(){if(!needOnline())return;const out=m=>$('#dr-out')&&
       return`## ${colName(r)}\n\n`+P.map(p=>`- [[${r.key}#^${bidOf(p)}|${provLabel(p)}]] — ${provCite(r,p)}${usedBy(r,p).length?` · used in ${usedBy(r,p).join(', ')}`:''}\n\n    > ${(p.text||'').trim().split('\n').join('\n    > ')}\n`).join('\n')}).filter(Boolean);
     if(!parts.length)continue;
     await keep(topicNote(T)+'.md',`---\ntype: topic-comparison\ntopic: "${T}"\nupdated: ${new Date().toISOString().slice(0,10)}\n---\n# ${T}\n\n${START}\n_Provisions on this topic, oldest first. Made in GALAXY’s Workbench._\n\n`+parts.join('\n'))}
-  files.push({path:`${F}/SALIGAN.md`,content:`# SALIGAN — my draft constitution\nUpdated ${new Date().toLocaleString()}\n\n## Draft\n${D.arts.map(A=>`- ${artLink(A)} (${A.secs.length} sections)`).join('\n')||'- (none yet)'}\n\n## Compared topics\n${[...usedTopics].map(T=>`- ${topicLink(T)}`).join('\n')||'- (none yet)'}\n\n## Jurisdictions\n${lib.jurs.map(j=>'- '+cmp.jurLink(j)).join('\n')}\n\n## Matrices\n${lib.matrices.map(m=>'- '+cmp.mxLink(m)).join('\n')||'- (none yet)'}\n\n## Comparative questions\n${lib.questions.map(Q=>'- '+qx.qLink(Q)).join('\n')||'- (none yet)'}\n`});
+  files.push({path:`${F}/SALIGAN.md`,content:`# SALIGAN — my draft constitution\nUpdated ${new Date().toLocaleString()}\n\n## Draft\n${D.arts.map(A=>`- ${artLink(A)} (${A.secs.length} sections)`).join('\n')||'- (none yet)'}\n\n## Compared topics\n${[...usedTopics].map(T=>`- ${topicLink(T)}`).join('\n')||'- (none yet)'}\n\n## Jurisdictions\n${lib.jurs.map(j=>'- '+cmp.jurLink(j)).join('\n')}\n\n## Matrices\n${lib.matrices.map(m=>'- '+cmp.mxLink(m)).join('\n')||'- (none yet)'}\n\n## Comparative questions\n${lib.questions.map(Q=>'- '+qx.qLink(Q)).join('\n')||'- (none yet)'}\n\n## Treaties\n${lib.refs.filter(r=>r.type==='treaty').map(r=>'- '+fx.tLink(r)).join('\n')||'- (none yet)'}\n\n## Foreign policy timelines\n${lib.ptl.map(t=>'- '+fx.tlLink(t)).join('\n')||'- (none yet)'}\n`});
   try{if(src.size){out('Updating the source notes…');await obsidianPush([...src])}
     out('Writing draft notes…');await commit(files,`GALAXY Workbench → Obsidian: ${D.arts.length} article note(s), ${usedTopics.size} topic note(s)`);
-    out(`Exported ${D.arts.length} draft article(s), ${usedTopics.size} topic, ${lib.jurs.length} jurisdiction, ${lib.matrices.length} matrix and ${lib.questions.length} question note(s) to ${F}/ at ${new Date().toLocaleTimeString()}. Pull in Obsidian (Git Pad) to see them.`)}
+    out(`Exported ${D.arts.length} draft article(s), ${usedTopics.size} topic, ${lib.jurs.length} jurisdiction, ${lib.matrices.length} matrix, ${lib.questions.length} question, ${lib.refs.filter(r=>r.type==='treaty').length} treaty and ${lib.ptl.length} timeline note(s) to ${F}/ at ${new Date().toLocaleTimeString()}. Pull in Obsidian (Git Pad) to see them.`)}
   catch(e){out('Export failed: '+(e.status||'')+' '+(e.message||'').slice(0,120))}}
 
 /* ---------- Phase 2: provisions ---------- */
@@ -2925,7 +3021,7 @@ async function provAuto(){
 }
 
 /* ---------- clipped pages (Official Gazette, Lawphil…) ---------- */
-const isClip=n=>/\.html?$/i.test(n||'');
+function isClip(n){return /\.html?$/i.test(n||'')}
 async function openHtmlData(blob){const src=await blob.text(),doc=new DOMParser().parseFromString(src,'text/html');
   return{z:new Map([['page.html',async()=>new TextEncoder().encode(src)]]),spine:[{href:'page.html',type:'application/xhtml+xml'}],toc:[],meta:{title:doc.title||'',creators:[],publisher:'',year:'',isbn:'',lang:'en'},urls:[],clip:true}}
 function qpDecode(s){s=s.replace(/=\r?\n/g,'');const out=[];for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);if(s[i]==='='&&/^[0-9A-F]{2}$/i.test(s.substr(i+1,2))){out.push(parseInt(s.substr(i+1,2),16));i+=2}else out.push(c&255)}return new TextDecoder().decode(new Uint8Array(out))}
@@ -3027,8 +3123,8 @@ async function saveClip(X){
 
 /* ---------- Phase 1B: shrink scanned books (PDF + EPUB) ---------- */
 const PDFLIB_URL='https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js',PAKO_URL='https://cdn.jsdelivr.net/npm/pako@1.0.11/dist/pako_inflate.min.js';
-const SAFE_MB=95,ORIG_DAYS=7;
-const SHRINK_PRESETS={readable:{label:'Readable',note:'150 DPI · colour',dpi:150,q:.7,mode:'color',max:1600},small:{label:'Small',note:'120 DPI · grayscale',dpi:120,q:.6,mode:'gray',max:1200},text:{label:'Text only',note:'150 DPI · black and white',dpi:150,q:.75,mode:'bw',max:1400}};
+const SAFE_MB=95,WARN_MB=30,ORIG_DAYS=7;
+var SHRINK_PRESETS={readable:{label:'Readable',note:'150 DPI · colour',dpi:150,q:.7,mode:'color',max:1600},small:{label:'Small',note:'120 DPI · grayscale',dpi:120,q:.6,mode:'gray',max:1200},text:{label:'Text only',note:'150 DPI · black and white',dpi:150,q:.75,mode:'bw',max:1400}};
 /* The engine. It runs inside a Web Worker (or on the page if workers can't draw). It only replaces pictures; text, fonts, pages, bookmarks and metadata are copied as they are. */
 async function pdfShrinkCore(bytes,opt,post,env){
   const{PDFDocument,PDFName,PDFRawStream,PDFDict,PDFArray,PDFRef,PDFNumber,PDFBool}=env.PDFLib;const N=PDFName.of.bind(PDFName);
@@ -3294,7 +3390,7 @@ async function upgradeAnchors(){const r=RD.ref,doc=RD.doc;if(!r)return;
 const LKINDS={statute:['Republic Act','Act','Commonwealth Act','Batas Pambansa','Presidential Decree'],executive:['Executive Order','Proclamation','Administrative Order','Memorandum Circular','Memorandum Order']};
 const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
 const fdate=v=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||'');return m?`${MONTHS[+m[2]-1]} ${+m[3]}, ${m[1]}`:String(v||'')};
-const lyear=r=>(String(r.dapproved||'').match(/\d{4}/)||[])[0]||r.year||'';
+const lyear=r=>(String(r.dapproved||r.dsigned||'').match(/\d{4}/)||[])[0]||r.year||'';
 const LFIELDS={ /* which legal fields each type shows, with its labels */
   constitution:{dapproved:'Date ratified',deffective:'Effectivity date',amends:'Replaces / amends'},
   statute:{lkind:'Kind',lnum:'Number',lshort:'Short title (e.g. Data Privacy Act of 2012)',dapproved:'Date approved',dpublished:'Date published',deffective:'Effectivity date',amends:'Amends',repeals:'Repeals'},
@@ -3302,16 +3398,23 @@ const LFIELDS={ /* which legal fields each type shows, with its labels */
   case:{lnum:'G.R. No. (or other docket number)',dapproved:'Date promulgated',court:'Court',division:'Division (e.g. En Banc, Third Division)',ponente:'Ponente (surname, or Per Curiam)'},
   irr:{lshort:'Short title',dapproved:'Date approved',dpublished:'Date published',deffective:'Effectivity date',amends:'Implements (law)'},
   fstatute:{lshort:'Short title (e.g. Data Protection Act 2018)',lnum:'Chapter / number (e.g. c 12, Pub L No 111-148, Act No 57 of 2003)',lcode:'Code citation, if any (e.g. 42 U.S.C. § 1983)',dapproved:'Date enacted',deffective:'In force from',amends:'Amends',repeals:'Repeals'},
+  treaty:{lshort:'Short title (e.g. UNCLOS, EDCA)',tkind:'Bilateral or multilateral',parties:'Parties (comma-separated)',dsigned:'Date signed / adopted',tplace:'Place signed',dconcur:'Senate concurrence date',sres:'Senate Resolution No.',dratified:'PH ratification date',dforce:'Entry into force',tstatus:'Status',unts:'UN registration no. (e.g. I-31363)',tcite:'Treaty series citation (e.g. 1833 UNTS 3)',reserv:'Reservations / declarations',impl:'Implementing Philippine laws',provLinks:''},
+  policy:{pspeaker:'Speaker (e.g. Ferdinand R. Marcos Jr.)',poffice:'Office (e.g. President, DFA Secretary)',occasion:'Occasion',dapproved:'Date',ptext:'Text or key passage',rtreaties:'Related treaties',provLinks:''},
   fcase:{court:'Court (e.g. UK Supreme Court, U.S. Supreme Court)',lrep:'Report or neutral citation (e.g. [2004] UKHL 22, 585 U.S. 296)',lnum:'Case / docket number (if no report yet)',dapproved:'Date decided',ponente:'Judge giving the main opinion (optional)'}};
 function legalHTML(p,r,type){const F=LFIELDS[type];if(!F)return '';
   const others=lib.refs.filter(x=>x.id!==r.id&&isLegal(x)),opt=k=>others.map(x=>`<option value="${esc(x.id)}"${(r[k]||[]).includes(x.id)?' selected':''}>${esc(plainT(phCite(x,{form:'short'}))||x.title)}</option>`).join('');
   const box=(k,l)=>{if(k==='lkind')return`<div><label>${l}</label><select id="${p}-lkind">${LKINDS[type].map(v=>`<option${(r.lkind||LKINDS[type][0])===v?' selected':''}>${v}</option>`).join('')}</select></div>`;
     if(k==='amends'||k==='repeals')return`<div><label>${l}</label><select id="${p}-${k}" multiple size="${Math.min(5,Math.max(2,others.length))}">${opt(k)}</select>${others.length?'':'<div class="muted" style="font-size:12px">Add the other laws to your library to link them.</div>'}</div>`;
+    if(k==='provLinks')return provPickHTML(p,r);
+    if(LSELECT[k])return`<div><label>${l}</label><select id="${p}-${k}">${LSELECT[k].map(v=>`<option${(r[k]||'')===v?' selected':''}>${v}</option>`).join('')}</select></div>`;
+    if(LAREA.has(k))return`<div style="grid-column:1/-1"><label>${l}</label><textarea id="${p}-${k}">${esc(r[k]||'')}</textarea></div>`;
+    if(k==='impl'||k==='rtreaties'){const O=lib.refs.filter(x=>x.id!==r.id&&(k==='impl'?isLegal(x)&&!['treaty','policy','constitution'].includes(x.type)&&jurOf(x)==='PH':x.type==='treaty'));
+      return`<div><label>${l}</label><select id="${p}-${k}" multiple size="${Math.min(5,Math.max(2,O.length))}">${O.map(x=>`<option value="${esc(x.id)}"${(r[k]||[]).includes(x.id)?' selected':''}>${esc(plainT(phCite(x,{form:'short'}))||x.title)}</option>`).join('')}</select>${O.length?'':`<div class="muted" style="font-size:12px">${k==='impl'?'Add the laws to your library to link them.':'Add treaties first.'}</div>`}</div>`}
     const dt=k[0]==='d'&&k!=='division';return`<div><label>${l}</label><input id="${p}-${k}"${dt?' type="date"':''} value="${esc(r[k]||(k==='court'&&type==='case'?'Supreme Court':''))}"></div>`};
   return`<h3 style="margin:14px 0 4px">${esc(LEGAL[type])} details</h3><div class="grid">${Object.entries(F).map(([k,l])=>box(k,l)).join('')}</div><p class="muted" style="font-size:12px;margin:6px 0 0">Cites as: <span id="${p}-lprev"></span></p>`}
-function readLegal(p,r,type){readJur(p,r);const F=LFIELDS[type];if(!F)return;
+function readLegal(p,r,type){readJur(p,r);const F=LFIELDS[type];if(!F)return;if(F.provLinks!==undefined&&!r.provLinks)r.provLinks=[];
   for(const k of Object.keys(F)){const el=$(`#${p}-${k}`);if(!el)continue;r[k]=el.multiple?[...el.selectedOptions].map(o=>o.value):el.value.trim()}}
-function legalBox(p,r){const box=$(`#${p}-legalbox`),type=$(`#${p}-type`).value;if(!box)return;box.innerHTML=legalHTML(p,r,type)+jurHTML(p,r);
+function legalBox(p,r){const box=$(`#${p}-legalbox`),type=$(`#${p}-type`).value;if(!box)return;box.innerHTML=legalHTML(p,r,type)+jurHTML(p,r);bindProvPick(p,r);
   const legal=!!LFIELDS[type];['container','volume','issue','pages','publisher','place','editors','genre','date','doi','isbn'].forEach(k=>{const el=$(`#${p}-${k}`);if(el)el.closest('div').classList.toggle('hide',legal)});
   const prev=()=>{const pv=$(`#${p}-lprev`);if(!pv)return;const t={...r,type,title:($(`#${p}-title`)?.value||r.title)};readLegal(p,t,type);pv.innerHTML=phEnd(phCite(t,{form:'full'}))};
   box.oninput=prev;box.onchange=prev;prev()}
@@ -3340,6 +3443,7 @@ function foreignCite(r,{pin='',form='full',prov=null}={}){
   if(r.lcode)return`${esc(r.lcode)}${pn(' ')} (${esc(y)})`;
   return`${t}${ty}${r.lnum?', '+esc(r.lnum):''}${pn(', ')} (${esc(ja)})`}
 function phCite(r,{pin='',form='full',prov=null}={}){
+  if(r.type==='treaty')return treatyCite(r,{pin,form,prov});if(r.type==='policy')return policyCite(r,{form});
   if(isForeign(r))return foreignCite(r,{pin,form,prov});
   const y=lyear(r),P=pin?', '+esc(pin):'';
   if(r.type==='constitution'){const J=jurOf(r);if(J&&J!=='PH')return`Constitution of ${esc(jurName(J))}${y?` (${esc(y)})`:''}${P}`;return`Const.${y&&y!=='1987'?` (${esc(y)})`:''}${P}`}
@@ -3354,7 +3458,7 @@ function phCite(r,{pin='',form='full',prov=null}={}){
   return esc(r.title)}
 const phEnd=h=>/\.$/.test(plainT(h))?h:h+'.';
 
-if(location.protocol==='file:')window.__G={get lib(){return lib},get RD(){return RD},verifyPdf,pageLook,set lib(v){lib=v},changed,push,pull,phCite,tNote,tShort,tBib,fmt,citeWithPage,hlMd,findQuote,squash,mergeRef,merge,backupZip,zipStore,palOf};
+if(location.protocol==='file:')window.__G={get lib(){return lib},get RD(){return RD},verifyPdf,pageLook,fpEvents:(...a)=>fpEvents(...a),set lib(v){lib=v},changed,push,pull,phCite,tNote,tShort,tBib,fmt,citeWithPage,hlMd,findQuote,squash,mergeRef,merge,backupZip,zipStore,palOf};
 /* ---------- settings ---------- */
 const S=['owner','repo','branch','data','vault','token'];
 S.forEach(k=>$('#s-'+k).value=cfg[k]||'');$('#s-vault').value=vaultPath();

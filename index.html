@@ -325,7 +325,7 @@ nav button.on{border-color:var(--acc);color:var(--acc)}
     <h2 id="ftitle">New reference</h2>
     <input type="hidden" id="f-id">
     <div class="grid">
-      <div><label>Type</label><select id="f-type"><option value="article">Journal article</option><option value="book">Book</option><option value="chapter">Book chapter</option><option value="conference">Conference paper</option><option value="thesis">Thesis</option><option value="report">Report</option><option value="web">Web page</option><option value="other">Other</option><optgroup label="Philippine law"><option value="constitution">Constitution</option><option value="statute">Republic Act / statute</option><option value="executive">Executive issuance</option><option value="case">Case</option><option value="irr">Implementing rules (IRR)</option></optgroup></select></div>
+      <div><label>Type</label><select id="f-type"><option value="article">Journal article</option><option value="book">Book</option><option value="chapter">Book chapter</option><option value="conference">Conference paper</option><option value="thesis">Thesis</option><option value="report">Report</option><option value="web">Web page</option><option value="other">Other</option><optgroup label="Philippine law"><option value="constitution">Constitution</option><option value="statute">Republic Act / statute</option><option value="executive">Executive issuance</option><option value="case">Case</option><option value="irr">Implementing rules (IRR)</option></optgroup><optgroup label="Foreign law"><option value="fstatute">Foreign statute</option><option value="fcase">Foreign case</option></optgroup></select></div>
       <div><label>Citekey</label><input id="f-key" placeholder="auto"></div>
       <div><label>Status</label><select id="f-status"><option>to-read</option><option>reading</option><option>read</option><option>cited</option></select></div>
     </div>
@@ -380,7 +380,7 @@ nav button.on{border-color:var(--acc);color:var(--acc)}
 .fn p{margin:4px 0;font-size:15px}
 .fn button{min-height:36px;padding:4px 10px;font-size:13px}
 .chk{display:flex;gap:10px;align-items:center;font-size:15px;color:var(--ink);margin-top:12px}
-.shchk{padding-left:4px;list-style:none;margin:8px 0}.shchk li{margin:4px 0}.cmpgrid{display:grid;gap:8px;overflow-x:auto}.cmph{font-weight:700;position:sticky;top:0;background:var(--card,#141833);padding:6px 4px;z-index:1}.cmpc{border:1px solid var(--line,#2a2f55);border-radius:10px;padding:8px;font-size:14px;line-height:1.5}.cmpt ins{background:#2e7d3240;color:inherit;text-decoration:none;border-radius:3px;padding:0 2px}.cmpt del,.it del{background:#c6282840;text-decoration:line-through;opacity:.8;border-radius:3px;padding:0 2px}.it ins{background:#2e7d3240;text-decoration:none}button.sm{min-height:32px;padding:4px 10px;font-size:13px;margin-left:4px}.wbsec{display:grid;grid-template-columns:1fr 320px;gap:12px;border-top:1px solid var(--line,#2a2f55);padding-top:10px;margin-top:10px}.wbside{border-left:3px solid var(--acc);padding-left:10px}@media(max-width:820px){.wbsec{grid-template-columns:1fr}.wbside{border-left:0;border-top:2px solid var(--acc);padding:8px 0 0}}.chip{display:inline-block;font-size:12px;padding:1px 8px;border-radius:10px;background:var(--line,#2a2f55);margin:2px}.ubadge{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:8px;background:#e0a80033;color:#d98a00;border:1px solid #d98a0066;vertical-align:middle}.obadge{display:inline-block;font-size:11px;padding:1px 7px;border-radius:8px;border:1px solid var(--line,#2a2f55);color:var(--mut,#9aa);vertical-align:middle}table.mx{border-collapse:collapse;min-width:100%}table.mx th,table.mx td{border:1px solid var(--line,#2a2f55);padding:6px 8px;vertical-align:top;text-align:left;font-size:14px}table.mx thead th{position:sticky;top:0;background:var(--card,#141833)}.tline .tl{display:flex;gap:10px;padding:4px 0;border-left:2px solid var(--acc);padding-left:10px}.tly{font-weight:700;min-width:44px}.lostb{color:#d98a00;font-weight:600}.crow{display:flex;gap:10px;align-items:center}.crow input[type=color]{width:52px;min-height:44px;padding:2px;flex:none}
+.shchk{padding-left:4px;list-style:none;margin:8px 0}.shchk li{margin:4px 0}.cmpgrid{display:grid;gap:8px;overflow-x:auto}.cmph{font-weight:700;position:sticky;top:0;background:var(--card,#141833);padding:6px 4px;z-index:1}.cmpc{border:1px solid var(--line,#2a2f55);border-radius:10px;padding:8px;font-size:14px;line-height:1.5}.cmpt ins{background:#2e7d3240;color:inherit;text-decoration:none;border-radius:3px;padding:0 2px}.cmpt del,.it del{background:#c6282840;text-decoration:line-through;opacity:.8;border-radius:3px;padding:0 2px}.it ins{background:#2e7d3240;text-decoration:none}button.sm{min-height:32px;padding:4px 10px;font-size:13px;margin-left:4px}.wbsec{display:grid;grid-template-columns:1fr 320px;gap:12px;border-top:1px solid var(--line,#2a2f55);padding-top:10px;margin-top:10px}.wbside{border-left:3px solid var(--acc);padding-left:10px}@media(max-width:820px){.wbsec{grid-template-columns:1fr}.wbside{border-left:0;border-top:2px solid var(--acc);padding:8px 0 0}}.chip{display:inline-block;font-size:12px;padding:1px 8px;border-radius:10px;background:var(--line,#2a2f55);margin:2px}.ubadge{display:inline-block;font-size:11px;font-weight:700;padding:1px 7px;border-radius:8px;background:#e0a80033;color:#d98a00;border:1px solid #d98a0066;vertical-align:middle}.obadge{display:inline-block;font-size:11px;padding:1px 7px;border-radius:8px;border:1px solid var(--line,#2a2f55);color:var(--mut,#9aa);vertical-align:middle}table.mx{border-collapse:collapse;min-width:100%}table.mx th,table.mx td{border:1px solid var(--line,#2a2f55);padding:6px 8px;vertical-align:top;text-align:left;font-size:14px}table.mx thead th{position:sticky;top:0;background:var(--card,#141833)}.tline .tl{display:flex;gap:10px;padding:4px 0;border-left:2px solid var(--acc);padding-left:10px}.tly{font-weight:700;min-width:44px}.qit{border-left:3px solid var(--acc);padding:2px 0 2px 8px;margin:4px 0;font-size:14px}.qit .sm{margin:2px 0 0}.qsug td{background:transparent;border-top:0}.lostb{color:#d98a00;font-weight:600}.crow{display:flex;gap:10px;align-items:center}.crow input[type=color]{width:52px;min-height:44px;padding:2px;flex:none}
 .chk input{width:22px;min-height:22px;flex:none;accent-color:var(--acc)}
 .sw{flex:none;width:40px;height:40px;border-radius:10px}
 .q{border-left:3px solid var(--acc);padding-left:8px;margin:6px 0;font-size:14px}
@@ -590,7 +590,7 @@ const ZPAL=[['#ffd400','Claim'],['#ff6666','Objection'],['#5fb236','Definition']
 lib.colors=lib.colors||ZPAL.map(([hex,label])=>({hex,label}));
 const LPAL=[['#2bb5a6','Definition of Terms'],['#3d6fe0','Operative Rule'],['#d9363e','Penalty'],['#e0a800','Effectivity'],['#8e5bd6','Repeal/Amendment'],['#e86fb0','Policy Declaration']];
 lib.lcolors=lib.lcolors||LPAL.map(([hex,label])=>({hex,label}));
-const LEGAL={constitution:'Constitution',statute:'Republic Act / statute',executive:'Executive issuance',case:'Case',irr:'Implementing rules (IRR)'};
+const LEGAL={constitution:'Constitution',statute:'Republic Act / statute',executive:'Executive issuance',case:'Case',irr:'Implementing rules (IRR)',fstatute:'Foreign statute',fcase:'Foreign case'};
 const isLegal=r=>!!(r&&LEGAL[r.type]);
 const palOf=r=>isLegal(r)?lib.lcolors:lib.colors;
 const rgb=h=>{const m=/^#?([0-9a-f]{6})$/i.exec(h||'');const n=m?parseInt(m[1],16):0xaaaaaa;return[n>>16,n>>8&255,n&255]};
@@ -671,7 +671,7 @@ function merge(a,b){
     obsPath:(b.obsPathMod||0)>(a.obsPathMod||0)?b.obsPath:(a.obsPath||b.obsPath),obsPathMod:Math.max(a.obsPathMod||0,b.obsPathMod||0),updated:a.updated,
     topics:pick('topics')||a.topics,topicsMod:Math.max(a.topicsMod||0,b.topicsMod||0),draftFolder:pick('draftFolder'),draftFolderMod:Math.max(a.draftFolderMod||0,b.draftFolderMod||0),
     compared:[...new Set([...(a.compared||[]),...(b.compared||[])])].slice(-60),topicsV2:a.topicsV2||b.topicsV2,
-    jurDel:{...(b.jurDel||{}),...(a.jurDel||{})},mxDel:{...(b.mxDel||{}),...(a.mxDel||{})},jurs:mergeList(a.jurs,b.jurs,{...(b.jurDel||{}),...(a.jurDel||{})}),matrices:mergeList(a.matrices,b.matrices,{...(b.mxDel||{}),...(a.mxDel||{})}),drafts:b.drafts?mergeDrafts(a.drafts,b.drafts):a.drafts,draftsMod:a.draftsMod};
+    jurDel:{...(b.jurDel||{}),...(a.jurDel||{})},mxDel:{...(b.mxDel||{}),...(a.mxDel||{})},qDel:{...(b.qDel||{}),...(a.qDel||{})},questions:mergeList(a.questions,b.questions,{...(b.qDel||{}),...(a.qDel||{})}),jurs:mergeList(a.jurs,b.jurs,{...(b.jurDel||{}),...(a.jurDel||{})}),matrices:mergeList(a.matrices,b.matrices,{...(b.mxDel||{}),...(a.mxDel||{})}),drafts:b.drafts?mergeDrafts(a.drafts,b.drafts):a.drafts,draftsMod:a.draftsMod};
 }
 /* offline queue: files waiting to be committed (IndexedDB, falls back to memory) */
 const memQ=new Map();
@@ -752,13 +752,13 @@ async function readRemote(){
 function remoteLib(rm){if(!rm.idx)return null;const loc=new Map(lib.refs.map(r=>[r.id,r]));const{refs,...meta}=rm.idx;
   return{...meta,refs:(refs||[]).map(x=>rm.refs.get(x.id)||loc.get(x.id)||{...x,annotations:[]})}}
 function idxEntry(r){const{annotations,adel,...m}=r;return{...m,n:(annotations||[]).length}}
-const metaOf=L=>JSON.stringify([L.colors,L.lcolors,L.obsPath,L.deleted,L.topics,L.draftFolder,L.compared,L.draftsMod||0,L.jurs,L.matrices,L.jurDel,L.mxDel]);
+const metaOf=L=>JSON.stringify([L.colors,L.lcolors,L.obsPath,L.deleted,L.topics,L.draftFolder,L.compared,L.draftsMod||0,L.jurs,L.matrices,L.jurDel,L.mxDel,L.questions,L.qDel]);
 function splitFiles(L,idx){
   const rem=new Map((idx?.refs||[]).map(x=>[x.id,x.mod||0])),out=[];L.refs=L.refs.filter(r=>r&&r.id);
   for(const r of L.refs)if(!rem.has(r.id)||rem.get(r.id)!==(r.mod||0))out.push({path:refPath(r.id),content:JSON.stringify(r)});
   const now=new Set(L.refs.map(r=>r.id));for(const id of rem.keys())if(!now.has(id))out.push({path:refPath(id),del:true});
   if(!idx||out.length||metaOf(L)!==metaOf(idx)||(idx.refs||[]).length!==L.refs.length)
-    out.unshift({path:IDX,content:JSON.stringify({version:2,updated:Date.now(),colors:L.colors,colorsMod:L.colorsMod||0,lcolors:L.lcolors,lcolorsMod:L.lcolorsMod||0,obsPath:L.obsPath,obsPathMod:L.obsPathMod||0,deleted:L.deleted,topics:L.topics,topicsMod:L.topicsMod||0,draftFolder:L.draftFolder,draftFolderMod:L.draftFolderMod||0,compared:L.compared||[],draftsMod:L.draftsMod||0,topicsV2:L.topicsV2||0,jurs:L.jurs||[],jurDel:L.jurDel||{},matrices:L.matrices||[],mxDel:L.mxDel||{},refs:L.refs.map(idxEntry)},null,1)});
+    out.unshift({path:IDX,content:JSON.stringify({version:2,updated:Date.now(),colors:L.colors,colorsMod:L.colorsMod||0,lcolors:L.lcolors,lcolorsMod:L.lcolorsMod||0,obsPath:L.obsPath,obsPathMod:L.obsPathMod||0,deleted:L.deleted,topics:L.topics,topicsMod:L.topicsMod||0,draftFolder:L.draftFolder,draftFolderMod:L.draftFolderMod||0,compared:L.compared||[],draftsMod:L.draftsMod||0,topicsV2:L.topicsV2||0,jurs:L.jurs||[],jurDel:L.jurDel||{},matrices:L.matrices||[],mxDel:L.mxDel||{},questions:L.questions||[],qDel:L.qDel||{},refs:L.refs.map(idxEntry)},null,1)});
   return out;
 }
 /* deleted highlights leave a dated marker so another device can't bring them back */
@@ -838,6 +838,7 @@ const initials=g=>(g||'').split(/[\s.]+/).filter(Boolean).map(x=>x.split('-').ma
 function makeKey(r){
   if(isLegal(r)){const ab={'Republic Act':'ra','Act':'act','Commonwealth Act':'ca','Batas Pambansa':'bp','Presidential Decree':'pd','Executive Order':'eo','Proclamation':'proc','Administrative Order':'ao','Memorandum Circular':'mc','Memorandum Order':'mo'};
     const w=(r.title||'').normalize('NFD').toLowerCase().split(/[^a-z0-9]+/).filter(x=>x&&!['the','of','v','vs','and','an','act'].includes(x));
+    if(r.type==='fstatute'||r.type==='fcase'){const k0=(r.type==='fcase'?(w[0]||'case'):(w.filter(x=>!/^\d+$/.test(x)).slice(0,2).join('')||'statute'))+(lyear(r)||'');let n=k0,i=1;const used=new Set(lib.refs.filter(x=>x.id!==r.id).map(x=>x.key));while(used.has(n))n=k0+String.fromCharCode(96+ ++i);return n}
     let k=r.type==='constitution'?(jurOf(r)&&jurOf(r)!=='PH'?jurOf(r).toLowerCase():'')+'const'+(lyear(r)||''):r.type==='case'?(w[0]||'case')+(lyear(r)||''):r.type==='irr'?'irr'+(w.find(x=>x.length>3)||'')+(lyear(r)||''):(ab[r.lkind]||(r.type==='statute'?'ra':'eo'))+(r.lnum||'').replace(/\W/g,'')+(r.type==='executive'&&r.lseries?'s'+r.lseries:'');
     let n=k,i=1;const used=new Set(lib.refs.filter(x=>x.id!==r.id).map(x=>x.key));while(used.has(n))n=k+String.fromCharCode(96+ ++i);return n}
   const fam=(r.authors[0]?.family||'anon').normalize('NFD').replace(/[^\w]/g,'').toLowerCase();
@@ -934,12 +935,12 @@ function biblio(refs,style){
 }
 
 /* ---------- formats ---------- */
-const T2BIB={article:'article',book:'book',chapter:'incollection',conference:'inproceedings',thesis:'phdthesis',report:'techreport',web:'misc',other:'misc',constitution:'misc',statute:'misc',executive:'misc',case:'misc',irr:'misc'};
+const T2BIB={fstatute:'misc',fcase:'misc',article:'article',book:'book',chapter:'incollection',conference:'inproceedings',thesis:'phdthesis',report:'techreport',web:'misc',other:'misc',constitution:'misc',statute:'misc',executive:'misc',case:'misc',irr:'misc'};
 const BIB2T={article:'article',book:'book',incollection:'chapter',inbook:'chapter',inproceedings:'conference',conference:'conference',phdthesis:'thesis',mastersthesis:'thesis',techreport:'report',online:'web',misc:'other'};
-const T2RIS={article:'JOUR',book:'BOOK',chapter:'CHAP',conference:'CONF',thesis:'THES',report:'RPRT',web:'ELEC',other:'GEN',constitution:'STAT',statute:'STAT',executive:'GOVDOC',case:'CASE',irr:'GOVDOC'};
+const T2RIS={fstatute:'STAT',fcase:'CASE',article:'JOUR',book:'BOOK',chapter:'CHAP',conference:'CONF',thesis:'THES',report:'RPRT',web:'ELEC',other:'GEN',constitution:'STAT',statute:'STAT',executive:'GOVDOC',case:'CASE',irr:'GOVDOC'};
 const RIS2T={JOUR:'article',JFULL:'article',MGZN:'article',BOOK:'book',CHAP:'chapter',CONF:'conference',CPAPER:'conference',THES:'thesis',RPRT:'report',ELEC:'web',WEB:'web'};
 const T2CSL={article:'article-journal',book:'book',chapter:'chapter',conference:'paper-conference',thesis:'thesis',report:'report',web:'webpage',other:'document'};
-const CSL2T=Object.fromEntries(Object.entries(T2CSL).map(([a,b])=>[b,a]));Object.assign(T2CSL,{constitution:'legislation',statute:'legislation',executive:'legislation',case:'legal_case',irr:'regulation'});CSL2T.legislation='statute';CSL2T.legal_case='case';
+const CSL2T=Object.fromEntries(Object.entries(T2CSL).map(([a,b])=>[b,a]));Object.assign(T2CSL,{fstatute:'legislation',fcase:'legal_case',constitution:'legislation',statute:'legislation',executive:'legislation',case:'legal_case',irr:'regulation'});CSL2T.legislation='statute';CSL2T.legal_case='case';
 function toBib(refs){return refs.map(r=>{
   const f={title:`{${r.title}}`,author:r.authors.map(a=>a.given?`${a.family}, ${a.given}`:a.family).join(' and '),year:r.year,
    [r.type==='article'?'journal':r.type==='book'||r.type==='report'||r.type==='other'||r.type==='web'?'':'booktitle']:r.container,
@@ -2371,6 +2372,68 @@ function enhanceNotes(root){for(const id of NOTE_IDS){const ta=root.querySelecto
   b.onclick=async()=>{const h=root.querySelector('h3')?.textContent||'Note';const v=await docEdit(ta.value,h);if(v!=null){ta.value=v;ta.dispatchEvent(new Event('input'))}};
   ta.insertAdjacentElement('afterend',b)}}
 NOTE_IDS.push('f-notes','f-abstract');enhanceNotes($('#form'));
+/* ---------- Phase 4B: comparative questions ---------- */
+lib.questions=lib.questions||[];
+const STOPW=new Set('how what when where which who why does do is are was were the a an of in on for to by and or with without under from into this that these those be been being it its as at can could should would may might must shall will protect protected protection'.split(' '));
+const qStems=q=>[...new Set((q.toLowerCase().match(/[\p{L}\p{N}]+/gu)||[]).filter(w=>w.length>3&&!STOPW.has(w)).map(w=>w.slice(0,6)))];
+const qKind=r=>r.type==='constitution'?'const':['statute','fstatute','executive','irr'].includes(r.type)?'stat':['case','fcase'].includes(r.type)?'case':'other';
+const QCOLS=[['const','Constitution'],['stat','Statutes'],['case','Cases'],['other','Other sources']];
+function qItemFind(it){const r=lib.refs.find(x=>x.id===it.ref),a=r&&it.ann!=null?(r.annotations||[]).find(x=>String(x.id)===String(it.ann)):null;return{r,a}}
+function qCite(it){const{r,a}=qItemFind(it);if(!r)return'(source removed)';if(a)return isProv(a)?provCite(r,a):citeWithPage(r,a.page,a.text);return plainT(isLegal(r)?phEnd(phCite(r,{form:'full'})):tNote(r,''))}
+function qTouch(Q){Q.mod=Date.now();lib.questionsMod=Date.now();changed()}
+function qSuggest(Q,j){const S=qStems(Q.q);if(!S.length)return[];const have=new Set((Q.rows[j.id]?.items||[]).map(i=>i.ref+'|'+(i.ann??'')));const out=[];
+  const score=t=>{t=String(t||'').toLowerCase();return S.reduce((n,s)=>n+(t.includes(s)?1:0),0)};
+  for(const r of lib.refs.filter(r=>jurOf(r)===j.id)){
+    const rs=score([r.title,r.lshort,(r.tags||[]).join(' '),r.abstract,r.notes].join(' '));if(rs&&!have.has(r.id+'|'))out.push({it:{ref:r.id},s:rs+.5});
+    for(const a of(r.annotations||[])){if(!(isProv(a)||a.text||a.comment))continue;const as=score([a.text,a.comment,(a.tags||[]).join(' '),isProv(a)?provLabel(a):''].join(' '));if(as&&!have.has(r.id+'|'+a.id))out.push({it:{ref:r.id,ann:a.id},s:as+(isProv(a)?.3:0)})}}
+  return out.sort((a,b)=>b.s-a.s).slice(0,6).map(x=>x.it)}
+function wbQ(){const Q=lib.questions.find(q=>q.id===WB.qid);if(Q)return qView(Q);
+  $('#wb-body').innerHTML=`<p class="muted">Ask one question and compare how each jurisdiction answers it — with its constitution, statutes, cases and your notes.</p>
+    <div class="row"><input id="q-new" placeholder="e.g. How is data privacy protected?" style="flex:1 1 260px"><button class="p" id="q-add">New question</button></div>
+    ${lib.questions.map(q=>`<div class="it" style="--c:var(--acc)"><a href="#" data-qo="${esc(q.id)}"><b>${esc(q.q)}</b></a><div class="muted" style="font-size:13px">${q.jurs.map(jurName).map(esc).join(' · ')} · ${Object.values(q.rows||{}).reduce((n,r)=>n+(r.items||[]).length,0)} sources</div></div>`).join('')||'<p class="muted">No questions yet.</p>'}`;
+  $('#q-add').onclick=()=>{const t=$('#q-new').value.trim();if(!t)return;const jurs=lib.jurs.filter(j=>lib.refs.some(r=>jurOf(r)===j.id)).map(j=>j.id);
+    const Q={id:uid(),q:t,jurs:jurs.length?jurs:lib.jurs.map(j=>j.id),rows:{},mod:Date.now()};lib.questions.push(Q);qTouch(Q);WB.qid=Q.id;wbQ()};
+  $('#wb-body').onclick=e=>{const a=e.target.closest('[data-qo]');if(a){e.preventDefault();WB.qid=a.dataset.qo;wbQ()}}}
+function qView(Q){Q.rows=Q.rows||{};const J=Q.jurs.map(jurById).filter(Boolean);
+  const secs=lib.drafts.arts.flatMap(A=>A.secs.filter(s=>(s.questions||[]).includes(Q.id)).map(s=>`Art. ${A.num}, Sec. ${s.num}`));
+  $('#wb-body').innerHTML=`<div class="row"><button id="q-back">← All questions</button><button id="q-draft">Link to draft section</button><button class="d" id="q-del">Delete</button></div>
+    <label>Question</label><input id="q-text" value="${esc(Q.q)}">
+    <div class="row" style="margin-top:6px">${lib.jurs.map(j=>`<label class="chk" style="margin:0"><input type="checkbox" data-qj="${esc(j.id)}"${Q.jurs.includes(j.id)?' checked':''}> ${esc(j.name)}</label>`).join('')}</div>
+    ${secs.length?`<p class="muted" style="font-size:13px">Used in your draft: ${secs.map(esc).join(', ')}</p>`:''}
+    <div style="overflow-x:auto;margin-top:8px"><table class="mx"><thead><tr><th>Jurisdiction</th>${QCOLS.map(([,l])=>`<th>${l}</th>`).join('')}<th>My notes</th></tr></thead><tbody>
+    ${J.map(j=>{const row=Q.rows[j.id]||{items:[],note:''},sug=qSuggest(Q,j);return`<tr><th>${esc(j.name)}<div class="muted" style="font-weight:400;font-size:12px">${(j.families||[]).join(', ')}</div><button class="sm" data-qa="add" data-j="${esc(j.id)}">＋ Source</button></th>
+      ${QCOLS.map(([k])=>`<td>${(row.items||[]).map((it,i)=>[it,i]).filter(([it])=>{const{r}=qItemFind(it);return r&&qKind(r)===k}).map(([it,i])=>{const{r,a}=qItemFind(it);return`<div class="qit"><b>${esc(qCite(it))}</b> ${ubadge(r,a)}${a?`<div style="font-size:13px">${esc((a.text||a.comment||'').slice(0,160))}${(a.text||'').length>160?'…':''}</div>`:''}<button class="sm d" data-qa="rm" data-j="${esc(j.id)}" data-i="${i}">×</button></div>`}).join('')||'<span class="muted">—</span>'}</td>`).join('')}
+      <td>${row.note?`<div class="mdn">${mdLite(row.note)}</div>`:''}<button class="sm" data-qa="note" data-j="${esc(j.id)}">${row.note?'Edit':'Write'}</button></td></tr>
+      ${sug.length?`<tr class="qsug"><td colspan="${QCOLS.length+2}"><span class="muted">Suggested for ${esc(j.name)}:</span> ${sug.map(it=>`<button class="sm" data-qa="sug" data-j="${esc(j.id)}" data-r="${esc(it.ref)}" data-a="${esc(it.ann??'')}">＋ ${esc(qCite(it).slice(0,70))}</button>`).join(' ')}</td></tr>`:''}`}).join('')}
+    </tbody></table></div>`;
+  $('#q-back').onclick=()=>{WB.qid='';wbQ()};
+  $('#q-text').onchange=()=>{Q.q=$('#q-text').value.trim()||Q.q;qTouch(Q);qView(Q)};
+  $$('[data-qj]').forEach(c=>c.onchange=()=>{Q.jurs=$$('[data-qj]:checked').map(x=>x.dataset.qj);qTouch(Q);qView(Q)});
+  $('#q-del').onclick=()=>dialog(`<h3>Delete this question?</h3><p>${esc(Q.q)}</p>`,()=>{lib.qDel=lib.qDel||{};lib.qDel[Q.id]=Date.now();lib.questions=lib.questions.filter(x=>x!==Q);lib.questionsMod=Date.now();changed();WB.qid='';wbQ()});
+  $('#q-draft').onclick=()=>pickSection(s=>{s.questions=[...new Set([...(s.questions||[]),Q.id])];s.mod=Date.now();draftsTouch();toast('Linked to '+secName(s));qView(Q)});
+  $('#wb-body').onclick=async e=>{const b=e.target.closest('[data-qa]');if(!b)return;const j=b.dataset.j,row=Q.rows[j]=Q.rows[j]||{items:[],note:''};
+    if(b.dataset.qa==='rm'){row.items.splice(+b.dataset.i,1);qTouch(Q);return qView(Q)}
+    if(b.dataset.qa==='sug'){const it={ref:b.dataset.r};if(b.dataset.a)it.ann=b.dataset.a;row.items.push(it);qTouch(Q);return qView(Q)}
+    if(b.dataset.qa==='note'){const t=await docEdit(row.note||'',`${jurName(j)} — ${Q.q}`);if(t==null)return;row.note=t;qTouch(Q);return qView(Q)}
+    if(b.dataset.qa==='add')return qAddDialog(Q,j)}}
+function qAddDialog(Q,j){const pool=lib.refs.filter(r=>jurOf(r)===j).flatMap(r=>[{it:{ref:r.id},r,a:null},...(r.annotations||[]).filter(a=>isProv(a)||a.text||a.comment).map(a=>({it:{ref:r.id,ann:a.id},r,a}))]);
+  dialog(`<h3>Add sources · ${esc(jurName(j))}</h3><p class="muted" style="margin-top:0">Whole laws and cases, or one provision, highlight or note. Set a reference’s jurisdiction in Details if it’s missing here.</p><input id="qa-q" placeholder="Search"><div id="qa-list" style="max-height:55vh;overflow:auto;margin-top:8px"></div>`,()=>{
+    const row=Q.rows[j]=Q.rows[j]||{items:[],note:''};for(const c of $$('#qa-list [data-qi]:checked')){const x=pool[+c.dataset.qi];if(!row.items.some(i=>i.ref===x.it.ref&&String(i.ann??'')===String(x.it.ann??'')))row.items.push(x.it)}qTouch(Q);qView(Q)});
+  const draw=()=>{const q=$('#qa-q').value.toLowerCase().trim();$('#qa-list').innerHTML=pool.map((x,i)=>[x,i]).filter(([x])=>!q||q.split(/\s+/).every(w=>(x.r.title+' '+(x.a?((isProv(x.a)?provLabel(x.a):'')+' '+(x.a.text||'')+' '+(x.a.comment||'')):'')).toLowerCase().includes(w))).slice(0,120)
+    .map(([x,i])=>`<label class="it chk" style="display:block"><input type="checkbox" data-qi="${i}"> <b>${esc(qCite(x.it))}</b> <span class="muted">${x.a?(isProv(x.a)?'provision':'highlight/note'):LEGAL[x.r.type]||'reference'}</span>${x.a?`<br><span style="font-size:13px">${esc((x.a.text||x.a.comment||'').slice(0,160))}</span>`:''}</label>`).join('')||'<p class="muted">Nothing in this jurisdiction yet.</p>'};
+  $('#qa-q').oninput=draw;draw()}
+async function exportQuestions(F,rel,keep,src,cmp){
+  const qLink=Q=>`[[${rel?rel+'/':''}Questions/${fileSafe(Q.q).slice(0,90)}|${Q.q}]]`;
+  const artOf=s=>lib.drafts.arts.find(A=>A.secs.includes(s));
+  for(const Q of lib.questions){const J=Q.jurs.map(jurById).filter(Boolean);
+    const used=lib.drafts.arts.flatMap(A=>A.secs.filter(s=>(s.questions||[]).includes(Q.id)||(s.links||[]).some(l=>Object.values(Q.rows||{}).some(r=>(r.items||[]).some(i=>i.ref===l.ref&&String(i.ann??'')===String(l.ann??''))))).map(s=>`[[${rel?rel+'/':''}Draft/Article ${fileSafe(A.num)}${A.title?' - '+fileSafe(A.title):''}|Art. ${A.num}, Sec. ${s.num}]]`));
+    const link=it=>{const{r,a}=qItemFind(it);if(!r)return'(source removed)';src.add(r);return a?`[[${r.key}#^${bidOf(a)}\\|${qCite(it).replace(/\|/g,'/')}]]`:`[[${r.key}\\|${qCite(it).replace(/\|/g,'/')}]]`};
+    const md=`---\ntype: comparative-question\nupdated: ${new Date().toISOString().slice(0,10)}\n---\n# ${Q.q}\n\n${START}\n_Comparative question. Made in GALAXY’s Workbench._\n\n| Jurisdiction | ${QCOLS.map(([,l])=>l).join(' | ')} |\n|---|${QCOLS.map(()=>'---').join('|')}|\n`+
+      J.map(j=>{const row=Q.rows[j.id]||{items:[]};return`| ${cmp.jurLink(j).replace('|','\\|')} | ${QCOLS.map(([k])=>(row.items||[]).filter(it=>{const{r}=qItemFind(it);return r&&qKind(r)===k}).map(link).join('<br>')||'—').join(' | ')} |`}).join('\n')+
+      `\n\n`+J.map(j=>{const row=Q.rows[j.id]||{};return`## ${j.name}\n\n${(row.note||'_No notes yet._').trim()}\n`}).join('\n')+`\n**Used in my draft:** ${used.join(' · ')||'—'}\n`;
+    await keep(`${F}/Questions/${fileSafe(Q.q).slice(0,90)}.md`,md)}
+  return{qLink}}
+
 /* ---------- Phase 4A: jurisdictions + comparative constitutions ---------- */
 /* Topic labels from Constitute (constituteproject.org), Comparative Constitutions Project, CC BY-NC — used for personal, non-commercial study */
 const CTOPIC_CATS=["Amendment", "Culture and Identity", "Elections", "Executive", "Federalism", "International Law", "Judiciary", "Legislature", "Principles and Symbols", "Regulation and Oversight", "Rights and Duties", "Special Sections"];
@@ -2382,7 +2445,8 @@ const FAMILIES=['civil','common','mixed','Islamic','customary'];
 const TSTAT=['official','official translation','unofficial translation'];
 lib.jurs=lib.jurs||[{id:'PH',name:'Philippines',families:['mixed','civil','common'],current:'1987 Constitution',year:'1987',past:['1899 Malolos Constitution','1935 Constitution','1943 Constitution','1973 Constitution','1986 Freedom Constitution'],langs:['Filipino','English'],events:[],mod:1}];
 lib.matrices=lib.matrices||[];
-function jurOf(r){return r?.jur||(isLegal(r)?'PH':'')}
+function jurOf(r){return r?.jur||(isLegal(r)&&r.type!=='fstatute'&&r.type!=='fcase'?'PH':'')}
+function isForeign(r){return isLegal(r)&&(r.type==='fstatute'||r.type==='fcase'||(!!jurOf(r)&&jurOf(r)!=='PH'))}
 function jurById(id){return(lib.jurs||[]).find(j=>j.id===id)}
 function jurName(id){return jurById(id)?.name||id||''}
 function statusOf(r,p){return(p&&p.textStatus)||r?.textStatus||'official'}
@@ -2503,11 +2567,12 @@ function jurDialog(j){const J=j||{id:'',name:'',families:[],current:'',year:'',p
   dialog(`<h3>${j?'Edit':'New'} jurisdiction</h3><div class="grid"><div><label>Name</label><input id="jd-name" value="${esc(J.name)}" placeholder="Japan"></div><div><label>Short code</label><input id="jd-id" value="${esc(J.id)}" placeholder="JP"${j?' disabled':''}></div>
     <div><label>Current constitution</label><input id="jd-cur" value="${esc(J.current)}" placeholder="1946 Constitution"></div><div><label>Year</label><input id="jd-year" value="${esc(J.year)}"></div></div>
     <label>Legal family (tick all that apply)</label><div class="row">${FAMILIES.map(f=>`<label class="chk" style="margin:0"><input type="checkbox" data-fam="${f}"${(J.families||[]).includes(f)?' checked':''}> ${f}</label>`).join('')}</div>
+    <label>Abbreviation for citations (e.g. U.K., Japan, S. Afr., U.S.)</label><input id="jd-abbr" value="${esc(J.abbr||'')}">
     <label>Official language(s), comma-separated</label><input id="jd-langs" value="${esc((J.langs||[]).join(', '))}">
     <label>Past constitutions (one per line)</label><textarea id="jd-past">${esc((J.past||[]).join('\n'))}</textarea>
     <label>Amendments and other events (one per line, “YEAR — what happened”)</label><textarea id="jd-ev" placeholder="1940 — Amendments to the 1935 Constitution">${esc((J.events||[]).join('\n'))}</textarea>`,()=>{
       const v=id=>($('#'+id)?.value||'').trim(),lines=id=>v(id).split('\n').map(s=>s.trim()).filter(Boolean);
-      const o={name:v('jd-name')||'Unnamed',current:v('jd-cur'),year:v('jd-year'),families:$$('[data-fam]:checked').map(c=>c.dataset.fam),langs:v('jd-langs').split(',').map(s=>s.trim()).filter(Boolean),past:lines('jd-past'),events:lines('jd-ev'),mod:Date.now()};
+      const o={abbr:v('jd-abbr'),name:v('jd-name')||'Unnamed',current:v('jd-cur'),year:v('jd-year'),families:$$('[data-fam]:checked').map(c=>c.dataset.fam),langs:v('jd-langs').split(',').map(s=>s.trim()).filter(Boolean),past:lines('jd-past'),events:lines('jd-ev'),mod:Date.now()};
       if(j)Object.assign(j,o);else{const id=(v('jd-id')||o.name.slice(0,3)).toUpperCase().replace(/[^A-Z0-9]/g,'')||'J'+lib.jurs.length;if(jurById(id))return toast('That code is taken');lib.jurs.push({id,...o})}
       jurTouch();wbJur()})}
 function jurTimeline(j){const box=$('#tl-'+CSS.escape(j.id));if(!box)return;
@@ -2557,7 +2622,7 @@ async function exportComparative(F,rel,keep,src){
   const jurLink=j=>`[[${rel?rel+'/':''}Jurisdictions/${fileSafe(j.name)}|${j.name}]]`,mxLink=m=>`[[${rel?rel+'/':''}Matrix/${fileSafe(m.name)}|${m.name}]]`;
   for(const j of lib.jurs){const C=lib.refs.filter(r=>r.type==='constitution'&&jurOf(r)===j.id).sort((a,b)=>refYear(a)-refYear(b));C.forEach(r=>src.add(r));
     const M=lib.matrices.filter(m=>m.cols.some(id=>C.some(r=>r.id===id)));
-    await keep(`${F}/Jurisdictions/${fileSafe(j.name)}.md`,`---\ntype: jurisdiction\ncode: ${j.id}\nlegal_family: [${(j.families||[]).join(', ')}]\nlanguages: [${(j.langs||[]).join(', ')}]\n---\n# ${j.name}\n\n${START}\n- **Legal family:** ${(j.families||[]).join(', ')||'—'}\n- **Official language(s):** ${(j.langs||[]).join(', ')||'—'}\n- **Current constitution:** ${j.current||'—'}${j.year?` (${j.year})`:''}\n- **Past constitutions:** ${(j.past||[]).join('; ')||'—'}\n\n## Constitutions in my library\n${C.map(r=>`- [[${r.key}|${colName(r)}]]${jurAndStatusMd(r)} — ${(r.annotations||[]).filter(isProv).length} provisions`).join('\n')||'- none yet'}\n\n## Timeline\n${[...C.map(r=>`${refYear(r)} — [[${r.key}|${colName(r)}]]`),...(j.events||[])].sort().map(x=>'- '+x).join('\n')||'- —'}\n\n## Matrices\n${M.map(m=>'- '+mxLink(m)).join('\n')||'- none'}\n`)}
+    await keep(`${F}/Jurisdictions/${fileSafe(j.name)}.md`,`---\ntype: jurisdiction\ncode: ${j.id}\nlegal_family: [${(j.families||[]).join(', ')}]\nlanguages: [${(j.langs||[]).join(', ')}]\n---\n# ${j.name}\n\n${START}\n- **Legal family:** ${(j.families||[]).join(', ')||'—'}\n- **Official language(s):** ${(j.langs||[]).join(', ')||'—'}\n- **Current constitution:** ${j.current||'—'}${j.year?` (${j.year})`:''}\n- **Past constitutions:** ${(j.past||[]).join('; ')||'—'}\n\n## Constitutions in my library\n${C.map(r=>`- [[${r.key}|${colName(r)}]]${jurAndStatusMd(r)} — ${(r.annotations||[]).filter(isProv).length} provisions`).join('\n')||'- none yet'}\n\n## Timeline\n${[...C.map(r=>`${refYear(r)} — [[${r.key}|${colName(r)}]]`),...(j.events||[])].sort().map(x=>'- '+x).join('\n')||'- —'}\n\n## Matrices\n${M.map(m=>'- '+mxLink(m)).join('\n')||'- none'}\n\n## Comparative questions\n${lib.questions.filter(q=>q.jurs.includes(j.id)).map(q=>`- [[${rel?rel+'/':''}Questions/${fileSafe(q.q).slice(0,90)}|${q.q}]]`).join('\n')||'- none'}\n`)}
   for(const m of lib.matrices){const C=m.cols.map(id=>lib.refs.find(r=>r.id===id)).filter(Boolean);C.forEach(r=>src.add(r));
     const topics=[...new Set(C.flatMap(r=>(r.annotations||[]).filter(isProv).flatMap(p=>p.tags||[])).map(t=>lib.topics.find(x=>nrm(x)===nrm(t))||t))].filter(t=>!m.filter||m.filter.toLowerCase().split(/\s+/).every(w=>t.toLowerCase().includes(w))).sort();
     const cell=(r,t)=>{const P=(r.annotations||[]).filter(p=>isProv(p)&&topicHas(p,t)).sort(provSort);return P.map(p=>`[[${r.key}#^${bidOf(p)}\\|${provLabel(p)}]]`).join(', ')||'no provision'};
@@ -2611,9 +2676,10 @@ function alignCols(cols){ /* cols: [[unit]] oldest→newest; rows: [{c:{i:unit}}
   return rows}
 
 function wbHTML(){return `<div class="card"><div class="row" style="justify-content:space-between;align-items:center"><h2 style="margin:0">Constitution Workbench</h2>
-  <div class="row" id="wb-tabs">${[['cmp','Compare'],['mx','Matrix'],['draft','My draft'],['tag','Tag provisions'],['topics','Topics'],['jur','Jurisdictions']].map(([k,l])=>`<button data-w="${k}"${WB.v===k?' class="on"':''}>${l}</button>`).join('')}</div></div><div id="wb-body" style="margin-top:12px"></div></div>`}
+  <div class="row" id="wb-tabs">${[['cmp','Compare'],['mx','Matrix'],['q','Questions'],['draft','My draft'],['tag','Tag provisions'],['topics','Topics'],['jur','Jurisdictions']].map(([k,l])=>`<button data-w="${k}"${WB.v===k?' class="on"':''}>${l}</button>`).join('')}</div></div><div class="row" style="margin-top:6px;align-items:center"><span class="muted" style="font-size:13px">Foreign sources cite in</span><select id="wb-fst" style="width:auto"><option value="oscola"${fstyle()==='oscola'?' selected':''}>OSCOLA</option><option value="bluebook"${fstyle()==='bluebook'?' selected':''}>Bluebook style</option></select><span class="muted" style="font-size:13px">· Philippine sources always use the SC Stylebook</span></div><div id="wb-body" style="margin-top:12px"></div></div>`}
 const WB={v:store.get('galaxy.wbv','cmp')};
-function renderWB(){$('#t-wb').innerHTML=wbHTML();({cmp:wbCompare,mx:wbMatrix,draft:wbDraft,tag:wbTag,topics:wbTopics,jur:wbJur}[WB.v]||wbCompare)()}
+function renderWB(){$('#t-wb').innerHTML=wbHTML();({cmp:wbCompare,mx:wbMatrix,q:wbQ,draft:wbDraft,tag:wbTag,topics:wbTopics,jur:wbJur}[WB.v]||wbCompare)();
+  const fs=$('#wb-fst');if(fs)fs.onchange=()=>{store.set('galaxy.fstyle',fs.value);toast('Foreign sources now cite in '+(fs.value==='oscola'?'OSCOLA':'Bluebook style'));renderWB()}}
 $('#t-wb').addEventListener('click',e=>{const b=e.target.closest('#wb-tabs [data-w]');if(b){WB.v=b.dataset.w;store.set('galaxy.wbv',WB.v);renderWB()}});
 
 /* Topics */
@@ -2737,11 +2803,12 @@ async function exportDraft(){if(!needOnline())return;const out=m=>$('#dr-out')&&
   let tree=[];try{tree=(await gh(`${R()}/git/trees/${encodeURIComponent(cfg.branch)}?recursive=1`)).tree}catch{}const have=new Map(tree.map(t=>[t.path,t.sha]));
   const keep=async(path,body)=>{let tail='\n\n## My notes\n\n';if(have.has(path)){const old=unb64((await gh(`${R()}/git/blobs/${have.get(path)}`)).content),k=old.indexOf(END);if(k>=0)tail=old.slice(k+END.length)}files.push({path,content:body+'\n'+END+tail})};
   out('Preparing notes…');
-  const cmp=await exportComparative(F,rel,keep,src);
+  const cmp=await exportComparative(F,rel,keep,src),qx=await exportQuestions(F,rel,keep,src,cmp);
   for(const A of D.arts){const lr=[...new Set(A.secs.flatMap(s=>(s.links||[]).map(l=>linkFind(l).r).filter(Boolean)))],js=[...new Set(lr.map(jurOf).filter(Boolean))].map(jurById).filter(Boolean),ms=lib.matrices.filter(m=>m.cols.some(id=>lr.some(x=>x.id===id)));
     const body=`---\ntype: draft-article\narticle: "${A.num}"\nupdated: ${new Date().toISOString().slice(0,10)}\n---\n# Article ${A.num}${A.title?' — '+A.title:''}\n\n${START}\n_My draft. Made in GALAXY’s Workbench; this part is replaced on every export. Write your own notes below._\n\n`+
     A.secs.map(s=>`## Section ${s.num}${s.heading?'. '+s.heading:''}\n\n${(s.text||'_(not written yet)_').trim()}\n\n**Sources**\n${(s.links||[]).map(l=>{const{a}=linkFind(l);return`- ${wl(l)}${a?` — “${(a.text||a.comment||'').replace(/\s+/g,' ').trim().slice(0,200)}”`:''}`}).join('\n')||'- none yet'}\n\n**History**\n${(s.versions||[]).map(v=>`- ${v.d.slice(0,10)} — ${v.reason||''}`).join('\n')||'- (no saved versions)'}\n`).join('\n')+
     `\n**Comparative sources**: ${[...js.map(cmp.jurLink),...ms.map(cmp.mxLink)].join(' · ')||'—'}\n`+
+    `\n**Comparative questions**: ${lib.questions.filter(Q=>A.secs.some(s=>(s.questions||[]).includes(Q.id)||(s.links||[]).some(l=>Object.values(Q.rows||{}).some(r=>(r.items||[]).some(i=>i.ref===l.ref&&String(i.ann??'')===String(l.ann??'')))))).map(qx.qLink).join(' · ')||'—'}\n`+
     `\n**Topics**: ${[...new Set(A.secs.flatMap(s=>(s.links||[]).flatMap(l=>{const{a}=linkFind(l);return isProv(a)?(a.tags||[]):[]})))].map(t=>topicLink(lib.topics.find(x=>nrm(x)===nrm(t))||t)).join(' · ')||'—'}\n`;
     await keep(artNote(A)+'.md',body)}
   const usedBy=(r,p)=>D.arts.flatMap(A=>A.secs.filter(s=>(s.links||[]).some(l=>l.ref===r.id&&String(l.ann)===String(p.id))).map(s=>`${artLink(A)} §${s.num}`));
@@ -2749,10 +2816,10 @@ async function exportDraft(){if(!needOnline())return;const out=m=>$('#dr-out')&&
       return`## ${colName(r)}\n\n`+P.map(p=>`- [[${r.key}#^${bidOf(p)}|${provLabel(p)}]] — ${provCite(r,p)}${usedBy(r,p).length?` · used in ${usedBy(r,p).join(', ')}`:''}\n\n    > ${(p.text||'').trim().split('\n').join('\n    > ')}\n`).join('\n')}).filter(Boolean);
     if(!parts.length)continue;
     await keep(topicNote(T)+'.md',`---\ntype: topic-comparison\ntopic: "${T}"\nupdated: ${new Date().toISOString().slice(0,10)}\n---\n# ${T}\n\n${START}\n_Provisions on this topic, oldest first. Made in GALAXY’s Workbench._\n\n`+parts.join('\n'))}
-  files.push({path:`${F}/SALIGAN.md`,content:`# SALIGAN — my draft constitution\nUpdated ${new Date().toLocaleString()}\n\n## Draft\n${D.arts.map(A=>`- ${artLink(A)} (${A.secs.length} sections)`).join('\n')||'- (none yet)'}\n\n## Compared topics\n${[...usedTopics].map(T=>`- ${topicLink(T)}`).join('\n')||'- (none yet)'}\n\n## Jurisdictions\n${lib.jurs.map(j=>'- '+cmp.jurLink(j)).join('\n')}\n\n## Matrices\n${lib.matrices.map(m=>'- '+cmp.mxLink(m)).join('\n')||'- (none yet)'}\n`});
+  files.push({path:`${F}/SALIGAN.md`,content:`# SALIGAN — my draft constitution\nUpdated ${new Date().toLocaleString()}\n\n## Draft\n${D.arts.map(A=>`- ${artLink(A)} (${A.secs.length} sections)`).join('\n')||'- (none yet)'}\n\n## Compared topics\n${[...usedTopics].map(T=>`- ${topicLink(T)}`).join('\n')||'- (none yet)'}\n\n## Jurisdictions\n${lib.jurs.map(j=>'- '+cmp.jurLink(j)).join('\n')}\n\n## Matrices\n${lib.matrices.map(m=>'- '+cmp.mxLink(m)).join('\n')||'- (none yet)'}\n\n## Comparative questions\n${lib.questions.map(Q=>'- '+qx.qLink(Q)).join('\n')||'- (none yet)'}\n`});
   try{if(src.size){out('Updating the source notes…');await obsidianPush([...src])}
     out('Writing draft notes…');await commit(files,`GALAXY Workbench → Obsidian: ${D.arts.length} article note(s), ${usedTopics.size} topic note(s)`);
-    out(`Exported ${D.arts.length} draft article(s), ${usedTopics.size} topic, ${lib.jurs.length} jurisdiction and ${lib.matrices.length} matrix note(s) to ${F}/ at ${new Date().toLocaleTimeString()}. Pull in Obsidian (Git Pad) to see them.`)}
+    out(`Exported ${D.arts.length} draft article(s), ${usedTopics.size} topic, ${lib.jurs.length} jurisdiction, ${lib.matrices.length} matrix and ${lib.questions.length} question note(s) to ${F}/ at ${new Date().toLocaleTimeString()}. Pull in Obsidian (Git Pad) to see them.`)}
   catch(e){out('Export failed: '+(e.status||'')+' '+(e.message||'').slice(0,120))}}
 
 /* ---------- Phase 2: provisions ---------- */
@@ -2761,7 +2828,7 @@ const ROMV={I:1,V:5,X:10,L:50,C:100};
 const rnum=s=>{s=String(s||'').toUpperCase();if(/^\d+$/.test(s))return+s;let n=0;for(let i=0;i<s.length;i++){const v=ROMV[s[i]]||0,w=ROMV[s[i+1]]||0;n+=v<w?-v:v}return n};
 const provLabel=p=>p.label||[p.grp,p.art&&'Art. '+p.art,p.sec&&'Sec. '+p.sec,p.par&&'par. '+p.par].filter(Boolean).join(', ')||'Provision';
 function provPin(p){if(/^preamble$/i.test(p.label||''))return 'Preamble';const o=p.grp?[p.grp]:[];if(p.art)o.push('art. '+p.art);if(p.sec)o.push('sec. '+p.sec+(p.par?`(${p.par})`:''));else if(p.par)o.push('par. '+p.par);return o.join(', ')}
-const provCite=(r,p)=>plainT(phEnd(phCite(r,{pin:provPin(p),form:'full'})));
+const provCite=(r,p)=>plainT(phEnd(phCite(r,{pin:provPin(p),form:'full',prov:p})));
 const provSort=(a,b)=>(/^preamble$/i.test(b.label||'')-/^preamble$/i.test(a.label||''))||(!!a.grp-!!b.grp)||rnum(a.art)-rnum(b.art)||(parseInt(a.sec)||0)-(parseInt(b.sec)||0)||String(a.par||'').localeCompare(String(b.par||''),undefined,{numeric:true})||(a.pno||0)-(b.pno||0);
 const PROV_STYLE={style:'underline',color:'#8c8c8c'};
 const titleCase=s=>String(s||'').toLowerCase().replace(/(^|[\s(“"'-])([a-zà-ÿ])/g,(m,a,b)=>a+b.toUpperCase()).replace(/\b(Of|And|The|In|On|For|To|A|An|By|With|At|As|Or|Nor|From|Into|Its)\b/g,(w,_,i)=>i?w.toLowerCase():w).replace(/^./,c=>c.toUpperCase());
@@ -3233,12 +3300,14 @@ const LFIELDS={ /* which legal fields each type shows, with its labels */
   statute:{lkind:'Kind',lnum:'Number',lshort:'Short title (e.g. Data Privacy Act of 2012)',dapproved:'Date approved',dpublished:'Date published',deffective:'Effectivity date',amends:'Amends',repeals:'Repeals'},
   executive:{lkind:'Kind',lnum:'Number',lseries:'Series (year)',dapproved:'Date signed',dpublished:'Date published',deffective:'Effectivity date',amends:'Amends',repeals:'Revokes / repeals'},
   case:{lnum:'G.R. No. (or other docket number)',dapproved:'Date promulgated',court:'Court',division:'Division (e.g. En Banc, Third Division)',ponente:'Ponente (surname, or Per Curiam)'},
-  irr:{lshort:'Short title',dapproved:'Date approved',dpublished:'Date published',deffective:'Effectivity date',amends:'Implements (law)'}};
+  irr:{lshort:'Short title',dapproved:'Date approved',dpublished:'Date published',deffective:'Effectivity date',amends:'Implements (law)'},
+  fstatute:{lshort:'Short title (e.g. Data Protection Act 2018)',lnum:'Chapter / number (e.g. c 12, Pub L No 111-148, Act No 57 of 2003)',lcode:'Code citation, if any (e.g. 42 U.S.C. § 1983)',dapproved:'Date enacted',deffective:'In force from',amends:'Amends',repeals:'Repeals'},
+  fcase:{court:'Court (e.g. UK Supreme Court, U.S. Supreme Court)',lrep:'Report or neutral citation (e.g. [2004] UKHL 22, 585 U.S. 296)',lnum:'Case / docket number (if no report yet)',dapproved:'Date decided',ponente:'Judge giving the main opinion (optional)'}};
 function legalHTML(p,r,type){const F=LFIELDS[type];if(!F)return '';
   const others=lib.refs.filter(x=>x.id!==r.id&&isLegal(x)),opt=k=>others.map(x=>`<option value="${esc(x.id)}"${(r[k]||[]).includes(x.id)?' selected':''}>${esc(plainT(phCite(x,{form:'short'}))||x.title)}</option>`).join('');
   const box=(k,l)=>{if(k==='lkind')return`<div><label>${l}</label><select id="${p}-lkind">${LKINDS[type].map(v=>`<option${(r.lkind||LKINDS[type][0])===v?' selected':''}>${v}</option>`).join('')}</select></div>`;
     if(k==='amends'||k==='repeals')return`<div><label>${l}</label><select id="${p}-${k}" multiple size="${Math.min(5,Math.max(2,others.length))}">${opt(k)}</select>${others.length?'':'<div class="muted" style="font-size:12px">Add the other laws to your library to link them.</div>'}</div>`;
-    const dt=k[0]==='d'&&k!=='division';return`<div><label>${l}</label><input id="${p}-${k}"${dt?' type="date"':''} value="${esc(r[k]||(k==='court'?'Supreme Court':''))}"></div>`};
+    const dt=k[0]==='d'&&k!=='division';return`<div><label>${l}</label><input id="${p}-${k}"${dt?' type="date"':''} value="${esc(r[k]||(k==='court'&&type==='case'?'Supreme Court':''))}"></div>`};
   return`<h3 style="margin:14px 0 4px">${esc(LEGAL[type])} details</h3><div class="grid">${Object.entries(F).map(([k,l])=>box(k,l)).join('')}</div><p class="muted" style="font-size:12px;margin:6px 0 0">Cites as: <span id="${p}-lprev"></span></p>`}
 function readLegal(p,r,type){readJur(p,r);const F=LFIELDS[type];if(!F)return;
   for(const k of Object.keys(F)){const el=$(`#${p}-${k}`);if(!el)continue;r[k]=el.multiple?[...el.selectedOptions].map(o=>o.value):el.value.trim()}}
@@ -3246,7 +3315,32 @@ function legalBox(p,r){const box=$(`#${p}-legalbox`),type=$(`#${p}-type`).value;
   const legal=!!LFIELDS[type];['container','volume','issue','pages','publisher','place','editors','genre','date','doi','isbn'].forEach(k=>{const el=$(`#${p}-${k}`);if(el)el.closest('div').classList.toggle('hide',legal)});
   const prev=()=>{const pv=$(`#${p}-lprev`);if(!pv)return;const t={...r,type,title:($(`#${p}-title`)?.value||r.title)};readLegal(p,t,type);pv.innerHTML=phEnd(phCite(t,{form:'full'}))};
   box.oninput=prev;box.onchange=prev;prev()}
-function phCite(r,{pin='',form='full'}={}){
+const fstyle=()=>store.get('galaxy.fstyle','oscola');
+function fpin(pin,st,p){
+  if(p){if(/^preamble$/i.test(p.label||''))return st==='oscola'?'preamble':'pmbl.';const o=p.grp?[p.grp]:[];
+    if(p.art)o.push((st==='oscola'?'art ':'art. ')+p.art);if(p.sec)o.push((st==='oscola'?'s ':'§ ')+p.sec+(p.par?`(${p.par})`:''));else if(p.par)o.push((st==='oscola'?'para ':'para. ')+p.par);
+    return o.join(', ')||''}
+  if(!pin)return '';return st==='oscola'?pin.replace(/\bart\.\s*/g,'art ').replace(/\bsecs?\.\s*/g,'s ').replace(/\bpar\.\s*/g,'para '):pin.replace(/\bsecs?\.\s*/g,'§ ')}
+const isUS=J=>!!J&&(/^(US|USA|U\.S\.)$/i.test(J.id||'')||/^united states/i.test(J.name||''));
+/* OSCOLA or Bluebook-style for sources outside the Philippines */
+function foreignCite(r,{pin='',form='full',prov=null}={}){
+  const st=fstyle(),P0=fpin(pin,st,prov),y=lyear(r),J=jurById(jurOf(r)),ja=J?.abbr||J?.name||'',pn=x=>P0?x+esc(P0):'';
+  const hasYear=t=>/\b(1[5-9]|20)\d\d\b/.test(t);
+  if(r.type==='fcase'||r.type==='case'){
+    const name=esc(r.title||'Untitled case'),nm=it(st==='oscola'?name.replace(/\bv\.\s/g,'v '):name.replace(/\bv\s/g,'v. '));
+    if(form==='short')return nm+pn(', ');
+    if(st==='oscola'){const rep=r.lrep?esc(r.lrep)+(!/^\[|\(\d{4}\)/.test(r.lrep)&&!hasYear(r.lrep)&&y?` (${esc(y)})`:''):`(${[esc(r.court||''),r.lnum?esc(r.lnum):'',esc(fdate(r.dapproved)||y)].filter(Boolean).join(', ')})`;return`${nm} ${rep}${pn(', ')}`}
+    const rep=r.lrep?esc(r.lrep):(r.lnum?'No. '+esc(r.lnum):'');const par=r.lrep?[isUS(J)?'':esc(ja),esc(y)].filter(Boolean).join(' '):[esc(ja),esc(r.court||''),esc(fdate(r.dapproved)||y)].filter(Boolean).join(' ');
+    return`${nm}, ${rep}${pn(', ')} (${par})`}
+  if(r.type==='constitution'){const name=esc((r.title&&/constitution/i.test(r.title)?r.title:`Constitution of ${J?.name||''}`).replace(/\s*\(\d{4}\)\s*$/,''));
+    return st==='oscola'?`${name}${hasYear(name)||!y?'':' '+esc(y)}${pn(', ')}`:`${name}${pn(' ')} (${esc(ja)}${y?' '+esc(y):''})`}
+  const t=esc(r.lshort||r.title||''),ty=hasYear(t)||!y?'':' '+esc(y);
+  if(form==='short'&&r.lshort)return t+pn(st==='oscola'?', ':' ');
+  if(st==='oscola')return`${t}${ty}${pn(', ')}`;
+  if(r.lcode)return`${esc(r.lcode)}${pn(' ')} (${esc(y)})`;
+  return`${t}${ty}${r.lnum?', '+esc(r.lnum):''}${pn(', ')} (${esc(ja)})`}
+function phCite(r,{pin='',form='full',prov=null}={}){
+  if(isForeign(r))return foreignCite(r,{pin,form,prov});
   const y=lyear(r),P=pin?', '+esc(pin):'';
   if(r.type==='constitution'){const J=jurOf(r);if(J&&J!=='PH')return`Constitution of ${esc(jurName(J))}${y?` (${esc(y)})`:''}${P}`;return`Const.${y&&y!=='1987'?` (${esc(y)})`:''}${P}`}
   if(r.type==='statute'||r.type==='executive'){if(form==='short'&&r.lshort)return esc(r.lshort)+P;

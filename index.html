@@ -155,7 +155,7 @@ nav button.on{border-color:var(--acc);color:var(--acc)}
   <div id="rshelf" class="card">
     <div class="row" style="justify-content:space-between">
       <h2 style="margin:0">Read</h2>
-      <div class="row"><button id="r-newfolder">＋ New folder</button><button id="r-refresh">Refresh</button><label class="p" style="display:inline-flex;align-items:center;min-height:44px;padding:10px 14px;border-radius:10px;background:var(--acc);color:#04201c;font-weight:600;cursor:pointer;margin:0">＋ Add books &amp; articles<input type="file" id="r-file" accept="application/pdf,.pdf,application/epub+zip,.epub" multiple hidden></label></div>
+      <div class="row"><button id="r-newfolder">＋ New folder</button><button id="r-refresh">Refresh</button><button id="r-clip">＋ Clip a law</button><label class="p" style="display:inline-flex;align-items:center;min-height:44px;padding:10px 14px;border-radius:10px;background:var(--acc);color:#04201c;font-weight:600;cursor:pointer;margin:0">＋ Add books &amp; articles<input type="file" id="r-file" accept="application/pdf,.pdf,application/epub+zip,.epub" multiple hidden></label></div>
     </div>
     <p class="muted">PDFs and EPUBs in your GitHub repo appear here. Highlight with your colours; every highlight goes to GALAXY and into that paper's Obsidian note.</p>
     <input id="r-q" placeholder="Search your shelf" style="margin-bottom:6px">
@@ -297,6 +297,7 @@ nav button.on{border-color:var(--acc);color:var(--acc)}
     <button data-m="export" data-ic="share">Export annotations (.md)</button>
     <button data-m="copyall" data-ic="copy">Copy all annotations</button>
     <button data-m="figures" data-ic="figure">Figures from this book</button>
+    <button data-m="provs" data-ic="book">Provisions (Articles, Sections)</button>
     <button data-m="ref" data-ic="book">Edit reference details</button>
   </div>
   <div id="ephead"></div><div id="epfoot"></div>
@@ -1196,8 +1197,8 @@ function addAnnotations(r,anns){
 }
 const pnum=p=>parseFloat(String(p).replace(/[^\d.]/g,''))||0;
 function hlMd(r){
-  const A=r.annotations||[];
-  if(!A.length&&!r.highlights)return '—';
+  const PV=(r.annotations||[]).filter(isProv),A=(r.annotations||[]).filter(a=>!isProv(a));
+  if(!A.length&&!PV.length&&!r.highlights)return '—';
   const pal=palOf(r),groups=pal.map(()=>[]);A.forEach(a=>groups[catOf(a.color,pal)].push(a));
   let out=groups.map((g,i)=>{if(!g.length)return '';const lab=pal[i].label,cite=/cite/i.test(lab);
     return `### ${lab}\n`+g.sort((x,y)=>pnum(x.page)-pnum(y.page)).map(a=>{
@@ -1210,6 +1211,7 @@ function hlMd(r){
       else if((a.text||a.kind==='image')&&cm)l+=cm.includes('\n')?`\n\n${ind(cm)}\n`:`\n    - ${cm}`;
       if(cite)l+=`\n    - Footnote: ${plainT(tNote(r,a.page))}`;
       return l}).join('\n')}).filter(Boolean).join('\n\n');
+  if(PV.length)out+=(out?'\n\n':'')+'### Provisions\n'+[...PV].sort(provSort).map(p=>{const ind=t=>t.split('\n').map(x=>x?'    '+x:'').join('\n');return `- **${provLabel(p)}** — ${provCite(r,p)}${p.tags?.length?' '+p.tags.map(t=>'#'+t.replace(/\s+/g,'_')).join(' '):''} ^p${String(p.id).replace(/[^a-z0-9]/gi,'').slice(-8)}\n\n${ind('> '+(p.text||'').trim().split('\n').join('\n> '))}${p.comment?'\n\n'+ind(p.comment.trim()):''}\n`}).join('\n');
   if(r.highlights)out+=(out?'\n\n':'')+'### Pasted\n'+r.highlights.split('\n').filter(x=>x.trim()).map(x=>'- '+x.trim()).join('\n');
   return out;
 }
@@ -1383,6 +1385,7 @@ $('#lcolors').addEventListener('change',e=>{const i=e.target.dataset.ci??e.targe
   $('#bk-stop').classList.add('hide');$('#bk-go').disabled=false;renderBackup()};
  $('#bk-stop').onclick=()=>{bk.stop=true;$('#bk-out').textContent='Cancelling…'};
  $('#bk-upg').onclick=()=>{offerUpgrade.shown=0;offerUpgrade()};}
+$('#r-clip').onclick=()=>clipDialog();
 const ZS=[['z-user','zUser'],['z-key','zKey']];
 ZS.forEach(([id,k])=>$('#'+id).value=cfg[k]||'');$('#z-auto').checked=cfg.zAuto!==false;$('#z-notes').checked=cfg.zNotes!==false;
 const zcfg=()=>{ZS.forEach(([id,k])=>cfg[k]=$('#'+id).value.trim());cfg.zAuto=$('#z-auto').checked;cfg.zNotes=$('#z-notes').checked;store.set('galaxy.cfg',cfg)};
@@ -1458,11 +1461,11 @@ async function pdfGet(id){try{const db=await idbOpen();return await new Promise(
 async function pdfPut(id,blob){try{const db=await idbOpen();await new Promise((res,rej)=>{const t=db.transaction('pdf','readwrite');t.objectStore('pdf').put(blob,id);t.oncomplete=res;t.onerror=()=>rej(t.error)})}catch{}}
 const encPath=p=>p.split('/').map(encodeURIComponent).join('/');
 const baseName=p=>p.split('/').pop();
-const cleanName=n=>n.replace(/\.(pdf|epub)$/i,'').replace(/[_]+/g,' ').replace(/\s+/g,' ').trim();
+const cleanName=n=>n.replace(/\.(pdf|epub|html?)$/i,'').replace(/[_]+/g,' ').replace(/\s+/g,' ').trim();
 const RD={doc:null,pdf:null,L:null,pages:[],zoom:store.get('galaxy.rzoom',1),mode:'page',ref:null,labels:null,n:1,sel:null,dark:store.get('galaxy.rdark',false),ezoom:store.get('galaxy.rezoom',1),tfont:store.get('galaxy.rtfont',19)};
 const rpos=()=>store.get('galaxy.readpos',{});
-const pageLabel=n=>RD.epub?'ch. '+n:((RD.labels&&RD.labels[n-1])||String(n));
-const locText=n=>RD.epub?'ch. '+n:'p. '+pageLabel(n);
+const pageLabel=n=>RD.epub?(RD.epub.clip?'':'ch. '+n):((RD.labels&&RD.labels[n-1])||String(n));
+const locText=n=>RD.epub?(RD.epub.clip?'this page':'ch. '+n):'p. '+pageLabel(n);
 const fmtPage=p=>/^\d/.test(String(p))?'p. '+p:String(p||'');
 
 /* shelf */
@@ -1474,7 +1477,7 @@ async function refreshShelf(){
   if(!navigator.onLine){toast('Offline: showing your last shelf');return renderShelf()}
   if(!$('#r-list').children.length)$('#r-list').innerHTML='<p class="muted">Loading shelf…</p>';
   try{const t=await gh(`${R()}/git/trees/${encodeURIComponent(cfg.branch)}?recursive=1`);
-    store.set('galaxy.shelf',t.tree.filter(x=>x.type==='blob'&&/\.(pdf|epub)$/i.test(x.path)).map(x=>({id:x.path,path:x.path,name:baseName(x.path),size:x.size,sha:x.sha})));
+    store.set('galaxy.shelf',t.tree.filter(x=>x.type==='blob'&&(/\.(pdf|epub)$/i.test(x.path)||/^books\/.+\.html?$/i.test(x.path))).map(x=>({id:x.path,path:x.path,name:baseName(x.path),size:x.size,sha:x.sha})));
     store.set('galaxy.folders',t.tree.filter(x=>x.type==='tree'&&x.path.startsWith('books/')&&!/^books\/annotations(\/|$)/.test(x.path)).map(x=>x.path));
     const inRepo=new Set(t.tree.map(x=>x.path)),pending=new Set((await qAll()).map(q=>q[0]));
     store.set('galaxy.localdocs',store.get('galaxy.localdocs',[]).filter(d=>!d.path||(!inRepo.has(d.path)&&pending.has(d.path))));
@@ -1490,8 +1493,8 @@ async function renderShelf(){
   for(const d of all){const g=d.path?dirOf(d.path):'(on this tablet)';(groups[g]=groups[g]||[]).push(d)}
   const keys=Object.keys(groups).sort((a,b)=>(a==='books')-(b==='books')||shelfName(a).localeCompare(shelfName(b)));
   const row=d=>{const r=docRef(d),p=pos[d.id];return `<div class="shelf-row"><div style="flex:1 1 200px"><b>${esc(cleanName(d.name))}</b>${r&&r.title&&r.authors.length?`<span class="muted" style="display:block;font-size:13px">${esc(shortAuthors(r.authors))}${r.year?', '+esc(r.year):''} · ${esc(r.title.slice(0,80))}</span>`:''}
-    <span class="muted">${/\.epub$/i.test(d.name)?'EPUB':'PDF'} · ${d.size?(d.size/1048576).toFixed(1)+' MB · ':''}${p?'last read '+esc(fmtPage(p.label||p.n))+' · ':''}${r?`${(r.annotations||[]).length} highlights`:'no highlights yet'}${r&&r.compressed?` · shrunk (${esc(SHRINK_PRESETS[r.compressed.preset]?.label||r.compressed.preset)}, ${esc(r.compressed.date)})`:''}</span></div>
-    <div class="row"><button data-dt="${esc(d.id)}">Details</button><button data-sh="${esc(d.id)}" title="Make the file smaller">Shrink</button>${d.path?`<button data-mv="${esc(d.id)}" aria-label="Move or rename">Move / rename</button>`:''}<button class="p" data-rd="${esc(d.id)}">${p?'Continue':'Read'}</button></div></div>`};
+    <span class="muted">${isClip(d.name)?'Clipped page':/\.epub$/i.test(d.name)?'EPUB':'PDF'} · ${d.size?(d.size/1048576).toFixed(1)+' MB · ':''}${p?'last read '+esc(fmtPage(p.label||p.n))+' · ':''}${r?`${(r.annotations||[]).length} highlights`:'no highlights yet'}${r&&r.compressed?` · shrunk (${esc(SHRINK_PRESETS[r.compressed.preset]?.label||r.compressed.preset)}, ${esc(r.compressed.date)})`:''}</span></div>
+    <div class="row"><button data-dt="${esc(d.id)}">Details</button>${isClip(d.name)?'':`<button data-sh="${esc(d.id)}" title="Make the file smaller">Shrink</button>`}${d.path?`<button data-mv="${esc(d.id)}" aria-label="Move or rename">Move / rename</button>`:''}<button class="p" data-rd="${esc(d.id)}">${p?'Continue':'Read'}</button></div></div>`};
   const html=keys.map(k=>{const L=groups[k].filter(d=>!q||d.name.toLowerCase().includes(q)).sort((a,b)=>a.name.localeCompare(b.name));
     if(q&&!L.length)return '';const open=q||shelfOpen[k]!==false;
     return `<details class="fold" data-dir="${esc(k)}" ${open?'open':''}><summary><b>${esc(shelfName(k))}</b> <span class="muted">${groups[k].length}</span>${k.startsWith('books/')?`<button class="fren" data-fr="${esc(k)}">Rename folder</button>`:''}</summary>${L.map(row).join('')||'<p class="muted">Empty folder</p>'}</details>`}).join('');
@@ -1510,7 +1513,7 @@ const folderOpts=cur=>['books',...store.get('galaxy.folders',[])].map(f=>`<optio
 function needOnline(){if(!ready()){toast('Connect GitHub in Settings first');return false}if(!navigator.onLine){toast('You are offline. Organizing needs the internet.');return false}return true}
 function moveDialog(d){
   if(!needOnline())return;
-  const ext=(d.name.match(/\.(pdf|epub)$/i)||['.pdf'])[0];
+  const ext=(d.name.match(/\.(pdf|epub|html?)$/i)||['.pdf'])[0];
   dialog(`<h3>Move or rename</h3><label>File name</label><input id="mvname" value="${esc(d.name.slice(0,-ext.length))}">
     <label>Folder</label><select id="mvdir">${folderOpts(dirOf(d.path))}</select><input id="mvnew" class="hide" placeholder="New folder name" style="margin-top:8px">
     <p class="muted">Changes the file in LUMEN-LIBRARIES-ARCHIVE too. Its highlights move with it.</p>`,async()=>{
@@ -1623,10 +1626,10 @@ function detailsDialog(d,onDone){
       readLegal('dd',r,v('type'));Object.assign(r,{type:v('type'),title:v('title')||r.title,authors:parseAuthors($('#dd-authors').value),year:v('year'),container:v('container'),editors:v('editors'),publisher:v('publisher'),place:v('place'),volume:v('volume'),issue:v('issue'),pages:v('pages'),doi:v('doi').replace(/^https?:\/\/(dx\.)?doi\.org\//,''),isbn:v('isbn'),url:v('url'),genre:v('genre')});
       if(/^anon/.test(r.key)&&r.authors.length){const old=r.key;r.key='';r.key=makeKey(r);if(old!==r.key)toast(`Citekey updated: @${r.key}`)}
       r.mod=Date.now();queueAnnFiles(r);markObs([r.id]);changed();
-      if($('#dd-rename')?.checked&&d.path){if(!needOnline())return;const ext=(d.path.match(/\.(pdf|epub)$/i)||['.pdf'])[0];const to=`${dirOf(d.path)}/${safeName(`${r.year||'n.d.'} - ${shortAuthors(r.authors)||'Unknown'} - ${r.title}`)}${ext}`;if(to!==d.path)await moveFiles([[d.path,to]],`GALAXY: rename ${baseName(d.path)} → ${baseName(to)}`)}
+      if($('#dd-rename')?.checked&&d.path){if(!needOnline())return;const ext=(d.path.match(/\.(pdf|epub|html?)$/i)||['.pdf'])[0];const to=`${dirOf(d.path)}/${safeName(`${r.year||'n.d.'} - ${shortAuthors(r.authors)||'Unknown'} - ${r.title}`)}${ext}`;if(to!==d.path)await moveFiles([[d.path,to]],`GALAXY: rename ${baseName(d.path)} → ${baseName(to)}`)}
       else toast('Details saved');renderShelf();onDone&&onDone(r);
     });
-  const prev=()=>{const ext=(d.path||'').match(/\.(pdf|epub)$/i)?.[0]||'';$('#dd-prev').textContent=d.path?`New file name: ${safeName(`${$('#dd-year').value||'n.d.'} - ${shortAuthors(parseAuthors($('#dd-authors').value))||'Unknown'} - ${$('#dd-title').value}`)}${ext}`:''};
+  const prev=()=>{const ext=(d.path||'').match(/\.(pdf|epub|html?)$/i)?.[0]||'';$('#dd-prev').textContent=d.path?`New file name: ${safeName(`${$('#dd-year').value||'n.d.'} - ${shortAuthors(parseAuthors($('#dd-authors').value))||'Unknown'} - ${$('#dd-title').value}`)}${ext}`:''};
   ['#dd-year','#dd-authors','#dd-title'].forEach(s=>$(s).addEventListener('input',prev));prev();
   legalBox('dd',r);$('#dd-type').addEventListener('change',()=>legalBox('dd',r));
   origDo('get',d.id).then(v=>{if(v&&$('#dd-orig'))$('#dd-orig').innerHTML=`<p class="muted">Shrunk on ${new Date(v.date).toLocaleDateString()} (${mb(v.size)} before). The original stays on this device until ${new Date(v.date+ORIG_DAYS*864e5).toLocaleDateString()}.</p><button id="dd-restore">Restore original</button>`;const b=$('#dd-restore');if(b)b.onclick=()=>{$('#dlg').close();restoreOrig(d)}}).catch(()=>{});
@@ -1653,8 +1656,8 @@ async function openDoc(d){
   try{history.pushState({reader:1},'')}catch{}
   try{
     const blob=await loadBytes(d);
-    if(/\.epub$/i.test(d.name)){
-      RD.epub=await openEpubData(blob);RD.epub.titles=[];RD.count=RD.epub.spine.length;RD.pdf=null;RD.mode='text';const m=RD.epub.meta;
+    if(/\.(epub|html?)$/i.test(d.name)){
+      RD.epub=isClip(d.name)?await openHtmlData(blob):await openEpubData(blob);RD.epub.titles=[];RD.count=RD.epub.spine.length;RD.pdf=null;RD.mode='text';const m=RD.epub.meta;
       if(m.title)$('#rtitle').textContent=m.title;
       if(!RD.ref){const g=guessRef({name:(m.title||d.name)+'.epub'},{doi:'',first:[m.title,...m.creators].join(' ')});if(g){RD.ref=g;g.readerDoc=d.id;if(d.path&&!g.pdf)g.pdf=d.path;store.set('galaxy.lib',lib)}}
       $('#r-mode').classList.add('hide');$('#r-pen').classList.add('hide');$('#r-area').classList.add('hide');$('#rpages').classList.add('hide');$('#rtext').classList.remove('hide');$('#rtext').classList.add('epubmode');$('#rscroll').classList.add('textmode','epub');$('#rtext').style.zoom=RD.ezoom||1;
@@ -1721,7 +1724,7 @@ function PC(i){const p=P();return p[i]||p[0]}
 function drawHL(n){
   const d=RD.pages[n-1],hl=d&&d.querySelector('.hlayer');if(!hl)return;
   const A=refAnns().filter(a=>a.pno===n),c=a=>esc(a.color);
-  hl.innerHTML=A.filter(a=>a.rects).flatMap(a=>a.rects.map(r=>{const L=`left:${r[0]*100}%;width:${r[2]*100}%;`;
+  hl.innerHTML=A.filter(a=>a.rects&&!isProv(a)).flatMap(a=>a.rects.map(r=>{const L=`left:${r[0]*100}%;width:${r[2]*100}%;`;
     if(a.style==='underline')return `<div class="ul" style="${L}top:${(r[1]+r[3])*100}%;height:3px;margin-top:-2px;background:${c(a)}!important;border-bottom:3px solid ${c(a)}"></div>`;
     if(a.style==='strike')return `<div class="ul" style="${L}top:${(r[1]+r[3]/2)*100}%;height:0;border-top:2.5px solid ${c(a)}"></div>`;
     return `<div style="${L}top:${r[1]*100}%;height:${r[3]*100}%;background:${c(a)}"></div>`})).join('');
@@ -1763,14 +1766,14 @@ function saveSel(ci,comment){
 function hideTool(){$('#rtool').classList.add('hide')}
 function showTool(rect){
   const t=$('#rtool');
-  t.innerHTML=(RD.epub?[['highlight','Highlight'],['underline','Underline'],['strike','Strike']].map(([k,l])=>`<button class="st${RD.style===k?' on':''}" data-st="${k}">${l}</button>`).join('')+'<span class="sep"></span>':'')+`<button class="n" data-cp="1">Copy</button><button class="n" data-cp="2">Copy + cite</button><span class="sep"></span><span style="font-size:12px;width:100%;margin:-2px 0 -4px">${esc(RD.style[0].toUpperCase()+RD.style.slice(1))} in:</span>`+P().map((c,i)=>`<button class="c" data-ci="${i}" title="${esc(c.label)}" aria-label="${esc(c.label)}" style="background:${esc(c.hex)}"></button>`).join('')+'<button class="n" data-note="1">＋ Note</button>';
+  t.innerHTML=(RD.epub?[['highlight','Highlight'],['underline','Underline'],['strike','Strike']].map(([k,l])=>`<button class="st${RD.style===k?' on':''}" data-st="${k}">${l}</button>`).join('')+'<span class="sep"></span>':'')+`<button class="n" data-cp="1">Copy</button><button class="n" data-cp="2">Copy + cite</button>${isLegal(RD.ref)?'<button class="n" data-cp="prov">§ Provision</button>':''}<span class="sep"></span><span style="font-size:12px;width:100%;margin:-2px 0 -4px">${esc(RD.style[0].toUpperCase()+RD.style.slice(1))} in:</span>`+P().map((c,i)=>`<button class="c" data-ci="${i}" title="${esc(c.label)}" aria-label="${esc(c.label)}" style="background:${esc(c.hex)}"></button>`).join('')+'<button class="n" data-note="1">＋ Note</button>';
   t.classList.remove('hide');const w=t.offsetWidth,h=t.offsetHeight;
   let top=rect.bottom+14;if(top+h>innerHeight-10)top=Math.max(10,rect.top-h-14);
   t.style.top=top+'px';t.style.left=Math.max(8,Math.min(innerWidth-w-8,rect.left+rect.width/2-w/2))+'px';
 }
 ['mousedown','touchstart','pointerdown'].forEach(ev=>$('#rtool').addEventListener(ev,e=>e.preventDefault(),{passive:false}));
 $('#rtool').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.cp){const s=RD.sel;if(!s)return;if(b.dataset.cp==='1')return copyText(s.text);const el=s.range.startContainer.nodeType===1?s.range.startContainer:s.range.startContainer.parentElement,pd=el.closest('.rpage,.tpage'),n=pd?+pd.dataset.n:RD.n,r=RD.ref||ensureRef();return copyText(`“${s.text}” (${citeWithPage(r,pageLabel(n))})`)}
+  if(b.dataset.cp){const s=RD.sel;if(!s)return;if(b.dataset.cp==='1')return copyText(s.text);if(b.dataset.cp==='prov')return provFromSel(s);const el=s.range.startContainer.nodeType===1?s.range.startContainer:s.range.startContainer.parentElement,pd=el.closest('.rpage,.tpage'),n=pd?+pd.dataset.n:RD.n,r=RD.ref||ensureRef();return copyText(`“${s.text}” (${citeWithPage(r,pageLabel(n))})`)}
   if(b.dataset.st){RD.style=b.dataset.st;store.set('galaxy.rstyle',RD.style);$$('#rtool .st').forEach(x=>x.classList.toggle('on',x.dataset.st===RD.style));return}
   if(b.dataset.ci!=null)return saveSel(+b.dataset.ci,'');
   const s=RD.sel;hideTool();
@@ -1821,7 +1824,7 @@ $('#rtext').addEventListener('click',e=>{
   if(RD.epub&&RD.tool==='select'){const sel=getSelection(),fig=e.target.closest('.epubc img,.epubc svg,.epubc table');if(fig&&(!sel||sel.isCollapsed)&&!e.target.closest('.elink')){const sv=fig.closest('svg')||fig;epubFigure(sv.tagName.toLowerCase()==='svg'&&sv.querySelector('image')?sv:fig);return}}
   const tn=e.target.closest('.tnote');if(tn){const a=refAnns().find(x=>String(x.id)===tn.dataset.nid);if(a)editAnn(a);return}
   const L=e.target.closest('.elink');if(L&&RD.epub){const h=L.dataset.href;if(/^https?:/i.test(h)){window.open(h,'_blank','noopener');return}epubNote(h).then(ok=>{if(ok)return;const i=RD.epub.spine.findIndex(x=>x.href===h.split('#')[0]);if(i>=0){const tp=$(`#rtext .tpage[data-n="${i+1}"]`);fillText(tp).then(()=>$('#rscroll').scrollTop=tp.offsetTop-10)}});return}
-  const m=e.target.closest('mark[data-id]');if(!m)return;const s=getSelection();if(s&&!s.isCollapsed)return;const a=refAnns().find(x=>String(x.id)===m.dataset.id);if(a)editAnn(a)});
+  const m=e.target.closest('mark[data-id]:not(.pv)');if(!m)return;const s=getSelection();if(s&&!s.isCollapsed)return;const a=refAnns().find(x=>String(x.id)===m.dataset.id);if(a)editAnn(a)});
 
 /* reading mode: reflowed text, highlightable */
 function paras(tc){
@@ -1835,7 +1838,7 @@ function paras(tc){
 function markUp(text,anns,used){
   const map=[];let col='';for(let i=0;i<text.length;i++)if(!/\s/.test(text[i])){col+=text[i];map.push(i)}
   const hits=[];
-  for(const a of anns){if(!a.text||used.has(a.id))continue;const h=findQuote(col,a);if(h){hits.push([map[h[0]],map[h[0]+h[1]-1]+1,a]);used.add(a.id)}}
+  for(const a of anns){if(!a.text||used.has(a.id)||isProv(a))continue;const h=findQuote(col,a);if(h){hits.push([map[h[0]],map[h[0]+h[1]-1]+1,a]);used.add(a.id)}}
   hits.sort((a,b)=>a[0]-b[0]);let o='',k=0,norm=text;
   for(const[s,e,a]of hits){if(s<k)continue;o+=esc(norm.slice(k,s))+`<mark data-id="${esc(a.id)}" style="${esc((a.style==='underline'?`background:transparent;text-decoration:underline ${a.color} 3px;text-underline-offset:3px`:a.style==='strike'?`background:transparent;text-decoration:line-through ${a.color} 2px`:`background:${a.color}66`))}">${esc(norm.slice(s,e))}</mark>`;k=e}
   return o+esc(norm.slice(k));
@@ -1868,7 +1871,7 @@ $('#r-zin').onclick=()=>zoom(1.15);$('#r-zout').onclick=()=>zoom(1/1.15);
 /* highlights panel */
 function showPanel(){
   if(RD.ref&&!showPanel.busy&&(RD.ref.annotations||[]).some(a=>a.kind==='image'&&!a.data)&&navigator.onLine){showPanel.busy=1;ensureFigData([RD.ref]).then(n=>{showPanel.busy=0;if(n&&!$('#rpanel').classList.contains('hide'))showPanel()})}
-  const A=[...refAnns()].sort((a,b)=>(a.pno||pnum(a.page))-(b.pno||pnum(b.page)));
+  const A=[...refAnns()].filter(a=>!isProv(a)).sort((a,b)=>(a.pno||pnum(a.page))-(b.pno||pnum(b.page)));$('#rpanel').dataset.k='hl';
   $('#rpanel').innerHTML=`<div class="row" style="justify-content:space-between"><h3 style="margin:0">${A.length} highlights</h3><button id="rpclose">Close</button></div>
     <p class="muted">${RD.ref?'@'+esc(RD.ref.key)+' · Obsidian note: '+esc((cfg.oFolder||vaultPath())+'/'+RD.ref.key):'Make your first highlight to add this PDF to your library.'}</p>`+
     A.map(a=>`<div class="it" style="--c:${esc(a.color)}" data-j="${esc(a.id)}"><b>${esc(fmtPage(a.page))}</b> · ${esc(P()[catOf(a.color,P())].label)}${a.lost?' · <span class="lostb">⚠ text not found</span>':''}${a.kind==='note'?' · sticky note':a.kind==='table'?' · table':a.kind==='image'?' · figure':a.kind==='ink'?' · pen':a.style&&a.style!=='highlight'?' · '+a.style:''}${a.kind==='image'&&(a.data||a.thumb)?`<br><img src="${esc(a.data||'data:image/png;base64,'+a.thumb)}" alt="Figure" style="max-width:100%;margin-top:6px;border-radius:6px;background:#fff">`:''}${a.text?`<br>${esc(a.text.slice(0,180))}`:a.kind==='note'?`<div class="mdn" style="max-height:180px;overflow:hidden">${mdLite(a.comment)}</div>`:a.kind==='ink'?'<br>Pen drawing':''}${a.comment&&(a.text||a.kind==='image'||a.kind==='table')?`<div class="mdn" style="max-height:180px;overflow:hidden;margin-top:4px">${mdLite(a.comment)}</div>`:''}</div>`).join('');
@@ -1995,6 +1998,7 @@ $('#rpages').addEventListener('pointerup',endBox);$('#rpages').addEventListener(
 $('#r-menu').onclick=async e=>{const b=e.target.closest('button[data-m]');if(!b)return;closePops();const r=RD.ref;
   if(b.dataset.m==='note')return stickyAt(RD.n,null);
   if(b.dataset.m==='ref'){detailsDialog(RD.doc,x=>{RD.ref=x;renderPal();$('#rtitle').textContent=x.title||$('#rtitle').textContent});return}
+  if(b.dataset.m==='provs')return showProvs();
   if(!r||!(r.annotations||[]).length)return toast('No annotations in this book yet');
   await ensureFigData([r]);const md=`# ${r.title}\n${plainT(fmt(r,store.get('galaxy.style','turabian'),1))}\n\n${hlMd(r)}\n`;
   if(b.dataset.m==='export')return download(`${r.key} annotations.md`,md,'text/markdown');
@@ -2118,13 +2122,13 @@ async function chapterHTML(i){
 const tnotes=n=>refAnns().filter(a=>a.kind==='note'&&a.pno===n).map(a=>`<div class="tnote" data-nid="${esc(a.id)}" style="border-left:6px solid ${esc(a.color)}"><div class="mdn">${mdLite(a.comment)}</div></div>`).join('');
 function markDom(root,anns){
   const used=new Set();let ch=false;
-  for(const a of anns){if(!a.text||used.has(a.id))continue;
+  for(const a of [...anns].sort((x,y)=>isProv(y)-isProv(x))){if(!a.text||used.has(a.id))continue;
     const{col,map,nodes}=colNodes(root),hit=findQuote(col,a);
-    if(a.src==='reader'&&a.kind==='highlight'&&setAnchor(a,col,hit))ch=true;
+    if(anchorable(a)&&setAnchor(a,col,hit))ch=true;
     if(!hit)continue;used.add(a.id);const at=map[hit[0]],end=map[hit[0]+hit[1]-1]+1;
     for(const[t,s]of nodes){const e2=s+t.nodeValue.length;if(e2<=at||s>=end)continue;
       const r=document.createRange();r.setStart(t,Math.max(0,at-s));r.setEnd(t,Math.min(t.nodeValue.length,end-s));
-      const m=document.createElement('mark');m.dataset.id=a.id;m.setAttribute('style',(a.style==='underline'?`background:transparent;text-decoration:underline ${a.color} 3px;text-underline-offset:3px`:a.style==='strike'?`background:transparent;text-decoration:line-through ${a.color} 2px`:`background:${a.color}66`));try{r.surroundContents(m)}catch{}}
+      const m=document.createElement('mark');m.dataset.id=a.id;if(isProv(a)){m.className='pv';m.setAttribute('style','background:transparent;color:inherit');try{r.surroundContents(m)}catch{}continue}m.setAttribute('style',(a.style==='underline'?`background:transparent;text-decoration:underline ${a.color} 3px;text-underline-offset:3px`:a.style==='strike'?`background:transparent;text-decoration:line-through ${a.color} 2px`:`background:${a.color}66`));try{r.surroundContents(m)}catch{}}
   }
   if(ch&&RD.ref)anchorsTouched(RD.ref);
 }
@@ -2333,12 +2337,214 @@ function initDoc(){
 }
 initDoc();
 /* every note box in a dialog gets a "Write as document" button; notes preview as formatted text */
-const NOTE_IDS=['rnote','rednote','stnote','fignote','efnote'];
+const NOTE_IDS=['rnote','rednote','stnote','fignote','efnote','pvnote'];
 function enhanceNotes(root){for(const id of NOTE_IDS){const ta=root.querySelector('#'+id);if(!ta||ta.dataset.doc)continue;ta.dataset.doc='1';ta.style.minHeight='120px';
   const b=document.createElement('button');b.type='button';b.className='docopen';b.innerHTML='⤢ Write as document';
   b.onclick=async()=>{const h=root.querySelector('h3')?.textContent||'Note';const v=await docEdit(ta.value,h);if(v!=null){ta.value=v;ta.dispatchEvent(new Event('input'))}};
   ta.insertAdjacentElement('afterend',b)}}
 NOTE_IDS.push('f-notes','f-abstract');enhanceNotes($('#form'));
+/* ---------- Phase 2: provisions ---------- */
+const isProv=a=>a&&a.kind==='provision';
+const ROMV={I:1,V:5,X:10,L:50,C:100};
+const rnum=s=>{s=String(s||'').toUpperCase();if(/^\d+$/.test(s))return+s;let n=0;for(let i=0;i<s.length;i++){const v=ROMV[s[i]]||0,w=ROMV[s[i+1]]||0;n+=v<w?-v:v}return n};
+const provLabel=p=>p.label||[p.grp,p.art&&'Art. '+p.art,p.sec&&'Sec. '+p.sec,p.par&&'par. '+p.par].filter(Boolean).join(', ')||'Provision';
+function provPin(p){if(/^preamble$/i.test(p.label||''))return 'Preamble';const o=p.grp?[p.grp]:[];if(p.art)o.push('art. '+p.art);if(p.sec)o.push('sec. '+p.sec+(p.par?`(${p.par})`:''));else if(p.par)o.push('par. '+p.par);return o.join(', ')}
+const provCite=(r,p)=>plainT(phEnd(phCite(r,{pin:provPin(p),form:'full'})));
+const provSort=(a,b)=>(/^preamble$/i.test(b.label||'')-/^preamble$/i.test(a.label||''))||(!!a.grp-!!b.grp)||rnum(a.art)-rnum(b.art)||(parseInt(a.sec)||0)-(parseInt(b.sec)||0)||String(a.par||'').localeCompare(String(b.par||''),undefined,{numeric:true})||(a.pno||0)-(b.pno||0);
+const PROV_STYLE={style:'underline',color:'#8c8c8c'};
+const titleCase=s=>String(s||'').toLowerCase().replace(/(^|[\s(“"'-])([a-zà-ÿ])/g,(m,a,b)=>a+b.toUpperCase()).replace(/\b(Of|And|The|In|On|For|To|A|An|By|With|At|As|Or|Nor|From|Into|Its)\b/g,(w,_,i)=>i?w.toLowerCase():w).replace(/^./,c=>c.toUpperCase());
+function provGuess(before,sel){
+  const o={},t=sel.trim();let m;
+  const arts=[...before.matchAll(/ARTICLE\s+([IVXLC]+)\b/gi)];if(arts.length)o.art=arts[arts.length-1][1].toUpperCase();
+  if((m=/^ARTICLE\s+([IVXLC]+)\b/i.exec(t)))o.art=m[1].toUpperCase();
+  if((m=/^\s*(?:SECTION|SEC\.?)\s*(\d+[A-Z]?)/i.exec(t)))o.sec=m[1];
+  else{const secs=[...before.slice(-6000).matchAll(/(?:^|[\s.])(?:SECTION|SEC\.)\s*(\d+[A-Z]?)\s*\./gi)];if(secs.length){const last=secs[secs.length-1],lastArt=arts.length?arts[arts.length-1].index:-1;if(last.index>lastArt)o.sec=secs[secs.length-1][1]}}
+  if(!/^\s*(?:SECTION|SEC\.?)/i.test(t)&&(m=/^\s*\(([0-9a-z]{1,3})\)/i.exec(t)))o.par=m[1];
+  if(!isLegal(RD.ref)||RD.ref.type!=='constitution')delete o.art;
+  if(isLegal(RD.ref)){const q=squash(sel).slice(0,80),hit=q.length>8&&(RD.ref.annotations||[]).find(a=>isProv(a)&&Math.abs((a.pno||0)-(RD._pvn||0))<=1&&squash(a.text).includes(q));if(hit){if(hit.art&&RD.ref.type==='constitution')o.art=hit.art;if(hit.sec&&!o.sec)o.sec=hit.sec;if(hit.grp)o.grp=hit.grp}}
+  else if(!o.art){const n=RD._pvn||0,P=(RD.ref.annotations||[]).filter(a=>isProv(a)&&a.art&&(a.pno||0)<=n).sort(provSort);if(P.length)o.art=P[P.length-1].art;else if(RD.lastArt)o.art=RD.lastArt}
+  return o}
+function provFromSel(s){
+  const el=s.range.startContainer.nodeType===1?s.range.startContainer:s.range.startContainer.parentElement,pd=el.closest('.rpage,.tpage');if(!pd)return;
+  const n=+pd.dataset.n;let before='';try{const r0=document.createRange();r0.setStart(pd,0);r0.setEnd(s.range.startContainer,s.range.startOffset);before=r0.toString()}catch{}
+  let rects=null;if(RD.mode==='page'&&!RD.epub){const pr=pd.getBoundingClientRect();rects=mergeRects([...s.range.getClientRects()].filter(q=>q.width>1&&q.height>1&&q.top+q.height/2>=pr.top&&q.top+q.height/2<=pr.bottom).map(q=>[(q.left-pr.left)/pr.width,(q.top-pr.top)/pr.height,q.width/pr.width,q.height/pr.height]))}
+  hideTool();RD._pvn=n;provDialog(null,{text:s.text,n,rects,...provGuess(before,s.text)});
+}
+function provDialog(a,seed={}){
+  const r=RD.ref,v=a||seed,isC=r&&r.type==='constitution';
+  dialog(`<h3>${a?'Edit provision':'Mark as provision'}</h3><p class="muted" style="margin-top:0">${esc(phCite(r,{form:'short'}))&&plainT(phCite(r,{form:'short'}))}</p>
+    <div class="grid">${isC?`<div><label>Article (e.g. III)</label><input id="pv-art" value="${esc(v.art||'')}"></div>`:''}<div><label>Section</label><input id="pv-sec" value="${esc(v.sec||'')}" inputmode="numeric"></div><div><label>Paragraph (e.g. 1 or a)</label><input id="pv-par" value="${esc(v.par||'')}"></div><div><label>Label</label><input id="pv-label" value="${esc(a?.label||'')}" placeholder="auto"></div></div>
+    <p class="muted" style="margin:6px 0">Cites as: <b id="pv-cite"></b></p>
+    <label>Text</label><textarea id="pv-text" style="min-height:120px">${esc(v.text||'')}</textarea>
+    <label>Tags (comma)</label><input id="pv-tags" value="${esc((v.tags||[]).join(', '))}" placeholder="Bill of Rights, Free Speech">
+    <label>Your notes</label><textarea id="pvnote">${esc(a?.comment||'')}</textarea>`,()=>{
+      const val=id=>($('#'+id)?.value||'').trim(),o={art:val('pv-art').toUpperCase(),sec:val('pv-sec'),par:val('pv-par'),label:val('pv-label'),text:val('pv-text'),tags:val('pv-tags').split(',').map(x=>x.trim()).filter(Boolean),comment:val('pvnote')};
+      o.grp=(a?a.grp:seed.grp)||'';      if(!o.label)o.label=provLabel({...o,label:''});if(o.art)RD.lastArt=o.art;
+      if(a){Object.assign(a,o,{m:Date.now()});touchRef();toast('Provision updated')}
+      else{const R=ensureRef();addAnnotations(R,[{kind:'provision',src:'reader',...PROV_STYLE,page:pageLabel(seed.n),pno:seed.n,rects:seed.rects||null,...o}]);rec({t:'add',ref:R,a:lastAdded(R)});changed();toast(`Saved ${o.label} · ${provCite(R,o)}`)}
+      try{getSelection().removeAllRanges()}catch{}RD.sel=null;redrawAll();if(!$('#rpanel').classList.contains('hide')&&$('#rpanel').dataset.k==='provs')showProvs()});
+  const upd=()=>{const o={art:($('#pv-art')?.value||'').trim().toUpperCase(),sec:$('#pv-sec').value.trim(),par:$('#pv-par').value.trim(),label:$('#pv-label').value.trim()};$('#pv-cite').textContent=provCite(r,o);$('#pv-label').placeholder=provLabel({...o,label:''})};
+  $('#dlgbody').addEventListener('input',upd);upd();
+}
+function redrawAll(){if(RD.epub||RD.mode==='text')$$('#rtext .tpage[data-f="1"]').forEach(p=>fillText(p,true));else RD.pages.forEach((_,i)=>drawHL(i+1))}
+function showProvs(){
+  const r=RD.ref,L=(r?.annotations||[]).filter(isProv).sort(provSort),can=r&&['constitution','statute'].includes(r.type);
+  panel(`<h3 style="margin:0">Provisions (${L.length})</h3>
+    ${!isLegal(r)?'<p class="muted">Set this book’s type to Constitution, statute, executive issuance, case or IRR (⋮ → Edit reference details) to mark provisions.</p>':
+    `<p class="muted">Select text, then tap <b>§ Provision</b>.${can?'':''}</p>${can?`<button id="pv-auto" class="p">Find Articles and Sections automatically</button>`:''}`}
+    <div id="pv-list">${L.map(p=>`<div class="it" style="--c:#8c8c8c"><div data-j="${esc(p.id)}"><b>${esc(provLabel(p))}</b> <span class="muted">${p.page?'· '+esc(fmtPage(p.page)):''}${p.lost?' · <span class="lostb">⚠ text not found</span>':''}</span><br>${esc((p.text||'').slice(0,160))}${(p.text||'').length>160?'…':''}${p.tags?.length?`<br><span class="muted">#${p.tags.map(esc).join(' #')}</span>`:''}${p.comment?`<div class="mdn">${mdLite(p.comment)}</div>`:''}</div>
+      <div class="row" style="margin-top:6px"><button data-pva="cite" data-pid="${esc(p.id)}">Copy + cite</button><button data-pva="cref" data-pid="${esc(p.id)}">Citation</button><button data-pva="edit" data-pid="${esc(p.id)}">Edit</button><button class="d" data-pva="del" data-pid="${esc(p.id)}">Delete</button></div></div>`).join('')}</div>`);
+  $('#rpanel').dataset.k='provs';
+  const au=$('#pv-auto');if(au)au.onclick=()=>provAuto();
+}
+$('#rpanel').addEventListener('click',e=>{const b=e.target.closest('[data-pva]');if(!b)return;e.stopPropagation();const r=RD.ref,p=(r?.annotations||[]).find(x=>String(x.id)===b.dataset.pid);if(!p)return;
+  if(b.dataset.pva==='cite')return copyText(`“${(p.text||'').replace(/\s+/g,' ').trim()}” ${provCite(r,p)}`);
+  if(b.dataset.pva==='cref')return copyText(provCite(r,p));
+  if(b.dataset.pva==='edit')return provDialog(p);
+  if(b.dataset.pva==='del'){removeAnn(p);redrawAll();showProvs()}},true);
+
+/* auto-split: find ARTICLE / SECTION headings and propose provisions */
+async function provBlocks(){
+  const out=[];
+  if(RD.epub){for(let i=0;i<RD.count;i++){let el;try{el=await chapterHTML(i)}catch{continue}const bl=[];
+    el.querySelectorAll('p,h1,h2,h3,h4,h5,h6,li,td,dd,dt,pre,blockquote,div').forEach(e=>{if(e.querySelector('p,h1,h2,h3,h4,h5,h6,li,td,div,table,blockquote,pre'))return;const c=e.cloneNode(true);c.querySelectorAll('br').forEach(b=>b.replaceWith('\n'));const t=c.textContent.replace(/[ \t ]+/g,' ').replace(/ *\n */g,'\n').trim();if(t)bl.push(t)});
+    out.push({n:i+1,blocks:bl})}}
+  else for(let n=1;n<=RD.count;n++){const pg=await RD.pdf.getPage(n),tc=await pg.getTextContent();RD.shifts=RD.shifts||{};if(!(n in RD.shifts))RD.shifts[n]=detectShift(tc.items.map(i=>i.str).join(' '));const sh=RD.shifts[n];const lines=[];let cur='',y=null;for(const it of tc.items){const yy=it.transform?it.transform[5]:y;if(y!==null&&Math.abs(yy-y)>2&&cur.trim()){lines.push(cur.trim());cur=''}cur+=it.str;y=yy;if(it.hasEOL){if(cur.trim())lines.push(cur.trim());cur=''}}if(cur.trim())lines.push(cur.trim());
+    out.push({n,blocks:lines.map(p=>sh?unshift(p,sh,{cap:true}):p),lines:true});$('#pv-prog')&&($('#pv-prog').textContent=`Reading page ${n}/${RD.count}…`)}
+  return out}
+function provParse(pages,type){
+  const isC=type==='constitution',L=[],ART=/^ARTICLE\s+([IVXLC]+)\b\.?\s*([^]*)$/i,SEC=/^(?:SECTION|SEC\.?)\s*(\d+[A-Z]?)\s*[.:]/i,PRE=/^PREAMBLE\b\s*([^]*)$/i,HEAD=/^(CHAPTER|TITLE|BOOK|PART|RULE|ORDINANCE)\s+[IVXLC\d]+\b/i,STOP=/^(Approved[,:]|\(Sgd\.?\)|Done in the City|IN WITNESS WHEREOF|Lapsed into law|This Act which is a consolidation|Adopted by the Constitutional Commission|The foregoing proposed Constitution|Adopted:?\s*$|Attested by|Source:|MEMBERS OF THE CONSTITUTIONAL COMMISSION)/i,ORD=/^ORDINANCE\b/i;
+  let art='',grp='',head='',cur=null,stopped=false,wantTitle=false;
+  const close=()=>{if(cur&&cur.text.trim())L.push(cur);cur=null};
+  const feed=(t,n)=>{
+    let m;
+    if(isC&&ORD.test(t)){close();art='';grp='Ordinance';head='Ordinance';stopped=false;return}
+    if(isC&&(m=ART.exec(t))){close();art=m[1].toUpperCase();grp='';let rest=m[2]||'';const k=rest.search(/(?:SECTION|SEC\.)\s*\d+[A-Z]?\s*\./i);let tail='';if(k>=0){tail=rest.slice(k);rest=rest.slice(0,k)}head=titleCase(rest.split('\n')[0].trim().replace(/[.:]$/,''));wantTitle=!head;stopped=false;
+      cur={art,sec:'',n,text:'',tags:head?[head]:[]};if(tail)feed(tail.trim(),n);return}
+    if(wantTitle){wantTitle=false;if(t.length<120&&t===t.toUpperCase()&&/[A-Z]{3}/.test(t)&&!SEC.test(t)){head=titleCase(t.replace(/[.:]$/,''));if(cur)cur.tags=[head];return}}
+    if((m=PRE.exec(t))){close();cur={label:'Preamble',n,text:m[1]?m[1]+'\n':'',tags:['Preamble']};stopped=false;return}
+    if((m=SEC.exec(t))){close();stopped=false;cur={art:isC?art:'',grp,sec:m[1],n,text:t+'\n',tags:isC&&head?[head]:[]};return}
+    if(HEAD.test(t)){close();if(!isC){head=titleCase(t.replace(HEAD,'').trim().split('\n')[0]);}return}
+    if(STOP.test(t)){close();stopped=true;return}
+    if(cur&&!stopped)cur.text+=t+'\n'};
+  for(const pg of pages)for(const b of pg.blocks)feed(b.trim(),pg.n);
+  close();
+  return L.map(p=>({...p,text:p.text.trim(),label:p.label||provLabel(p)}))}
+async function provAuto(){
+  const r=RD.ref;if(!r||!['constitution','statute'].includes(r.type))return toast('Auto-split works on Constitutions and Republic Acts');
+  panel(`<h3 style="margin:0">Finding provisions…</h3><p id="pv-prog" class="muted">Reading the text…</p>`);
+  const found=provParse(await provBlocks(),r.type),have=new Set((r.annotations||[]).filter(isProv).map(p=>provLabel(p).toLowerCase()));
+  const list=found.filter(p=>!have.has(p.label.toLowerCase()));
+  panel(`<h3 style="margin:0">Found ${found.length} provisions</h3><p class="muted">${list.length} new${found.length-list.length?` · ${found.length-list.length} you already have are left out`:''}. Untick any that are wrong and fix labels before saving.</p>
+    <div class="row"><button id="pva-all">Tick all</button><button id="pva-none">Untick all</button><button class="p" id="pva-go">Save ticked</button></div>
+    <div id="pva-list">${list.map((p,i)=>`<div class="it" style="--c:#8c8c8c"><label class="chk" style="margin:0"><input type="checkbox" data-pi="${i}" checked> <input data-pl="${i}" value="${esc(p.label)}" style="width:160px;display:inline-block"> <span class="muted">${[pageLabel(p.n)&&fmtPage(pageLabel(p.n)),p.tags[0]].filter(Boolean).map(esc).join(' · ')}</span></label><div style="font-size:13px">${esc(p.text.slice(0,180))}${p.text.length>180?'…':''}</div></div>`).join('')||'<p class="muted">No Article or Section headings were recognised. Mark provisions by selecting text instead.</p>'}</div>`);
+  $('#rpanel').dataset.k='pva';
+  $('#pva-all').onclick=()=>$$('#pva-list [data-pi]').forEach(c=>c.checked=true);$('#pva-none').onclick=()=>$$('#pva-list [data-pi]').forEach(c=>c.checked=false);
+  $('#pva-go').onclick=()=>{const pick=list.map((p,i)=>({...p,label:($(`[data-pl="${i}"]`).value||p.label).trim(),on:$(`[data-pi="${i}"]`).checked})).filter(p=>p.on);if(!pick.length)return toast('Nothing ticked');
+    const R=ensureRef();addAnnotations(R,pick.map(p=>({kind:'provision',src:'reader',...PROV_STYLE,page:pageLabel(p.n),pno:p.n,rects:null,text:p.text,art:p.art||'',grp:p.grp||'',sec:p.sec||'',par:'',label:p.label,tags:p.tags,comment:''})));changed();redrawAll();toast(`Saved ${pick.length} provisions`);showProvs()};
+}
+
+/* ---------- clipped pages (Official Gazette, Lawphil…) ---------- */
+const isClip=n=>/\.html?$/i.test(n||'');
+async function openHtmlData(blob){const src=await blob.text(),doc=new DOMParser().parseFromString(src,'text/html');
+  return{z:new Map([['page.html',async()=>new TextEncoder().encode(src)]]),spine:[{href:'page.html',type:'application/xhtml+xml'}],toc:[],meta:{title:doc.title||'',creators:[],publisher:'',year:'',isbn:'',lang:'en'},urls:[],clip:true}}
+function qpDecode(s){s=s.replace(/=\r?\n/g,'');const out=[];for(let i=0;i<s.length;i++){const c=s.charCodeAt(i);if(s[i]==='='&&/^[0-9A-F]{2}$/i.test(s.substr(i+1,2))){out.push(parseInt(s.substr(i+1,2),16));i+=2}else out.push(c&255)}return new TextDecoder().decode(new Uint8Array(out))}
+function fromMHTML(t){const m=/boundary="?([^"\r\n;]+)"?/i.exec(t.slice(0,4000));if(!m||!/^(From|MIME-Version|Snapshot-Content-Location|Subject)/im.test(t.slice(0,2000)))return{html:t,url:''};
+  const top=(/Snapshot-Content-Location:\s*(\S+)/i.exec(t)||[])[1]||'';
+  for(const p of t.split('--'+m[1])){const i=p.search(/\r?\n\r?\n/);if(i<0)continue;const head=p.slice(0,i),body=p.slice(i).replace(/^\s*\r?\n/,'');
+    if(/content-type:\s*text\/html/i.test(head)){const b=/quoted-printable/i.test(head)?qpDecode(body):/base64/i.test(head)?new TextDecoder().decode(b64bytes(body)):body;return{html:b,url:top||(/content-location:\s*(\S+)/i.exec(head)||[])[1]||''}}}
+  return{html:t,url:top}}
+function clipExtract(html,url){
+  const doc=new DOMParser().parseFromString(html,'text/html');
+  url=(url||doc.querySelector('meta[property="og:url"]')?.getAttribute('content')||doc.querySelector('link[rel=canonical]')?.getAttribute('href')||'').trim();
+  const head1=(doc.querySelector('h1.entry-title')?.textContent||'').trim(),date=(doc.querySelector('time.entry-date')?.getAttribute('datetime')||'').slice(0,10);
+  const title=(head1||doc.title||'').replace(/\s*[|–-]\s*(Official Gazette.*|The LawPhil Project.*|Lawphil.*)$/i,'').trim();
+  doc.querySelectorAll('script,style,noscript,iframe,form,nav,footer,aside,button,input,select,textarea,embed,object,audio,video,img[src*="lawphil.jpg"]').forEach(e=>e.remove());
+  let root=doc.querySelector('article .entry-content')||doc.querySelector('.entry-content');
+  if(!root){root=doc.body;for(let k=0;k<30;k++){const tl=root.textContent.replace(/\s+/g,'').length;const big=[...root.children].find(c=>c.textContent.replace(/\s+/g,'').length>=tl*.7);if(!big||tl<80)break;root=big}}
+  root.querySelectorAll('h5,h4,h3,strong').forEach(h=>{if(/^\s*Resources\s*$/i.test(h.textContent)){const box=h.closest('section')||h.closest('.row')||h;if(box!==root&&!box.contains(root))box.remove();else h.remove()}});
+  root.querySelectorAll('#pdf-container,.sharedaddy,.jp-relatedposts,.addtoany_share_save_container,.entry-meta,.entry-footer').forEach(e=>e.remove());
+  root.querySelectorAll('*').forEach(e=>{const st=e.getAttribute('style')||'';if(/text-align:\s*center/i.test(st))e.setAttribute('align','center');
+    for(const a of[...e.attributes])if(!['href','colspan','rowspan','align'].includes(a.name))e.removeAttribute(a.name);
+    if(e.tagName==='A'&&!/^https?:/i.test(e.getAttribute('href')||''))e.removeAttribute('href');
+    if(/^(SPAN|FONT|CENTER)$/.test(e.tagName)&&!e.attributes.length)e.replaceWith(...e.childNodes)});
+  root.querySelectorAll('img').forEach(e=>e.remove());
+  root.querySelectorAll('p,div').forEach(e=>{if(!e.textContent.trim()&&!e.querySelector('table'))e.remove()});
+  const blocks=[...root.querySelectorAll('p,h1,h2,h3,h4,h5,h6,div')].filter(e=>!e.querySelector('p,div')).map(e=>{const c=e.cloneNode(true);c.querySelectorAll('br').forEach(b=>b.replaceWith(' '));return c.textContent.replace(/\s+/g,' ').trim()}).filter(Boolean);
+  return{title,url,date,html:root.innerHTML.trim(),text:root.textContent.replace(/\s+/g,' ').trim(),blocks}}
+const KINDS=[['statute','Republic Act',/Republic\s+Act\s+No\.?\s*(\d+)/i],['statute','Commonwealth Act',/Commonwealth\s+Act\s+No\.?\s*(\d+)/i],['statute','Batas Pambansa',/Batas\s+Pambansa(?:\s+Blg\.?|\s+Bilang)?\s*(\d+)/i],['statute','Presidential Decree',/Presidential\s+Decree\s+No\.?\s*(\d+)/i],
+  ['executive','Executive Order',/Executive\s+Order\s+No\.?\s*(\d+)/i],['executive','Proclamation',/Proclamation\s+No\.?\s*(\d+)/i],['executive','Administrative Order',/Administrative\s+Order\s+No\.?\s*(\d+)/i],['executive','Memorandum Circular',/Memorandum\s+Circular\s+No\.?\s*(\d+)/i],['executive','Memorandum Order',/Memorandum\s+Order\s+No\.?\s*(\d+)/i],['statute','Act',/\bAct\s+No\.?\s*(\d+)/i]];
+const MON3={jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};
+function clipMeta(x){
+  const m={type:'statute',lkind:'',lnum:'',lseries:'',dapproved:'',lshort:'',title:'',url:x.url};const head=x.title+'\n'+x.blocks.slice(0,12).join('\n');
+  const c=/(1899|1935|1943|1973|1987)\s+(?:Philippine\s+)?Constitution|Constitution\s+of\s+the\s+(?:Republic\s+of\s+the\s+)?Philippines/i.exec(head);
+  if(c&&!/Republic Act|Executive Order|Proclamation/i.test(x.title)){m.type='constitution';const y=(head.match(/\b(1899|1935|1943|1973|1987)\b/)||[])[1]||'';m.year=y;m.title=`The ${y?y+' ':''}Constitution of the Republic of the Philippines`;m.dapproved='';return m}
+  for(const[t,k,re]of KINDS){const h=re.exec(x.title)||re.exec(head);if(h){m.type=t;m.lkind=k;m.lnum=String(+h[1]);break}}
+  const s=/,?\s*s\.?\s*(\d{4})\b/i.exec(x.title);if(s)m.lseries=s[1];
+  const u=/\/(\d{4})\/(\d{2})\/(\d{2})\//.exec(x.url||'');
+  const ap=/Approved[:,]?\s*([A-Za-z]{3,9})\.?\s+(\d{1,2}),?\s+(\d{4})/i.exec(x.text.slice(-3000))||/Approved[:,]?\s*([A-Za-z]{3,9})\.?\s+(\d{1,2}),?\s+(\d{4})/i.exec(x.text);
+  const iso=(y,mo,d)=>`${y}-${String(mo).padStart(2,'0')}-${String(d).padStart(2,'0')}`;
+  if(ap&&MON3[ap[1].slice(0,3).toLowerCase()])m.dapproved=iso(ap[3],MON3[ap[1].slice(0,3).toLowerCase()],ap[2]);else if(x.date)m.dapproved=x.date;else if(u)m.dapproved=iso(u[1],u[2],u[3]);
+  if(m.type==='executive'&&!m.lseries&&m.dapproved)m.lseries=m.dapproved.slice(0,4);
+  const st=/shall\s+be\s+(?:known|cited)\s+as\s+(?:the\s+)?[“"]([^”"]{4,140})[”"]/i.exec(x.text);if(st)m.lshort=st[1].replace(/[.,]$/,'').trim();
+  const lt=x.blocks.find(b=>b.length>=30&&b.length<700&&b===b.toUpperCase()&&/[A-Z]{4}/.test(b)&&!/REPUBLIC OF THE PHILIPPINES|CONGRESS|MALACA|BY THE PRESIDENT|SESSION|^\[?(REPUBLIC ACT|EXECUTIVE ORDER|PROCLAMATION)/.test(b));
+  m.longTitle=lt?titleCase(lt.replace(/\[.*?\]/g,'').trim()):'';
+  m.title=m.lshort||m.longTitle||x.title;return m}
+const ABBR={'Republic Act':'RA','Commonwealth Act':'CA','Batas Pambansa':'BP','Presidential Decree':'PD','Executive Order':'EO','Proclamation':'Proc.','Administrative Order':'AO','Memorandum Circular':'MC','Memorandum Order':'MO','Act':'Act'};
+function clipFileName(m){const y=(m.dapproved||m.year||'n.d.').slice(0,4);if(m.type==='constitution')return safeName(`${y} - Constitution of the Philippines`);
+  return safeName(`${y} - ${ABBR[m.lkind]||m.lkind} ${m.lnum}${m.lseries&&m.type==='executive'?` s. ${m.lseries}`:''} - ${(m.lshort||m.longTitle||m.title).slice(0,90)}`)}
+async function clipFetch(url){
+  if(isNative()){const H=plug('CapacitorHttp');if(!H)throw new Error('Web fetch is not available in this app version.');
+    const r=await H.request({url,method:'GET',headers:{'User-Agent':'Mozilla/5.0 (Linux; Android 13; Tablet) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Safari/537.36',Accept:'text/html,application/xhtml+xml'},responseType:'text'});
+    if(r.status>=400)throw new Error('The site answered '+r.status);return typeof r.data==='string'?r.data:JSON.stringify(r.data)}
+  const r=await fetch(url);if(!r.ok)throw new Error('The site answered '+r.status);return await r.text()}
+function clipDialog(prefill=''){
+  const folders=store.get('galaxy.folders',[]).filter(f=>f.startsWith('books/')).map(f=>f.slice(6)).sort();
+  dialog(`<h3>Clip a law</h3><p class="muted" style="margin-top:0">Official Gazette, Lawphil or any page with the text of a law.</p>
+    <label>Page address</label><div class="row"><input id="cl-url" value="${esc(prefill)}" placeholder="https://www.officialgazette.gov.ph/…" style="flex:1 1 220px"><button id="cl-fetch">Fetch</button></div>
+    <p class="muted" style="font-size:13px">${isNative()?'GALAXY fetches the page directly.':'In a browser GALAXY can’t fetch other sites. In Chrome: ⋮ → ⬇ Download to save the page, then choose the saved file below, or paste the page’s HTML.'}</p>
+    <label>Or a saved page (.mhtml / .html)</label><input type="file" id="cl-file" accept=".mhtml,.mht,.html,.htm,text/html,multipart/related,message/rfc822">
+    <details><summary class="muted">Paste HTML</summary><textarea id="cl-paste" placeholder="Paste the page source here"></textarea><button id="cl-use">Use pasted HTML</button></details>
+    <div id="cl-msg" class="muted"></div><div id="cl-form"></div>`,null);
+  let X=null;
+  const show=(html,url)=>{try{const mh=fromMHTML(html);X=clipExtract(mh.html,url||mh.url||$('#cl-url').value.trim());}catch(e){$('#cl-msg').textContent='Could not read that page: '+e.message;return}
+    if(X.text.length<200){$('#cl-msg').textContent='That page has almost no text (the law may only be a PDF there). Try the PDF in “Add books & articles”, or Lawphil.';return}
+    const m=clipMeta(X);$('#cl-msg').textContent='';
+    $('#cl-form').innerHTML=`<h3 style="margin:14px 0 4px">${esc(X.title||'Clipped page')}</h3>
+      <div class="grid"><div><label>Type</label><select id="cl-type">${Object.entries(LEGAL).map(([k,l])=>`<option value="${k}"${m.type===k?' selected':''}>${l}</option>`).join('')}</select></div>
+      <div><label>Kind</label><input id="cl-kind" value="${esc(m.lkind)}" list="cl-kinds"><datalist id="cl-kinds">${Object.keys(ABBR).map(k=>`<option>${k}</option>`).join('')}</datalist></div>
+      <div><label>Number</label><input id="cl-num" value="${esc(m.lnum)}"></div><div><label>Series (year)</label><input id="cl-ser" value="${esc(m.lseries)}"></div>
+      <div><label>Date approved / signed</label><input id="cl-date" type="date" value="${esc(m.dapproved)}"></div><div><label>Short title</label><input id="cl-short" value="${esc(m.lshort)}"></div></div>
+      <label>Title</label><input id="cl-title" value="${esc(m.title)}"><label>Source</label><input id="cl-src" value="${esc(X.url)}">
+      <label>Folder</label><select id="cl-dir">${[...new Set(['Philippine Law',...folders])].map(f=>`<option${f==='Philippine Law'?' selected':''}>${esc(f)}</option>`).join('')}</select>
+      <p class="muted" style="font-size:13px">${X.text.length.toLocaleString()} characters · starts: “${esc(X.text.slice(0,160))}…”</p>
+      <label class="chk"><input type="checkbox" id="cl-open" checked> Open it after saving</label>`;
+    $('#dlgyes').classList.remove('hide');$('#dlgyes').textContent='Save clip';$('#dlgyes').onclick=()=>saveClip(X)};
+  $('#cl-fetch').onclick=async()=>{const u=$('#cl-url').value.trim();if(!/^https?:\/\//i.test(u))return $('#cl-msg').textContent='Type the full address, starting with https://';if(!navigator.onLine)return $('#cl-msg').textContent='You are offline.';
+    $('#cl-msg').textContent='Fetching…';try{show(await clipFetch(u),u)}catch(e){$('#cl-msg').textContent=(isNative()?'Could not fetch it ('+e.message+'). ':'This browser blocks fetching other sites. ')+'Save the page in Chrome (⋮ → ⬇ Download) and choose the file above.'}};
+  $('#cl-file').onchange=async()=>{const f=$('#cl-file').files[0];if(f)show(await f.text(),'')};
+  $('#cl-use').onclick=()=>{const t=$('#cl-paste').value;if(t.trim())show(t,'')};
+  if(prefill&&isNative())$('#cl-fetch').click();
+}
+async function saveClip(X){
+  const openIt=$('#cl-open')?.checked;
+  const v=id=>($('#'+id)?.value||'').trim(),m={type:v('cl-type'),lkind:v('cl-kind'),lnum:v('cl-num'),lseries:v('cl-ser'),dapproved:v('cl-date'),lshort:v('cl-short'),title:v('cl-title')||X.title,url:v('cl-src')};
+  if(m.type==='constitution'){m.year=(m.title.match(/\b(1[89]\d\d|20\d\d)\b/)||[])[1]||''}
+  const dir='books/'+(safeName(v('cl-dir'))||'Philippine Law');
+  const page=`<!DOCTYPE html>\n<html><head><meta charset="utf-8"><title>${esc(m.title)}</title><meta name="galaxy-source" content="${esc(m.url)}"><meta name="galaxy-clipped" content="${new Date().toISOString()}"></head>\n<body><h1 align="center">${esc(X.title||m.title)}</h1>\n${X.html}\n<p><small>Source: ${esc(m.url)}</small></p></body></html>`;
+  const taken=new Set(shelfDocs().map(d=>d.path));let nm=clipFileName(m),path=`${dir}/${nm}.html`,k=2;while(taken.has(path))path=`${dir}/${nm} (${k++}).html`;
+  const blob=new Blob([page],{type:'text/html'}),d={id:path,path,name:baseName(path),size:blob.size};await pdfPut(path,blob);
+  if(ready())await qPut(path,{path,content:page});
+  const r=blank({type:m.type,title:m.title,year:(m.dapproved||m.year||'').slice(0,4),url:m.url,lkind:m.lkind,lnum:m.lnum,lseries:m.lseries,lshort:m.lshort,dapproved:m.dapproved,pdf:path,readerDoc:path,collections:[shelfName(dir)],status:'to-read',clipped:new Date().toISOString().slice(0,10)});
+  r.key=makeKey(r);lib.refs.push(r);
+  store.set('galaxy.localdocs',[d,...store.get('galaxy.localdocs',[]).filter(x=>x.id!==d.id)]);
+  if(!store.get('galaxy.folders',[]).includes(dir))store.set('galaxy.folders',[...store.get('galaxy.folders',[]),dir]);
+  $('#dlg').close();changed();renderShelf();toast(`Clipped: ${plainT(phCite(r,{form:'full'}))}`);
+  if(openIt)openDoc(d);
+}
+{const q=new URLSearchParams(location.search),u=q.get('share_url')||((q.get('share_text')||'').match(/https?:\/\/\S+/)||[])[0];
+ if(u){try{history.replaceState(null,'',location.pathname)}catch{}setTimeout(()=>{tab('read');clipDialog(u)},600)}}
+
 /* ---------- Phase 1B: shrink scanned books (PDF + EPUB) ---------- */
 const PDFLIB_URL='https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js',PAKO_URL='https://cdn.jsdelivr.net/npm/pako@1.0.11/dist/pako_inflate.min.js';
 const SAFE_MB=50,ORIG_DAYS=7;
@@ -2584,7 +2790,7 @@ function setAnchor(a,col,hit){
   if(!a.anc){a.anc={pre:col.slice(Math.max(0,hit[0]-32),hit[0]),suf:col.slice(hit[0]+hit[1],hit[0]+hit[1]+32),off:hit[0]};ch=true}
   return ch}
 function anchorsTouched(r){r.mod=Date.now();store.set('galaxy.lib',lib);clearTimeout(anchorsTouched.t);anchorsTouched.t=setTimeout(()=>{changed();if(typeof updBadge==='function')updBadge()},2500)}
-const anchorable=a=>a.src==='reader'&&a.kind==='highlight'&&a.text;
+const anchorable=a=>a.src==='reader'&&(a.kind==='highlight'||a.kind==='provision')&&a.text;
 /* PDF page view: keep the saved position; if a highlight has none (made in text view or by an older version), place it from its quote */
 function anchorPdfLayer(n,tl,div){const r=RD.ref;if(!r)return;
   const A=(r.annotations||[]).filter(a=>a.pno===n&&anchorable(a)&&(!a.anc||a.lost||!(a.rects&&a.rects.length)));if(!A.length)return;

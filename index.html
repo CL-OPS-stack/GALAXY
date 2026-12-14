@@ -614,7 +614,7 @@ async function pullRemote(){
   catch(e){if(e.status===404)return null;throw e}
 }
 async function commit(files,msg,known){
-  let ref;
+  commit.skipped=[];let ref;
   try{ref=known?{object:{sha:known}}:await gh(`${R()}/git/ref/heads/${cfg.branch}`)}
   catch(e){
     if(e.status!==409&&e.status!==404)throw e;
@@ -624,16 +624,25 @@ async function commit(files,msg,known){
     ref=await gh(`${R()}/git/ref/heads/${cfg.branch}`);
   }
   const head=ref.object.sha, base=await gh(`${R()}/git/commits/${head}`);
-  const tree=[];
+  const tree=[],skipped=[];
   for(const f of files){
+    if(!f||!f.path)continue;
     if(f.del){tree.push({path:f.path,mode:'100644',type:'blob',sha:null});continue}
     if(f.sha){tree.push({path:f.path,mode:'100644',type:'blob',sha:f.sha});continue}
-    if(f.base64){const b=await gh(`${R()}/git/blobs`,{method:'POST',body:JSON.stringify({content:f.base64,encoding:'base64'})});tree.push({path:f.path,mode:'100644',type:'blob',sha:b.sha})}
-    else tree.push({path:f.path,mode:'100644',type:'blob',content:f.content});
+    if(f.base64){ /* big files: never send what GitHub can't take; skip it and keep it waiting on this device */
+      if(f.base64.length*.75>SAFE_MB*1048576){skipped.push({path:f.path,size:f.base64.length*.75,why:'too big'});continue}
+      try{const b=await gh(`${R()}/git/blobs`,{method:'POST',body:JSON.stringify({content:f.base64,encoding:'base64'})});tree.push({path:f.path,mode:'100644',type:'blob',sha:b.sha})}
+      catch(e){if(e.status===409)throw e;skipped.push({path:f.path,size:f.base64.length*.75,why:e.status||e.message});}
+      continue}
+    if(typeof f.content!=='string'){console.warn('nothing to save for',f.path);continue}
+    if(f.content.length>300000){const b=await gh(`${R()}/git/blobs`,{method:'POST',body:JSON.stringify({content:f.content,encoding:'utf-8'})});tree.push({path:f.path,mode:'100644',type:'blob',sha:b.sha});continue}
+    tree.push({path:f.path,mode:'100644',type:'blob',content:f.content});
   }
+  commit.skipped=skipped;if(!tree.length)return skipped;
   const t=await gh(`${R()}/git/trees`,{method:'POST',body:JSON.stringify({base_tree:base.tree.sha,tree})});
   const c=await gh(`${R()}/git/commits`,{method:'POST',body:JSON.stringify({message:msg,tree:t.sha,parents:[head]})});
   await gh(`${R()}/git/refs/heads/${cfg.branch}`,{method:'PATCH',body:JSON.stringify({sha:c.sha})});
+  return skipped;
 }
 /* merge two copies of the library: per reference, and per highlight inside each reference */
 function mergeRef(x,y){
@@ -699,8 +708,8 @@ async function push(){
         break;
       }catch(e){if(i<3&&(e.status===422||e.status===409)){setSync('Someone else saved first — merging…');continue}throw e}
     }
-    await qDel(q.map(x=>x[0]));annSnap();
-    store.set('galaxy.lib',lib);store.set('galaxy.lastsync',Date.now());render();setSync('Synced '+new Date().toLocaleTimeString());renderBackup();
+    const sk=new Set((commit.skipped||[]).map(x=>x.path));await qDel(q.map(x=>x[0]).filter(k=>!sk.has(k)));store.set('galaxy.toobig',(commit.skipped||[]).map(x=>({path:x.path,size:x.size,why:x.why})));annSnap();
+    store.set('galaxy.lib',lib);store.set('galaxy.lastsync',Date.now());render();const tb=store.get('galaxy.toobig',[]);setSync('Synced '+new Date().toLocaleTimeString()+(tb.length?` · ${tb.length} file${tb.length>1?'s':''} waiting (too big — tap Shrink)`:''));if(tb.length&&!push.warned){push.warned=1;toast(`${baseName(tb[0].path)} is ${(tb[0].size/1048576).toFixed(1)} MB — over the ${SAFE_MB} MB upload limit. Tap Shrink on it in Read.`)}renderBackup();if(typeof renderShelf==='function'&&!$('#t-read').classList.contains('hide'))renderShelf();
     const oq=store.get('galaxy.obsq',[]);
     if(oq.length&&cfg.zNotes!==false){const L=lib.refs.filter(r=>oq.includes(r.id));store.set('galaxy.obsq',[]);
       if(L.length)obsidianPush(L).then(zmsg).catch(e=>{markObs(oq);zmsg('Obsidian update failed: '+(e.status||e.message))})}
@@ -745,7 +754,7 @@ function remoteLib(rm){if(!rm.idx)return null;const loc=new Map(lib.refs.map(r=>
 function idxEntry(r){const{annotations,adel,...m}=r;return{...m,n:(annotations||[]).length}}
 const metaOf=L=>JSON.stringify([L.colors,L.lcolors,L.obsPath,L.deleted,L.topics,L.draftFolder,L.compared,L.draftsMod||0,L.jurs,L.matrices,L.jurDel,L.mxDel]);
 function splitFiles(L,idx){
-  const rem=new Map((idx?.refs||[]).map(x=>[x.id,x.mod||0])),out=[];
+  const rem=new Map((idx?.refs||[]).map(x=>[x.id,x.mod||0])),out=[];L.refs=L.refs.filter(r=>r&&r.id);
   for(const r of L.refs)if(!rem.has(r.id)||rem.get(r.id)!==(r.mod||0))out.push({path:refPath(r.id),content:JSON.stringify(r)});
   const now=new Set(L.refs.map(r=>r.id));for(const id of rem.keys())if(!now.has(id))out.push({path:refPath(id),del:true});
   if(!idx||out.length||metaOf(L)!==metaOf(idx)||(idx.refs||[]).length!==L.refs.length)
@@ -764,8 +773,8 @@ if(!store.get('galaxy.annsync',null))annSnap();
 async function upgradeStorage(){
   const rm=await readRemote();if(rm.idx){store.set('galaxy.split',true);lib=merge(lib,remoteLib(rm));return 'already'}
   annDiff();lib=merge(lib,rm.legacy);const files=splitFiles(lib,null);
-  if(rm.legacy){const meta=await gh(`${R()}/contents/${encPath(legacyPath())}?ref=${encodeURIComponent(rm.head)}`);
-    files.push({path:`${cfg.data}/library.backup-${new Date().toISOString().slice(0,10)}.json`,sha:meta.sha})}
+  if(rm.legacy){let sha=null;try{sha=(await gh(`${R()}/contents/${encPath(legacyPath())}?ref=${encodeURIComponent(rm.head)}`)).sha}catch{}
+    files.push(sha?{path:`${cfg.data}/library.backup-${new Date().toISOString().slice(0,10)}.json`,sha}:{path:`${cfg.data}/library.backup-${new Date().toISOString().slice(0,10)}.json`,content:JSON.stringify(rm.legacy,null,1)})}
   files.push({path:legacyPath(),content:JSON.stringify(STUB,null,1)});
   await commit(files,`GALAXY: move library to data/ (${lib.refs.length} refs; old file kept as backup)`,rm.head);
   store.set('galaxy.split',true);annSnap();store.set('galaxy.lib',lib);render();return 'done';
@@ -1511,7 +1520,7 @@ async function renderShelf(){
   for(const d of all){const g=d.path?dirOf(d.path):'(on this tablet)';(groups[g]=groups[g]||[]).push(d)}
   const keys=Object.keys(groups).sort((a,b)=>(a==='books')-(b==='books')||shelfName(a).localeCompare(shelfName(b)));
   const row=d=>{const r=docRef(d),p=pos[d.id];return `<div class="shelf-row"><div style="flex:1 1 200px"><b>${esc(cleanName(d.name))}</b> ${r?ubadge(r):''}${r&&r.title&&r.authors.length?`<span class="muted" style="display:block;font-size:13px">${esc(shortAuthors(r.authors))}${r.year?', '+esc(r.year):''} · ${esc(r.title.slice(0,80))}</span>`:''}
-    <span class="muted">${isClip(d.name)?'Clipped page':/\.epub$/i.test(d.name)?'EPUB':'PDF'} · ${d.size?(d.size/1048576).toFixed(1)+' MB · ':''}${p?'last read '+esc(fmtPage(p.label||p.n))+' · ':''}${r?`${(r.annotations||[]).length} highlights`:'no highlights yet'}${r&&r.compressed?` · shrunk (${esc(SHRINK_PRESETS[r.compressed.preset]?.label||r.compressed.preset)}, ${esc(r.compressed.date)})`:''}</span></div>
+    <span class="muted">${isClip(d.name)?'Clipped page':/\.epub$/i.test(d.name)?'EPUB':'PDF'} · ${d.size?(d.size/1048576).toFixed(1)+' MB · ':''}${p?'last read '+esc(fmtPage(p.label||p.n))+' · ':''}${r?`${(r.annotations||[]).length} highlights`:'no highlights yet'}${store.get('galaxy.toobig',[]).some(x=>x.path===d.path)?` · <span class="lostb">⚠ ${(d.size/1048576||0).toFixed(1)} MB — too big to upload, only on this device. Tap Shrink.</span>`:''}${r&&r.compressed?` · shrunk (${esc(SHRINK_PRESETS[r.compressed.preset]?.label||r.compressed.preset)}, ${esc(r.compressed.date)})`:''}</span></div>
     <div class="row"><button data-dt="${esc(d.id)}">Details</button>${isClip(d.name)?'':`<button data-sh="${esc(d.id)}" title="Make the file smaller">Shrink</button>`}${d.path?`<button data-mv="${esc(d.id)}" aria-label="Move or rename">Move / rename</button>`:''}<button class="p" data-rd="${esc(d.id)}">${p?'Continue':'Read'}</button></div></div>`};
   const html=keys.map(k=>{const L=groups[k].filter(d=>!q||d.name.toLowerCase().includes(q)).sort((a,b)=>a.name.localeCompare(b.name));
     if(q&&!L.length)return '';const open=q||shelfOpen[k]!==false;
@@ -1619,6 +1628,7 @@ $('#r-file').onchange=async e=>{
         docs.push(d);
       }
       store.set('galaxy.localdocs',[...docs,...store.get('galaxy.localdocs',[]).filter(x=>!docs.some(d=>d.id===x.id))]);
+      const big=docs.filter(d=>d.size>SAFE_MB*1048576);if(big.length)setTimeout(()=>dialog(`<h3>Too big to upload</h3><p><b>${esc(big.map(d=>d.name).join(', '))}</b> ${big.length>1?'are':'is'} over ${SAFE_MB} MB, so GitHub won’t take ${big.length>1?'them':'it'}. ${big.length>1?'They stay':'It stays'} readable on this device.</p><p>Tap <b>Shrink</b> on ${big.length>1?'each one':'it'} in Read; once it’s under ${SAFE_MB} MB it uploads by itself.</p>`,null),900);
       changed();renderShelf();toast(ready()?(navigator.onLine?`Uploading ${docs.length} to LUMEN-LIBRARIES-ARCHIVE…`:'Saved. Uploads when you are back online.'):'Saved on this tablet. Connect GitHub in Settings to store it in your repo.');
       if($('#addopen').checked&&docs[0])openDoc(docs[0]);
     });

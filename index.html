@@ -11,7 +11,7 @@
 <link rel="icon" href="icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=EB+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#0b0d1a;--panel:#141833;--line:#262b52;--ink:#eceefe;--dim:#9aa0c8;--acc:#5ee0d0;--hot:#ff7a6b;--ok:#7ddc8a}
 *{box-sizing:border-box;min-width:0}
@@ -56,6 +56,7 @@ nav button.on{border-color:var(--acc);color:var(--acc)}
   </div>
   <nav id="tabs">
     <button data-t="lib" class="on">Library</button>
+    <button data-t="sky">Sky</button>
     <button data-t="read">Read</button>
     <button data-t="add">Add</button>
     <button data-t="bridge">Thesis Bridge</button>
@@ -531,6 +532,75 @@ nav button.on{border-color:var(--acc);color:var(--acc)}
     <div id="lcolors" class="grid"></div>
   </div>
 </section>
+<style>
+#t-sky{--sk-ink:#0d1015;--sk-paper:#e4d9bf;--sk-dim:#968d78;--sk-rule:#38342c;--sk-red:#c4563e;--sk-gold:#d6a443;font-family:'EB Garamond',"Iowan Old Style","Palatino Linotype",Palatino,Georgia,'Noto Serif',serif;color:var(--sk-paper)}
+#t-sky .sk-head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px 18px;border-bottom:1px solid var(--sk-rule);padding:2px 0 6px;flex-wrap:wrap}
+#t-sky h2{font:400 30px/1 'EB Garamond',Georgia,serif;margin:0;letter-spacing:.01em}
+#t-sky .sk-sub{font-style:italic;color:var(--sk-dim);font-size:16px;margin-top:4px}
+.sk-seg{display:flex;align-items:center;font:500 12px/1 Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.sk-seg button{background:none;border:0;border-radius:0;color:var(--sk-dim);padding:0 8px;min-height:44px;font:inherit;letter-spacing:inherit;text-transform:inherit;box-shadow:inset 0 -1px 0 transparent}
+.sk-seg button.on{color:var(--sk-paper);box-shadow:inset 0 -2px 0 var(--sk-red)}
+.sk-seg i{color:#4d473c;font-style:normal}
+.sk-body{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:22px;margin-top:14px}
+@media(max-width:900px){.sk-body{grid-template-columns:minmax(0,1fr)}}
+.sk-chart{position:relative;border:1px solid var(--sk-rule);background:var(--sk-ink)}
+.sk-chart canvas{display:block;width:100%;touch-action:none;cursor:crosshair}
+.sk-zoom{position:absolute;right:8px;bottom:8px;display:flex;border:1px solid var(--sk-rule);background:var(--sk-ink)}
+.sk-zoom button{background:none;border:0;border-radius:0;color:var(--sk-dim);min-height:40px;min-width:40px;padding:0 10px;font:15px Inter,system-ui,sans-serif}
+.sk-zoom button+button{border-left:1px solid var(--sk-rule)}
+.sk-time{display:flex;align-items:center;gap:12px;padding:8px 0 0}
+.sk-time button{background:none;border:0;border-radius:0;color:var(--sk-paper);padding:0 4px;min-height:44px;font:500 12px Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase}
+.sk-time input[type=range]{flex:1;-webkit-appearance:none;appearance:none;background:none;border:0;padding:0;min-height:44px}
+.sk-time input[type=range]::-webkit-slider-runnable-track{height:1px;background:var(--sk-rule)}
+.sk-time input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:3px;height:22px;margin-top:-11px;background:var(--sk-red);border:0}
+.sk-time input[type=range]::-moz-range-track{height:1px;background:var(--sk-rule)}
+.sk-time input[type=range]::-moz-range-thumb{width:3px;height:22px;background:var(--sk-red);border:0;border-radius:0}
+#sk-tl{font-variant-numeric:oldstyle-nums;font-style:italic;color:var(--sk-dim);min-width:84px;text-align:right}
+.sk-side{display:flex;flex-direction:column;gap:22px}
+.sk-h{font:500 11px/1 Inter,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--sk-dim);margin:0 0 10px;padding-bottom:7px;border-bottom:1px solid var(--sk-rule);display:flex;justify-content:space-between}
+.sk-cat{font:500 11px Inter,system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--sk-red)}
+.sk-ti{font:italic 400 22px/1.2 'EB Garamond',Georgia,serif;margin:6px 0 4px}
+.sk-by{color:var(--sk-dim);font-size:16px}
+.sk-dl{display:grid;grid-template-columns:auto 1fr;gap:3px 14px;margin:12px 0;font-size:15px}
+.sk-dl dt{color:var(--sk-dim);font-style:italic}.sk-dl dd{margin:0;font-variant-numeric:oldstyle-nums}
+.sk-acts{display:flex;gap:16px;flex-wrap:wrap;border-top:1px solid var(--sk-rule);border-bottom:1px solid var(--sk-rule)}
+.sk-acts button,.sk-q button,.sk-x{background:none;border:0;border-radius:0;padding:0;min-height:42px;color:var(--sk-paper);font:500 12px Inter,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase}
+.sk-acts button.on,.sk-x.on{color:var(--sk-red)}
+.sk-anns{list-style:none;margin:10px 0 0;padding:0;max-height:340px;overflow:auto}
+.sk-anns li{display:grid;grid-template-columns:8px minmax(0,1fr) 42px;gap:10px;align-items:start;padding:8px 0;border-bottom:1px solid #26231e;font-size:15px;line-height:1.35}
+.sk-anns .sw{width:8px;height:8px;border-radius:50%;margin-top:6px}
+.sk-anns li>span{overflow-wrap:anywhere}.sk-anns .cm{display:block;color:var(--sk-dim);font-style:italic;font-size:14px;margin-top:2px}
+.sk-x{min-height:32px;font-size:18px;letter-spacing:0;color:#5b5446}
+.sk-q{margin:0 0 16px;padding:0}
+.sk-q blockquote{margin:0;font-size:17px;line-height:1.4;font-style:italic;text-indent:-.4em}
+.sk-q figcaption{color:var(--sk-dim);font-size:14px;margin-top:6px}
+.sk-q div{display:flex;gap:18px}
+.sk-key{display:grid;grid-template-columns:22px 1fr;gap:7px 10px;align-items:center;font-size:15px}
+.sk-key svg{display:block}
+.sk-mean{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 12px;margin-top:10px;font-size:14px;color:var(--sk-dim)}
+.sk-mean span::before{content:'';display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--c);margin-right:7px;vertical-align:1px}
+.sk-empty{color:var(--sk-dim);font-style:italic}
+#sk-nudge{display:flex;align-items:baseline;gap:10px;margin:0 0 12px;padding:8px 0;border-bottom:1px solid var(--line);font:italic 16px 'EB Garamond',Georgia,serif;color:var(--dim)}
+#sk-nudge button{background:none;border:0;padding:0;min-height:36px;color:#e4d9bf;font:500 12px Inter,system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;border-radius:0}
+</style>
+<section id="t-sky" class="hide">
+  <div class="sk-head">
+    <div><h2>The sky</h2><div class="sk-sub" id="sk-sub"></div></div>
+    <div class="row" style="gap:6px 16px">
+      <div class="sk-seg" id="sk-lay"><button data-v="rings">Rings</button><i>/</i><button data-v="fields">Fields</button></div>
+      <div class="sk-seg" id="sk-who"><button data-v="mine">Mine</button><i>/</i><button data-v="visit">Visitors</button></div>
+    </div>
+  </div>
+  <div class="sk-body">
+    <div>
+      <div class="sk-chart"><canvas id="sk-cv" aria-label="Star chart of your library"></canvas>
+        <div class="sk-zoom"><button id="sk-zout" aria-label="Zoom out">−</button><button id="sk-zin" aria-label="Zoom in">+</button><button id="sk-zre" aria-label="Reset view">⟲</button></div></div>
+      <div class="sk-time"><button id="sk-play">Play</button><input type="range" id="sk-t" min="0" max="1000" step="1" value="1000" aria-label="Time"><span id="sk-tl">Now</span></div>
+    </div>
+    <aside class="sk-side"><div id="sk-card"></div><div id="sk-fade"></div><div id="sk-key"></div></aside>
+  </div>
+</section>
+
 </main>
 
 <style>
@@ -665,6 +735,7 @@ function mergeRef(x,y){
   for(const k of Object.keys(x))if(!(k in out))delete x[k];
   return Object.assign(x,out);
 }
+function mergeMax(x,y){const o={...(y||{})};for(const[k,v]of Object.entries(x||{}))o[k]=Math.max(v,o[k]||0);return o}
 function merge(a,b){
   if(!b)return a;
   const del={...(b.deleted||{})};for(const[k,v]of Object.entries(a.deleted||{}))del[k]=Math.max(v,del[k]||0);
@@ -677,7 +748,7 @@ function merge(a,b){
     obsPath:(b.obsPathMod||0)>(a.obsPathMod||0)?b.obsPath:(a.obsPath||b.obsPath),obsPathMod:Math.max(a.obsPathMod||0,b.obsPathMod||0),updated:a.updated,
     topics:pick('topics')||a.topics,topicsMod:Math.max(a.topicsMod||0,b.topicsMod||0),draftFolder:pick('draftFolder'),draftFolderMod:Math.max(a.draftFolderMod||0,b.draftFolderMod||0),
     compared:[...new Set([...(a.compared||[]),...(b.compared||[])])].slice(-60),topicsV2:a.topicsV2||b.topicsV2,
-    jurDel:{...(b.jurDel||{}),...(a.jurDel||{})},mxDel:{...(b.mxDel||{}),...(a.mxDel||{})},ptlDel:{...(b.ptlDel||{}),...(a.ptlDel||{})},ptl:mergeList(a.ptl,b.ptl,{...(b.ptlDel||{}),...(a.ptlDel||{})}),qDel:{...(b.qDel||{}),...(a.qDel||{})},questions:mergeList(a.questions,b.questions,{...(b.qDel||{}),...(a.qDel||{})}),jurs:mergeList(a.jurs,b.jurs,{...(b.jurDel||{}),...(a.jurDel||{})}),matrices:mergeList(a.matrices,b.matrices,{...(b.mxDel||{}),...(a.mxDel||{})}),drafts:b.drafts?mergeDrafts(a.drafts,b.drafts):a.drafts,draftsMod:a.draftsMod};
+    jurDel:{...(b.jurDel||{}),...(a.jurDel||{})},mxDel:{...(b.mxDel||{}),...(a.mxDel||{})},ptlDel:{...(b.ptlDel||{}),...(a.ptlDel||{})},ptl:mergeList(a.ptl,b.ptl,{...(b.ptlDel||{}),...(a.ptlDel||{})}),qDel:{...(b.qDel||{}),...(a.qDel||{})},questions:mergeList(a.questions,b.questions,{...(b.qDel||{}),...(a.qDel||{})}),jurs:mergeList(a.jurs,b.jurs,{...(b.jurDel||{}),...(a.jurDel||{})}),matrices:mergeList(a.matrices,b.matrices,{...(b.mxDel||{}),...(a.mxDel||{})}),drafts:b.drafts?mergeDrafts(a.drafts,b.drafts):a.drafts,draftsMod:a.draftsMod,seen:mergeMax(a.seen,b.seen)};
 }
 /* offline queue: files waiting to be committed (IndexedDB, falls back to memory) */
 const memQ=new Map();
@@ -758,13 +829,13 @@ async function readRemote(){
 function remoteLib(rm){if(!rm.idx)return null;const loc=new Map(lib.refs.map(r=>[r.id,r]));const{refs,...meta}=rm.idx;
   return{...meta,refs:(refs||[]).map(x=>rm.refs.get(x.id)||loc.get(x.id)||{...x,annotations:[]})}}
 function idxEntry(r){const{annotations,adel,...m}=r;return{...m,n:(annotations||[]).length}}
-const metaOf=L=>JSON.stringify([L.colors,L.lcolors,L.obsPath,L.deleted,L.topics,L.draftFolder,L.compared,L.draftsMod||0,L.jurs,L.matrices,L.jurDel,L.mxDel,L.questions,L.qDel,L.ptl,L.ptlDel]);
+const metaOf=L=>JSON.stringify([L.colors,L.lcolors,L.obsPath,L.deleted,L.topics,L.draftFolder,L.compared,L.draftsMod||0,L.jurs,L.matrices,L.jurDel,L.mxDel,L.questions,L.qDel,L.ptl,L.ptlDel,L.seen||{}]);
 function splitFiles(L,idx){
   const rem=new Map((idx?.refs||[]).map(x=>[x.id,x.mod||0])),out=[];L.refs=L.refs.filter(r=>r&&r.id);
   for(const r of L.refs)if(!rem.has(r.id)||rem.get(r.id)!==(r.mod||0))out.push({path:refPath(r.id),content:JSON.stringify(r)});
   const now=new Set(L.refs.map(r=>r.id));for(const id of rem.keys())if(!now.has(id))out.push({path:refPath(id),del:true});
   if(!idx||out.length||metaOf(L)!==metaOf(idx)||(idx.refs||[]).length!==L.refs.length)
-    out.unshift({path:IDX,content:JSON.stringify({version:2,updated:Date.now(),colors:L.colors,colorsMod:L.colorsMod||0,lcolors:L.lcolors,lcolorsMod:L.lcolorsMod||0,obsPath:L.obsPath,obsPathMod:L.obsPathMod||0,deleted:L.deleted,topics:L.topics,topicsMod:L.topicsMod||0,draftFolder:L.draftFolder,draftFolderMod:L.draftFolderMod||0,compared:L.compared||[],draftsMod:L.draftsMod||0,topicsV2:L.topicsV2||0,jurs:L.jurs||[],jurDel:L.jurDel||{},matrices:L.matrices||[],mxDel:L.mxDel||{},questions:L.questions||[],qDel:L.qDel||{},ptl:L.ptl||[],ptlDel:L.ptlDel||{},refs:L.refs.map(idxEntry)},null,1)});
+    out.unshift({path:IDX,content:JSON.stringify({version:2,updated:Date.now(),colors:L.colors,colorsMod:L.colorsMod||0,lcolors:L.lcolors,lcolorsMod:L.lcolorsMod||0,obsPath:L.obsPath,obsPathMod:L.obsPathMod||0,deleted:L.deleted,topics:L.topics,topicsMod:L.topicsMod||0,draftFolder:L.draftFolder,draftFolderMod:L.draftFolderMod||0,compared:L.compared||[],draftsMod:L.draftsMod||0,topicsV2:L.topicsV2||0,jurs:L.jurs||[],jurDel:L.jurDel||{},matrices:L.matrices||[],mxDel:L.mxDel||{},questions:L.questions||[],qDel:L.qDel||{},ptl:L.ptl||[],ptlDel:L.ptlDel||{},seen:L.seen||{},refs:L.refs.map(idxEntry)},null,1)});
   return out;
 }
 /* deleted highlights leave a dated marker so another device can't bring them back */
@@ -1055,7 +1126,7 @@ function renderBridge(){
 $('#fnlist').onclick=e=>{const b=e.target.closest('button[data-fn]');if(!b)return;const r=lib.refs.find(x=>x.id===b.dataset.id);if(r)copyRich(b.dataset.fn==='full'?tNote(r,''):tShort(r,''))};
 function dialog(html,yes){$('#dlgbody').innerHTML=html;if(typeof enhanceNotes==='function')setTimeout(()=>enhanceNotes($('#dlgbody')),0);const y=$('#dlgyes');y.classList.toggle('hide',!yes);y.onclick=()=>{$('#dlg').close();yes&&yes()};$('#dlg').showModal()}
 $('#dlgno').onclick=()=>$('#dlg').close();
-function tab(t){$$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$$('main>section').forEach(s=>s.classList.toggle('hide',s.id!=='t-'+t));if(t==='bridge')renderBridge();if(t==='wb')renderWB()}
+function tab(t){$$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$$('main>section').forEach(s=>s.classList.toggle('hide',s.id!=='t-'+t));if(t==='bridge')renderBridge();if(t==='wb')renderWB();if(t==='sky')renderSky()}
 $('#tabs').onclick=e=>{const b=e.target.closest('button');if(b)tab(b.dataset.t)};
 ['#q','#fcol','#fstat','#fsort'].forEach(s=>$(s).addEventListener('input',render));
 ['#bscope','#bstyle'].forEach(s=>$(s).addEventListener('input',renderBridge));
@@ -3458,7 +3529,7 @@ function phCite(r,{pin='',form='full',prov=null}={}){
   return esc(r.title)}
 const phEnd=h=>/\.$/.test(plainT(h))?h:h+'.';
 
-if(location.protocol==='file:')window.__G={get lib(){return lib},get RD(){return RD},verifyPdf,pageLook,fpEvents:(...a)=>fpEvents(...a),set lib(v){lib=v},changed,push,pull,phCite,tNote,tShort,tBib,fmt,citeWithPage,hlMd,findQuote,squash,mergeRef,merge,backupZip,zipStore,palOf};
+if(location.protocol==='file:')window.__G={get lib(){return lib},get RD(){return RD},verifyPdf,pageLook,fpEvents:(...a)=>fpEvents(...a),set lib(v){lib=v},changed,push,pull,phCite,tNote,tShort,tBib,fmt,citeWithPage,hlMd,findQuote,squash,mergeRef,merge,backupZip,zipStore,palOf,get SKY(){return SKY},renderSky:()=>renderSky()};
 /* ---------- settings ---------- */
 const S=['owner','repo','branch','data','vault','token'];
 S.forEach(k=>$('#s-'+k).value=cfg[k]||'');$('#s-vault').value=vaultPath();
@@ -3472,6 +3543,242 @@ $('#s-forget').onclick=()=>{cfg.token='';$('#s-token').value='';store.set('galax
 
 $('#bstyle').value=store.get('galaxy.style','turabian');
 $('#bstyle').addEventListener('change',()=>store.set('galaxy.style',$('#bstyle').value));
+/* ---------- Sky: the library drawn as a star chart ---------- */
+const SKY={lay:store.get('galaxy.sky.lay','rings'),who:'mine',t:1,z:1,px:0,py:0,sel:null,mix:null,stars:[],novas:[],pairs:[],S:600,raf:0,play:0};
+const skHash=s=>{let h=2166136261;for(const c of String(s)){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return(h>>>0)/4294967296};
+const annTime=a=>{if(a.m)return a.m;const t=parseInt(String(a.id||'').slice(0,8),36);return t>1.2e12&&t<4e12?t:0};
+const skField=r=>{const c=(r.collections||[]).find(x=>x&&x!=='Unsorted');return c?c.split('/')[0].trim():isLegal(r)?'Law':'Unsorted'};
+const skMon=t=>new Date(t).toLocaleDateString(undefined,{month:'short',year:'numeric'});
+const skDay=t=>new Date(t).toLocaleDateString(undefined,{day:'numeric',month:'short',year:'numeric'});
+const skAgo=t=>{const d=(Date.now()-t)/864e5;return d<1?'today':d<2?'yesterday':d<30?Math.round(d)+' days ago':d<365?Math.round(d/30.4)+' months ago':(d/365).toFixed(1).replace(/\.0$/,'')+' years ago'};
+const skWeek=()=>Math.floor((Date.now()+3*864e5)/(7*864e5));
+function skSeen(id){if(!id)return;const now=Date.now();lib.seen=lib.seen||{};if(now-(lib.seen[id]||0)<12*36e5)return;lib.seen[id]=now;changed()}
+
+function skBuild(){
+  const now=Date.now(),wrote=new Map(),pairs=new Map();
+  for(const A of lib.drafts?.arts||[])for(const s of A.secs||[]){const ids=[...new Set((s.links||[]).map(l=>l.ref).filter(Boolean))];
+    ids.forEach(id=>wrote.set(id,(wrote.get(id)||0)+1));for(let i=0;i<ids.length;i++)for(let j=i+1;j<ids.length;j++)pairs.set([ids[i],ids[j]].sort().join('|'),[ids[i],ids[j]])}
+  const stars=lib.refs.map(r=>{
+    const all=r.annotations||[],anns=all.filter(a=>a.kind!=='provision'),provs=all.length-anns.length,born=r.added||now;
+    const times=all.map(a=>annTime(a)||born).sort((a,b)=>a-b);
+    const words=anns.reduce((n,a)=>n+String(a.comment||'').length,0)+stripTags(r.notes||'').length;
+    const lit=all.length||/^(read|reading|cited)$/.test(r.status||'');
+    const first=lit?Math.max(born,times[0]||born):0;
+    return{r,id:r.id,field:skField(r),born,first,anns,times,provs,own:words>280||wrote.has(r.id)||anns.some(a=>a.bt),wrote:wrote.get(r.id)||0,
+      last:Math.max(born,times[times.length-1]||0,(lib.seen||{})[r.id]||0)}});
+  stars.sort((a,b)=>a.born-b.born);stars.forEach((s,i)=>s.no=i+1);
+  const byId=new Map(stars.map(s=>[s.id,s]));
+  /* fields, in order of their first book */
+  const F=new Map();for(const s of stars){if(!F.has(s.field))F.set(s.field,[]);F.get(s.field).push(s)}
+  const fields=[...F.entries()].map(([name,list])=>({name,list,w:.8+list.length}));
+  const W=fields.reduce((n,f)=>n+f.w,0)||1;let a=-Math.PI/2;
+  for(const f of fields){f.a0=a;f.span=f.w/W*Math.PI*2;f.mid=a+f.span/2;a+=f.span}
+  /* time rings: months for a young library, years after that */
+  const t0=stars.length?stars[0].born:now,young=now-t0<400*864e5;
+  const unit=t=>{const d=new Date(t),o=new Date(t0);return young?(d.getFullYear()-o.getFullYear())*12+d.getMonth()-o.getMonth():d.getFullYear()-o.getFullYear()};
+  const K=unit(now)+1,rings=[];for(let k=0;k<K;k++){const d=new Date(t0);if(young)d.setMonth(d.getMonth()+k,1);else d.setFullYear(d.getFullYear()+k,0,1);
+    rings.push({k,t:k?(young?new Date(d.getFullYear(),d.getMonth(),1):new Date(d.getFullYear(),0,1)).getTime():t0,label:young?d.toLocaleDateString(undefined,{month:'short'})+(d.getMonth()===0||k===0?' '+d.getFullYear():''):String(d.getFullYear())})}
+  for(const f of fields){
+    f.list.forEach((s,k)=>{const band=(unit(s.born)+.5)/K,j=K>1?(skHash(s.id+'r')-.5)*.8/K:(skHash(s.id+'r')-.5)*.7;
+      s.ring=[f.a0+(.08+.84*skHash(s.id+'a'))*f.span,.12+.88*Math.min(1,Math.max(0,band+j))];
+      s.fk=k;s.fn=f.list.length;s.f=f})}
+  /* supernovas */
+  const novas=[];
+  for(const s of stars){if(s.r.thesis)novas.push({s,kind:'thesis',t:s.r.thesis,label:'Thesis'});
+    for(const x of s.anns)if(x.bt)novas.push({s,kind:'bt',t:x.bt,label:'Breakthrough',a:x})}
+  for(const f of fields){if(f.name==='Unsorted')continue;const lit=f.list.filter(s=>s.first).sort((a,b)=>a.first-b.first);
+    if(lit.length>=3)novas.push({s:lit[2],kind:'field',t:lit[2].first,label:'New field',fname:f.name})}
+  Object.assign(SKY,{stars,byId,fields,rings,t0,now,young,novas,pairs:[...pairs.values()].filter(([x,y])=>byId.get(x)&&byId.get(y)&&byId.get(x).field!==byId.get(y).field)});
+}
+const skT=()=>SKY.t>=1?Date.now():SKY.t0+SKY.t*(SKY.now-SKY.t0);
+function skState(s,T){
+  if(s.born>T)return null;const live=SKY.t>=1;
+  const n=live?s.times.length:s.times.filter(t=>t<=T).length,lit=s.first&&s.first<=T;
+  if(!lit)return{lit:false,L:1,n:0};
+  if(SKY.who==='visit')return{lit:true,L:1,n};
+  const last=live?s.last:Math.max(s.born,...s.times.filter(t=>t<=T)),days=(T-last)/864e5;
+  return{lit:true,L:Math.max(.16,Math.pow(.5,days/(s.own?300:120))),n}}
+const skDim=s=>s.first?Math.max(.16,Math.pow(.5,(Date.now()-s.last)/864e5/(s.own?300:120))):0;
+const skLum=s=>!s.first?0:SKY.who==='visit'?1:skDim(s);
+
+/* geometry */
+function skPos(s){
+  const C=SKY.S/2,R=SKY.R,[ang,rr]=s.ring,p1=[C+Math.cos(ang)*rr*R,C+Math.sin(ang)*rr*R];
+  const f=s.f,many=SKY.fields.length>1,D=many?R*.56:0,cx=C+Math.cos(f.mid)*D,cy=C+Math.sin(f.mid)*D;
+  const rc=Math.max(R*.07,Math.min(R*(.06+.045*Math.sqrt(f.list.length)),many?D*Math.sin(Math.min(f.span,Math.PI)/2)*.92:R*.8));
+  f.cx=cx;f.cy=cy;f.rc=rc;
+  const k=s.fk,rho=rc*Math.sqrt((k+.5)/s.fn),th=k*2.399963+f.mid,p2=[cx+Math.cos(th)*rho,cy+Math.sin(th)*rho];
+  const m=SKY.mix;return[p1[0]+(p2[0]-p1[0])*m,p1[1]+(p2[1]-p1[1])*m]}
+
+/* drawing */
+let skGrain=null;
+function skGrainLayer(S,dpr){const c=document.createElement('canvas');c.width=Math.round(S*dpr);c.height=Math.round(S*dpr);const x=c.getContext('2d');x.scale(dpr,dpr);
+  let h=99;const r=()=>(h=(h*16807)%2147483647)/2147483647;
+  for(let i=0;i<S*S/900;i++){x.fillStyle=`rgba(228,217,191,${.03+r()*.12})`;x.fillRect(r()*S,r()*S,.6,.6)}
+  for(let i=0;i<S*S/5000;i++){x.fillStyle=`rgba(228,217,191,${.12+r()*.18})`;x.beginPath();x.arc(r()*S,r()*S,.45,0,7);x.fill()}
+  return c}
+function skText(x,str,X,Y,o={}){x.save();x.font=o.font||`500 ${o.size||10}px Inter,system-ui,sans-serif`;if('letterSpacing' in x)x.letterSpacing=(o.ls??1.6)+'px';
+  x.fillStyle=o.color||'rgba(228,217,191,.6)';x.textAlign=o.align||'center';x.textBaseline=o.base||'middle';x.fillText(str,X,Y);x.restore()}
+function skArcText(x,str,C,r,mid,o={}){x.save();x.font=`500 ${o.size||10}px Inter,system-ui,sans-serif`;x.fillStyle=o.color||'rgba(228,217,191,.7)';x.textAlign='center';x.textBaseline='middle';
+  const chars=[...str.toUpperCase()],sp=2.2,ws=chars.map(c=>x.measureText(c).width+sp),tot=ws.reduce((a,b)=>a+b,0)-sp;
+  const bottom=Math.sin(mid)>.2,dir=bottom?-1:1;let a=mid-dir*tot/2/r;
+  chars.forEach((c,i)=>{const w=ws[i],aa=a+dir*(w-sp)/2/r;x.save();x.translate(C+Math.cos(aa)*r,C+Math.sin(aa)*r);x.rotate(aa+(bottom?-Math.PI/2:Math.PI/2));x.fillText(c,0,0);x.restore();a+=dir*w/r});
+  x.restore()}
+function skDraw(){
+  SKY.raf=0;const cv=$('#sk-cv');if(!cv||$('#t-sky').classList.contains('hide'))return;
+  const S=SKY.S,dpr=Math.min(2.5,window.devicePixelRatio||1),x=cv.getContext('2d'),C=S/2,R=SKY.R,k=S/700,T=skT(),PAPER='228,217,191';
+  x.setTransform(dpr,0,0,dpr,0,0);x.fillStyle='#0d1015';x.fillRect(0,0,S,S);
+  if(!skGrain||skGrain.width!==Math.round(S*dpr))skGrain=skGrainLayer(S,dpr);x.drawImage(skGrain,0,0,S,S);
+  x.save();x.translate(SKY.px+C,SKY.py+C);x.scale(SKY.z,SKY.z);x.translate(-C,-C);const z=SKY.z,lw=1/z,m=SKY.mix;
+  /* rim and graticule */
+  x.strokeStyle=`rgba(${PAPER},.32)`;x.lineWidth=lw;x.beginPath();x.arc(C,C,R+10,0,7);x.stroke();x.beginPath();x.arc(C,C,R+13,0,7);x.stroke();
+  for(let d=0;d<360;d+=5){const a=d*Math.PI/180,l=d%30?3:7;x.beginPath();x.moveTo(C+Math.cos(a)*(R+13),C+Math.sin(a)*(R+13));x.lineTo(C+Math.cos(a)*(R+13+l),C+Math.sin(a)*(R+13+l));x.stroke()}
+  if(m<1){x.globalAlpha=1-m;const K=SKY.rings.length,every=Math.ceil(K/8);
+    x.setLineDash([1.5*lw,3.5*lw]);
+    SKY.rings.forEach((g,i)=>{if(g.t>T)return;const rr=R*(.12+.88*(i+1)/K);x.strokeStyle=`rgba(${PAPER},.16)`;x.beginPath();x.arc(C,C,rr,0,7);x.stroke();
+      if(i%every===0||i===K-1)skText(x,g.label.toUpperCase(),C+4/z,C-R*(.12+.88*(i+.5)/K),{size:9/z,align:'left',color:`rgba(${PAPER},.45)`,ls:1.4/z})});
+    if(SKY.fields.length>1)for(const f of SKY.fields){x.strokeStyle=`rgba(${PAPER},.12)`;x.beginPath();x.moveTo(C+Math.cos(f.a0)*R*.12,C+Math.sin(f.a0)*R*.12);x.lineTo(C+Math.cos(f.a0)*(R+10),C+Math.sin(f.a0)*(R+10));x.stroke()}
+    x.setLineDash([]);
+    for(const f of SKY.fields)if(f.list.some(s=>s.born<=T))skArcText(x,`${f.name} · ${f.list.filter(s=>s.born<=T).length}`,C,R+27,f.mid,{size:10/Math.max(1,z*.8),color:`rgba(${PAPER},.72)`});
+    x.strokeStyle=`rgba(${PAPER},.5)`;x.beginPath();x.moveTo(C-5,C);x.lineTo(C+5,C);x.moveTo(C,C-5);x.lineTo(C,C+5);x.stroke();x.beginPath();x.arc(C,C,2.2,0,7);x.stroke();
+    x.globalAlpha=1}
+  SKY.stars.forEach(s=>s.p=skPos(s));
+  if(m>0){x.globalAlpha=m;x.setLineDash([2*lw,3*lw]);for(const f of SKY.fields){if(!f.list.some(s=>s.born<=T))continue;x.strokeStyle=`rgba(${PAPER},.22)`;x.lineWidth=lw;x.beginPath();x.arc(f.cx,f.cy,f.rc+12*k,0,7);x.stroke();
+      skText(x,`${f.name} · ${f.list.filter(s=>s.born<=T).length}`.toUpperCase(),f.cx,f.cy+f.rc+24*k,{size:10/Math.max(1,z*.8),color:`rgba(${PAPER},.72)`,ls:1.8})}
+    x.setLineDash([]);x.globalAlpha=1}
+  /* bridges */
+  x.setLineDash([3*lw,3*lw]);x.lineWidth=.9*lw;
+  for(const[a,b]of SKY.pairs){const A=SKY.byId.get(a),B=SKY.byId.get(b);if(A.born>T||B.born>T)continue;const[p,q]=[A.p,B.p],mx=(p[0]+q[0])/2,my=(p[1]+q[1])/2;
+    x.strokeStyle='rgba(132,160,178,.45)';x.beginPath();x.moveTo(p[0],p[1]);x.quadraticCurveTo(mx+(C-mx)*.35,my+(C-my)*.35,q[0],q[1]);x.stroke()}
+  x.setLineDash([]);
+  /* supernova remnants */
+  for(const n of SKY.novas){if(n.t>T)continue;const[px,py]=n.s.p;x.strokeStyle='rgba(196,86,62,.85)';x.lineWidth=lw;
+    if(n.kind==='thesis'){[13,20,29].forEach((r,i)=>{x.setLineDash(i?[2*lw,3*lw]:[]);x.beginPath();x.arc(px,py,r*k+2,0,7);x.stroke()});x.setLineDash([]);
+      for(let i=0;i<12;i++){const a=i*Math.PI/6;x.beginPath();x.moveTo(px+Math.cos(a)*(31*k+3),py+Math.sin(a)*(31*k+3));x.lineTo(px+Math.cos(a)*(37*k+4),py+Math.sin(a)*(37*k+4));x.stroke()}}
+    else{x.setLineDash(n.kind==='field'?[3*lw,2.5*lw]:[]);x.beginPath();x.arc(px,py,(n.kind==='field'?17:12)*k+2,0,7);x.stroke();x.setLineDash([])}}
+  /* stars */
+  const labels=[];
+  for(const s of SKY.stars){const st=skState(s,T);if(!st)continue;const[px,py]=s.p;
+    if(!st.lit){x.fillStyle=`rgba(${PAPER},.28)`;x.beginPath();x.arc(px,py,1.1*k+.4,0,7);x.fill();continue}
+    const L=st.L,rad=(1.7+Math.min(6,Math.sqrt(st.n)*1.15))*k+.6,col=s.own?'214,164,67':PAPER;
+    if(rad>3.4*k){x.strokeStyle=`rgba(${col},${.5*L})`;x.lineWidth=.7*lw;const sp=rad*3.1;x.beginPath();x.moveTo(px-sp,py);x.lineTo(px+sp,py);x.moveTo(px,py-sp);x.lineTo(px,py+sp);x.stroke()}
+    x.fillStyle=`rgba(${col},${L})`;x.beginPath();x.arc(px,py,rad,0,7);x.fill();
+    if(L<.5){x.strokeStyle=`rgba(${col},.35)`;x.lineWidth=.7*lw;x.beginPath();x.arc(px,py,rad+1.6,0,7);x.stroke()}
+    const pl=s.anns.filter(a=>SKY.t>=1||(annTime(a)||s.born)<=T).slice(0,12);
+    if(pl.length){const orb=rad+4.5*k+1;x.strokeStyle=`rgba(${PAPER},${.1*L+.04})`;x.lineWidth=.6*lw;x.beginPath();x.arc(px,py,orb,0,7);x.stroke();
+      pl.forEach((a,i)=>{const an=skHash(a.id||i)*6.283;x.globalAlpha=.35+.65*L;x.fillStyle=a.color||'#aaaaaa';x.beginPath();x.arc(px+Math.cos(an)*orb,py+Math.sin(an)*orb,1.25*k+.35,0,7);x.fill()});x.globalAlpha=1}
+    if(SKY.sel===s.id){x.strokeStyle='rgba(196,86,62,.95)';x.lineWidth=1.2*lw;const q=rad+9*k+3;
+      for(let i=0;i<4;i++){const a=i*Math.PI/2+Math.PI/4;x.beginPath();x.moveTo(px+Math.cos(a)*q,py+Math.sin(a)*q);x.lineTo(px+Math.cos(a)*(q+6*k+2),py+Math.sin(a)*(q+6*k+2));x.stroke()}}
+    s.rad=rad;s.L=L;s.n=st.n}
+  x.restore();
+  /* labels in screen space so they stay crisp and readable at any zoom */
+  const scr=p=>[(p[0]-C)*z+C+SKY.px,(p[1]-C)*z+C+SKY.py],boxes=[];
+  const free=(b,me)=>b[0]>4&&b[1]>4&&b[2]<S-4&&b[3]<S-4&&!boxes.some(o=>o.s!==me&&b[0]<o[2]&&b[2]>o[0]&&b[1]<o[3]&&b[3]>o[1]);
+  const place=(s,str,o)=>{const[sx,sy]=scr(s.p);x.font=o.font;if('letterSpacing' in x)x.letterSpacing=(o.ls||0)+'px';const w=x.measureText(str).width,h=o.h||12,off=(s.rad||3)*z+(o.gap||8);
+    for(const[dx,dy]of[[1,-1],[1,1],[-1,-1],[-1,1]]){const lx=sx+dx*(off+4),ly=sy+dy*(off+2),b=dx>0?[lx,ly-h/2,lx+w,ly+h/2]:[lx-w,ly-h/2,lx,ly+h/2];
+      if(free(b,s)){boxes.push(b);if(o.lead){x.strokeStyle=o.color;x.lineWidth=.8;x.beginPath();x.moveTo(sx+dx*off*.7,sy+dy*off*.7);x.lineTo(lx-dx*2,ly);x.stroke()}
+        x.fillStyle=o.color;x.textAlign=dx>0?'left':'right';x.textBaseline='middle';x.fillText(str,lx,ly);return true}}return false};
+  for(const s of SKY.stars){if(s.born>T||!s.p)continue;const[sx,sy]=scr(s.p),rr=((s.rad||2)+(s.anns.length?5*k:0))*z+1;if(sx>-20&&sy>-20&&sx<S+20&&sy<S+20){const b=[sx-rr,sy-rr,sx+rr,sy+rr];b.s=s;boxes.push(b)}}
+  x.save();
+  const sel=SKY.byId?.get(SKY.sel);if(sel&&sel.born<=T){const a=sel.r.authors?.[0]?.family;place(sel,(a?a+', ':'')+(sel.r.title||'').slice(0,46)+((sel.r.title||'').length>46?'…':''),{font:"italic 15px 'EB Garamond',Georgia,serif",color:'#e4d9bf',h:16,gap:12})}
+  for(const n of [...SKY.novas].sort((a,b)=>(a.kind==='thesis'?-1:0)-(b.kind==='thesis'?-1:0))){if(n.t>T)continue;place(n.s,`${n.label} · ${skMon(n.t)}`.toUpperCase(),{font:'500 10px Inter,system-ui,sans-serif',ls:1.5,color:'rgba(214,120,96,.95)',lead:1,gap:n.kind==='thesis'?30*k:14*k})}
+  const named=SKY.stars.filter(s=>s.born<=T&&s.first&&s.first<=T&&s.n).sort((a,b)=>b.n-a.n).slice(0,Math.round(4+4*z));
+  for(const s of named){const a=s.r.authors?.[0]?.family||(s.r.title||'').split(/\s+/).slice(0,3).join(' ');place(s,`${a}${s.r.year?' '+s.r.year:''}`,{font:"italic 13px 'EB Garamond',Georgia,serif",color:`rgba(228,217,191,${.4+.45*(s.L||1)})`,h:14,gap:6})}
+  x.restore();
+  $('#sk-tl').textContent=SKY.t>=1?'Now':skMon(T);
+}
+function skReq(){if(!SKY.raf)SKY.raf=requestAnimationFrame(skDraw)}
+function skAnimMix(){const goal=SKY.lay==='fields'?1:0;if(SKY.mix===null){SKY.mix=goal;return skReq()}
+  const t0=performance.now(),from=SKY.mix;cancelAnimationFrame(skAnimMix.f);
+  const step=now=>{const p=Math.min(1,(now-t0)/650),e=p<.5?2*p*p:1-Math.pow(-2*p+2,2)/2;SKY.mix=from+(goal-from)*e;skDraw();if(p<1)skAnimMix.f=requestAnimationFrame(step)};skAnimMix.f=requestAnimationFrame(step)}
+function skSize(){const cv=$('#sk-cv');if(!cv)return;const w=cv.parentElement.clientWidth||600,S=Math.max(280,Math.min(w,900)),dpr=Math.min(2.5,window.devicePixelRatio||1);
+  SKY.S=w;SKY.R=w/2-(w<420?40:48);cv.style.height=w+'px';cv.width=Math.round(w*dpr);cv.height=Math.round(w*dpr);skReq()}
+
+/* side column */
+function skSeg(){$$('#sk-lay button').forEach(b=>b.classList.toggle('on',b.dataset.v===SKY.lay));$$('#sk-who button').forEach(b=>b.classList.toggle('on',b.dataset.v===SKY.who))}
+function skSub(){const st=SKY.stars,lit=st.filter(s=>s.first).length,pl=st.reduce((n,s)=>n+s.anns.length,0);
+  $('#sk-sub').textContent=st.length?`${lit} stars lit · ${st.length-lit} still dust · ${pl} planets · ${SKY.novas.length} supernova${SKY.novas.length===1?'':'e'} · since ${skMon(SKY.t0)}`:'Add a book and the first dust appears'}
+function skCard(){
+  const s=SKY.byId?.get(SKY.sel),box=$('#sk-card');if(!s){box.innerHTML='';return}
+  const r=s.r,mine=SKY.who==='mine',L=skLum(s),au=(r.authors||[]).map(a=>[a.given,a.family].filter(Boolean).join(' ')).slice(0,3).join(', ');
+  const anns=[...s.anns].sort((a,b)=>(b.bt?1:0)-(a.bt?1:0)||(annTime(b)-annTime(a)));
+  box.innerHTML=`<div class="sk-h"><span>Catalogue</span><button class="sk-x" data-sk="close" aria-label="Close" style="min-height:0;font-size:15px;color:var(--sk-dim)">×</button></div>
+    <div class="sk-cat">Nº ${String(s.no).padStart(3,'0')} · ${esc(s.field)}</div>
+    <div class="sk-ti">${esc(r.title||'Untitled')}</div><div class="sk-by">${esc(au||'Unknown author')}${r.year?', '+esc(r.year):''}</div>
+    <dl class="sk-dl"><dt>Entered</dt><dd>${skDay(s.born)}</dd><dt>First light</dt><dd>${s.first?skDay(s.first):'Not yet'}</dd>
+      ${mine?`<dt>Last visit</dt><dd>${skAgo(s.last)}</dd><dt>Brightness</dt><dd>${s.first?Math.round(L*100)+'%':'—'}</dd>`:''}
+      <dt>Planets</dt><dd>${s.anns.length}${s.provs?` · ${s.provs} provisions`:''}</dd>${s.wrote?`<dt>In your draft</dt><dd>${s.wrote} section${s.wrote>1?'s':''}</dd>`:''}</dl>
+    <div class="sk-acts">${r.pdf?'<button data-sk="open">Open</button>':''}${mine?`<button data-sk="thesis" class="${r.thesis?'on':''}">${r.thesis?'✦ Thesis':'Mark as thesis'}</button>`:''}</div>
+    ${anns.length?`<ol class="sk-anns">${anns.slice(0,40).map(a=>`<li><span class="sw" style="background:${esc(a.color||'#aaa')}"></span><span>${esc(String(a.text||(a.kind==='image'?'Figure':'Note')).slice(0,180))}${a.comment?`<span class="cm">${esc(stripTags(a.comment).slice(0,160))}</span>`:''}</span>
+      ${mine?`<button class="sk-x ${a.bt?'on':''}" data-sk="bt" data-a="${esc(a.id)}" aria-label="${a.bt?'Remove breakthrough':'Mark as breakthrough'}" title="Breakthrough">✦</button>`:'<span></span>'}</li>`).join('')}</ol>`:''}`}
+function skFade(){
+  const box=$('#sk-fade');if(SKY.who!=='mine'){box.innerHTML='';return}
+  const snooze=store.get('galaxy.sky.snooze',{}),now=Date.now(),wk=skWeek();
+  const fading=SKY.stars.filter(s=>s.first&&s.anns.length&&skDim(s)<.5),ready=fading.filter(s=>!(snooze[s.id]>now));
+  const per=new Map();for(const s of ready){const o=per.get(s.field);if(!o||skDim(s)<skDim(o))per.set(s.field,s)}
+  const pick=[...per.values()].sort((a,b)=>skHash(wk+a.field)-skHash(wk+b.field)).slice(0,3);
+  if(!fading.length){box.innerHTML=`<div class="sk-h"><span>Fading</span></div><div class="sk-empty">Every star is bright.</div>`;return}
+  box.innerHTML=`<div class="sk-h"><span>Fading this week</span><span>${fading.length}</span></div>`+(pick.length?pick.map(s=>{
+    const q=s.anns.filter(a=>a.text||a.comment),a=q.length?q[Math.floor(skHash(wk+s.id)*q.length)]:null,au=s.r.authors?.[0]?.family;
+    return`<figure class="sk-q">${a?`<blockquote>“${esc(String(a.text||stripTags(a.comment)).slice(0,220))}”</blockquote>`:''}
+      <figcaption>${au?esc(au)+', ':''}<i>${esc((s.r.title||'').slice(0,70))}</i> · ${skAgo(s.last)}</figcaption>
+      <div><button data-sk="revisit" data-id="${esc(s.id)}" data-a="${esc(a?.id||'')}">Revisit</button><button data-sk="later" data-id="${esc(s.id)}" style="color:var(--sk-dim)">Later</button></div></figure>`}).join(''):'<div class="sk-empty">Set aside for now.</div>')}
+function skKey(){
+  const mine=SKY.who==='mine',dot=(f,r=4)=>`<svg width="22" height="16"><circle cx="11" cy="8" r="${r}" fill="${f}"/></svg>`;
+  $('#sk-key').innerHTML=`<div class="sk-h"><span>Key</span></div><div class="sk-key">
+    <svg width="22" height="16"><path d="M2 8h18M11 0v16" stroke="rgba(228,217,191,.5)" stroke-width=".8"/><circle cx="11" cy="8" r="4" fill="#e4d9bf"/></svg><span>Book you've read · size is highlights</span>
+    ${dot('#d6a443')}<span>You wrote here: notes, drafts, breakthroughs</span>
+    ${dot('rgba(228,217,191,.35)',1.6)}<span>Not yet read</span>
+    ${mine?`<svg width="22" height="16"><circle cx="11" cy="8" r="4" fill="rgba(228,217,191,.25)"/><circle cx="11" cy="8" r="6.2" fill="none" stroke="rgba(228,217,191,.35)" stroke-width=".8"/></svg><span>Fading: not visited lately</span>`:''}
+    <svg width="22" height="16"><circle cx="11" cy="8" r="6.5" fill="none" stroke="#c4563e" stroke-width=".9"/><circle cx="11" cy="8" r="2" fill="#e4d9bf"/></svg><span>Supernova: thesis, breakthrough, new field</span>
+    <svg width="22" height="16"><path d="M1 12Q11 1 21 12" fill="none" stroke="rgba(132,160,178,.8)" stroke-dasharray="2.5 2.5"/></svg><span>Bridge: fields joined in your draft</span></div>
+    <div class="sk-mean">${(lib.colors||ZPAL.map(([hex,label])=>({hex,label}))).map(c=>`<span style="--c:${esc(c.hex)}">${esc(c.label)}</span>`).join('')}</div>`}
+function skNudge(){const lt=$('#t-lib');if(!lt)return;let n=$('#sk-nudge');
+  if((lib.refs||[]).length)skBuild();const f=(lib.refs||[]).length?SKY.stars.filter(s=>s.first&&s.anns.length&&skDim(s)<.5).length:0;
+  if(!f){n&&n.remove();return}
+  if(!n){n=document.createElement('div');n.id='sk-nudge';lt.prepend(n)}
+  n.innerHTML=`<span>${f} star${f>1?'s are':' is'} fading in your sky</span><button data-go-sky>Visit</button>`;n.querySelector('button').onclick=()=>tab('sky')}
+function renderSky(){skBuild();skSeg();skSub();skCard();skFade();skKey();skSize();skAnimMix()}
+
+/* interaction */
+(function(){
+  const cv=$('#sk-cv'),pts=new Map();let g=null;
+  const world=(cx,cy)=>{const b=cv.getBoundingClientRect(),C=SKY.S/2,X=(cx-b.left)*SKY.S/b.width,Y=(cy-b.top)*SKY.S/b.height;return[(X-C-SKY.px)/SKY.z+C,(Y-C-SKY.py)/SKY.z+C,X,Y]};
+  const zoomAt=(f,X,Y)=>{const C=SKY.S/2,z2=Math.max(1,Math.min(8,SKY.z*f)),r=z2/SKY.z;SKY.px=(X-C)-(X-C-SKY.px)*r;SKY.py=(Y-C)-(Y-C-SKY.py)*r;SKY.z=z2;if(z2===1){SKY.px=SKY.py=0}skReq()};
+  cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);pts.set(e.pointerId,[e.clientX,e.clientY]);
+    g={x:e.clientX,y:e.clientY,px:SKY.px,py:SKY.py,moved:0,d:pts.size===2?Math.hypot(...[...pts.values()].reduce((a,p)=>[p[0]-a[0],p[1]-a[1]])):0,z:SKY.z}});
+  cv.addEventListener('pointermove',e=>{if(!g||!pts.has(e.pointerId))return;pts.set(e.pointerId,[e.clientX,e.clientY]);const sc=SKY.S/cv.getBoundingClientRect().width;
+    if(pts.size===2&&g.d){const P=[...pts.values()],d=Math.hypot(P[1][0]-P[0][0],P[1][1]-P[0][1]),[, ,X,Y]=world((P[0][0]+P[1][0])/2,(P[0][1]+P[1][1])/2);zoomAt(g.z*d/g.d/SKY.z,X,Y);g.moved=9;return}
+    const dx=(e.clientX-g.x)*sc,dy=(e.clientY-g.y)*sc;if(Math.abs(dx)+Math.abs(dy)>6)g.moved=9;if(SKY.z>1&&g.moved){SKY.px=g.px+dx;SKY.py=g.py+dy;skReq()}});
+  const up=e=>{pts.delete(e.pointerId);if(!g)return;if(!g.moved&&!pts.size){const[wx,wy]=world(e.clientX,e.clientY);let best=null,bd=(22/SKY.z)**2;
+      for(const s of SKY.stars){if(!s.p||s.born>skT())continue;const d=(s.p[0]-wx)**2+(s.p[1]-wy)**2;if(d<bd){bd=d;best=s}}
+      SKY.sel=best?best.id:null;skCard();skReq();if(best&&innerWidth<900)setTimeout(()=>$('#sk-card').scrollIntoView({behavior:'smooth',block:'nearest'}),50)}
+    if(!pts.size||g.d)g=null};
+  cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',e=>{pts.delete(e.pointerId);g=null});
+  cv.addEventListener('wheel',e=>{e.preventDefault();const[, ,X,Y]=world(e.clientX,e.clientY);zoomAt(e.deltaY<0?1.15:1/1.15,X,Y)},{passive:false});
+  $('#sk-zin').onclick=()=>zoomAt(1.4,SKY.S/2,SKY.S/2);$('#sk-zout').onclick=()=>zoomAt(1/1.4,SKY.S/2,SKY.S/2);$('#sk-zre').onclick=()=>{SKY.z=1;SKY.px=SKY.py=0;skReq()};
+  $('#sk-lay').onclick=e=>{const b=e.target.closest('button');if(!b)return;SKY.lay=b.dataset.v;store.set('galaxy.sky.lay',SKY.lay);skSeg();skAnimMix()};
+  $('#sk-who').onclick=e=>{const b=e.target.closest('button');if(!b)return;SKY.who=b.dataset.v;skSeg();skCard();skFade();skKey();skReq()};
+  const tl=$('#sk-t');tl.oninput=()=>{SKY.t=+tl.value/1000;if(SKY.play){cancelAnimationFrame(SKY.play);SKY.play=0;$('#sk-play').textContent='Play'}skReq()};
+  $('#sk-play').onclick=()=>{if(SKY.play){cancelAnimationFrame(SKY.play);SKY.play=0;$('#sk-play').textContent='Play';return}
+    $('#sk-play').textContent='Pause';let from=SKY.t>=1?0:SKY.t,t0=performance.now();const dur=9000*(1-from);
+    const step=now=>{SKY.t=Math.min(1,from+(1-from)*(now-t0)/Math.max(1,dur));tl.value=Math.round(SKY.t*1000);skDraw();if(SKY.t<1)SKY.play=requestAnimationFrame(step);else{SKY.play=0;$('#sk-play').textContent='Play'}};SKY.play=requestAnimationFrame(step)};
+  $('#t-sky').addEventListener('click',async e=>{const b=e.target.closest('[data-sk]');if(!b)return;const k=b.dataset.sk;
+    if(k==='close'){SKY.sel=null;skCard();return skReq()}
+    const s=SKY.byId.get(b.dataset.id||SKY.sel);if(!s)return;const r=s.r;
+    if(k==='later'){const z=store.get('galaxy.sky.snooze',{});z[s.id]=Date.now()+14*864e5;store.set('galaxy.sky.snooze',z);return skFade()}
+    if(k==='thesis'){if(r.thesis)delete r.thesis;else r.thesis=Date.now();r.mod=Date.now();changed();return renderSky()}
+    if(k==='bt'){const a=r.annotations.find(x=>x.id===b.dataset.a);if(!a)return;if(a.bt)delete a.bt;else a.bt=Date.now();a.m=Date.now();r.mod=Date.now();changed();return renderSky()}
+    if(k==='open'||k==='revisit'){if(!r.pdf)return toast('No file attached to this book yet');const a=r.annotations.find(x=>x.id===b.dataset.a);
+      await openDoc({id:r.readerDoc||r.pdf,path:r.pdf,name:baseName(r.pdf)});skSeen(r.id);if(a&&a.pno)setTimeout(()=>jumpTo(+a.pno),350)}});
+  if(window.ResizeObserver)new ResizeObserver(()=>{if(!$('#t-sky').classList.contains('hide')){const w=cv.parentElement.clientWidth;if(Math.abs(w-SKY.S)>1)skSize()}}).observe(cv.parentElement);
+  if(document.fonts)document.fonts.ready.then(skReq);
+})();
+
+/* every book opened counts as a visit; the Library tab carries the reminder */
+{const _skOpen=openDoc;openDoc=async function(){const out=await _skOpen.apply(this,arguments);try{if(RD.ref)skSeen(RD.ref.id)}catch{}return out}}
+{const _skRender=render;render=function(){_skRender();try{skNudge();if(!$('#t-sky').classList.contains('hide'))renderSky()}catch(e){console.warn(e)}}}
+
 loadForm(blank());render();
 if(ready()){pull()}
 if(!isNative()&&'serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});

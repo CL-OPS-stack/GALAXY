@@ -55,9 +55,8 @@ nav button.on{border-color:var(--acc);color:var(--acc)}
     <button class="p hide" id="install" style="min-height:38px;padding:6px 12px;font-size:14px">Install app</button>
   </div>
   <nav id="tabs">
-    <button data-t="lib" class="on">Library</button>
+    <button data-t="read" class="on">Read</button>
     <button data-t="sky">Sky</button>
-    <button data-t="read">Read</button>
     <button data-t="add">Add</button>
     <button data-t="bridge">Thesis Bridge</button>
     <button data-t="wb">Workbench</button>
@@ -78,16 +77,7 @@ nav button.on{border-color:var(--acc);color:var(--acc)}
 #stats{display:flex;gap:18px;flex-wrap:wrap;margin:4px 0 14px}
 #stats b{font:700 28px 'Space Grotesk';display:block}
 </style>
-<section id="t-lib">
-  <div id="stats"></div>
-  <div id="libbar">
-    <input id="q" placeholder="Search title, author, DOI, tag, notes…">
-    <select id="fcol"></select>
-    <select id="fstat"><option value="">Any status</option><option>to-read</option><option>reading</option><option>read</option><option>cited</option></select>
-    <select id="fsort"><option value="added">Newest added</option><option value="year">Year</option><option value="author">Author</option><option value="title">Title</option></select>
-  </div>
-  <div id="list" class="grid"></div>
-</section>
+
 
 <style>
 #rshelf .shelf-row{display:flex;gap:10px;align-items:center;justify-content:space-between;border-top:1px solid var(--line);padding:10px 0}
@@ -153,7 +143,7 @@ nav button.on{border-color:var(--acc);color:var(--acc)}
 #rpanel{position:fixed;right:0;top:0;bottom:0;width:min(380px,92vw);z-index:25;background:var(--panel);border-left:1px solid var(--line);overflow:auto;padding:14px}
 #rpanel .it{border-left:6px solid var(--c);padding:6px 10px;margin:8px 0;background:#0e1129;border-radius:6px;font-size:14px;cursor:pointer}
 </style>
-<section id="t-read" class="hide">
+<section id="t-read">
   <div id="rshelf" class="card">
     <div class="row" style="justify-content:space-between">
       <h2 style="margin:0">Read</h2>
@@ -163,6 +153,19 @@ nav button.on{border-color:var(--acc);color:var(--acc)}
     <input id="r-q" placeholder="Search your shelf" style="margin-bottom:6px">
     <div id="r-list"><p class="muted">Connect GitHub in Settings, then tap Refresh shelf.</p></div>
   </div>
+  <details id="allrefs" class="card" style="margin-top:14px">
+    <summary style="cursor:pointer;font-size:17px;padding:4px 0;list-style:none"><b>All references</b> <span class="muted" id="allrefs-n"></span> <span class="muted" style="font-size:13px">· search, edit, cite or delete any entry, with or without a book file</span></summary>
+    <div id="t-lib" style="margin-top:12px">
+  <div id="stats"></div>
+  <div id="libbar">
+    <input id="q" placeholder="Search title, author, DOI, tag, notes…">
+    <select id="fcol"></select>
+    <select id="fstat"><option value="">Any status</option><option>to-read</option><option>reading</option><option>read</option><option>cited</option></select>
+    <select id="fsort"><option value="added">Newest added</option><option value="year">Year</option><option value="author">Author</option><option value="title">Title</option></select>
+  </div>
+  <div id="list" class="grid"></div>
+</div>
+  </details>
 </section>
 <style>
 #rview{display:block;background:#d5e3da;color:#24433a}
@@ -1099,6 +1102,7 @@ function fillScope(sel,anyLabel){const v=sel.value;sel.innerHTML=`<option value=
 function render(){
   fillScope($('#fcol'),'All collections');fillScope($('#bscope'),'Whole library');fillScope($('#exscope'),'Whole library');
   const c=s=>lib.refs.filter(r=>r.status===s).length;
+  $('#allrefs-n').textContent=lib.refs.length;
   $('#stats').innerHTML=[['References',lib.refs.length],['To read',c('to-read')],['Read',c('read')+c('cited')],['Collections',allCols().length]].map(([k,v])=>`<div><b>${v}</b><span class="muted">${k}</span></div>`).join('');
   const q=$('#q').value.toLowerCase(),col=$('#fcol').value,st=$('#fstat').value,so=$('#fsort').value;
   let L=scopeRefs(col).filter(r=>(!st||r.status===st)&&(!q||[r.title,r.key,r.doi,r.container,r.notes,r.highlights,(r.annotations||[]).map(a=>(a.text||'')+' '+(a.comment||'')).join(' '),r.authors.map(a=>a.family+' '+a.given).join(' '),r.tags.join(' ')].join(' ').toLowerCase().includes(q)));
@@ -1149,7 +1153,7 @@ $('#form').onsubmit=async e=>{
     if(!ready())toast('Connect GitHub in Settings to store PDFs');
     else{r.pdf=`${cfg.data}/pdfs/${r.key}.pdf`;await qPut(r.pdf,{path:r.pdf,base64:await fileB64(file)});toast(navigator.onLine?'PDF uploads with the next sync':'PDF saved; uploads when online')}
   }
-  changed();toast('Saved @'+r.key);loadForm(blank());tab('lib');
+  changed();toast('Saved @'+r.key);loadForm(blank());tab('read');$('#allrefs').open=true;
 };
 $('#list').onclick=async e=>{
   const b=e.target.closest('button[data-a]');if(!b)return;const r=lib.refs.find(x=>x.id===b.dataset.id);if(!r)return;
@@ -3750,10 +3754,10 @@ function skKey(){
     <svg width="22" height="16"><circle cx="11" cy="8" r="6.5" fill="none" stroke="#c4563e" stroke-width=".9"/><circle cx="11" cy="8" r="2" fill="#e4d9bf"/></svg><span>Supernova: thesis, breakthrough, new field</span>
     <svg width="22" height="16"><path d="M1 12Q11 1 21 12" fill="none" stroke="rgba(132,160,178,.8)" stroke-dasharray="2.5 2.5"/></svg><span>Bridge: fields joined in your draft</span></div>
     <div class="sk-mean">${(lib.colors||ZPAL.map(([hex,label])=>({hex,label}))).map(c=>`<span style="--c:${esc(c.hex)}">${esc(c.label)}</span>`).join('')}</div>`}
-function skNudge(){const lt=$('#t-lib');if(!lt)return;let n=$('#sk-nudge');
+function skNudge(){const lt=$('#rshelf');if(!lt)return;let n=$('#sk-nudge');
   if((lib.refs||[]).length)skBuild();const f=(lib.refs||[]).length?SKY.stars.filter(s=>s.first&&s.anns.length&&skDim(s)<.5).length:0;
   if(!f){n&&n.remove();return}
-  if(!n){n=document.createElement('div');n.id='sk-nudge';lt.prepend(n)}
+  if(!n){n=document.createElement('div');n.id='sk-nudge';lt.before(n)}
   n.innerHTML=`<span>${f} star${f>1?'s are':' is'} fading in your sky</span><button data-go-sky>Visit</button>`;n.querySelector('button').onclick=()=>tab('sky')}
 function renderSky(){skBuild();skSeg();skSub();skCard();skFade();skKey();skSize();skAnimMix()}
 
@@ -3798,6 +3802,7 @@ function renderSky(){skBuild();skSeg();skSub();skCard();skFade();skKey();skSize(
 
 loadForm(blank());render();
 if(ready()){pull()}
+renderShelf();if(ready()&&navigator.onLine)refreshShelf();
 if(!isNative()&&'serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 let deferred;addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('#install').classList.remove('hide')});
 $('#install').onclick=async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice.catch(()=>{});deferred=null;$('#install').classList.add('hide')};

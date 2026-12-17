@@ -1109,7 +1109,7 @@ function render(){
     <div class="meta">${isLegal(r)&&jurOf(r)!=='PH'?esc(jurName(jurOf(r)))+' · ':''}${esc(r.authors.slice(0,3).map(a=>a.family).join(', '))}${r.authors.length>3?' et al.':''} · ${esc(r.year||'n.d.')}${r.container?' · '+it(r.container):''}</div>
     <div class="meta">@${esc(r.key)}${r.doi?` · <a href="https://doi.org/${esc(r.doi)}" target="_blank" rel="noopener">DOI</a>`:''}${r.pdf?' · PDF':''}</div>
     <div style="margin-top:6px">${r.retracted?'<span class="chip r">Retracted</span>':''}<span class="chip">${esc(r.status)}</span>${(r.annotations||[]).length?`<span class="chip">✎ ${r.annotations.length} highlights</span>`:''}${r.collections.map(x=>`<span class="chip">▣ ${esc(x)}</span>`).join('')}${r.tags.map(x=>`<span class="chip">#${esc(x)}</span>`).join('')}</div>
-    <div class="row acts"><button data-a="edit" data-id="${esc(r.id)}">Edit</button><button data-a="cite" data-id="${esc(r.id)}">Cite</button><button data-a="obs" data-id="${esc(r.id)}">To Obsidian</button>${r.pdf?`<button data-a="read" data-id="${esc(r.id)}">Read</button>`:''}<button class="d" data-a="del" data-id="${esc(r.id)}">Delete</button></div>
+    <div class="row acts"><button data-a="edit" data-id="${esc(r.id)}">Edit</button><button data-a="cite" data-id="${esc(r.id)}">Cite</button><button data-a="obs" data-id="${esc(r.id)}">To Obsidian</button>${r.pdf?`<button data-a="read" data-id="${esc(r.id)}">Read</button>`:''}${(r.annotations||[]).length?`<button data-a="hl" data-id="${esc(r.id)}">Highlights</button>`:''}<button class="d" data-a="del" data-id="${esc(r.id)}">Delete</button></div>
   </article>`).join(''):`<div class="card muted">No references yet. Use Add, or Import a .bib / .ris file from Zotero or Mendeley.</div>`;
   renderBridge();
 }
@@ -1154,6 +1154,7 @@ $('#form').onsubmit=async e=>{
 $('#list').onclick=async e=>{
   const b=e.target.closest('button[data-a]');if(!b)return;const r=lib.refs.find(x=>x.id===b.dataset.id);if(!r)return;
   if(b.dataset.a==='obs')return sendObs(r);
+  if(b.dataset.a==='hl')return hlView(r);
   if(b.dataset.a==='read')return openDoc({id:r.readerDoc||r.pdf,path:r.pdf,name:baseName(r.pdf)});
   if(b.dataset.a==='edit'){loadForm(r);tab('add');scrollTo(0,0)}
   if(b.dataset.a==='del')dialog(`<h3>Delete “${esc(r.title)}”?</h3><p class="muted">It is removed from every device on the next sync.</p>`,()=>{lib.refs=lib.refs.filter(x=>x!==r);lib.deleted[r.id]=Date.now();changed()});
@@ -1616,7 +1617,7 @@ async function renderShelf(){
   for(const d of all){const g=d.path?dirOf(d.path):'(on this tablet)';(groups[g]=groups[g]||[]).push(d)}
   const keys=Object.keys(groups).sort((a,b)=>(a==='books')-(b==='books')||shelfName(a).localeCompare(shelfName(b)));
   const row=d=>{const r=docRef(d),p=pos[d.id];return `<div class="shelf-row"><div style="flex:1 1 200px"><b>${esc(cleanName(d.name))}</b> ${r?ubadge(r):''}${r&&r.title&&r.authors.length?`<span class="muted" style="display:block;font-size:13px">${esc(shortAuthors(r.authors))}${r.year?', '+esc(r.year):''} · ${esc(r.title.slice(0,80))}</span>`:''}
-    <span class="muted">${isClip(d.name)?'Clipped page':/\.epub$/i.test(d.name)?'EPUB':'PDF'} · ${d.size?(d.size/1048576).toFixed(1)+' MB · ':''}${p?'last read '+esc(fmtPage(p.label||p.n))+' · ':''}${r?`${(r.annotations||[]).length} highlights`:'no highlights yet'}${store.get('galaxy.toobig',[]).some(x=>x.path===d.path)?` · <span class="lostb">⚠ ${(d.size/1048576||0).toFixed(1)} MB — too big to upload, only on this device. Tap Shrink.</span>`:''}${r&&r.compressed?` · shrunk (${esc(SHRINK_PRESETS[r.compressed.preset]?.label||r.compressed.preset)}, ${esc(r.compressed.date)})`:''}</span></div>
+    <span class="muted">${isClip(d.name)?'Clipped page':/\.epub$/i.test(d.name)?'EPUB':'PDF'} · ${d.size?(d.size/1048576).toFixed(1)+' MB · ':''}${p?'last read '+esc(fmtPage(p.label||p.n))+' · ':''}${r?`${(r.annotations||[]).length} highlights`:'no highlights yet'}${store.get('galaxy.toobig',[]).some(x=>x.path===d.path)?` · <span class="lostb">⚠ ${(d.size/1048576||0).toFixed(1)} MB — too big to upload, only on this device. Its highlights still sync. Tap Shrink.</span>`:''}${r&&r.compressed?` · shrunk (${esc(SHRINK_PRESETS[r.compressed.preset]?.label||r.compressed.preset)}, ${esc(r.compressed.date)})`:''}</span></div>
     <div class="row"><button data-dt="${esc(d.id)}">Details</button>${isClip(d.name)?'':`<button data-sh="${esc(d.id)}" title="Make the file smaller">Shrink</button>`}${d.path?`<button data-mv="${esc(d.id)}" aria-label="Move or rename">Move / rename</button>`:''}<button class="p" data-rd="${esc(d.id)}">${p?'Continue':'Read'}</button></div></div>`};
   const html=keys.map(k=>{const L=groups[k].filter(d=>!q||d.name.toLowerCase().includes(q)).sort((a,b)=>a.name.localeCompare(b.name));
     if(q&&!L.length)return '';const open=q||shelfOpen[k]!==false;
@@ -1772,7 +1773,8 @@ async function loadBytes(d){
   if(!d.path)throw new Error('This PDF is not on this device any more. Open it again.');
   if(!navigator.onLine)throw new Error('Not downloaded yet. Open it once while online to read it offline.');
   if(!ready())throw new Error('Connect GitHub in Settings first.');
-  const res=await gh(`${R()}/contents/${encPath(d.path)}?ref=${encodeURIComponent(cfg.branch)}`,{},'application/vnd.github.raw+json');
+  let res;try{res=await gh(`${R()}/contents/${encPath(d.path)}?ref=${encodeURIComponent(cfg.branch)}`,{},'application/vnd.github.raw+json')}
+  catch(e){if(/not found|404/i.test(e.message||''))throw new Error('This book file isn’t in your repo. It may be too big to upload, or still waiting on the device you added it from.');throw e}
   const b=await res.blob();await pdfPut(d.id,b);return b;
 }
 async function openDoc(d){
@@ -1799,7 +1801,7 @@ async function openDoc(d){
       const g=guessRef({name:d.name},{doi:(first.match(/10\.\d{4,9}\/[^\s"<>]+/)||[''])[0].replace(/[.,;)]$/,''),first});
       if(g){RD.ref=g;g.readerDoc=d.id;if(d.path&&!g.pdf)g.pdf=d.path;store.set('galaxy.lib',lib)} RD.first=first}
     buildPages(rpos()[d.id]?.n||1);renderPal();setTimeout(upgradeAnchors,1200);
-  }catch(e){$('#rpno').textContent='';$('#rpages').innerHTML=`<div class="card" style="max-width:560px;margin:20px auto">${esc(e.message||e)}</div>`}
+  }catch(e){$('#rpno').textContent='';const hr=RD.ref,hn=(hr?.annotations||[]).length;$('#rpages').innerHTML=`<div class="card" style="max-width:560px;margin:20px auto;color:var(--ink)">${esc(e.message||e)}${hn?`<p class="muted">The book file isn’t here, but its ${hn} highlight${hn>1?'s are':' is'} saved.</p><button class="p" id="r-showhl">Show highlights</button>`:''}</div>`;if(hn)$('#r-showhl').onclick=()=>hlView(hr,{noOpen:1})}
 }
 function pageWidth(){const s=$('#rscroll'),c=getComputedStyle(s);return Math.min(s.clientWidth-parseFloat(c.paddingLeft)-parseFloat(c.paddingRight),1100)*RD.zoom}
 let rObs;
@@ -3543,6 +3545,21 @@ $('#s-forget').onclick=()=>{cfg.token='';$('#s-token').value='';store.set('galax
 
 $('#bstyle').value=store.get('galaxy.style','turabian');
 $('#bstyle').addEventListener('change',()=>store.set('galaxy.style',$('#bstyle').value));
+
+/* read a book's highlights without the book file (too big to upload, or not on this device) */
+function hlView(r,o={}){
+  const pal=palOf(r)||lib.colors,A=(r.annotations||[]).filter(a=>!isProv(a)),PV=(r.annotations||[]).filter(isProv),groups=pal.map(()=>[]);
+  A.forEach(a=>groups[catOf(a.color,pal)].push(a));
+  const pg=a=>a.page?(/^\d/.test(String(a.page))?'p. '+a.page:a.page):'';
+  const item=a=>`<li style="padding:8px 0;border-top:1px solid var(--line);list-style:none">${a.kind==='image'&&a.data?`<img src="${esc(a.data)}" alt="Figure" style="max-width:100%;border-radius:6px">`:a.text?`<div>“${esc(String(a.text).replace(/\s+/g,' ').trim())}”</div>`:''}
+    ${a.comment?`<div class="muted" style="white-space:pre-wrap;margin-top:4px">${esc(stripTags(String(a.comment).replace(/<(br|\/p|\/div|\/li)[^>]*>/gi,'\n')))}</div>`:''}<div class="muted" style="font-size:13px">${esc(pg(a))}${a.bt?' · ✦ breakthrough':''}</div></li>`;
+  dialog(`<h3 style="margin-bottom:2px">${esc(r.title||'Untitled')}</h3><p class="muted" style="margin-top:0">${A.length} highlight${A.length===1?'':'s'}${PV.length?` · ${PV.length} provisions`:''} · saved in your repo</p>
+    <div class="row"><button id="hv-copy">Copy as Markdown</button>${r.pdf&&!o.noOpen?'<button id="hv-open">Open the book</button>':''}</div>
+    ${groups.map((g,i)=>g.length?`<h4 style="margin:16px 0 4px;display:flex;gap:8px;align-items:center"><span style="width:12px;height:12px;border-radius:50%;background:${esc(pal[i].hex)}"></span>${esc(pal[i].label)} · ${g.length}</h4><ul style="margin:0;padding:0">${g.sort((x,y)=>pnum(x.page)-pnum(y.page)).map(item).join('')}</ul>`:'').join('')}
+    ${PV.length?`<h4 style="margin:16px 0 4px">Provisions · ${PV.length}</h4><ul style="margin:0;padding:0">${PV.map(a=>`<li style="padding:6px 0;border-top:1px solid var(--line);list-style:none"><b>${esc(a.label||'')}</b> <span class="muted">${esc(String(a.text||'').slice(0,160))}</span></li>`).join('')}</ul>`:''}`);
+  $('#hv-copy').onclick=()=>{navigator.clipboard?.writeText(`# ${r.title||''}\n\n`+hlMd(r)).then(()=>toast('Copied'),()=>toast('Copy failed'))};
+  if($('#hv-open'))$('#hv-open').onclick=()=>{$('#dlg').close();openDoc({id:r.readerDoc||r.pdf,path:r.pdf,name:baseName(r.pdf)})};
+}
 /* ---------- Sky: the library drawn as a star chart ---------- */
 const SKY={lay:store.get('galaxy.sky.lay','rings'),who:'mine',t:1,z:1,px:0,py:0,sel:null,mix:null,stars:[],novas:[],pairs:[],S:600,raf:0,play:0};
 const skHash=s=>{let h=2166136261;for(const c of String(s)){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return(h>>>0)/4294967296};

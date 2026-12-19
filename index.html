@@ -1785,7 +1785,7 @@ function detailsDialog(d,onDone){
 
 /* open & render */
 async function loadBytes(d){
-  const c=await pdfGet(d.id);if(c)return c;RD.loading=1;try{return await loadBytesNet(d)}finally{RD.loading=0}
+  const c=await pdfGet(d.id);if(c&&(!d.size||!d.path||c.size===d.size||!navigator.onLine||!ready()))return c;RD.loading=1;try{return await loadBytesNet(d)}finally{RD.loading=0}
 }
 async function loadBytesNet(d){
   if(!d.path)throw new Error('This PDF is not on this device any more. Open it again.');
@@ -3634,13 +3634,14 @@ async function bgBooks(force){
   BG.on=true;bgStat();try{navigator.storage?.persist?.()}catch{}
   let got=0;
   try{const have=await pdfKeys(),pos=rpos();
-    const todo=shelfDocs().filter(d=>d.path&&!have.has(d.id)).sort((a,b)=>((pos[b.id]?.t||0)-(pos[a.id]?.t||0))||((a.size||0)-(b.size||0)));
+    const stale=new Set();for(const d of shelfDocs())if(d.path&&d.size&&have.has(d.id)){const c=await pdfGet(d.id);if(c&&c.size!==d.size)stale.add(d.id)}
+    const todo=shelfDocs().filter(d=>d.path&&(!have.has(d.id)||stale.has(d.id))).sort((a,b)=>((pos[b.id]?.t||0)-(pos[a.id]?.t||0))||((a.size||0)-(b.size||0)));
     for(const d of todo){
       if(!navigator.onLine||(!force&&(store.get('galaxy.keepbooks',true)===false||!onWifi())))break;
       while(RD.loading)await new Promise(r=>setTimeout(r,2000));
       const e=await navigator.storage?.estimate?.().catch(()=>null);if(e&&e.quota&&e.usage+(d.size||0)>e.quota*.6)break;
       try{const res=await gh(`${R()}/contents/${encPath(d.path)}?ref=${encodeURIComponent(cfg.branch)}`,{},'application/vnd.github.raw+json'),b=await res.blob();
-        if(!(await pdfGet(d.id))){await pdfPut(d.id,b);got++}}catch(e){}
+        const cur=await pdfGet(d.id);if(!cur||cur.size!==b.size){await pdfPut(d.id,b);got++}}catch(e){}
       bgStat()}
   }finally{BG.on=false;bgStat();if(got&&!$('#t-read').classList.contains('hide'))renderShelf()}}
 async function bgStat(){const el=$('#s-keepst');if(!el)return;$('#s-keep').checked=store.get('galaxy.keepbooks',true)!==false;

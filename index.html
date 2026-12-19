@@ -476,6 +476,13 @@ nav button.on{border-color:var(--acc);color:var(--acc)}
 
 <section id="t-set" class="hide">
   <div class="card">
+    <h2>Books on this tablet</h2>
+    <p class="muted">On Wi-Fi, GALAXY downloads your books in the background, starting with the ones you are reading, so they open without waiting for GitHub. Scanned books also keep their pages as pictures, so they show at once.</p>
+    <label style="display:flex;gap:10px;align-items:center;margin:8px 0"><input type="checkbox" id="s-keep" style="width:auto;min-height:0"> Download my books on Wi-Fi</label>
+    <p class="muted" id="s-keepst"></p>
+    <div class="row"><button id="s-keepnow">Download all now</button><button id="s-pcclear">Clear saved pages</button></div>
+  </div>
+  <div class="card">
     <h2>GitHub storage</h2>
     <p class="muted">Use a private repo for the library and a fine-grained token limited to that repo, with Contents: Read and write. The token stays in this browser only.</p>
     <div class="grid">
@@ -1131,7 +1138,7 @@ function renderBridge(){
 $('#fnlist').onclick=e=>{const b=e.target.closest('button[data-fn]');if(!b)return;const r=lib.refs.find(x=>x.id===b.dataset.id);if(r)copyRich(b.dataset.fn==='full'?tNote(r,''):tShort(r,''))};
 function dialog(html,yes){$('#dlgbody').innerHTML=html;if(typeof enhanceNotes==='function')setTimeout(()=>enhanceNotes($('#dlgbody')),0);const y=$('#dlgyes');y.classList.toggle('hide',!yes);y.onclick=()=>{$('#dlg').close();yes&&yes()};$('#dlg').showModal()}
 $('#dlgno').onclick=()=>$('#dlg').close();
-function tab(t){$$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$$('main>section').forEach(s=>s.classList.toggle('hide',s.id!=='t-'+t));if(t==='bridge')renderBridge();if(t==='wb')renderWB();if(t==='sky')renderSky()}
+function tab(t){$$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$$('main>section').forEach(s=>s.classList.toggle('hide',s.id!=='t-'+t));if(t==='bridge')renderBridge();if(t==='wb')renderWB();if(t==='sky')renderSky();if(t==='set')bgStat()}
 $('#tabs').onclick=e=>{const b=e.target.closest('button');if(b)tab(b.dataset.t)};
 ['#q','#fcol','#fstat','#fsort'].forEach(s=>$(s).addEventListener('input',render));
 ['#bscope','#bstyle'].forEach(s=>$(s).addEventListener('input',renderBridge));
@@ -1419,6 +1426,9 @@ async function pdfjs(){
   L.GlobalWorkerOptions.workerSrc=V+base+'pdf.worker.min.mjs';
   return pdfjs.L=L;
 }
+/* the reader keeps one engine (and its JPEG 2000 / JBIG2 decoders) alive instead of starting a new one per book */
+async function pdfWorker(){const L=await pdfjs();if(!pdfWorker.w||pdfWorker.w.destroyed)pdfWorker.w=new L.PDFWorker({name:'galaxy-reader'});return pdfWorker.w}
+function warmPdf(){const go=()=>pdfWorker().catch(()=>{});('requestIdleCallback' in window)?requestIdleCallback(go,{timeout:4000}):setTimeout(go,2500)}
 const hex=c=>c&&c.length>=3?'#'+[0,1,2].map(i=>Math.round(c[i]).toString(16).padStart(2,'0')).join(''):'#ffd400';
 function quads(a){
   const q=a.quadPoints;const box=xs=>{const X=xs.map(p=>p[0]),Y=xs.map(p=>p[1]);return[Math.min(...X),Math.min(...Y),Math.max(...X),Math.max(...Y)]};
@@ -1611,18 +1621,19 @@ async function refreshShelf(){
     const inRepo=new Set(t.tree.map(x=>x.path)),pending=new Set((await qAll()).map(q=>q[0]));
     store.set('galaxy.localdocs',store.get('galaxy.localdocs',[]).filter(d=>!d.path||(!inRepo.has(d.path)&&pending.has(d.path))));
   }catch(e){toast('Shelf failed: '+(e.status||e.message))}
-  renderShelf();
+  renderShelf();setTimeout(()=>bgBooks(),4000);
 }
 function docRef(d){return lib.refs.find(r=>r.readerDoc===d.id||(d.path&&r.pdf===d.path))}
 const shelfDocs=()=>[...store.get('galaxy.localdocs',[]),...store.get('galaxy.shelf',[])].filter((d,i,a)=>a.findIndex(x=>x.id===d.id)===i);
 const shelfOpen=store.get('galaxy.shelfopen',{});
 async function renderShelf(){
+  const have=await pdfKeys();
   const q=($('#r-q').value||'').toLowerCase(),pos=rpos(),all=shelfDocs();
   const groups={};for(const f of store.get('galaxy.folders',[]))groups[f]=[];
   for(const d of all){const g=d.path?dirOf(d.path):'(on this tablet)';(groups[g]=groups[g]||[]).push(d)}
   const keys=Object.keys(groups).sort((a,b)=>(a==='books')-(b==='books')||shelfName(a).localeCompare(shelfName(b)));
   const row=d=>{const r=docRef(d),p=pos[d.id];return `<div class="shelf-row"><div style="flex:1 1 200px"><b>${esc(cleanName(d.name))}</b> ${r?ubadge(r):''}${r&&r.title&&r.authors.length?`<span class="muted" style="display:block;font-size:13px">${esc(shortAuthors(r.authors))}${r.year?', '+esc(r.year):''} · ${esc(r.title.slice(0,80))}</span>`:''}
-    <span class="muted">${isClip(d.name)?'Clipped page':/\.epub$/i.test(d.name)?'EPUB':'PDF'} · ${d.size?(d.size/1048576).toFixed(1)+' MB · ':''}${p?'last read '+esc(fmtPage(p.label||p.n))+' · ':''}${r?`${(r.annotations||[]).length} highlights`:'no highlights yet'}${store.get('galaxy.toobig',[]).some(x=>x.path===d.path)?` · <span class="lostb">⚠ ${(d.size/1048576||0).toFixed(1)} MB — too big to upload, only on this device. Its highlights still sync. Tap Shrink.</span>`:''}${r&&r.compressed?` · shrunk (${esc(SHRINK_PRESETS[r.compressed.preset]?.label||r.compressed.preset)}, ${esc(r.compressed.date)})`:''}</span></div>
+    <span class="muted">${isClip(d.name)?'Clipped page':/\.epub$/i.test(d.name)?'EPUB':'PDF'} · ${d.size?(d.size/1048576).toFixed(1)+' MB · ':''}${have.has(d.id)?'on this tablet · ':''}${p?'last read '+esc(fmtPage(p.label||p.n))+' · ':''}${r?`${(r.annotations||[]).length} highlights`:'no highlights yet'}${store.get('galaxy.toobig',[]).some(x=>x.path===d.path)?` · <span class="lostb">⚠ ${(d.size/1048576||0).toFixed(1)} MB — too big to upload, only on this device. Its highlights still sync. Tap Shrink.</span>`:''}${r&&r.compressed?` · shrunk (${esc(SHRINK_PRESETS[r.compressed.preset]?.label||r.compressed.preset)}, ${esc(r.compressed.date)})`:''}</span></div>
     <div class="row"><button data-dt="${esc(d.id)}">Details</button>${isClip(d.name)?'':`<button data-sh="${esc(d.id)}" title="Make the file smaller">Shrink</button>`}${d.path?`<button data-mv="${esc(d.id)}" aria-label="Move or rename">Move / rename</button>`:''}<button class="p" data-rd="${esc(d.id)}">${p?'Continue':'Read'}</button></div></div>`};
   const html=keys.map(k=>{const L=groups[k].filter(d=>!q||d.name.toLowerCase().includes(q)).sort((a,b)=>a.name.localeCompare(b.name));
     if(q&&!L.length)return '';const open=q||shelfOpen[k]!==false;
@@ -1774,7 +1785,9 @@ function detailsDialog(d,onDone){
 
 /* open & render */
 async function loadBytes(d){
-  const c=await pdfGet(d.id);if(c)return c;
+  const c=await pdfGet(d.id);if(c)return c;RD.loading=1;try{return await loadBytesNet(d)}finally{RD.loading=0}
+}
+async function loadBytesNet(d){
   if(!d.path)throw new Error('This PDF is not on this device any more. Open it again.');
   if(!navigator.onLine)throw new Error('Not downloaded yet. Open it once while online to read it offline.');
   if(!ready())throw new Error('Connect GitHub in Settings first.');
@@ -1804,8 +1817,8 @@ async function openDoc(d){
       if(EPM()){$('#rtext').style.zoom='';await epLoad(RD.n,rpos()[d.id]?.f||0)}else buildText();showPno();renderPal();setTimeout(upgradeAnchors,1200);return;
     }
     RD.epub=null;$('#rview').classList.remove('epubui','eppages','immersive');$('#r-ink').classList.remove('hide');$('#r-mode').classList.remove('hide');$('#r-pen').classList.remove('hide');$('#r-area').classList.remove('hide');$('#rtext').classList.remove('epubmode');$('#rscroll').classList.remove('epub');$('#rtext').style.zoom='';
-    RD.L=await pdfjs();
-    RD.pdf=await RD.L.getDocument({data:new Uint8Array(await blob.arrayBuffer()),cMapUrl:PDFJS_BASE+'cmaps/',cMapPacked:true,standardFontDataUrl:PDFJS_BASE+'standard_fonts/',wasmUrl:PDFJS_BASE+'wasm/'}).promise;
+    RD.L=await pdfjs();try{RD.task?.destroy()}catch{}
+    RD.task=RD.L.getDocument({worker:await pdfWorker(),data:new Uint8Array(await blob.arrayBuffer()),cMapUrl:PDFJS_BASE+'cmaps/',cMapPacked:true,standardFontDataUrl:PDFJS_BASE+'standard_fonts/',wasmUrl:PDFJS_BASE+'wasm/'});RD.pdf=await RD.task.promise;
     RD.labels=await RD.pdf.getPageLabels().catch(()=>null);RD.count=RD.pdf.numPages;
     if(!RD.ref){const p1=await RD.pdf.getPage(1),tc=await p1.getTextContent(),first=tc.items.map(i=>i.str).join(' ');
       const g=guessRef({name:d.name},{doi:(first.match(/10\.\d{4,9}\/[^\s"<>]+/)||[''])[0].replace(/[.,;)]$/,''),first});
@@ -1830,10 +1843,13 @@ function unrender(div){if(div.dataset.r!=='1')return;div.dataset.r='';div.queryS
 const RQ={busy:false,jobs:[]};
 const rqDo=(n,run,pre)=>new Promise((res,rej)=>{RQ.jobs.push({n,run,res,rej,pre});rqPump()});
 async function rqPump(){if(RQ.busy)return;RQ.busy=true;
-  try{while(RQ.jobs.length){RQ.jobs.sort((a,b)=>(a.pre-b.pre)*1e5+Math.abs(a.n-RD.n)-Math.abs(b.n-RD.n));const j=RQ.jobs.shift();try{j.res(await j.run())}catch(e){j.rej(e)}}}
+  try{while(RQ.jobs.length){RQ.jobs.sort((a,b)=>(a.pre-b.pre)*1e5+Math.abs(a.n-RD.n)-Math.abs(b.n-RD.n));
+    if(RQ.jobs[0].pre&&performance.now()-(RD.lastScroll||0)<900){await new Promise(r=>setTimeout(r,300));continue}
+    const j=RQ.jobs.shift();try{j.res(await j.run())}catch(e){j.rej(e)}}}
   finally{RQ.busy=false}}
 function rqClear(){for(const j of RQ.jobs.splice(0))j.rej(new Error('closed'))}
-const PC_MAX=400*1048576;
+let PC_MAX=400*1048576;
+navigator.storage?.estimate?.().then(e=>{if(e&&e.quota)PC_MAX=Math.max(400*1048576,Math.min(3*1073741824,e.quota*.25))}).catch(()=>{});
 const pcDB=()=>pcDB.p||(pcDB.p=new Promise((res,rej)=>{try{const r=indexedDB.open('galaxy-pages',1);r.onupgradeneeded=()=>r.result.createObjectStore('p');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}}));
 const pcKey=(doc,n,w)=>`${doc.id}|${doc.sha||doc.size||''}|${n}|${Math.round(w)}`;
 async function pcGet(k){try{const db=await pcDB();return await new Promise(res=>{const g=db.transaction('p').objectStore('p').get(k);g.onsuccess=()=>res(g.result||null);g.onerror=()=>res(null)})}catch{return null}}
@@ -1846,22 +1862,26 @@ async function pcDrop(id){try{const db=await pcDB();await new Promise(res=>{cons
 const pcSnap=c=>new Promise(res=>c.toBlob(b=>b&&b.type==='image/webp'?res(b):c.toBlob(res,'image/jpeg',.82),'image/webp',.82));
 async function drawPdfPage(page,vp,dpr,c){c.width=Math.floor(vp.width*dpr);c.height=Math.floor(vp.height*dpr);
   const t=performance.now();await page.render({canvas:c,canvasContext:c.getContext('2d'),viewport:vp,transform:dpr!==1?[dpr,0,0,dpr,0,0]:null}).promise;return performance.now()-t}
-function prefetchPages(n){if(!RD.slow)return;const doc=RD.doc,pdf=RD.pdf;
-  for(let m=n+1;m<=Math.min(RD.count,n+3);m++){if(RD.pages[m-1]?.dataset.r)continue;if(RQ.jobs.some(j=>j.n===m))continue;
-    rqDo(m,async()=>{if(RD.pdf!==pdf||Math.abs(m-RD.n)>6)return;const page=await pdf.getPage(m),vp=page.getViewport({scale:pageWidth()/page.getViewport({scale:1}).width}),k=pcKey(doc,m,vp.width);
-      if(await pcGet(k))return;const c=document.createElement('canvas');await drawPdfPage(page,vp,Math.min(devicePixelRatio||1,2),c);if(RD.pdf===pdf)await pcPut(doc,k,await pcSnap(c))},1).catch(()=>{})}}
+function prefetchPages(n){if(!RD.slow||RD.prep===RD.pdf)return;RD.prep=RD.pdf;const doc=RD.doc,pdf=RD.pdf,dpr=Math.min(devicePixelRatio||1,2);
+  for(let m=1;m<=RD.count;m++){if(m===n)continue;
+    rqDo(m,async()=>{if(RD.pdf!==pdf)return;const d=RD.pages[m-1];if(d&&d.dataset.r)return;
+      const page=await pdf.getPage(m),vp=page.getViewport({scale:pageWidth()/page.getViewport({scale:1}).width}),k=pcKey(doc,m,vp.width);
+      if(await pcGet(k))return;const c=document.createElement('canvas');await drawPdfPage(page,vp,dpr,c);page.cleanup();
+      if(RD.pdf===pdf)await pcPut(doc,k,await pcSnap(c));c.width=c.height=1;
+      await new Promise(r=>setTimeout(r,60))},1).catch(()=>{})}}
 async function renderPage(div){
   if(div.dataset.r)return;div.dataset.r='busy';const pdf=RD.pdf,doc=RD.doc;
   try{
+    const showPic=blob=>{const im=new Image();im.className='pimg';im.alt='';im.src=URL.createObjectURL(blob);div.prepend(im)};
+    const early=await pcGet(pcKey(doc,+div.dataset.n,pageWidth()));if(RD.pdf!==pdf){div.dataset.r='';return}if(early)showPic(early);
     const n=+div.dataset.n,page=await pdf.getPage(n),base=page.getViewport({scale:1}),scale=pageWidth()/base.width,vp=page.getViewport({scale});
     div.style.width=vp.width+'px';div.style.height=vp.height+'px';div.style.setProperty('--scale-factor',scale);div.style.setProperty('--total-scale-factor',scale);
     const dpr=Math.min(devicePixelRatio||1,2),key=pcKey(doc,n,vp.width);
     const hl=document.createElement('div');hl.className='hlayer';const tl=document.createElement('div');tl.className='textLayer';
     const il=document.createElementNS('http://www.w3.org/2000/svg','svg');il.setAttribute('class','ilayer');il.setAttribute('viewBox','0 0 1 1');il.setAttribute('preserveAspectRatio','none');
     const nl=document.createElement('div');nl.className='nlayer';
-    const showPic=blob=>{const im=new Image();im.className='pimg';im.alt='';im.src=URL.createObjectURL(blob);div.prepend(im)};
-    const pic=await pcGet(key);if(RD.pdf!==pdf){div.dataset.r='';return}
-    if(pic)showPic(pic);
+    const pic=early&&key===pcKey(doc,n,pageWidth())?early:await pcGet(key);if(RD.pdf!==pdf){div.dataset.r='';return}
+    if(pic&&!early)showPic(pic);if(!pic&&early)div.querySelector('img.pimg')?.remove();
     div.append(hl,tl,il,nl);
     const text=(async()=>{await new RD.L.TextLayer({textContentSource:page.streamTextContent(),container:tl,viewport:vp}).render();
       const sp=[...tl.querySelectorAll('span')].filter(x=>!x.childElementCount);RD.shifts=RD.shifts||{};
@@ -1881,7 +1901,7 @@ async function renderPage(div){
 function goTo(n){const d=RD.pages[n-1];if(d){$('#rscroll').scrollTop=d.offsetTop-12;RD.n=n;showPno()}}
 function showPno(){$('#rpno').textContent=!RD.count?'':RD.epub?`${chTitle(RD.n).slice(0,40)} · ${Math.round(((RD.n-1)+(RD.frac||0))/RD.count*100)}%`:`${locText(RD.n)} / ${RD.count}`;const sl=$('#r-slider');if(RD.count){sl.max=RD.count;if(document.activeElement!==sl)sl.value=RD.n}syncBm();if(RD.epub&&typeof epFoot==='function')epFoot()}
 let rTick=0;
-$('#rscroll').addEventListener('scroll',()=>{if(rTick)return;rTick=requestAnimationFrame(()=>{rTick=0;
+$('#rscroll').addEventListener('scroll',()=>{RD.lastScroll=performance.now();if(rTick)return;rTick=requestAnimationFrame(()=>{rTick=0;
   const s=$('#rscroll'),y=s.scrollTop+s.clientHeight*.3;
   const list=RD.mode==='page'?RD.pages:[...$$('#rtext .tpage')];
   const cur=list.find(p=>p.offsetTop+p.offsetHeight>y);if(!cur)return;
@@ -2053,7 +2073,7 @@ function showPanel(){
 $('#rpanel').addEventListener('click',e=>{const it=e.target.closest('[data-j]');if(!it)return;const a=refAnns().find(x=>String(x.id)===it.dataset.j);if(!a)return;$('#rpanel').classList.add('hide');
   const n=a.pno||pnum(a.page);Promise.resolve(jumpTo(n)).then(()=>{if(RD.mode==='text'){const m=$(`#rtext mark[data-id="${a.id}"]`);if(m)revealEl(m)}})});
 $('#r-notes').onclick=()=>$('#rpanel').classList.contains('hide')?showPanel():$('#rpanel').classList.add('hide');
-function closeReader(){$('#rview').classList.remove('immersive','epubui','eppages');RD.tool='select';syncRail();RD.hist=[];RD.fut=[];updHist();closePops();RD.outline=null;RD.ptext={};$('#rview').classList.add('hide');$('#rpanel').classList.add('hide');hideTool();if(rObs)rObs.disconnect();if(tObs)tObs.disconnect();try{RD.pdf&&RD.pdf.destroy()}catch{}if(RD.epub)RD.epub.urls.forEach(u=>URL.revokeObjectURL(u));$('#rtext').classList.remove('epubmode');$('#rscroll').classList.remove('epub');$('#rtext').style.zoom='';RD.pdf=null;RD.epub=null;RD.count=0;RD.pages=[];$('#r-mode').classList.remove('hide');renderShelf();render()}
+function closeReader(){$('#rview').classList.remove('immersive','epubui','eppages');RD.tool='select';syncRail();RD.hist=[];RD.fut=[];updHist();closePops();RD.outline=null;RD.ptext={};$('#rview').classList.add('hide');$('#rpanel').classList.add('hide');hideTool();if(rObs)rObs.disconnect();if(tObs)tObs.disconnect();rqClear();try{RD.task?.destroy()}catch{}RD.task=null;RD.pdf=null;if(RD.epub)RD.epub.urls.forEach(u=>URL.revokeObjectURL(u));$('#rtext').classList.remove('epubmode');$('#rscroll').classList.remove('epub');$('#rtext').style.zoom='';RD.pdf=null;RD.epub=null;RD.count=0;RD.pages=[];$('#r-mode').classList.remove('hide');renderShelf();render()}
 $('#r-back').onclick=()=>{if(history.state&&history.state.reader)history.back();else closeReader()};
 addEventListener('popstate',()=>{if(!$('#rview').classList.contains('hide'))closeReader()});
 addEventListener('resize',()=>{if(RD.pdf&&RD.mode==='page'&&Math.abs(pageWidth()-(RD.pages[0]?.offsetWidth||0))>40)buildPages(RD.n)});
@@ -3604,6 +3624,33 @@ function hlView(r,o={}){
   $('#hv-copy').onclick=()=>{navigator.clipboard?.writeText(`# ${r.title||''}\n\n`+hlMd(r)).then(()=>toast('Copied'),()=>toast('Copy failed'))};
   if($('#hv-open'))$('#hv-open').onclick=()=>{$('#dlg').close();openDoc({id:r.readerDoc||r.pdf,path:r.pdf,name:baseName(r.pdf)})};
 }
+
+/* books on this tablet: background downloads on Wi-Fi, so opening never waits for GitHub */
+const BG={on:false};
+async function pdfKeys(){try{const db=await idbOpen();return await new Promise(res=>{const g=db.transaction('pdf').objectStore('pdf').getAllKeys();g.onsuccess=()=>res(new Set(g.result));g.onerror=()=>res(new Set())})}catch{return new Set()}}
+const onWifi=()=>{const c=navigator.connection;if(!c)return true;if(c.saveData)return false;return !c.type||['wifi','ethernet','unknown','other'].includes(c.type)};
+async function bgBooks(force){
+  if(BG.on||!ready()||!navigator.onLine)return;if(!force&&(store.get('galaxy.keepbooks',true)===false||!onWifi()))return;
+  BG.on=true;bgStat();try{navigator.storage?.persist?.()}catch{}
+  let got=0;
+  try{const have=await pdfKeys(),pos=rpos();
+    const todo=shelfDocs().filter(d=>d.path&&!have.has(d.id)).sort((a,b)=>((pos[b.id]?.t||0)-(pos[a.id]?.t||0))||((a.size||0)-(b.size||0)));
+    for(const d of todo){
+      if(!navigator.onLine||(!force&&(store.get('galaxy.keepbooks',true)===false||!onWifi())))break;
+      while(RD.loading)await new Promise(r=>setTimeout(r,2000));
+      const e=await navigator.storage?.estimate?.().catch(()=>null);if(e&&e.quota&&e.usage+(d.size||0)>e.quota*.6)break;
+      try{const res=await gh(`${R()}/contents/${encPath(d.path)}?ref=${encodeURIComponent(cfg.branch)}`,{},'application/vnd.github.raw+json'),b=await res.blob();
+        if(!(await pdfGet(d.id))){await pdfPut(d.id,b);got++}}catch(e){}
+      bgStat()}
+  }finally{BG.on=false;bgStat();if(got&&!$('#t-read').classList.contains('hide'))renderShelf()}}
+async function bgStat(){const el=$('#s-keepst');if(!el)return;$('#s-keep').checked=store.get('galaxy.keepbooks',true)!==false;
+  const have=await pdfKeys(),docs=shelfDocs().filter(d=>d.path),on=docs.filter(d=>have.has(d.id)),mb=on.reduce((t,d)=>t+(d.size||0),0)/1048576,
+    pc=Object.values(store.get('galaxy.pc',{})).reduce((t,x)=>t+x.b,0)/1048576;
+  el.textContent=`${on.length} of ${docs.length} books on this tablet (${mb.toFixed(0)} MB) · saved pages ${pc.toFixed(0)} MB${BG.on?' · downloading…':''}`}
+$('#s-keep').onchange=e=>{store.set('galaxy.keepbooks',e.target.checked);if(e.target.checked)bgBooks();bgStat()};
+$('#s-keepnow').onclick=()=>{if(!ready())return toast('Connect GitHub first');bgBooks(true);toast('Downloading your books')};
+$('#s-pcclear').onclick=async()=>{try{const db=await pcDB();await new Promise(r=>{const t=db.transaction('p','readwrite');t.objectStore('p').clear();t.oncomplete=r;t.onerror=r})}catch{}store.set('galaxy.pc',{});bgStat();toast('Saved pages cleared')};
+addEventListener('online',()=>setTimeout(()=>bgBooks(),5000));
 /* ---------- Sky: the library drawn as a star chart ---------- */
 const SKY={lay:store.get('galaxy.sky.lay','rings'),who:'mine',t:1,z:1,px:0,py:0,sel:null,mix:null,stars:[],novas:[],pairs:[],S:600,raf:0,play:0};
 const skHash=s=>{let h=2166136261;for(const c of String(s)){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return(h>>>0)/4294967296};
@@ -3842,6 +3889,7 @@ function renderSky(){skBuild();skSeg();skSub();skCard();skFade();skKey();skSize(
 
 loadForm(blank());render();
 if(ready()){pull()}
+warmPdf();
 renderShelf();if(ready()&&navigator.onLine)refreshShelf();
 if(!isNative()&&'serviceWorker'in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 let deferred;addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;$('#install').classList.remove('hide')});

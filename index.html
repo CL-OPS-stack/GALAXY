@@ -94,7 +94,8 @@ nav button.on{border-color:var(--acc);color:var(--acc)}
 #rpno{font-size:14px;color:var(--dim);min-width:70px;text-align:center}
 #rscroll{flex:1;overflow:auto;-webkit-overflow-scrolling:touch;padding:12px 0 80px}
 .rpage{position:relative;margin:0 auto 14px;background:#fff;box-shadow:0 2px 12px rgba(0,0,0,.35)}
-.rpage canvas{position:absolute;inset:0;width:100%;height:100%}
+.rpage canvas,.rpage img.pimg{position:absolute;inset:0;width:100%;height:100%}
+.rpage:not([data-r="1"])::before{content:'Loading page…';position:absolute;top:42%;left:0;right:0;text-align:center;color:#8a918d;font:15px Inter,system-ui,sans-serif}
 .rpage .hlayer{position:absolute;inset:0;pointer-events:none;z-index:0}
 .rpage .hlayer div{position:absolute;border-radius:2px;mix-blend-mode:multiply;opacity:.45}
 .rpage .pno{position:absolute;bottom:-18px;right:0;font-size:12px;color:#aab}
@@ -106,7 +107,7 @@ nav button.on{border-color:var(--acc);color:var(--acc)}
 .textLayer .endOfContent{display:block;position:absolute;inset:100% 0 0;z-index:0;cursor:default;user-select:none}
 #rview.dark #rscroll{background:#111}
 #rview.dark .rpage{background:#1c1c1c}
-#rview.dark .rpage canvas{filter:invert(.88) hue-rotate(180deg) brightness(1.05)}
+#rview.dark .rpage canvas,#rview.dark .rpage img.pimg{filter:invert(.88) hue-rotate(180deg) brightness(1.05)}
 #rview.dark .rpage .hlayer div{mix-blend-mode:screen;opacity:.35}
 #rtext{max-width:720px;margin:0 auto;padding:0 18px;color:#e9e6df;font:19px/1.7 Georgia,'Times New Roman',serif}
 #rtext .tpage{margin-bottom:26px}
@@ -1779,10 +1780,15 @@ async function loadBytes(d){
   if(!ready())throw new Error('Connect GitHub in Settings first.');
   let res;try{res=await gh(`${R()}/contents/${encPath(d.path)}?ref=${encodeURIComponent(cfg.branch)}`,{},'application/vnd.github.raw+json')}
   catch(e){if(/not found|404/i.test(e.message||''))throw new Error('This book file isn’t in your repo. It may be too big to upload, or still waiting on the device you added it from.');throw e}
-  const b=await res.blob();await pdfPut(d.id,b);return b;
+  const tot=d.size||+res.headers.get('content-length')||0;let b;
+  if(res.body&&res.body.getReader){const rd=res.body.getReader(),parts=[];let got=0,last=0;
+    for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;
+      if(performance.now()-last>200){last=performance.now();$('#rpno').textContent=`Downloading ${(got/1048576).toFixed(1)}${tot?' / '+(tot/1048576).toFixed(1):''} MB`}}
+    b=new Blob(parts,{type:res.headers.get('content-type')||''})}else b=await res.blob();
+  $('#rpno').textContent='Opening…';await pdfPut(d.id,b);return b;
 }
 async function openDoc(d){
-  RD.doc=d;RD.ref=docRef(d)||null;RD.mode='page';RD.shifts={};RD.outline=null;RD.ptext={};RD.hist=[];RD.fut=[];RD.count=0;RD.tool='select';syncRail();updHist();closePops();
+  rqClear();RD.slow=false;RD.doc=d;RD.ref=docRef(d)||null;RD.mode='page';RD.shifts={};RD.outline=null;RD.ptext={};RD.hist=[];RD.fut=[];RD.count=0;RD.tool='select';syncRail();updHist();closePops();
   $('#rview').classList.remove('hide');$('#rview').classList.toggle('dark',RD.dark);$('#r-dark').classList.toggle('on',RD.dark);
   $('#rtitle').textContent=cleanName(d.name);$('#rpno').textContent='Opening…';$('#rpages').innerHTML='';$('#rtext').classList.add('hide');$('#rpages').classList.remove('hide');$('#rscroll').classList.remove('textmode');$('#r-mode').classList.remove('on');
   try{history.pushState({reader:1},'')}catch{}
@@ -1818,25 +1824,59 @@ async function buildPages(go){
   RD.pages.forEach(p=>rObs.observe(p));
   goTo(go||1);
 }
-function unrender(div){if(div.dataset.r!=='1')return;div.dataset.r='';div.querySelectorAll('canvas,.textLayer,.hlayer,.ilayer,.nlayer').forEach(x=>x.remove())}
+function unrender(div){if(div.dataset.r!=='1')return;div.dataset.r='';div.querySelectorAll('canvas,img.pimg,.textLayer,.hlayer,.ilayer,.nlayer').forEach(x=>{if(x.src)URL.revokeObjectURL(x.src);x.remove()})}
+/* Pages are drawn one at a time, the page you are looking at first. Slow pages (scans, JPEG 2000)
+   are kept as pictures on this device, so turning back or reopening the book is instant. */
+const RQ={busy:false,jobs:[]};
+const rqDo=(n,run,pre)=>new Promise((res,rej)=>{RQ.jobs.push({n,run,res,rej,pre});rqPump()});
+async function rqPump(){if(RQ.busy)return;RQ.busy=true;
+  try{while(RQ.jobs.length){RQ.jobs.sort((a,b)=>(a.pre-b.pre)*1e5+Math.abs(a.n-RD.n)-Math.abs(b.n-RD.n));const j=RQ.jobs.shift();try{j.res(await j.run())}catch(e){j.rej(e)}}}
+  finally{RQ.busy=false}}
+function rqClear(){for(const j of RQ.jobs.splice(0))j.rej(new Error('closed'))}
+const PC_MAX=400*1048576;
+const pcDB=()=>pcDB.p||(pcDB.p=new Promise((res,rej)=>{try{const r=indexedDB.open('galaxy-pages',1);r.onupgradeneeded=()=>r.result.createObjectStore('p');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}}));
+const pcKey=(doc,n,w)=>`${doc.id}|${doc.sha||doc.size||''}|${n}|${Math.round(w)}`;
+async function pcGet(k){try{const db=await pcDB();return await new Promise(res=>{const g=db.transaction('p').objectStore('p').get(k);g.onsuccess=()=>res(g.result||null);g.onerror=()=>res(null)})}catch{return null}}
+async function pcPut(doc,k,blob){try{const db=await pcDB();await new Promise(res=>{const t=db.transaction('p','readwrite');t.objectStore('p').put(blob,k);t.oncomplete=res;t.onerror=res});
+  const m=store.get('galaxy.pc',{});const e=m[doc.id]||{b:0};e.b+=blob.size;e.t=Date.now();m[doc.id]=e;
+  let tot=Object.values(m).reduce((n,x)=>n+x.b,0);
+  for(const[id]of Object.entries(m).filter(([id])=>id!==doc.id).sort((a,b)=>a[1].t-b[1].t)){if(tot<=PC_MAX)break;tot-=m[id].b;delete m[id];await pcDrop(id)}
+  store.set('galaxy.pc',m)}catch{}}
+async function pcDrop(id){try{const db=await pcDB();await new Promise(res=>{const t=db.transaction('p','readwrite');t.objectStore('p').delete(IDBKeyRange.bound(id+'|',id+'|\uffff'));t.oncomplete=res;t.onerror=res})}catch{}}
+const pcSnap=c=>new Promise(res=>c.toBlob(b=>b&&b.type==='image/webp'?res(b):c.toBlob(res,'image/jpeg',.82),'image/webp',.82));
+async function drawPdfPage(page,vp,dpr,c){c.width=Math.floor(vp.width*dpr);c.height=Math.floor(vp.height*dpr);
+  const t=performance.now();await page.render({canvas:c,canvasContext:c.getContext('2d'),viewport:vp,transform:dpr!==1?[dpr,0,0,dpr,0,0]:null}).promise;return performance.now()-t}
+function prefetchPages(n){if(!RD.slow)return;const doc=RD.doc,pdf=RD.pdf;
+  for(let m=n+1;m<=Math.min(RD.count,n+3);m++){if(RD.pages[m-1]?.dataset.r)continue;if(RQ.jobs.some(j=>j.n===m))continue;
+    rqDo(m,async()=>{if(RD.pdf!==pdf||Math.abs(m-RD.n)>6)return;const page=await pdf.getPage(m),vp=page.getViewport({scale:pageWidth()/page.getViewport({scale:1}).width}),k=pcKey(doc,m,vp.width);
+      if(await pcGet(k))return;const c=document.createElement('canvas');await drawPdfPage(page,vp,Math.min(devicePixelRatio||1,2),c);if(RD.pdf===pdf)await pcPut(doc,k,await pcSnap(c))},1).catch(()=>{})}}
 async function renderPage(div){
-  if(div.dataset.r)return;div.dataset.r='busy';
+  if(div.dataset.r)return;div.dataset.r='busy';const pdf=RD.pdf,doc=RD.doc;
   try{
-    const n=+div.dataset.n,page=await RD.pdf.getPage(n),base=page.getViewport({scale:1}),scale=pageWidth()/base.width,vp=page.getViewport({scale});
+    const n=+div.dataset.n,page=await pdf.getPage(n),base=page.getViewport({scale:1}),scale=pageWidth()/base.width,vp=page.getViewport({scale});
     div.style.width=vp.width+'px';div.style.height=vp.height+'px';div.style.setProperty('--scale-factor',scale);div.style.setProperty('--total-scale-factor',scale);
-    const dpr=Math.min(devicePixelRatio||1,2),c=document.createElement('canvas');c.width=Math.floor(vp.width*dpr);c.height=Math.floor(vp.height*dpr);
+    const dpr=Math.min(devicePixelRatio||1,2),key=pcKey(doc,n,vp.width);
     const hl=document.createElement('div');hl.className='hlayer';const tl=document.createElement('div');tl.className='textLayer';
     const il=document.createElementNS('http://www.w3.org/2000/svg','svg');il.setAttribute('class','ilayer');il.setAttribute('viewBox','0 0 1 1');il.setAttribute('preserveAspectRatio','none');
     const nl=document.createElement('div');nl.className='nlayer';
-    div.append(c,hl,tl,il,nl);
-    await page.render({canvas:c,canvasContext:c.getContext('2d'),viewport:vp,transform:dpr!==1?[dpr,0,0,dpr,0,0]:null}).promise;
-    await new RD.L.TextLayer({textContentSource:page.streamTextContent(),container:tl,viewport:vp}).render();
-    {const sp=[...tl.querySelectorAll('span')].filter(x=>!x.childElementCount);RD.shifts=RD.shifts||{};
-     if(!(n in RD.shifts))RD.shifts[n]=detectShift(sp.map(x=>x.textContent).join(' '));const sh=RD.shifts[n];
-     if(sh){const st={cap:true};for(const x of sp)x.textContent=unshift(x.textContent,sh,st);repairPage(n,sh)}}
+    const showPic=blob=>{const im=new Image();im.className='pimg';im.alt='';im.src=URL.createObjectURL(blob);div.prepend(im)};
+    const pic=await pcGet(key);if(RD.pdf!==pdf){div.dataset.r='';return}
+    if(pic)showPic(pic);
+    div.append(hl,tl,il,nl);
+    const text=(async()=>{await new RD.L.TextLayer({textContentSource:page.streamTextContent(),container:tl,viewport:vp}).render();
+      const sp=[...tl.querySelectorAll('span')].filter(x=>!x.childElementCount);RD.shifts=RD.shifts||{};
+      if(!(n in RD.shifts))RD.shifts[n]=detectShift(sp.map(x=>x.textContent).join(' '));const sh=RD.shifts[n];
+      if(sh){const st={cap:true};for(const x of sp)x.textContent=unshift(x.textContent,sh,st);repairPage(n,sh)}})();
+    if(!pic)await rqDo(n,async()=>{
+      if(RD.pdf!==pdf||!div.isConnected)throw new Error('closed');
+      if(Math.abs(n-RD.n)>8)throw new Error('far');
+      const late=await pcGet(key);if(late)return showPic(late);
+      const c=document.createElement('canvas');div.prepend(c);const ms=await drawPdfPage(page,vp,dpr,c);
+      if(ms>350){RD.slow=true;pcSnap(c).then(b=>b&&pcPut(doc,key,b))}},0);
+    await text;
     try{anchorPdfLayer(n,tl,div)}catch(e){console.error(e)}
-    div.dataset.r='1';drawHL(n);
-  }catch(e){div.dataset.r='';console.error(e)}
+    div.dataset.r='1';drawHL(n);prefetchPages(n);
+  }catch(e){div.querySelectorAll('canvas,img.pimg,.textLayer,.hlayer,.ilayer,.nlayer').forEach(x=>x.remove());div.dataset.r='';if(!/closed|far/.test(e.message))console.error(e)}
 }
 function goTo(n){const d=RD.pages[n-1];if(d){$('#rscroll').scrollTop=d.offsetTop-12;RD.n=n;showPno()}}
 function showPno(){$('#rpno').textContent=!RD.count?'':RD.epub?`${chTitle(RD.n).slice(0,40)} · ${Math.round(((RD.n-1)+(RD.frac||0))/RD.count*100)}%`:`${locText(RD.n)} / ${RD.count}`;const sl=$('#r-slider');if(RD.count){sl.max=RD.count;if(document.activeElement!==sl)sl.value=RD.n}syncBm();if(RD.epub&&typeof epFoot==='function')epFoot()}
@@ -2118,7 +2158,7 @@ $('#rpages').addEventListener('pointerdown',e=>{if(RD.tool!=='area')return;const
   const d=document.createElement('div');d.className='arect';pd.appendChild(d);box={pd,d,a:ptOf(e,pd),b:ptOf(e,pd)};try{pd.setPointerCapture(e.pointerId)}catch{}});
 $('#rpages').addEventListener('pointermove',e=>{if(!box)return;box.b=ptOf(e,box.pd);const[x1,y1]=box.a,[x2,y2]=box.b;Object.assign(box.d.style,{left:Math.min(x1,x2)*100+'%',top:Math.min(y1,y2)*100+'%',width:Math.abs(x2-x1)*100+'%',height:Math.abs(y2-y1)*100+'%'})});
 async function endBox(){if(!box)return;const{pd,d,a,b}=box;box=null;d.remove();const x=Math.min(a[0],b[0]),y=Math.min(a[1],b[1]),w=Math.abs(b[0]-a[0]),h=Math.abs(b[1]-a[1]);if(w<.03||h<.02)return;
-  const c=pd.querySelector('canvas'),o=document.createElement('canvas');o.width=Math.round(w*c.width);o.height=Math.round(h*c.height);o.getContext('2d').drawImage(c,x*c.width,y*c.height,o.width,o.height,0,0,o.width,o.height);
+  const c=pd.querySelector('canvas,img.pimg'),cw=c.naturalWidth||c.width,ch=c.naturalHeight||c.height,o=document.createElement('canvas');o.width=Math.round(w*cw);o.height=Math.round(h*ch);o.getContext('2d').drawImage(c,x*cw,y*ch,o.width,o.height,0,0,o.width,o.height);
   const b64=o.toDataURL('image/png').split(',')[1],jpg=await figJpeg(o.toDataURL('image/png')),n=+pd.dataset.n,r=ensureRef(),id=uid(),file=`${r.key}-p${String(pageLabel(n)).replace(/\W+/g,'')}-${id.slice(-5)}.png`;
   const rect=[x,y,w,h].map(v=>+v.toFixed(4));
   if(ready()){const p=`${vaultPath()}/attachments/${file}`;await qPut(p,{path:p,base64:b64})}

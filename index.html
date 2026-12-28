@@ -4126,11 +4126,12 @@ const CARDS=(()=>{
   const over=(r,b)=>r.left<b.x+b.w&&r.right>b.x&&r.top<b.y+b.h&&r.bottom>b.y;
   function take(b,whole){ /* b in screen coordinates */
     const out=[];let page=null;
-    for(const u of units()){const ur=u.getBoundingClientRect();if(!over(ur,b))continue;if(!page)page=u;const W=wordsOf(u),inb=[];
+    for(const u of units()){const ur=u.getBoundingClientRect();if(!over(ur,b))continue;if(!page)page=u;const W=wordsOf(u),inb=[],band=new Map(),mark=(w,y)=>{if(y>=b.y&&y<=b.y+b.h)band.set(w.s,(band.get(w.s)||0)+1)};
       const hit=(x,y)=>x>=b.x&&x<=b.x+b.w&&y>=b.y&&y<=b.y+b.h;
-      for(const w of W){if(flow()){const r=range(w)[0].getClientRects()[0];if(r&&hit(r.left+r.width/2,r.top+r.height/2))inb.push(w)}else if(hit(ur.left+(w.r[0]+w.r[2]/2)*ur.width,ur.top+(w.r[1]+w.r[3]/2)*ur.height))inb.push(w)}
+      for(const w of W){if(flow()){const r=range(w)[0].getClientRects()[0];if(!r)continue;const x=r.left+r.width/2,y=r.top+r.height/2;if(hit(x,y))inb.push(w);if(x>ur.left-5&&x<ur.right+5)mark(w,y)}else{const x=ur.left+(w.r[0]+w.r[2]/2)*ur.width,y=ur.top+(w.r[1]+w.r[3]/2)*ur.height;if(hit(x,y))inb.push(w);mark(w,y)}}
       if(!inb.length)continue;let L=inb;
-      if(whole){const c=new Map(),t=new Map();inb.forEach(w=>c.set(w.s,(c.get(w.s)||0)+1));W.forEach(w=>t.set(w.s,(t.get(w.s)||0)+1));let S=new Set([...c].filter(([s,k])=>k/t.get(s)>=.45).map(x=>x[0]));if(!S.size)S=new Set([[...c].sort((x,y)=>y[1]-x[1])[0][0]]);L=W.filter(w=>S.has(w.s))}
+      if(whole){const c=new Map(),t=new Map();inb.forEach(w=>c.set(w.s,(c.get(w.s)||0)+1));W.forEach(w=>t.set(w.s,(t.get(w.s)||0)+1));/* half the sentence is in the box, or the box runs down most of its lines without reaching their ends */
+        let S=new Set([...c].filter(([s,k])=>k/t.get(s)>=.5||(band.get(s)||0)/t.get(s)>=.75&&k/band.get(s)>=.25).map(x=>x[0]));if(!S.size)S=new Set([[...c].sort((x,y)=>y[1]-x[1])[0][0]]);L=W.filter(w=>S.has(w.s))}
       out.push(...L.map(w=>snap(w,u)))}
     return{w:out,page}}
   const snap=(w,u)=>({n:w.n,i:w.i,t:w.t,o:w.o,sup:w.sup,r:w.r,pg:flow()&&RD.epub?printed(u,w):''});
@@ -4164,6 +4165,8 @@ const CARDS=(()=>{
   const up=e=>{if(!pts.delete(e.pointerId))return;if(mk&&drag){keep();if((mk.idea||'').trim())saveCard(true);mk=null}tidyEmpty();sc.querySelector('.bxd')?.remove();const g=drag;drag=null;if(!g||pts.size||e.type==='pointercancel')return;
     if(g.b){if(g.b.w>8&&g.b.h>6)pick(g.b,g.fix);return}if(!g.fix)tap(...g.at)};
   sc.addEventListener('pointerup',up);sc.addEventListener('pointercancel',up);
+  /* drawing is not a swipe: without this Chrome drops a tap made just after a quick stroke */
+  sc.addEventListener('touchstart',e=>{if(RD.tool==='box'&&e.cancelable)e.preventDefault()},{passive:false});
   function pick(b,fix){const[cx,cy]=toC(b.x,b.y),B={cx,cy,w:b.w,h:b.h},whole=cur?cur.whole:true;
     if(more&&cur){const t=take(b,cur.whole);more=false;if(!t.w.length)return noWords(b,t.page);cur.w=order([...cur.w,...t.w]);cur.boxes.push(B);cur.box=null;fill();draw();return}
     const t=take(b,fix?whole:true);if(!t.w.length){if(!t.page)return;return noWords(b,t.page)}
@@ -4297,7 +4300,7 @@ const CARDS=(()=>{
   const one=a=>{const s=src(a)[0],q=s?s.text:a.qt;return`<button class="ic" data-c="${esc(a.id)}"><span class="h"><b>${esc(a.card)}</b><span>${esc(s?pp(s):fmtPage(a.page))}</span></span><span class="m">${esc(a.comment)}</span>${q?`<span class="b">${esc(q)}</span>`:''}</button>`};
   function draw(){
     if(!isOpen())return;handles();paint();const box=RD.tool==='box',pg=EPM(),w=rv.classList.contains('cwide');
-    let h=`<div class="cd-top"><div class="cd-r">${w?'':`<div class="seg"><button data-x="box" aria-pressed="${box}">Box</button><button data-x="move" aria-pressed="${!box}">${pg?'Read':'Scroll'}</button></div>${pg?'<button data-x="pv" aria-label="Previous page">‹</button><button data-x="nx" aria-label="Next page">›</button>':''}`}<button data-x="wide" class="r">${w?'Beside the paper':'Full page'}</button><button data-x="close">Close</button></div>${cur||mk?'':`<div class="seg wide"><button data-x="vn" aria-pressed="${view==='n'}">Notebook</button><button data-x="vc" aria-pressed="${view==='c'}">Cards${cardsL().length?' '+cardsL().length:''}</button><button data-x="vt" aria-pressed="${view==='t'}">Key terms</button></div>`}</div><div class="cd-in">`;
+    let h=`<div class="cd-top"><div class="cd-r">${w?'':`<div class="seg"><button data-x="box" aria-pressed="${box}">Box</button><button data-x="move" aria-pressed="${!box}">${pg?'Read':'Scroll'}</button></div>${pg?'<button data-x="pv" aria-label="Previous page">‹</button><button data-x="nx" aria-label="Next page">›</button>':''}`}<button data-x="wide" class="r">${w?'Beside the paper':pg?'Full':'Full page'}</button><button data-x="close">Close</button></div>${cur||mk?'':`<div class="seg wide"><button data-x="vn" aria-pressed="${view==='n'}">Notebook</button><button data-x="vc" aria-pressed="${view==='c'}">Cards${cardsL().length?' '+cardsL().length:''}</button><button data-x="vt" aria-pressed="${view==='t'}">Key terms</button></div>`}</div><div class="cd-in">`;
     if(mk)h+=makeView();else if(cur)h+=editor();else if(view==='t'&&term&&refAnns().includes(term))h+=termView();else{term=null;h+=view==='n'?book():view==='c'?cardView():termList()}
     const y=pn.scrollTop;pn.innerHTML=h+'</div>';pn.scrollTop=y;pn.querySelectorAll('.nb textarea').forEach(grow);if(!cur&&!mk&&view==='t')counts()}
   const grow=t=>{t.style.height='auto';t.style.height=t.scrollHeight+2+'px'};

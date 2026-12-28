@@ -315,6 +315,37 @@ nav button.on{border-color:var(--acc);color:var(--acc)}
   </div>
   <button id="r-mode" class="fab" data-ic="book" title="Reading mode (text)" aria-label="Reading mode"></button>
 </div>
+<!--cv-->
+<div id="cvw" class="hide" data-v="both">
+  <div id="cv-bar"><button data-cv="back" aria-label="Close">Close</button><div id="cv-name"><b id="cv-title"></b><span id="cv-type"></span></div>
+    <div class="cvg"><button data-cv="dprev" aria-label="Previous place to check">‹</button><span id="cv-doubt"></span><button data-cv="dnext" aria-label="Next place to check">›</button></div>
+    <button id="cv-undo" data-cv="undo">Undo</button><button data-cv="more">More</button><button class="p" data-cv="done">Done</button></div>
+  <div id="cv-bar2"><div class="cvg"><button id="cv-pv" data-cv="prev" aria-label="Previous page">‹</button><span id="cv-pos"></span><button id="cv-nx" data-cv="next" aria-label="Next page">›</button></div>
+    <div id="cv-side"><button data-v="orig">Original</button><button data-v="both">Both</button><button data-v="text">Text</button></div>
+    <div class="cvg" id="cv-zoom"><button data-cv="zout" aria-label="Smaller">A−</button><button data-cv="zin" aria-label="Bigger">A+</button></div>
+    <label id="cv-lbl" for="cv-lab">Printed page</label><input id="cv-lab" autocomplete="off"><button data-cv="lab1">This page only</button><button data-cv="laball">From here onward</button></div>
+  <div id="cv-main"><div id="cv-orig" aria-label="Original page"></div><div id="cv-right"><div id="cv-text" aria-label="Converted text"></div><div id="cv-tools"></div></div></div>
+</div>
+<style>
+#cvw{position:fixed;inset:0;z-index:20;background:var(--bg);display:grid;grid-template-rows:auto auto minmax(0,1fr)}#cvw.hide{display:none}
+#cv-bar,#cv-bar2{display:flex;gap:8px;align-items:center;padding:8px 12px;border-bottom:1px solid var(--line);background:var(--panel)}#cv-bar2{background:var(--bg);flex-wrap:wrap}
+#cvw button{min-height:44px;padding:6px 14px}#cvw button:disabled{opacity:.35}#cvw button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#04201c;font-weight:600}
+#cv-name{flex:1;min-width:0}#cv-name b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#cv-name span{font-size:13px;color:var(--dim)}
+.cvg{display:flex;align-items:center;gap:6px;flex:none;font-size:15px}.cvg button{width:44px;padding:0!important;font-size:20px}#cv-zoom button{font-size:15px}#cv-doubt{min-width:92px;text-align:center;color:var(--ok)}#cv-doubt.hot{color:#ffb4a8;font-weight:600}#cv-pos{min-width:64px;text-align:center}
+#cv-side{display:flex;gap:4px}#cv-lbl{margin:0 0 0 auto}#cv-lab{width:92px;text-align:center}
+#cv-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:0}#cvw[data-v=orig] #cv-main,#cvw[data-v=text] #cv-main{grid-template-columns:minmax(0,1fr)}#cvw[data-v=orig] #cv-right,#cvw[data-v=text] #cv-orig,#cvw[data-v=text] #cv-zoom{display:none}
+#cv-orig{overflow:auto;background:#2a2d3a;padding:10px;min-height:0}.cvpage{position:relative;margin:0 auto;background:#fff}.cvpage canvas{display:block}.cvbox{position:absolute;border:3px solid #0b8577;background:#5ee0d033;border-radius:3px;pointer-events:none}.cvep{background:#fffdf8;color:#1d1d1d;padding:26px 30px;font:17px/1.6 Georgia,serif;border-radius:4px}.cvhit{outline:3px solid #0b8577;outline-offset:3px}
+#cv-right{display:grid;grid-template-rows:minmax(0,1fr) auto;min-height:0}#cv-text{overflow:auto;background:#f4f5fc;color:#1b1f3d;padding:14px 16px 30px 8px;font:18px/1.55 Georgia,'Times New Roman',serif}
+.cvb{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;padding:7px 8px 7px 0;border-radius:8px;cursor:pointer;scroll-margin:80px}.cvb.on{background:#d8f3ee;box-shadow:0 0 0 2px #0b8577;cursor:default}.cvn{font:600 13px/28px Inter,sans-serif;color:#a5341f;text-align:right}.cvc{display:block;font:13px/1.4 Inter,sans-serif;color:#4d558a}
+.cvb.h1>div{font:700 22px/1.25 'Space Grotesk',sans-serif}.cvb.h2>div{font:700 18px/1.3 'Space Grotesk',sans-serif}.cvb.q>div{padding-left:20px;border-left:3px solid #aab2dc;font-size:17px}.cvb.fn>div{font-size:15px}.cvb.x>div{color:#5c6394;text-decoration:line-through;font-size:15px}
+#cvw .cvword{display:inline;min-height:0;padding:3px 2px;border:0;border-radius:4px;background:#bfeae2;color:#1b1f3d;font:inherit;line-height:1.9}#cv-fix{background:#fff;color:#1b1f3d;border-color:#8d96c8;font:inherit;line-height:1.5}#cv-text .row button,.cvu button,.cvall{background:#fff;color:#1b1f3d;border-color:#8d96c8}#cv-text .row button.p{background:#0a6d62;color:#fff;border-color:#0a6d62}#cv-text .row{margin-top:8px}
+.cvu{display:flex;gap:10px;align-items:center;justify-content:space-between;margin:10px 0 2px 52px;padding:6px 6px 6px 12px;border-left:4px solid #d9503d;background:#ffe4df;color:#5a160c;font:15px/1.4 Inter,sans-serif;border-radius:4px}.cvu button{flex:none}.cvall{margin:18px 0 0 52px;font:15px Inter,sans-serif}
+.cvcut{display:flex;gap:10px;align-items:center;margin:18px 0 0 52px;font:14px/1.4 Inter,sans-serif;color:#4d558a}.cvcut button{flex:none;background:#fff;color:#1b1f3d;border-color:#8d96c8;font-size:14px}
+.cvhint{font:15px/1.4 Inter,sans-serif;color:var(--dim)}#cv-text .cvhint{color:#4d558a}#cv-tools{border-top:1px solid var(--line);background:var(--panel);padding:8px 10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;min-height:62px}.cvk{display:flex;flex-wrap:wrap;gap:6px}.cvk button{padding:4px 10px!important;font-size:15px}
+.cvmenu{display:grid;gap:8px;margin:14px 0}#cv-pr{width:100%;accent-color:var(--acc)}
+@media(max-width:900px){#cv-bar{flex-wrap:wrap}#cv-name{flex:1 1 60%}#cv-lbl{margin-left:0}#cvw[data-v=both] #cv-main{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,42%) minmax(0,1fr)}}
+</style>
+<!--/cv-->
 <div id="rtool" class="hide"></div>
 <div id="rpanel" class="hide"></div>
 
@@ -505,7 +536,7 @@ nav button.on{border-color:var(--acc);color:var(--acc)}
   <div class="card" style="margin-top:12px">
     <h2>Backup</h2>
     <p class="muted">Saves your whole library (references, highlights, notes) and your Obsidian vault folder as one zip on this device.</p>
-    <div class="row"><button class="p" id="bk-go">Save backup</button><button id="bk-stop" class="hide">Cancel</button><button id="bk-upg" class="hide">Upgrade storage</button></div>
+    <div class="row"><button class="p" id="bk-go">Save backup</button><button id="bk-stop" class="hide">Cancel</button><button id="bk-re">Restore from backup</button><button id="bk-upg" class="hide">Upgrade storage</button></div><input type="file" id="bk-file" accept=".zip,.json,application/zip,application/json" class="hide">
     <div id="bk-out" class="muted" style="margin-top:8px"></div>
     <div id="bk-info" class="muted" style="font-size:12px;margin-top:6px"></div>
   </div>
@@ -669,6 +700,7 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 (async()=>{
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+var PAPER={button:()=>'',labels:async()=>null,files:async()=>[],sync:async()=>[],sent:async()=>false,newer:()=>false}; /* filled in below, before the first sync */
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));saveOk(k);return true}catch(e){saveBad(k,e);return false}}};
 /* saves that failed on this device: the status line says so until they work again */
@@ -819,7 +851,7 @@ async function push(){
   if(busy){dirty=true;return}
   clearTimeout(timer);busy=true;dirty=false;setSync('Syncing to GitHub…');
   try{
-    const q=await qAll();annDiff();
+    const q=await qAll();annDiff();let paperFiles=[];
     for(let i=0;;i++){
       try{
         const rm=await readRemote();annDiff();
@@ -835,12 +867,14 @@ async function push(){
           if(old)lib=merge(lib,rm.legacy);
           const dw=draftsSync(rm);const files=splitFiles(lib,rm.idx);if(dw)files.push({path:DDIR+'/drafts.json',content:JSON.stringify(lib.drafts)});
           if(old)files.push({path:legacyPath(),content:JSON.stringify(STUB,null,1)});
+          paperFiles=await PAPER.sync(rm.head,true).catch(e=>{console.warn('papers',e);return[]});files.push(...paperFiles);
           if(files.length||q.length)await commit([...files,...q.map(x=>x[1])],`GALAXY: update library (${files.filter(f=>f.path.startsWith(DDIR+'/refs/')).length} refs changed${q.length?`, ${q.length} files`:''})`,rm.head);
         }
         break;
       }catch(e){if(i<3&&(e.status===422||e.status===409)){setSync('Someone else saved first — merging…');continue}throw e}
     }
     const sk=new Set((commit.skipped||[]).map(x=>x.path));await qDel(q.filter(x=>!sk.has(x[0])));
+    if(paperFiles.length&&await PAPER.sent(paperFiles))dirty=true;
     /* anything queued while this sync ran goes up next */
     const was=new Map(q.map(x=>[x[0],x[1].q]));if((await qAll()).some(([k,f])=>!was.has(k)||was.get(k)!==f.q))dirty=true;
     store.set('galaxy.toobig',(commit.skipped||[]).map(x=>({path:x.path,size:x.size,why:x.why})));if(annDiff())dirty=true;annSnap();
@@ -855,7 +889,7 @@ async function pull(){
   if(!ready())return;
   setSync('Pulling…');
   try{const rm=await readRemote();annDiff();
-    if(rm.idx){store.set('galaxy.split',true);lib=merge(lib,remoteLib(rm));draftsSync(rm)}
+    if(rm.idx){store.set('galaxy.split',true);lib=merge(lib,remoteLib(rm));draftsSync(rm);if((await PAPER.sync(rm.head,true).catch(()=>[])).length)PAPER.wait=setTimeout(push,1500)}
     if(rm.legacy&&(rm.legacy.refs||[]).length)lib=merge(lib,rm.legacy);
     annSnap();saveLib();render();$('#s-vault').value=vaultPath();setSync('Synced '+new Date().toLocaleTimeString());
     if(!rm.idx&&rm.legacy&&!store.get('galaxy.split',false))setTimeout(offerUpgrade,800)}
@@ -947,9 +981,10 @@ function zipStore(files){
 }
 const b64bytes=s=>{const b=atob(s.replace(/\s/g,''));const u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u};
 async function backupZip(progress=()=>{},cancel={}){
-  const day=new Date().toISOString().slice(0,10),files=[{name:'README.txt',data:`GALAXY backup, ${new Date().toString()}\n\ngalaxy-library.json  everything GALAXY knows on this device (references, highlights, notes)\ndata/                the library in the new storage format\nvault/               your Obsidian vault folder from ${cfg.owner}/${cfg.repo}\n`},
+  const day=new Date().toISOString().slice(0,10),files=[{name:'README.txt',data:`GALAXY backup, ${new Date().toString()}\n\ngalaxy-library.json  everything GALAXY knows on this device (references, highlights, notes)\ndata/                the library in the new storage format, with your converted papers in data/papers\nvault/               your Obsidian vault folder from ${cfg.owner}/${cfg.repo}\n`},
     {name:'galaxy-library.json',data:JSON.stringify(lib,null,1)}];
   for(const f of splitFiles(lib,null))files.push({name:f.path,data:f.content});
+  for(const f of await PAPER.files())files.push(f);
   let skipped=0;
   if(ready()&&navigator.onLine){progress('Backup: listing vault files…');
     const tree=(await gh(`${R()}/git/trees/${encodeURIComponent(cfg.branch)}?recursive=1`)).tree.filter(t=>t.type==='blob'&&t.path.startsWith('vault/'));
@@ -960,6 +995,60 @@ async function backupZip(progress=()=>{},cancel={}){
   const name=`GALAXY-backup-${day}.zip`,blob=zipStore(files);store.set('galaxy.lastbackup',Date.now());
   await download(name,blob,'application/zip');progress(`Backup saved: ${name} (${(blob.size/1048576).toFixed(1)} MB${skipped?`, ${skipped} very large files skipped`:''})`);return blob;
 }
+/* restore: puts back what is missing here and never removes anything. Newer work on this device wins. */
+async function readBackup(file){
+  const raw=await file.arrayBuffer(),h=new Uint8Array(raw.slice(0,2)),bad=()=>new Error('This is not a GALAXY backup. Nothing was changed.');let t,vault=[],papers=[];
+  if(h[0]===0x50&&h[1]===0x4b){let z;try{z=await unzip(raw)}catch{throw new Error('This backup file is damaged. Nothing was changed.')}
+    t=await zipText(z,'galaxy-library.json');
+    for(const n of z.keys()){if(/^vault\/.+[^/]$/.test(n)&&!/(^|\/)\.\.(\/|$)/.test(n))vault.push([n,z.get(n)]);
+      if(/^data\/papers\/[\w-]+\.json$/.test(n))papers.push(JSON.parse(await zipText(z,n)))}
+  }else t=new TextDecoder().decode(raw);
+  let L;try{L=JSON.parse(t)}catch{throw bad()}
+  if(!L||!Array.isArray(L.refs)||L.refs.some(r=>!r||typeof r!=='object'||!r.id))throw bad();
+  L.refs=L.refs.map(r=>({...blank({}),...r,authors:Array.isArray(r.authors)?r.authors:[],tags:Array.isArray(r.tags)?r.tags:[],collections:Array.isArray(r.collections)?r.collections:[]}));
+  return{L,vault,papers}}
+const RLISTS=[['questions','qDel'],['jurs','jurDel'],['matrices','mxDel'],['ptl','ptlDel']];
+function restorePlan(L){const now=new Map(lib.refs.map(r=>[r.id,r])),p={refs:0,refsDel:0,anns:0,annsDel:0,newer:0,items:0,itemsDel:0};
+  for(const b of L.refs){const c=now.get(b.id);if(!c){lib.deleted?.[b.id]?p.refsDel++:p.refs++;continue}
+    const have=new Map((c.annotations||[]).map(a=>[a.id,a]));
+    for(const a of b.annotations||[]){const x=have.get(a.id);if(!x)c.adel?.[a.id]?p.annsDel++:p.anns++;else if((a.m||0)>(x.m||0))p.newer++}
+    if((b.mod||0)>(c.mod||0))p.newer++}
+  for(const[k,d]of RLISTS){const have=new Set((lib[k]||[]).map(x=>x.id));for(const x of L[k]||[])if(!have.has(x.id))lib[d]?.[x.id]?p.itemsDel++:p.items++}
+  return p}
+function restoreApply(L,withDeleted){annDiff();const now=Date.now(),by=new Map(lib.refs.map(r=>[r.id,r]));lib.deleted=lib.deleted||{};
+  for(const b of L.refs){const c=by.get(b.id);
+    if(!c){if(lib.deleted[b.id]){if(!withDeleted)continue;delete lib.deleted[b.id]}const n={...b,mod:now+1};delete n.adel;lib.refs.push(n);continue}
+    let ch=false;const L2=c.annotations=c.annotations||[],at=new Map(L2.map((a,i)=>[a.id,i]));
+    for(const a of b.annotations||[]){const i=at.get(a.id);
+      if(i==null){if(c.adel?.[a.id]){if(!withDeleted)continue;delete c.adel[a.id]}L2.push({...a,m:now+1});ch=true}
+      else if((a.m||0)>(L2[i].m||0)){L2[i]=a;ch=true}}
+    if((b.mod||0)>(c.mod||0)){const{annotations,adel,...f}=b;Object.assign(c,f);ch=true}
+    if(ch)c.mod=now+1}
+  if(withDeleted)for(const[k,d]of RLISTS){const have=new Set((lib[k]||[]).map(x=>x.id));for(const x of L[k]||[])if(!have.has(x.id)&&lib[d]?.[x.id]){delete lib[d][x.id];x.mod=now+1}}
+  lib=merge(lib,{...L,refs:[],deleted:{}});if((lib.drafts?.arts||[]).length)lib.draftsMod=now+1;
+  saveLib()}
+async function restoreVault(vault){ /* only notes missing from the repo; nothing there is overwritten */
+  if(!vault.length||!ready()||!navigator.onLine)return 0;
+  if(!await PAPER.isPrivate())throw new Error('public repo');
+  const have=new Set((await gh(`${R()}/git/trees/${encodeURIComponent(cfg.branch)}?recursive=1`)).tree.map(t=>t.path));let n=0;
+  for(const[name,get]of vault)if(!have.has(name)){const b=await get();let o='';for(let i=0;i<b.length;i+=8190)o+=btoa(String.fromCharCode(...b.subarray(i,i+8190)));await qPut(name,{path:name,base64:o});n++}
+  return n}
+async function restoreDialog(file){
+  let B;$('#bk-out').textContent='Reading the backup…';
+  try{B=await readBackup(file)}catch(e){$('#bk-out').textContent=e.message;return}
+  $('#bk-out').textContent='';const p=restorePlan(B.L),pp=B.papers.filter(x=>PAPER.newer(x)).length,del=p.refsDel+p.annsDel+p.itemsDel,pl=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
+  dialog(`<h3>Restore from backup?</h3><p>This backup has ${pl(B.L.refs.length,'reference')} with ${pl(B.L.refs.reduce((n,r)=>n+(r.annotations||[]).length,0),'highlight')}${B.papers.length?` and ${pl(B.papers.length,'converted paper')}`:''}.</p>
+    <p><b>Missing here, will be put back:</b> ${[p.refs&&pl(p.refs,'reference'),p.anns&&pl(p.anns,'highlight')+' on references you still have',p.items&&pl(p.items,'other item'),pp&&pl(pp,'converted paper')].filter(Boolean).join(', ')||'nothing, this device already has it all'}.</p>
+    <p class="muted">Nothing on this device is removed. Where both have the same thing, the newer one is kept. Obsidian notes are put back only if they are missing from your repo.</p>
+    ${del?`<label class="chk"><input type="checkbox" id="bk-del"> Also bring back ${pl(del,'thing')} you deleted after this backup</label>`:''}`,async()=>{
+      const wd=!!$('#bk-del')?.checked;
+      try{restoreApply(B.L,wd);for(const x of B.papers)await PAPER.put(x);render();renderShelf();
+        let n=0,v='';try{n=await restoreVault(B.vault);if(n)v=` ${pl(n,'Obsidian note')} will go back to your repo.`;else if(B.vault.length&&!navigator.onLine)v=' You are offline, so Obsidian notes were not checked. Restore again when online if any are missing.'}catch{v=' Obsidian notes could not be checked.'}
+        changed();$('#bk-out').textContent=`Restored. You now have ${pl(lib.refs.length,'reference')} here.${v}`}
+      catch(e){console.error(e);$('#bk-out').textContent='The restore stopped: '+(e.message||e)}});
+  $('#dlgyes').textContent='Restore'}
+$('#bk-re').onclick=()=>$('#bk-file').click();
+$('#bk-file').onchange=e=>{const f=e.target.files[0];e.target.value='';if(f)restoreDialog(f)};
 function renderBackup(){const b=$('#bk-info');if(!b)return;const lb=store.get('galaxy.lastbackup',0);
   b.textContent=`Storage: ${store.get('galaxy.split',false)?'data/ folder (one file per reference)':legacyPath()+' (old single file)'} · Last backup: ${lb?new Date(lb).toLocaleString():'never'}`;
   $('#bk-upg').classList.toggle('hide',!!store.get('galaxy.split',false))}
@@ -1183,7 +1272,7 @@ function renderBridge(){
   renderObs();
 }
 $('#fnlist').onclick=e=>{const b=e.target.closest('button[data-fn]');if(!b)return;const r=lib.refs.find(x=>x.id===b.dataset.id);if(r)copyRich(b.dataset.fn==='full'?tNote(r,''):tShort(r,''))};
-function dialog(html,yes){$('#dlgbody').innerHTML=html;if(typeof enhanceNotes==='function')setTimeout(()=>enhanceNotes($('#dlgbody')),0);const y=$('#dlgyes');y.classList.toggle('hide',!yes);y.onclick=()=>{$('#dlg').close();yes&&yes()};$('#dlg').showModal()}
+function dialog(html,yes){$('#dlgbody').innerHTML=html;if(typeof enhanceNotes==='function')setTimeout(()=>enhanceNotes($('#dlgbody')),0);const y=$('#dlgyes');y.textContent='OK';$('#dlgno').textContent='Close';y.classList.toggle('hide',!yes);y.onclick=()=>{$('#dlg').close();yes&&yes()};$('#dlg').showModal()}
 $('#dlgno').onclick=()=>$('#dlg').close();
 function tab(t){$$('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));$$('main>section').forEach(s=>s.classList.toggle('hide',s.id!=='t-'+t));if(t==='bridge')renderBridge();if(t==='wb')renderWB();if(t==='sky')renderSky();if(t==='set')bgStat()}
 $('#tabs').onclick=e=>{const b=e.target.closest('button');if(b)tab(b.dataset.t)};
@@ -1465,12 +1554,14 @@ $('#b-read').onclick=()=>{tab('read');refreshShelf()};
 $('#b-zsync').onclick=()=>cfg.zUser&&cfg.zKey?zsync(false):(tab('set'),toast('Add your Zotero user ID and key first'));
 
 /* annotated PDF import (pdf.js, cached for offline) */
+const PDFJS_LOCAL=new URL('vendor/pdfjs/',location.href).href,PDFJS_CDN='https://cdn.jsdelivr.net/npm/pdfjs-dist@6.2.108/';let PDFJS_BASE=PDFJS_LOCAL;
 async function pdfjs(){
   if(pdfjs.L)return pdfjs.L;
-  const V='https://cdn.jsdelivr.net/npm/pdfjs-dist@6.2.108/';let L,base,err;
-  for(const b of['legacy/build/','build/']){try{L=await import(V+b+'pdf.min.mjs');base=b;break}catch(e){err=e}}
+  /* the engine ships with the app (vendor/), so PDFs open without the internet; the web copy is only a spare */
+  let L,src,err;
+  for(const[base,b,x]of[[PDFJS_LOCAL,'build/','.js'],[PDFJS_CDN,'legacy/build/','.mjs'],[PDFJS_CDN,'build/','.mjs']]){try{L=await import(base+b+'pdf.min'+x);PDFJS_BASE=base;src=base+b+'pdf.worker.min'+x;break}catch(e){err=e}}
   if(!L)throw new Error(navigator.onLine?'The PDF reader could not start on this browser ('+String(err&&err.message||err).slice(0,120)+'). Try Chrome or the GALAXY app.':'PDF reader not downloaded yet — open GALAXY once while online.');
-  L.GlobalWorkerOptions.workerSrc=V+base+'pdf.worker.min.mjs';
+  L.GlobalWorkerOptions.workerSrc=src;
   return pdfjs.L=L;
 }
 /* the reader keeps one engine (and its JPEG 2000 / JBIG2 decoders) alive instead of starting a new one per book */
@@ -1491,7 +1582,7 @@ function textIn(items,rects){
   }).filter(Boolean).sort((a,b)=>a.x-b.x).map(o=>o.s).join(' ')).join(' ').replace(/(\w)- (\w)/g,'$1$2').replace(/\s+/g,' ').trim();
 }
 async function readPdf(file){
-  const L=await pdfjs();const pdf=await L.getDocument({data:new Uint8Array(await file.arrayBuffer()),standardFontDataUrl:'https://cdn.jsdelivr.net/npm/pdfjs-dist@6.2.108/standard_fonts/'}).promise;
+  const L=await pdfjs();const pdf=await L.getDocument({data:new Uint8Array(await file.arrayBuffer()),standardFontDataUrl:PDFJS_BASE+'standard_fonts/'}).promise;
   const out=[];let first='';
   for(let p=1;p<=pdf.numPages;p++){
     const page=await pdf.getPage(p);const anns=(await page.getAnnotations()).filter(a=>['Highlight','Underline','Squiggly','StrikeOut','Text','FreeText','Ink','Square'].includes(a.subtype));
@@ -1642,7 +1733,7 @@ function repairPage(n,sh){if(!sh||!RD.ref)return;let ch=false;for(const a of RD.
   for(const f of['text','comment']){const v=a[f];if(!v||!/[A-Za-z]{3}/.test(v))continue;const u=unshift(v,sh,{cap:true});if(commonCount(u)>commonCount(v)){a[f]=u;ch=true}}}
   if(ch){RD.ref.mod=Date.now();queueAnnFiles(RD.ref);markObs([RD.ref.id]);changed()}}
 /* ---------- Reader ---------- */
-const PDFJS_BASE='https://cdn.jsdelivr.net/npm/pdfjs-dist@6.2.108/';
+
 async function pdfGet(id){try{const db=await idbOpen();return await new Promise((res,rej)=>{const t=db.transaction('pdf');const g=t.objectStore('pdf').get(id);g.onsuccess=()=>res(g.result||null);g.onerror=()=>rej(g.error)})}catch{return null}}
 async function pdfPut(id,blob){try{const db=await idbOpen();await new Promise((res,rej)=>{const t=db.transaction('pdf','readwrite');t.objectStore('pdf').put(blob,id);t.oncomplete=res;t.onerror=t.onabort=()=>rej(t.error||new Error('storage full'))});return true}catch(e){console.error('book not kept on this device',id,e);return false}}
 const encPath=p=>p.split('/').map(encodeURIComponent).join('/');
@@ -1650,7 +1741,9 @@ const baseName=p=>p.split('/').pop();
 const cleanName=n=>n.replace(/\.(pdf|epub|html?)$/i,'').replace(/[_]+/g,' ').replace(/\s+/g,' ').trim();
 const RD={doc:null,pdf:null,L:null,pages:[],zoom:store.get('galaxy.rzoom',1),mode:'page',ref:null,labels:null,n:1,sel:null,dark:store.get('galaxy.rdark',false),ezoom:store.get('galaxy.rezoom',1),tfont:store.get('galaxy.rtfont',19)};
 const rpos=()=>store.get('galaxy.readpos',{});
-const pageLabel=n=>RD.epub?(RD.epub.clip?'':'ch. '+n):((RD.labels&&RD.labels[n-1])||String(n));
+const pageLabel=n=>RD.epub?(RD.epub.clip?'':'ch. '+n):((RD.plab&&RD.plab[n-1])||rawLabel(n));
+/* which page an older highlight belongs to is decided by the file's own numbering, never by corrected numbers */
+const rawLabel=n=>RD.epub?pageLabel(n):((RD.labels&&RD.labels[n-1])||String(n)),onPage=(a,n)=>a.pno?a.pno===n:String(a.page)===rawLabel(n);
 const locText=n=>RD.epub?(RD.epub.clip?'this page':'ch. '+n):'p. '+pageLabel(n);
 const fmtPage=p=>/^\d/.test(String(p))?'p. '+p:String(p||'');
 
@@ -1681,7 +1774,7 @@ async function renderShelf(){
   const keys=Object.keys(groups).sort((a,b)=>(a==='books')-(b==='books')||shelfName(a).localeCompare(shelfName(b)));
   const row=d=>{const r=docRef(d),p=pos[d.id];return `<div class="shelf-row"><div style="flex:1 1 200px"><b>${esc(cleanName(d.name))}</b> ${r?ubadge(r):''}${r&&r.title&&r.authors.length?`<span class="muted" style="display:block;font-size:13px">${esc(shortAuthors(r.authors))}${r.year?', '+esc(r.year):''} · ${esc(r.title.slice(0,80))}</span>`:''}
     <span class="muted">${isClip(d.name)?'Clipped page':/\.epub$/i.test(d.name)?'EPUB':'PDF'} · ${d.size?(d.size/1048576).toFixed(1)+' MB · ':''}${have.has(d.id)?'on this tablet · ':''}${p?'last read '+esc(fmtPage(p.label||p.n))+' · ':''}${r?`${(r.annotations||[]).length} highlights`:'no highlights yet'}${store.get('galaxy.toobig',[]).some(x=>x.path===d.path)?` · <span class="lostb">⚠ ${(d.size/1048576||0).toFixed(1)} MB — too big to upload, only on this device. Its highlights still sync. Tap Shrink.</span>`:''}${r&&r.compressed?` · shrunk (${esc(SHRINK_PRESETS[r.compressed.preset]?.label||r.compressed.preset)}, ${esc(r.compressed.date)})`:''}</span></div>
-    <div class="row"><button data-dt="${esc(d.id)}">Details</button>${isClip(d.name)?'':`<button data-sh="${esc(d.id)}" title="Make the file smaller">Shrink</button>`}${d.path?`<button data-mv="${esc(d.id)}" aria-label="Move or rename">Move / rename</button>`:''}<button class="p" data-rd="${esc(d.id)}">${p?'Continue':'Read'}</button></div></div>`};
+    <div class="row"><button data-dt="${esc(d.id)}">Details</button>${isClip(d.name)?'':PAPER.button(d,r)}${isClip(d.name)?'':`<button data-sh="${esc(d.id)}" title="Make the file smaller">Shrink</button>`}${d.path?`<button data-mv="${esc(d.id)}" aria-label="Move or rename">Move / rename</button>`:''}<button class="p" data-rd="${esc(d.id)}">${p?'Continue':'Read'}</button></div></div>`};
   const html=keys.map(k=>{const L=groups[k].filter(d=>!q||d.name.toLowerCase().includes(q)).sort((a,b)=>a.name.localeCompare(b.name));
     if(q&&!L.length)return '';const open=q||shelfOpen[k]!==false;
     return `<details class="fold" data-dir="${esc(k)}" ${open?'open':''}><summary><b>${esc(shelfName(k))}</b> <span class="muted">${groups[k].length}</span>${k.startsWith('books/')?`<button class="fren" data-fr="${esc(k)}">Rename folder</button>`:''}</summary>${L.map(row).join('')||'<p class="muted">Empty folder</p>'}</details>`}).join('');
@@ -1848,7 +1941,7 @@ async function loadBytesNet(d){
   $('#rpno').textContent='Opening…';await pdfPut(d.id,b);return b;
 }
 async function openDoc(d){
-  rqClear();RD.slow=false;RD.doc=d;RD.ref=docRef(d)||null;RD.mode='page';RD.shifts={};RD.outline=null;RD.ptext={};RD.hist=[];RD.fut=[];RD.count=0;RD.tool='select';syncRail();updHist();closePops();
+  rqClear();RD.slow=false;RD.doc=d;RD.ref=docRef(d)||null;RD.plab=null;RD.mode='page';RD.shifts={};RD.outline=null;RD.ptext={};RD.hist=[];RD.fut=[];RD.count=0;RD.tool='select';syncRail();updHist();closePops();
   $('#rview').classList.remove('hide');$('#rview').classList.toggle('dark',RD.dark);$('#r-dark').classList.toggle('on',RD.dark);
   $('#rtitle').textContent=cleanName(d.name);$('#rpno').textContent='Opening…';$('#rpages').innerHTML='';$('#rtext').classList.add('hide');$('#rpages').classList.remove('hide');$('#rscroll').classList.remove('textmode');$('#r-mode').classList.remove('on');
   try{history.pushState({reader:1},'')}catch{}
@@ -1870,6 +1963,7 @@ async function openDoc(d){
     if(!RD.ref){const p1=await RD.pdf.getPage(1),tc=await p1.getTextContent(),first=tc.items.map(i=>i.str).join(' ');
       const g=guessRef({name:d.name},{doi:(first.match(/10\.\d{4,9}\/[^\s"<>]+/)||[''])[0].replace(/[.,;)]$/,''),first});
       if(g){RD.ref=g;g.readerDoc=d.id;if(d.path&&!g.pdf)g.pdf=d.path;saveLib()} RD.first=first}
+    RD.plab=await PAPER.labels(RD.ref,RD.count).catch(()=>null);
     buildPages(rpos()[d.id]?.n||1);renderPal();setTimeout(upgradeAnchors,1200);
   }catch(e){$('#rpno').textContent='';const hr=RD.ref,hn=(hr?.annotations||[]).length;$('#rpages').innerHTML=`<div class="card" style="max-width:560px;margin:20px auto;color:var(--ink)">${esc(e.message||e)}${hn?`<p class="muted">The book file isn’t here, but its ${hn} highlight${hn>1?'s are':' is'} saved.</p><button class="p" id="r-showhl">Show highlights</button>`:''}</div>`;if(hn)$('#r-showhl').onclick=()=>hlView(hr,{noOpen:1})}
 }
@@ -2086,7 +2180,7 @@ async function fillText(tp,force){
   if(RD.epub)return fillEpub(tp,force);
   if(!tp||(tp.dataset.f&&!force))return;tp.dataset.f='1';const n=+tp.dataset.n;
   if(!tp._p){const page=await RD.pdf.getPage(n),tc=await page.getTextContent();RD.shifts=RD.shifts||{};if(!(n in RD.shifts))RD.shifts[n]=detectShift(tc.items.map(i=>i.str).join(' '));const sh=RD.shifts[n];tp._p=paras(tc).map(p=>unshift(p,sh,{cap:true}))}
-  const anns=refAnns().filter(a=>a.pno===n||String(a.page)===pageLabel(n));
+  const anns=refAnns().filter(a=>onPage(a,n));
   const used=new Set();tp.innerHTML=`<div class="tpno">p. ${esc(pageLabel(n))}</div>`+tnotes(n)+(tp._p.length?tp._p.map(p=>`<p>${markUp(p,anns,used)}</p>`).join(''):'<p class="muted">(no text on this page — it may be a scan)</p>');
 }
 let tObs;
@@ -2275,7 +2369,10 @@ function stickyAt(pd,at){
 renderPal();
 
 /* ---------- EPUB: unzip, parse, clean, render as reflowed chapters ---------- */
-function loadPako(){return loadPako.p||(loadPako.p=new Promise((res,rej)=>{if(window.pako)return res();const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/pako@1.0.11/dist/pako_inflate.min.js';s.onload=res;s.onerror=()=>{loadPako.p=null;rej(new Error('EPUB reader not downloaded yet — open GALAXY once while online'))};document.head.appendChild(s)}))}
+/* helper scripts also ship with the app; the web copy is only a spare */
+const vendorURL=f=>new URL('vendor/'+f,location.href).href;
+const loadJs=(urls)=>new Promise((res,rej)=>{const go=i=>{if(i>=urls.length)return rej(new Error('load'));const s=document.createElement('script');s.src=urls[i];s.onload=res;s.onerror=()=>{s.remove();go(i+1)};document.head.appendChild(s)};go(0)});
+function loadPako(){return loadPako.p||(loadPako.p=window.pako?Promise.resolve():loadJs([vendorURL('pako_inflate.min.js'),'https://cdn.jsdelivr.net/npm/pako@1.0.11/dist/pako_inflate.min.js']).catch(()=>{loadPako.p=null;throw new Error('EPUB reader not downloaded yet — open GALAXY once while online')}))}
 async function unzip(buf){
   const u=new Uint8Array(buf),dv=new DataView(buf),files=new Map();
   let e=-1;for(let i=u.length-22;i>=Math.max(0,u.length-70000);i--)if(dv.getUint32(i,true)===0x06054b50){e=i;break}
@@ -2317,14 +2414,14 @@ async function openEpubData(blob){
 }
 const BAD=new Set(['script','iframe','object','embed','form','input','button','textarea','select','video','audio','canvas','link','meta','title','base','noscript','frame','frameset','applet']);
 const MIME={jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',gif:'image/gif',svg:'image/svg+xml',webp:'image/webp',ttf:'font/ttf',otf:'font/otf',woff:'font/woff',woff2:'font/woff2',css:'text/css'};
-async function zipURL(path){
-  const E=RD.epub;E.blobs=E.blobs||{};if(E.blobs[path])return E.blobs[path];
+async function zipURL(path,E=RD.epub){
+  E.blobs=E.blobs||{};if(E.blobs[path])return E.blobs[path];
   const f=E.z.get(path);if(!f)return null;
   const u=URL.createObjectURL(new Blob([await f()],{type:MIME[(path.split('.').pop()||'').toLowerCase()]||'application/octet-stream'}));E.urls.push(u);return E.blobs[path]=u;
 }
-async function scopeCSS(css,cssPath,pre='.epubc'){
+async function scopeCSS(css,cssPath,pre='.epubc',E=RD.epub){
   const refs=[...css.matchAll(/url\(\s*(['"]?)([^'")]+)\1\s*\)/g)];
-  for(const m of refs){const p=m[2];if(/^(data:|https?:|#)/i.test(p))continue;const u=await zipURL(resolveP(cssPath,p));css=css.split(m[0]).join(u?`url("${u}")`:'none')}
+  for(const m of refs){const p=m[2];if(/^(data:|https?:|#)/i.test(p))continue;const u=await zipURL(resolveP(cssPath,p),E);css=css.split(m[0]).join(u?`url("${u}")`:'none')}
   let sheet;try{sheet=new CSSStyleSheet();sheet.replaceSync(css.replace(/@import[^;]+;/g,''))}catch{return ''}
   const sel=s=>{s=s.trim();if(!s)return '';const r=s.replace(/^(html|:root)(\s+body)?|^body/i,'').trim();return r?`${pre} ${r}`:pre};
   const walk=list=>[...list].map(r=>{
@@ -2334,13 +2431,13 @@ async function scopeCSS(css,cssPath,pre='.epubc'){
     return ''}).join('\n');
   return walk(sheet.cssRules);
 }
-async function chapterHTML(i){
-  const E=RD.epub,it=E.spine[i];const src=await zipText(E.z,it.href)||'';
+async function chapterHTML(i,E=RD.epub){
+  const it=E.spine[i];const src=await zipText(E.z,it.href)||'';
   let doc=new DOMParser().parseFromString(src,'application/xhtml+xml');if(doc.querySelector('parsererror'))doc=new DOMParser().parseFromString(src,'text/html');
   E.css=E.css||{};let css='';
   for(const l of doc.querySelectorAll('link[rel~="stylesheet"][href],link[type="text/css"][href]')){const p=resolveP(it.href,l.getAttribute('href'));
-    const k=p+'|'+i;if(E.css[k]===undefined)E.css[k]=await scopeCSS(await zipText(E.z,p)||'',p,'.ech'+i);css+=E.css[k]+'\n'}
-  for(const s of doc.querySelectorAll('style'))css+=await scopeCSS(s.textContent,it.href,'.ech'+i)+'\n';
+    const k=p+'|'+i;if(E.css[k]===undefined)E.css[k]=await scopeCSS(await zipText(E.z,p)||'',p,'.ech'+i,E);css+=E.css[k]+'\n'}
+  for(const s of doc.querySelectorAll('style'))css+=await scopeCSS(s.textContent,it.href,'.ech'+i,E)+'\n';
   const body=doc.body||doc.querySelector('body')||doc.documentElement;
   for(const el of [...body.querySelectorAll('*')]){
     const t=(el.localName||'').toLowerCase();if(BAD.has(t)||t==='style'){el.remove();continue}
@@ -2350,8 +2447,8 @@ async function chapterHTML(i){
   const box=document.createElement('div');box.className='epubc ech'+i+' '+(body.getAttribute('class')||'');
   if(body.getAttribute('style'))box.setAttribute('style',body.getAttribute('style').replace(/position\s*:\s*fixed/gi,''));
   for(const n of [...body.childNodes])box.appendChild(document.importNode(n,true));
-  for(const img of box.querySelectorAll('img[data-src]')){img.dataset.zip=resolveP(it.href,img.dataset.src);const u=await zipURL(img.dataset.zip);img.removeAttribute('data-src');if(u)img.src=u;else img.remove()}
-  for(const im of box.querySelectorAll('image')){const h=im.getAttribute('href')||im.getAttributeNS('http://www.w3.org/1999/xlink','href');if(!h)continue;const u=await zipURL(resolveP(it.href,h));
+  for(const img of box.querySelectorAll('img[data-src]')){img.dataset.zip=resolveP(it.href,img.dataset.src);const u=await zipURL(img.dataset.zip,E);img.removeAttribute('data-src');if(u)img.src=u;else img.remove()}
+  for(const im of box.querySelectorAll('image')){const h=im.getAttribute('href')||im.getAttributeNS('http://www.w3.org/1999/xlink','href');if(!h)continue;const u=await zipURL(resolveP(it.href,h),E);
     if(u){im.setAttribute('href',u);im.setAttributeNS('http://www.w3.org/1999/xlink','xlink:href',u)}}
   for(const a of box.querySelectorAll('a[href]')){const h=a.getAttribute('href');a.dataset.href=/^https?:/i.test(h)?h:resolveP(it.href,h)+(h.includes('#')?'#'+h.split('#')[1]:'');a.removeAttribute('href');a.classList.add('elink')}
   if(css){const st=document.createElement('style');st.textContent=css;box.prepend(st)}
@@ -2375,7 +2472,7 @@ async function fillEpub(tp,force){
   if(!tp||(tp.dataset.f&&!force))return;tp.dataset.f='1';const n=+tp.dataset.n;
   if(!tp._c){try{tp._c=await chapterHTML(n-1)}catch(e){tp.innerHTML=`<p class="muted">Could not read this chapter.</p>`;return}}
   const c=tp._c.cloneNode(true);
-  markDom(c,refAnns().filter(a=>a.pno===n||String(a.page)===pageLabel(n)));
+  markDom(c,refAnns().filter(a=>onPage(a,n)));
   for(const a of refAnns())if(a.kind==='image'&&a.zip&&a.pno===n)c.querySelectorAll(`img[data-zip="${CSS.escape(a.zip)}"]`).forEach(i=>{i.classList.add('figsaved');i.style.outlineColor=a.color});
   tp.innerHTML=`<div class="tpno">${esc(locText(n))}</div>`+tnotes(n);tp.appendChild(c);
   tp.style.minHeight='';if(!EP.pubstyle)tp.querySelectorAll('.epubc>style').forEach(st=>st.media='not all');updBadge();if(EPM()&&tp.closest('#epc')&&tp.dataset.lay)requestAnimationFrame(()=>epLayout(true));tp.dataset.lay='1';
@@ -3306,7 +3403,7 @@ async function saveClip(X){
  if(u){try{history.replaceState(null,'',location.pathname)}catch{}setTimeout(()=>{tab('read');clipDialog(u)},600)}}
 
 /* ---------- Phase 1B: shrink scanned books (PDF + EPUB) ---------- */
-const PDFLIB_URL='https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js',PAKO_URL='https://cdn.jsdelivr.net/npm/pako@1.0.11/dist/pako_inflate.min.js';
+const PDFLIB_URL=new URL('vendor/pdf-lib.min.js',location.href).href,PAKO_URL=new URL('vendor/pako_inflate.min.js',location.href).href;
 const SAFE_MB=95,WARN_MB=30,ORIG_DAYS=7;
 var SHRINK_PRESETS={readable:{label:'Readable',note:'150 DPI · colour',dpi:150,q:.7,mode:'color',max:1600},small:{label:'Small',note:'120 DPI · grayscale',dpi:120,q:.6,mode:'gray',max:1200},text:{label:'Text only',note:'150 DPI · black and white',dpi:150,q:.75,mode:'bw',max:1400}};
 /* The engine. It runs inside a Web Worker (or on the page if workers can't draw). It only replaces pictures; text, fonts, pages, bookmarks and metadata are copied as they are. */
@@ -3388,7 +3485,7 @@ self.onmessage=async e=>{const{bytes,opt}=e.data;try{importScripts('${PDFLIB_URL
   if(typeof OffscreenCanvas==='undefined')throw new Error('no-offscreen');
   const r=await pdfShrinkCore(new Uint8Array(bytes),opt,m=>postMessage(m),{PDFLib:self.PDFLib,canvas:(w,h)=>new OffscreenCanvas(w,h),inflate});
   postMessage({done:1,st:r.st,out:r.out},r.out?[r.out.buffer]:[])}catch(err){postMessage({error:String(err&&err.message||err)})}};`],{type:'text/javascript'})))}
-function loadPdfLib(){return loadPdfLib.p||(loadPdfLib.p=new Promise((res,rej)=>{if(window.PDFLib)return res();const s=document.createElement('script');s.src=PDFLIB_URL;s.onload=res;s.onerror=()=>{loadPdfLib.p=null;rej(new Error('Could not load the PDF tools — check the internet once.'))};document.head.appendChild(s)}))}
+function loadPdfLib(){return loadPdfLib.p||(loadPdfLib.p=window.PDFLib?Promise.resolve():loadJs([PDFLIB_URL,'https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js']).catch(()=>{loadPdfLib.p=null;throw new Error('Could not load the PDF tools — check the internet once.')}))}
 function runShrink(bytes,opt,onMsg,ctl){
   const viaPage=async()=>{await loadPdfLib();const inflate=async u=>{try{return new Uint8Array(await new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer())}catch{await loadPako();return window.pako.inflate(u)}};
     return pdfShrinkCore(new Uint8Array(bytes),opt,onMsg,{PDFLib:window.PDFLib,canvas:(w,h)=>Object.assign(document.createElement('canvas'),{width:w,height:h}),inflate,cancelled:()=>ctl.stop})};
@@ -3936,6 +4033,298 @@ function renderSky(){skBuild();skSeg();skSub();skCard();skFade();skKey();skSize(
 /* every book opened counts as a visit; the Library tab carries the reminder */
 {const _skOpen=openDoc;openDoc=async function(){const out=await _skOpen.apply(this,arguments);try{if(RD.ref)skSeen(RD.ref.id)}catch{}return out}}
 {const _skRender=render;render=function(){_skRender();try{skNudge();if(!$('#t-sky').classList.contains('hide'))renderSky()}catch(e){console.warn(e)}}}
+
+/*paper*/
+/* ---------- converted papers: PDF/EPUB -> clean pages, kept in data/papers/<reference id>.json ---------- */
+/* A paper is a list of pages; a page is a list of blocks; a block is a list of [sentence id, text].
+   Block kinds: h1 h2 p q fn x (x = left out). c:1 = goes on from the paragraph above. u = why the converter is unsure.
+   Ids never change once made, so notes can point at a paragraph or a sentence. Each page has its own time stamp (m) for merging. */
+PAPER=(()=>{
+  const DIR=DDIR+'/papers',KINDS=['h1','h2','p','q','fn','x'],safeId=id=>String(id).replace(/[^\w-]/g,'_');
+  const nid=()=>'n'+Array.from(crypto.getRandomValues(new Uint8Array(9)),b=>'0123456789abcdefghijklmnopqrstuvwxyz'[b%36]).join('');
+  const btext=b=>b.s.map(x=>x[1]).join(' ');
+  /* --- storage on this device --- */
+  const db=()=>db.p||(db.p=new Promise((ok,no)=>{const r=indexedDB.open('galaxy-papers',1);r.onupgradeneeded=()=>r.result.createObjectStore('p');r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}).catch(e=>{db.p=null;throw e}));
+  const tx=async(mode,f)=>{const d=await db();return new Promise((ok,no)=>{const t=d.transaction('p',mode),q=f(t.objectStore('p'));t.oncomplete=()=>ok(q&&q.result);t.onerror=t.onabort=()=>no(t.error||new Error('storage full'))})};
+  const mem=new Map(),meta=new Map(); /* mem: papers the device refused to store, kept while GALAXY is open */
+  const doubts=p=>(p.pages||[]).reduce((n,g)=>n+(g.u?1:0)+g.b.filter(b=>b.u).length,0);
+  const note=(id,r)=>meta.set(id,{mod:r.p.mod||0,sent:r.sent||0,sha:r.sha||'',gone:!!r.p.gone,ok:!!r.p.ok,doubts:doubts(r.p)});
+  const read=async id=>mem.get(id)||await tx('readonly',s=>s.get(id));
+  const write=async(id,rec)=>{note(id,rec);
+    try{await tx('readwrite',s=>s.put(rec,id));mem.delete(id);if(!mem.size)saveOk('papers')}catch(e){mem.set(id,rec);saveBad('papers',e)}};
+  const loaded=(async()=>{try{const d=await db();await new Promise((ok,no)=>{const c=d.transaction('p').objectStore('p').openCursor();c.onsuccess=()=>{const k=c.result;if(!k)return ok();note(k.key,k.value);k.continue()};c.onerror=()=>no(c.error)})}catch(e){console.warn('papers',e)}})();
+  loaded.then(()=>{if(meta.size)renderShelf()});
+  const get=async id=>{await loaded;const r=await read(safeId(id));return r&&!r.p.gone?r.p:null};
+  /* only known fields and plain text get in, whether the file came from the repo, a backup or an import */
+  function tidy(o,id){
+    if(!o||typeof o!=='object')return null;const S=(v,n=300)=>String(v??'').slice(0,n),I=v=>/^[\w-]{1,24}$/.test(v)?v:nid(),N=v=>+v>0?+v:0;
+    id=safeId(id||o.id||'');if(!id)return null;if(o.gone)return{v:1,kind:'galaxy-paper',id,gone:1,mod:N(o.mod)};
+    if(o.kind!=='galaxy-paper'||!Array.isArray(o.pages)||!o.pages.length)return null;
+    const pages=o.pages.map((g,i)=>{const q={n:N(g.n)||i+1,label:S(g.label,20),m:N(g.m),b:(Array.isArray(g.b)?g.b:[]).map(b=>{
+        const s=(Array.isArray(b.s)?b.s:[]).filter(x=>Array.isArray(x)&&String(x[1]||'').trim()).map(x=>[I(x[0]),S(x[1],20000)]);if(!s.length)return null;
+        const k={id:I(b.id),k:KINDS.includes(b.k)?b.k:'p',s};if(b.c)k.c=1;if(KINDS.includes(b.o))k.o=b.o;if(b.u)k.u=S(b.u);if(Array.isArray(b.x)&&b.x.length===4&&b.x.every(Number.isFinite))k.x=b.x;return k}).filter(Boolean)};if(Array.isArray(g.cut)&&g.cut.length)q.cut=g.cut.slice(0,12).map(x=>S(x));if(g.u)q.u=S(g.u);return q});
+    const src=o.src||{};return{v:1,kind:'galaxy-paper',id,cid:I(o.cid),made:N(o.made),mod:N(o.mod),...(o.ok?{ok:N(o.ok)}:{}),src:{type:['pdf','epub'].includes(src.type)?src.type:'pdf',name:S(src.name),count:N(src.count),...(src.outside?{outside:1}:{}),...(Array.isArray(src.map)&&src.map.every(Number.isInteger)?{map:src.map}:{})},title:S(o.title,500),author:S(o.author,500),year:S(o.year,10),pages}}
+  /* two copies: the newer conversion wins; within one conversion, the newer version of each page wins */
+  function merge2(a,b){
+    if(!a)return b;if(!b)return a;const nw=(a.mod||0)>=(b.mod||0)?a:b,od=nw===a?b:a;
+    if(a.gone||b.gone)return nw;if(a.cid!==b.cid)return(a.made||0)===(b.made||0)?nw:(a.made||0)>(b.made||0)?a:b;
+    const o=new Map(od.pages.map(p=>[p.n,p]));let mixed=false;const pages=nw.pages.map(p=>{const q=o.get(p.n);if(q&&(q.m||0)>(p.m||0)){mixed=true;return q}return p});
+    return mixed?{...nw,pages,mod:Math.max(Date.now(),(nw.mod||0)+1)}:nw}
+  async function put(raw){const x=tidy(raw,raw&&raw.id);if(!x)return;await loaded;const r=await read(x.id)||{p:null};const m=merge2(r.p,x);if(m!==r.p)await write(x.id,{...r,p:m})}
+  const newer=x=>{const m=meta.get(safeId(x.id));return!!x.pages&&(!m||m.gone&&(x.mod||0)>m.mod||(x.mod||0)>m.mod)};
+  /* --- sync: the files themselves say what changed (their git ids), so an older GALAXY can't upset it --- */
+  const gitSha=async t=>{const b=new TextEncoder().encode(t),h=new TextEncoder().encode(`blob ${b.length}\0`),u=new Uint8Array(h.length+b.length);u.set(h);u.set(b,h.length);return[...new Uint8Array(await crypto.subtle.digest('SHA-1',u))].map(x=>x.toString(16).padStart(2,'0')).join('')};
+  const isPrivate=async()=>(await gh(R())).private===true;
+  let blocked=false;
+  async function sync(head,send){
+    await loaded;let L=[];if(!head&&!send)return[];
+    if(head)try{L=await gh(`${R()}/contents/${DIR}?ref=${encodeURIComponent(head)}`)}catch(e){if(e.status!==404)throw e}
+    let got=false;
+    await pool(L.filter(f=>f.type==='file'&&/^[\w-]+\.json$/.test(f.name)),3,async f=>{const id=f.name.slice(0,-5),m=meta.get(id);if(m&&m.sha===f.sha)return;
+      let x=null;try{x=tidy(JSON.parse(await rawAt(`${DIR}/${f.name}`,head)),id)}catch(e){console.warn('paper',f.name,e);return}
+      if(!x)return;const r=await read(id)||{p:null},p=merge2(r.p,x);got=true;await write(id,{p,sha:f.sha,sent:p===x||JSON.stringify(p)===JSON.stringify(x)?p.mod:0});if(CV.p&&CV.p.id===id&&p!==CV.p)CV.fresh(p)});
+    if(got)renderShelf();
+    if(!send)return[];
+    const out=[];for(const[id,m]of meta)if(m.mod!==m.sent){const r=await read(id);if(r)out.push({path:`${DIR}/${id}.json`,content:JSON.stringify(r.p),paper:id,mod:r.p.mod})}
+    if(out.length&&!await isPrivate()){if(!blocked){blocked=true;toast('Your library repo is public. Converted papers stay on this device until you make it private.')}return[]}
+    blocked=false;return out}
+  async function sent(files){let again=false;for(const f of files){const r=await read(f.paper);if(!r)continue;r.sha=await gitSha(f.content);r.sent=f.mod;if(r.p.mod!==f.mod)again=true;await write(f.paper,r)}return again}
+  const later=()=>{if(ready()){dirty=true;setSync(navigator.onLine?'Unsaved changes…':'Offline · saved on this device');clearTimeout(timer);timer=setTimeout(push,3000)}};
+  const files=async()=>{await loaded;const o=[];for(const[id,m]of meta)if(!m.gone){const r=await read(id);if(r)o.push({name:`${DIR}/${id}.json`,data:JSON.stringify(r.p)})}return o};
+
+  /* --- making a paper out of pages of raw blocks --- */
+  const ABB=/^(?:\(?(?:pp?|chs?|cf|esp|e\.g|i\.e|viz|fn|vol|ff|eds?|etc|al|no|nos|sec|trans|op|St|Mr|Mrs|Dr|Prof)\.|\(?[A-Z]\.)$/;
+  function sentences(t){const w=t.split(' '),o=[];let c=[];w.forEach((x,i)=>{c.push(x);const n=w[i+1];if(n&&/[.?!]["”’)\]]*(?:\^\d+\^)?$/.test(x)&&!ABB.test(x.replace(/\^\d+\^$/,''))&&!(c.length===1&&/^\^?\d{1,3}\^?[.)]?$/.test(x))&&/^["“‘(\[]*[A-ZÀ-Þ]/.test(n)){o.push(c.join(' '));c=[]}});if(c.length)o.push(c.join(' '));return o}
+  const ends=t=>/[.?!:]["”’)\]]*(?:\^\d+\^)?$/.test(t.trim());
+  const authorLine=(t,r)=>t.length<80&&r.authors.length>0&&r.authors.every(a=>a.family&&t.toLowerCase().includes(a.family.toLowerCase()))&&t.split(' ').length<=r.authors.length*5;
+  function assemble(raw,info,ref,old){
+    const cid=nid().slice(0,6),now=Date.now();let k=0;const id=()=>cid+(k++).toString(36);
+    const was=new Map(),usedB=new Set(),usedS=new Set();if(old)for(const g of old.pages)for(const b of g.b)for(const[s,t]of b.s){const q=squash(t);if(!was.has(q))was.set(q,[]);was.get(q).push([s,b.id])}
+    let lastP=null;
+    const pages=raw.map((g,i)=>{const fn=[],marks=new Set();for(const b of g.blocks)if(b.k!=='fn')for(const m of b.t.matchAll(/\^(\d+)\^/g))marks.add(m[1]);
+      const bl=g.blocks.filter(b=>b.t.trim()).map(b=>{let own=null;const s=sentences(b.t.replace(/\s+/g,' ').trim()).map((t,j)=>{const w=(was.get(squash(t))||[]).find(x=>!usedS.has(x[0]));if(w){usedS.add(w[0]);if(!j&&!usedB.has(w[1]))own=w[1]}return[w?w[0]:id(),t]});
+        if(own)usedB.add(own);const o={id:own||id(),k:b.k==='h'?(b.l>1?'h2':'h1'):b.k,s};if(b.x)o.x=b.x.map(v=>+v.toFixed(3));const t=b.t.trim();
+        if(!i&&o.k==='p'&&authorLine(t,ref))o.k='x';const P=o.k==='p'||o.k==='q';if(b.cont&&P&&lastP)o.c=1;
+        if(/[\uFFFD\uE000-\uF8FF]/.test(t)||/[\u0001-\u0008\u000e-\u001f]/.test(t))o.u='Some letters here could not be read.';
+        else if(b.guess)o.u='This looks like a heading. Is it?';
+        else if(P&&!o.c&&t.split(' ').length<4&&!ends(t))o.u='Very short. Is it a heading, or should it be left out?';
+        else if(o.k==='p'&&!o.c&&/^[a-zà-ÿ]/.test(t))o.u='This may belong to the paragraph above.';
+        else if(o.k==='p'&&!o.c&&lastP&&lastP.k==='p'&&!ends(btext(lastP)))o.u='The paragraph above looks unfinished. Does it go on here?';
+        else if(o.k==='fn'){const m=/^\^?(\d{1,3})\^?[\s.)]/.exec(t);if(m&&!marks.has(m[1])&&!g.noMarks)o.u=`No mark for note ${m[1]} was found on this page.`;else if(!m&&!fn.length&&!g.noMarks&&!/^[*†‡]/.test(t))o.u='This small text has no note number. Is it a footnote?';fn.push(o)}
+        if(P)lastP=o;return o});
+      const q={n:i+1,label:g.label||'',m:now,b:bl};if(g.cut&&g.cut.length)q.cut=g.cut.slice(0,12);if(g.u)q.u=g.u;else if(!bl.length&&info.type==='pdf')q.u='No text was found on this page. It may be a picture or an empty page.';return q});
+    return{v:1,kind:'galaxy-paper',id:safeId(ref.id),cid,made:now,mod:now,src:{type:info.type,name:info.name,count:info.count},title:ref.title||'',author:ref.authors.map(a=>[a.given,a.family].filter(Boolean).join(' ')).join(', '),year:String(ref.year||''),pages}}
+  const mode=a=>{const m=new Map();let b,c=-1;for(const[v,w]of a){const k=(m.get(v)||0)+w;m.set(v,k);if(k>c){c=k;b=v}}return b};
+  const stop=ctl=>{if(ctl.stop)throw new Error('stopped')};
+
+  /* --- PDF --- */
+  async function rawPdf(blob,say,ctl){
+    const L=await pdfjs(),task=L.getDocument({worker:await pdfWorker(),data:new Uint8Array(await blob.arrayBuffer()),cMapUrl:PDFJS_BASE+'cmaps/',cMapPacked:true,standardFontDataUrl:PDFJS_BASE+'standard_fonts/',wasmUrl:PDFJS_BASE+'wasm/'});
+    try{const pdf=await task.promise,N=pdf.numPages,labels=await pdf.getPageLabels().catch(()=>null),P=[];let chars=0;
+      for(let i=1;i<=N;i++){stop(ctl);if(i%5===1)say(`Reading page ${i} of ${N}`,i/N);const pg=await pdf.getPage(i),vp=pg.getViewport({scale:1}),tc=await pg.getTextContent(),sh=detectShift(tc.items.map(x=>x.str).join(' ')),st={cap:true},LL=[];let l=null;
+        for(const it of tc.items){if(!it.str)continue;const[a,b,c,d,e,f]=it.transform;if(Math.abs(b)>Math.abs(a)&&Math.abs(b)>.1)continue; /* sideways stamps */
+          const h=Math.hypot(c,d)||it.height||10,x=e,y=f,str=sh?unshift(it.str,sh,st):it.str;if(!str.trim()){if(l)l.sp=true;continue}
+          if(l&&/^\d{1,3}$/.test(l.t.trim())&&l.h<h*.8&&l.y>y+h*.12&&l.y-y<h*.7&&x-l.x2<h*1.5&&x>l.x){l.t=`^${l.t.trim()}^ ${str}`;l.x2=x+it.width;l.h=h;l.y=y;l.sp=false;continue}
+          if(l&&Math.abs(y-l.y)<l.h*.62&&x>l.x2-l.h*2.5&&x-l.x2<vp.width*.12){const gap=x-l.x2,small=h<l.h*.8&&/^\d{1,3}$/.test(str.trim())&&y>l.y+l.h*.12;l.t+=small?`^${str.trim()}^`:((l.sp||gap>l.h*.18)&&!/\s$/.test(l.t)&&!/^\s/.test(str)?' ':'')+str;l.x2=Math.max(l.x2,x+it.width);if(!small&&h>l.h){l.h=h;l.y=y}l.sp=false}
+          else{l={t:str,x,x2:x+it.width,y,h,sp:false};LL.push(l)}}
+        for(const q of LL){q.t=q.t.replace(/\s+/g,' ').replace(/ﬁ/g,'fi').replace(/ﬂ/g,'fl').replace(/ﬀ/g,'ff').replace(/ﬃ/g,'ffi').replace(/ﬄ/g,'ffl').trim();chars+=q.t.length}
+        P.push({L:LL.filter(q=>q.t),W:vp.width,H:vp.height});pg.cleanup();if(i%10===0)await new Promise(r=>setTimeout(r))}
+      if(chars<N*60)throw Object.assign(new Error('scan'),{scan:true,pages:N});
+      /* a scan with recognised words hidden under the picture */
+      let ocr=false;try{const ops=await(await pdf.getPage(Math.min(2,N))).getOperatorList();ocr=ops.fnArray.some((f,i)=>f===L.OPS.setTextRenderingMode&&ops.argsArray[i][0]===3)&&ops.fnArray.some(f=>f===L.OPS.paintImageXObject)}catch{}
+      return{raw:shape(P,labels),count:N,ocr}}
+    finally{try{task.destroy()}catch{}}}
+  function shape(P,labels){
+    const all=P.flatMap(p=>p.L),bh=mode(all.map(l=>[Math.round(l.h*4)/4,l.t.length]))||10;
+    /* running heads and printed page numbers */
+    const norm=t=>t.replace(/\d+/g,'#').toLowerCase(),edge=p=>{const Y=[...p.L].sort((a,b)=>b.y-a.y);return[...new Set([...Y.slice(0,2),...Y.slice(-2)])]},votes=P.map(()=>new Set()),own=P.map(()=>new Set());
+    for(let round=0;round<4;round++){const seen=new Map();
+      P.forEach((p,i)=>{for(const l of edge(p)){const m=/^(\d{1,4})\b|\b(\d{1,4})$/.exec(l.t);if(m)votes[i].add(+(m[1]||m[2])-i);if(/^\W*\d{1,4}\W*$/.test(l.t))own[i].add(+l.t.replace(/\D/g,''))}for(const k of new Set(edge(p).map(l=>norm(l.t))))seen.set(k,(seen.get(k)||0)+1)});
+      if(P.length<3)break;let cut=0;const lim=Math.max(3,P.length*.25);P.forEach(p=>{const E=new Set(edge(p).filter(l=>seen.get(norm(l.t))>=lim&&l.t.length<140));if(E.size&&E.size<p.L.length){(p.cut=p.cut||[]).push(...[...E].map(l=>l.t));p.L=p.L.filter(l=>!E.has(l));cut++}});if(!cut)break}
+    const off=new Map();votes.forEach(v=>v.forEach(d=>off.set(d,(off.get(d)||0)+1)));let best=null;for(const[d,c]of off)if(c>=Math.max(2,P.length*.4)&&(!best||c>best[1]))best=[d,c];
+    const lab=i=>best&&best[0]+i>0?String(best[0]+i):labels&&labels[i]||(best?'':String(i+1));
+    P.forEach((p,i)=>{const L=lab(i),E=new Set(edge(p).filter(l=>/^[-–— ]*\d{1,4}[-–— ]*$/.test(l.t)||(best&&L&&(l.t.startsWith(L+' ')||l.t.endsWith(' '+L))&&l.t.length<110&&p.L.length>4)));(p.cut=p.cut||[]).push(...[...E].map(l=>l.t));p.L=p.L.filter(l=>!E.has(l))});
+    /* footnotes: small lines with no main text under them, wherever the file stores them */
+    for(const p of P){const big=p.L.filter(l=>l.h>=bh*.93),F=new Set(p.L.filter(l=>l.h<bh*.93&&!big.some(b=>b.y<l.y&&b.x<l.x2&&l.x<b.x2)));if(F.size&&big.length>1)p.L=[...p.L.filter(l=>!F.has(l)),...F];p.F=F;
+      /* lines stored out of order: put them back by column, then from the top */
+      const B=p.L.filter(l=>!F.has(l));let back=0;for(let i=1;i<B.length;i++)if(B[i].y>B[i-1].y+bh*1.5&&B[i].x<B[i-1].x2&&B[i-1].x<B[i].x2)back++;
+      if(back>0){const mid=p.W/2,two=B.filter(l=>l.x2<mid+bh).length>B.length*.3&&B.filter(l=>l.x>mid-bh).length>B.length*.3,col=l=>two&&l.x>mid-bh?1:0;B.sort((a,b)=>col(a)-col(b)||b.y-a.y||a.x-b.x);p.L=[...B,...F];p.u='The lines on this page were stored out of order. Check that it reads correctly.'}}
+    const pitch=mode(P.flatMap(p=>p.L.slice(1).map((l,i)=>[Math.round((p.L[i].y-l.y)*2)/2,1]).filter(([d])=>d>bh*.8&&d<bh*3)))||bh*1.2;
+    const vocab=new Set(all.flatMap(l=>l.t.toLowerCase().match(/[a-zà-ÿ]+(?:-[a-zà-ÿ]+)*/g)||[]));
+    const glue=(a,b)=>{if(/[a-zà-ÿ]-$/.test(a)){const x=(/([a-zà-ÿ-]+)-$/i.exec(a)||[])[1]||'',y=(/^[a-zà-ÿ]+/i.exec(b)||[''])[0];return vocab.has((x+'-'+y).toLowerCase())&&!vocab.has((x+y).toLowerCase())?a+b:a.slice(0,-1)+b}return a+' '+b};
+    let inds=0;P.forEach(p=>{const m=mode(p.L.map(l=>[Math.round(l.x/3)*3,1]));p.L.forEach(l=>{const d=l.x-m;if(d>bh*.7&&d<bh*4)inds++})});const indented=inds>P.length*.8;
+    const pages=[];let last=null,fnNo=0;
+    P.forEach((p,pi)=>{const B=[],box=l=>[l.x/p.W,1-(l.y+l.h*.95)/p.H,l.x2/p.W,1-(l.y-l.h*.3)/p.H],grow=(b,l)=>{const x=box(l);b.x=b.x?[Math.min(b.x[0],x[0]),Math.min(b.x[1],x[1]),Math.max(b.x[2],x[2]),Math.max(b.x[3],x[3])]:x};
+      const cnt=p.L.reduce((m,l)=>{const k=Math.round(l.x/3)*3;return m.set(k,(m.get(k)||0)+1)},new Map()),lefts=[...cnt].filter(([,c])=>c>=Math.max(3,p.L.length*.18)).map(([x])=>x).sort((a,b)=>a-b).reduce((k,x)=>(!k.length||x-k[k.length-1]>p.W*.25?k.push(x):0,k),[]); /* column edges; an indented quotation is not a column */
+      let nz=p.L.length;while(nz>0&&p.L[nz-1].h<bh*.93)nz--;if(nz<2)nz=p.L.length;
+      const f0=p.L.findIndex((l,i)=>(i>1&&l.y<p.H*.6||fnNo&&l.t.startsWith(`^${fnNo+1}^`))&&/^\^\d{1,3}\^/.test(l.t)&&p.L.slice(0,i).every(b=>b.y>l.y||b.x>l.x2));if(f0>=0&&f0<nz)nz=f0;
+      const fnL=p.L.slice(nz);let prev=null;
+      for(let k=0;k<nz;k++){const l=p.L[k],nx=p.L[k+1],left=lefts.filter(x=>x<=l.x+4).pop()??(lefts[0]??l.x),ind=l.x-left,gap=prev?prev.y-l.y:0,jump=prev&&l.y>prev.y+bh*2,cb=B[B.length-1];
+        const big=l.h>bh*1.12,num=!/^\d+$/.test(l.t)&&/^(?:\d{1,2}(?:\.\d{1,2})*\.?|[IVX]{1,5}\.|Appendix\b.*|Chapter\b.*|References|Bibliography|Notes|Abstract|Introduction|Conclusion)(?:\s+[A-Z“"].*)?$/.test(l.t)&&l.t.length<90&&!/[,;]$/.test(l.t)&&(!prev||gap>pitch*1.25||jump);
+        if((big||num)&&l.t.length<140){const lv=l.h>bh*1.35||/^\d{1,2}\.?\s|^[IVX]+\.|^App|^Chap|^Ref|^Bib|^Intro|^Conc/.test(l.t)?1:2;if(cb&&cb.k==='h'&&prev&&!jump&&gap<l.h*1.9&&Math.abs(cb.hh-l.h)<.6&&big){cb.t+=' '+l.t;grow(cb,l)}else{const h={k:'h',t:l.t,l:lv,hh:l.h,guess:!big};grow(h,l);B.push(h)}last=null;prev=l;continue}
+        const sameNext=nx&&k+1<nz&&Math.abs(nx.x-l.x)<3&&ind>bh*.7,quote=ind>bh*.7&&ind<bh*8&&(sameNext||(prev&&last&&last.k==='q'&&Math.abs(prev.x-l.x)<3)||(!prev&&last&&last.k==='q'&&ind>bh*1.8));
+        let start=!last||(prev&&!jump&&gap>pitch*1.45)||(ind>bh*.7&&ind<bh*4&&!quote)||(quote!==(last&&last.k==='q'))||(prev&&!indented&&prev.x2<l.x+(l.x2-l.x)*.7&&/[.?!”"]$/.test(prev.t));
+        if(!prev&&last)start=quote!==(last.k==='q')||(ind>bh*.7&&!quote)||(!indented&&/[.?!]["”’)]*$/.test(last.t));
+        if(start){const pv=last;last={k:quote?'q':'p',t:l.t};if(!quote&&pv&&pv.k==='q'&&ind<bh*.5&&/^[a-z]/.test(l.t))last.cont=true;B.push(last)}
+        else if(!prev){last={k:last.k,t:l.t,cont:true};B.push(last)}
+        else last.t=glue(last.t,l.t);grow(last,l);prev=l}
+      let f=null;for(const l of fnL){if(!f||/^(?:\^?\d{1,3}\^?[\s.)]|[*†‡])/.test(l.t)){f={k:'fn',t:l.t};B.push(f);const m=/^\^?(\d{1,3})\b/.exec(l.t);if(m)fnNo=+m[1]}else f.t=glue(f.t,l.t);grow(f,l)}
+      let u=p.u||'';if(!u&&best&&own[pi].size&&lab(pi)&&!own[pi].has(+lab(pi)))u=`Page number: ${lab(pi)} fits the pages around it, but another number is printed here.`;
+      if(!u&&!best&&pi===0&&!labels)u='No printed page numbers were found, so pages are counted from 1. Correct the number if you want to cite the printed pages.';
+      pages.push({label:lab(pi),blocks:B,u,cut:p.cut})});
+    return pages}
+
+  /* --- EPUB --- */
+  const EPT='http://www.idpf.org/2007/ops';
+  async function rawEpub(blob,say,ctl){
+    const E=await openEpubData(blob);let pages=[],paged=false,cur=null;const open=(label,n)=>{cur={label,blocks:[],src:n};pages.push(cur)};
+    const typ=(e,re)=>re.test((e.getAttribute('epub:type')||e.getAttributeNS(EPT,'type')||'')+' '+(e.getAttribute('role')||''));
+    for(let i=0;i<E.spine.length;i++){stop(ctl);say(`Reading chapter ${i+1} of ${E.spine.length}`,(i+1)/E.spine.length);const src=await zipText(E.z,E.spine[i].href)||'';let d=new DOMParser().parseFromString(src,'application/xhtml+xml');if(d.querySelector('parsererror'))d=new DOMParser().parseFromString(src,'text/html');
+      const body=d.querySelector('body');if(!body)continue;body.querySelectorAll('script,style,nav,svg').forEach(e=>e.remove());
+      const A=[...body.querySelectorAll('*')];if(typ(body,/\b(cover|toc|titlepage|copyright-page)\b/))continue;for(const e of A)if(typ(e,/\b(titlepage|cover|toc|copyright-page)\b/))e.remove();
+      const PB=new Set(A.filter(e=>typ(e,/\b(pagebreak|doc-pagebreak)\b/)));for(const b of PB){const l=(b.getAttribute('title')||b.getAttribute('aria-label')||b.textContent||(b.id||'').replace(/\D+/g,'')).replace(/^page\s*/i,'').trim();b.textContent=l?`\u0001${l}\u0002`:''}
+      for(const a of A)if(typ(a,/\b(noteref|doc-noteref)\b/)&&!a.closest('sup')&&!a.querySelector('sup')){const t=a.textContent.replace(/[\[\]\s]/g,'');if(/^\d{1,3}$/.test(t))a.textContent=`^${t}^`}
+      body.querySelectorAll('sup').forEach(s=>{const t=s.textContent.replace(/[\[\]\s]/g,'');s.textContent=/^\d{1,3}$/.test(t)?`^${t}^`:s.textContent});
+      const h=body.querySelector('h1,h2,h3');open(paged&&cur?cur.label:'',i+1);cur.ch=(h?h.textContent:'').replace(/\s+/g,' ').trim();
+      const put=(k,t,l)=>{let first=true;t.split(/\u0001([^\u0002]*)\u0002/).forEach((x,j)=>{if(j%2){paged=true;open(x,i+1);return}x=x.replace(/\s+/g,' ').trim();if(!x)return;cur.blocks.push({k:first?k:k==='h'?'p':k,t:x,l,...(first?{}:{cont:true})});first=false})};
+      for(const e of body.querySelectorAll('h1,h2,h3,h4,h5,h6,p,li,blockquote,pre,dd,dt,div,span,figcaption,td')){const t=e.localName;if(PB.has(e)){if(!e.closest('p,li,blockquote,h1,h2,h3,h4,h5,h6'))put('p',e.textContent);continue}if(t==='span')continue;
+        if(t==='div'){if(!e.querySelector('h1,h2,h3,h4,h5,h6,p,li,blockquote,pre,div,table')&&e.textContent.trim())put('p',e.textContent);continue}
+        if(e.querySelector('p,li,blockquote,div')||(t!=='p'&&e.parentElement.closest('p')))continue;let nt=false;for(let q=e;q&&q!==body;q=q.parentElement)if(q.localName==='aside'||typ(q,/\b(footnotes?|endnotes?|rearnotes?|doc-footnote|doc-endnotes?)\b/)){nt=true;break}
+        if(/^h\d/.test(t))put('h',e.textContent,+t[1]<=2?1:2);else put(nt?'fn':e.closest('blockquote')?'q':'p',e.textContent)}}
+    E.urls.forEach(u=>URL.revokeObjectURL(u));pages=pages.filter(p=>p.blocks.length);if(!pages.length)throw new Error('No text was found in this EPUB.');
+    for(const p of pages)p.noMarks=true;if(!paged)pages[0].u='This EPUB has no printed page numbers. Citations will use chapter and paragraph. Type page numbers here if you have the printed book.';
+    return{raw:pages,count:E.spine.length,srcs:pages.map(p=>p.src)}}
+
+  /* --- the check screen --- */
+  const CV={p:null,i:0,sel:null,mode:'',undo:[],view:'both'},el=s=>document.querySelector('#cvw '+s);
+  const isP=b=>b.k==='p'||b.k==='q',show=t=>esc(t).replace(/\^(\d+)\^/g,'<sup>$1</sup>');
+  const KN={h1:'Heading',h2:'Subheading',p:'Paragraph',q:'Quotation',fn:'Footnote',x:'Leave out'};
+  let saveT;const flush=async()=>{clearTimeout(saveT);saveT=null;const p=CV.p;if(!p)return;const r=await read(p.id)||{};await write(p.id,{...r,p})};
+  const touch=()=>{CV.p.mod=Math.max(Date.now(),(CV.p.mod||0)+1);clearTimeout(saveT);saveT=setTimeout(async()=>{await flush();later()},500)};
+  CV.fresh=p=>{if(saveT)return;CV.p=p;CV.undo=[];CV.sel=null;CV.i=Math.min(CV.i,p.pages.length-1);draw();toast('Updated with changes from your other device')};
+  /* every change goes through here: remembers the pages as they were, stamps them, saves */
+  function act(idx,f){const P=CV.p.pages,was=idx.map(i=>[i,JSON.stringify(P[i])]);if(f()===false)return false;const now=Date.now();let ch=false;for(const[i,w]of was)if(JSON.stringify(P[i])!==w){P[i].m=Math.max(now,(P[i].m||0)+1);ch=true}if(ch){CV.undo.push(was);if(CV.undo.length>200)CV.undo.shift();touch()}draw();return ch}
+  const undo=()=>{const u=CV.undo.pop();if(!u)return;const now=Date.now();for(const[i,w]of u)CV.p.pages[i]={...JSON.parse(w),m:Math.max(now,(CV.p.pages[i].m||0)+1)};CV.i=u[0][0];CV.sel=null;CV.mode='';touch();draw()};
+  const prevPara=(i,j)=>{const P=CV.p.pages;for(let a=i,b=j-1;a>=0;a--,b=a>=0?P[a].b.length-1:0)for(;b>=0;b--)if(isP(P[a].b[b]))return P[a].b[b];return null};
+  const numbers=()=>{const m=new Map();let n=0;for(const g of CV.p.pages)for(const b of g.b)if(isP(b)){if(!b.c||!n)n++;m.set(b.id,n)}return m};
+  function join(){const g=CV.p.pages[CV.i],j=g.b.findIndex(b=>b.id===CV.sel),b=g.b[j];if(!b)return;
+    act([CV.i],()=>{const a=g.b[j-1];
+      if(a&&a.k===b.k){let s=b.s;const l=a.s[a.s.length-1];if(!ends(l[1])||/-$/.test(l[1])){const w=/[a-zà-ÿ]-$/.test(l[1])&&/^[a-zà-ÿ]/.test(s[0][1]);a.s[a.s.length-1]=[l[0],w?l[1].slice(0,-1)+s[0][1]:l[1]+' '+s[0][1]];s=s.slice(1)}
+        a.s.push(...s);if(a.x&&b.x)a.x=[Math.min(a.x[0],b.x[0]),Math.min(a.x[1],b.x[1]),Math.max(a.x[2],b.x[2]),Math.max(a.x[3],b.x[3])];g.b.splice(j,1);CV.sel=a.id;delete a.u;return}
+      if(isP(b)&&prevPara(CV.i,j)){b.c=1;delete b.u;return}
+      toast('There is nothing above it to join to');return false})}
+  function split(si,wi){const g=CV.p.pages[CV.i],j=g.b.findIndex(b=>b.id===CV.sel),b=g.b[j];if(!b||(!si&&!wi))return;
+    act([CV.i],()=>{const w=b.s[si][1].split(' '),head=b.s.slice(0,si),tail=b.s.slice(si);if(wi){head.push([b.s[si][0],w.slice(0,wi).join(' ')]);tail[0]=[nid(),w.slice(wi).join(' ')]}
+      const n={id:nid(),k:b.k,s:tail};if(b.x)n.x=b.x;b.s=head;delete b.u;g.b.splice(j+1,0,n);CV.sel=n.id;CV.mode=''})}
+  /* corrected words: a sentence that is still recognisably the same keeps its id */
+  function retext(b,t){const N=sentences(t.replace(/\s+/g,' ').trim()),old=b.s.slice(),out=N.map(x=>[null,x]);if(!N.length||!N[0])return false;
+    N.forEach((x,i)=>{const k=old.findIndex(o=>o&&o[1]===x);if(k>=0){out[i][0]=old[k][0];old[k]=null}});
+    const W=s=>new Set((s.toLowerCase().match(/[\p{L}\d]+/gu)||[]));N.forEach((x,i)=>{if(out[i][0])return;let bk=-1,bs=.34;const a=W(x);old.forEach((o,k)=>{if(!o)return;const c=W(o[1]);let n=0;for(const w of a)if(c.has(w))n++;const s=2*n/Math.max(1,a.size+c.size);if(s>bs){bs=s;bk=k}});if(bk>=0){out[i][0]=old[bk][0];old[bk]=null}else if(N.length===1&&b.s.length===1)out[i][0]=b.s[0][0];else out[i][0]=nid()});
+    b.s=out;delete b.u;return true}
+  const roman=s=>{const v={i:1,v:5,x:10,l:50,c:100,d:500,m:1000},a=[...s.toLowerCase()].map(c=>v[c]);if(!s||a.some(x=>!x))return 0;return a.reduce((t,x,i)=>t+(x<(a[i+1]||0)?-x:x),0)},toRoman=n=>{let o='';for(const[v,r]of[[1000,'m'],[900,'cm'],[500,'d'],[400,'cd'],[100,'c'],[90,'xc'],[50,'l'],[40,'xl'],[10,'x'],[9,'ix'],[5,'v'],[4,'iv'],[1,'i']])while(n>=v){o+=r;n-=v}return o};
+  function setLabel(all){const v=el('#cv-lab').value.trim(),P=CV.p.pages,i=CV.i,num=/^\d+$/.test(v)?+v:0,ro=!num&&toRoman(roman(v))===v.toLowerCase()?roman(v):0;if(all&&!num&&!ro)return toast('Type a number such as 521 or xii first');
+    act(all?P.slice(i).map((_,k)=>i+k):[i],()=>{if(!all){P[i].label=v.slice(0,20);delete P[i].u;return}let k=0;for(let a=i;a<P.length;a++,k++){P[a].label=num?String(num+k):(v===v.toUpperCase()?toRoman(ro+k).toUpperCase():toRoman(ro+k));if(/page number/i.test(P[a].u||''))delete P[a].u}delete P[i].u});
+    toast(all?`Pages numbered from ${v} onward`:v?`This is now page ${v}`:'Page number removed')}
+  const spots=()=>CV.p.pages.flatMap((g,i)=>[...(g.u?[[i,null]]:[]),...g.b.filter(b=>b.u).map(b=>[i,b.id])]);
+  function hop(d){const S=spots();if(!S.length)return toast('Nothing left to check');const pos=([i,id])=>i*1e5+(id?CV.p.pages[i].b.findIndex(b=>b.id===id)+1:0),here=pos([CV.i,CV.sel]);
+    const n=d>0?S.find(s=>pos(s)>here)||S[0]:[...S].reverse().find(s=>pos(s)<here)||S[S.length-1];CV.i=n[0];CV.sel=n[1];CV.mode='';draw(true)}
+  function draw(scroll){
+    if(!CV.p)return;const g=CV.p.pages[CV.i],num=numbers(),D=spots().length,sel=g.b.find(b=>b.id===CV.sel);if(!sel){CV.sel=null;CV.mode=''}
+    el('#cv-doubt').textContent=D?`${D} to check`:'All checked';el('#cv-doubt').classList.toggle('hot',!!D);el('#cv-undo').disabled=!CV.undo.length;
+    el('#cv-pos').textContent=`${CV.i+1} / ${CV.p.pages.length}`;el('#cv-pv').disabled=!CV.i;el('#cv-nx').disabled=CV.i>=CV.p.pages.length-1;const lb=el('#cv-lab');if(document.activeElement!==lb)lb.value=g.label;
+    const T=el('#cv-text'),y=T.scrollTop;
+    T.innerHTML=(g.u?`<div class="cvu"><span>${esc(g.u)}</span><button data-cv="pok">It is right</button></div>`:'')+(g.b.map((b,j)=>{const on=b.id===CV.sel,n=num.get(b.id);
+      const body=on&&CV.mode==='split'?b.s.map(([,t],si)=>t.split(' ').map((w,wi)=>`<button class="cvword" data-w="${si}.${wi}">${show(w)}</button>`).join(' ')).join(' '):on&&CV.mode==='fix'?`<textarea id="cv-fix" aria-label="Correct the words">${esc(btext(b))}</textarea><div class="row"><button class="p" data-cv="fixok">Save</button><button data-cv="fixno">Cancel</button>${/\^\d/.test(btext(b))?'<span class="cvhint">^1^ is note mark 1.</span>':''}</div>`:show(btext(b));
+      return`${b.u?`<div class="cvu"><span>${esc(b.u)}</span><button data-cv="ok" data-id="${b.id}">It is right</button></div>`:''}<div class="cvb ${b.k}${b.c?' c':''}${on?' on':''}" data-id="${b.id}" ${on&&CV.mode?'':'tabindex="0" role="button"'}><span class="cvn">${n?(b.c?'':n):b.k==='x'?'':b.k==='fn'?'note':''}</span><div>${b.c?`<i class="cvc">continues paragraph ${n}</i>`:''}${body}</div></div>`}).join('')||'<p class="cvhint">No text on this page.</p>')+(g.cut?`<div class="cvcut"><span>Page heads and feet, left out: ${g.cut.map(x=>`“${esc(x)}”`).join(', ')}</span><button data-cv="uncut">Put back</button></div>`:'')+`<button class="cvall" data-cv="allx">${g.b.length&&g.b.every(b=>b.k==='x')?'Put this page back':'Leave out this whole page'}</button>`;
+    T.scrollTop=y;
+    const j=sel?g.b.indexOf(sel):-1;
+    el('#cv-tools').innerHTML=!sel?'<span class="cvhint">Tap a piece of text to change it.</span>':CV.mode==='split'?'<span class="cvhint">Tap the word where the new paragraph starts.</span><button data-cv="cancel">Cancel</button>':CV.mode==='fix'?'<span class="cvhint">Correct the words, then tap Save.</span>':
+      `<div class="cvk">${KINDS.map(k=>`<button data-k="${k}" aria-pressed="${sel.k===k}">${KN[k]}</button>`).join('')}</div><div class="cvk">${sel.c?'<button data-cv="sep">Start a new paragraph here</button>':'<button data-cv="join">Join to the one above</button>'}<button data-cv="split">Split</button><button data-cv="fix">Fix words</button><button data-cv="up" ${j?'':'disabled'}>Move up</button><button data-cv="down" ${j<g.b.length-1?'':'disabled'}>Move down</button></div>`;
+    if(CV.mode==='fix'){const t=el('#cv-fix');t.style.height=Math.min(420,t.scrollHeight+8)+'px'}
+    if(scroll)requestAnimationFrame(()=>{const o=el('.cvb.on');if(o)o.scrollIntoView({block:'center'});else T.scrollTop=0});
+    picture()}
+  /* left side: the page as it is in the original */
+  let pic=0;
+  async function picture(){const g=CV.p.pages[CV.i],o=el('#cv-orig'),key=CV.p.cid+'|'+CV.i+'|'+CV.zoom+'|'+Math.round(o.clientWidth);
+    if(CV.shown!==key){const t=++pic;CV.shown=key;
+      if(!CV.src){o.innerHTML=`<p class="cvhint">${esc(CV.srcErr||'The original file is not on this device, so only the text is shown.')}</p>`;return}
+      try{if(CV.src.pdf){if(g.n>CV.src.pdf.numPages){o.innerHTML='<p class="cvhint">This page is not in the original file.</p>';return}
+          const pg=await CV.src.pdf.getPage(g.n);if(t!==pic)return;const w=Math.max(240,(o.clientWidth-20)*(CV.zoom||1)),vp=pg.getViewport({scale:w/pg.getViewport({scale:1}).width}),c=document.createElement('canvas');await drawPdfPage(pg,vp,Math.min(devicePixelRatio||1,2),c);if(t!==pic)return;
+          c.style.width=vp.width+'px';c.style.height=vp.height+'px';const d=document.createElement('div');d.className='cvpage';d.style.width=vp.width+'px';d.append(c);const m=document.createElement('div');m.className='cvbox hide';d.append(m);o.replaceChildren(d);o.scrollTop=0}
+        else{const n=CV.srcs?.[CV.i]||1;if(CV.epn===n&&o.querySelector('.cvep'))return;const box=await chapterHTML(n-1,CV.src.epub);if(t!==pic)return;CV.epn=n;const d=document.createElement('div');d.className='cvep';d.append(box);o.replaceChildren(d);o.scrollTop=0}}
+      catch(e){if(t===pic){console.error(e);o.innerHTML='<p class="cvhint">The original page could not be shown.</p>'}return}}
+    const m=el('.cvbox'),s=g.b.find(b=>b.id===CV.sel);if(m){const x=s&&s.x;m.classList.toggle('hide',!x);if(x){m.style.cssText=`left:calc(${x[0]*100}% - 7px);top:calc(${x[1]*100}% - 5px);width:calc(${(x[2]-x[0])*100}% + 14px);height:calc(${(x[3]-x[1])*100}% + 9px)`;const T=m.offsetTop;if(T<o.scrollTop||T>o.scrollTop+o.clientHeight-60)o.scrollTop=Math.max(0,T-o.clientHeight/3)}}
+    else if(CV.src?.epub&&s&&CV.lastSel!==s.id){CV.lastSel=s.id;const root=o.querySelector('.cvep'),want=squash(btext(s).replace(/\^\d+\^/g,'')).slice(0,40);if(root&&want.length>5){const e=[...root.querySelectorAll('p,li,blockquote,h1,h2,h3,h4,h5,h6,div')].reverse().find(e=>squash(e.textContent).includes(want));if(e){root.querySelectorAll('.cvhit').forEach(h=>h.classList.remove('cvhit'));e.classList.add('cvhit');e.scrollIntoView({block:'center'})}}}}
+  async function openSrc(d,p){CV.src=null;CV.srcErr='';CV.srcs=null;CV.epn=0;if(!d)return;
+    try{const blob=await loadBytes(d);if(/\.epub$/i.test(d.name)){const E=await openEpubData(blob);E.titles=[];CV.src={epub:E};CV.srcs=p.src.map||null}
+      else{const L=await pdfjs();const task=L.getDocument({worker:await pdfWorker(),data:new Uint8Array(await blob.arrayBuffer()),cMapUrl:PDFJS_BASE+'cmaps/',cMapPacked:true,standardFontDataUrl:PDFJS_BASE+'standard_fonts/',wasmUrl:PDFJS_BASE+'wasm/'});CV.src={task,pdf:await task.promise}}}
+    catch(e){CV.srcErr=e.message||String(e)}}
+  const closeSrc=()=>{try{CV.src?.task?.destroy()}catch{}CV.src?.epub?.urls.forEach(u=>URL.revokeObjectURL(u));CV.src=null;CV.shown=''};
+  async function view(d,ref,p){
+    closeSrc();Object.assign(CV,{p,ref,d,i:0,sel:null,mode:'',undo:[],zoom:1,shown:'',lastSel:null});const S=CV.p.pages.findIndex(g=>g.u||g.b.some(b=>b.u));if(S>0&&!p.ok)CV.i=0;
+    $('#cvw').classList.remove('hide');el('#cv-title').textContent=ref.title;el('#cv-type').textContent=p.src.outside?'Converted elsewhere':p.src.type==='epub'?'EPUB':'PDF with text';side(innerWidth<innerHeight?'text':'both');
+    try{if(!(history.state&&history.state.cv))history.pushState({cv:1},'')}catch{}el('#cv-orig').innerHTML='<p class="cvhint">Opening the original…</p>';CV.shown='x';draw();await openSrc(d,p);if(CV.p===p||CV.p?.id===p.id){CV.shown='';picture()}}
+  function side(v){CV.view=v;$('#cvw').dataset.v=v;$$('#cv-side button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===v));CV.shown='';if(CV.p&&CV.src)picture()}
+  async function close(){if($('#cvw').classList.contains('hide'))return;if(saveT){await flush();later()}$('#cvw').classList.add('hide');closeSrc();CV.p=null;renderShelf()}
+  $('#cvw').addEventListener('click',e=>{const b=e.target.closest('button'),g=CV.p&&CV.p.pages[CV.i];if(!g)return;
+    if(!b||b.classList.contains('cvb')){const k=e.target.closest('.cvb');if(k&&!(k.dataset.id===CV.sel&&CV.mode)){CV.sel=CV.sel===k.dataset.id?null:k.dataset.id;CV.mode='';draw()}return}
+    const sel=g.b.find(x=>x.id===CV.sel),c=b.dataset.cv;
+    if(b.dataset.w){const[s,w]=b.dataset.w.split('.').map(Number);if(!s&&!w)return toast('Tap a later word');return split(s,w)}
+    if(b.dataset.k&&sel)return void act([CV.i],()=>{sel.k=b.dataset.k;delete sel.u;if(!isP(sel))delete sel.c});
+    if(b.dataset.v&&b.closest('#cv-side'))return side(b.dataset.v);
+    const F={join,split:()=>{CV.mode='split';draw()},fix:()=>{CV.mode='fix';draw();el('#cv-fix').focus()},cancel:()=>{CV.mode='';draw()},fixno:()=>{CV.mode='';draw()},
+      fixok:()=>{const t=el('#cv-fix').value;if(!t.trim())return toast('To remove this text, use “Leave out”');CV.mode='';act([CV.i],()=>retext(sel,t))},
+      sep:()=>act([CV.i],()=>{delete sel.c;delete sel.u}),ok:()=>act([CV.i],()=>{delete g.b.find(x=>x.id===b.dataset.id).u}),pok:()=>act([CV.i],()=>{delete g.u}),
+      up:()=>act([CV.i],()=>{const j=g.b.indexOf(sel);g.b.splice(j,1);g.b.splice(j-1,0,sel)}),down:()=>act([CV.i],()=>{const j=g.b.indexOf(sel);g.b.splice(j,1);g.b.splice(j+1,0,sel)}),
+      allx:()=>act([CV.i],()=>{const back=g.b.every(x=>x.k==='x');for(const x of g.b){if(back){x.k=x.o||'p';delete x.o}else if(x.k!=='x'){x.o=x.k;x.k='x';delete x.c;delete x.u}}delete g.u}),
+      uncut:()=>act([CV.i],()=>{g.b.push(...g.cut.map(t=>({id:nid(),k:'fn',s:[[nid(),t]]})));delete g.cut}),
+      undo,prev:()=>go(CV.i-1),next:()=>go(CV.i+1),lab1:()=>setLabel(false),laball:()=>setLabel(true),dprev:()=>hop(-1),dnext:()=>hop(1),zin:()=>{CV.zoom=Math.min(3,(CV.zoom||1)*1.25);picture()},zout:()=>{CV.zoom=Math.max(.6,(CV.zoom||1)/1.25);picture()},
+      more:()=>menu(),done:()=>finish(),back:()=>back()};
+    if(F[c])F[c]()});
+  $('#cvw').addEventListener('keydown',e=>{if(e.target.classList.contains('cvb')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();e.target.click()}if(e.target.id==='cv-lab'&&e.key==='Enter'){e.preventDefault();setLabel(false)}});
+  const go=i=>{if(i<0||i>=CV.p.pages.length)return;CV.i=i;CV.sel=null;CV.mode='';draw();el('#cv-text').scrollTop=0};
+  const back=()=>{if(history.state&&history.state.cv)history.back();else close()};
+  addEventListener('popstate',()=>close());
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&saveT){flush();later()}});
+  let rs;addEventListener('resize',()=>{if(CV.p){clearTimeout(rs);rs=setTimeout(()=>{if(!CV.p)return;CV.shown='';picture()},200)}});
+  function finish(){const n=spots().length,go=()=>{CV.p.ok=Date.now();touch();toast('Saved. New highlights and citations will use these page numbers.');back()};
+    if(!n)return go();dialog(`<h3>${n} place${n>1?'s are':' is'} still marked “to check”</h3><p>You can finish now and check them later. They stay marked.</p>`,go);$('#dlgyes').textContent='Finish anyway'}
+  function menu(){dialog(`<h3>This converted paper</h3><div class="cvmenu"><button id="cvm-ex">Export as a file</button><button id="cvm-im">Import a converted file instead</button><button id="cvm-re">Convert again from the original</button><button class="d" id="cvm-rm">Remove the converted text</button></div><p class="muted">Your original file and your highlights are not touched by any of these.</p>`);
+    $('#cvm-ex').onclick=()=>{$('#dlg').close();exportPaper()};$('#cvm-im').onclick=()=>{$('#dlg').close();pick(CV.d,CV.ref)};
+    $('#cvm-re').onclick=()=>{$('#dlg').close();const{d,ref}=CV;if(!d)return toast('The original file is not here');dialog('<h3>Convert again?</h3><p>Your corrections to this text will be replaced by a new conversion. Sentences that come out the same keep their place, so notes on them stay attached.</p><p class="muted">Export the current text first if you may want it back.</p>',()=>convert(d,ref));$('#dlgyes').textContent='Convert again'};
+    $('#cvm-rm').onclick=()=>{$('#dlg').close();dialog('<h3>Remove the converted text?</h3><p>It is removed from all your devices. The original file and your highlights stay.</p>',async()=>{clearTimeout(saveT);saveT=null;const r=await read(CV.p.id)||{};await write(CV.p.id,{...r,p:{v:1,kind:'galaxy-paper',id:CV.p.id,gone:1,mod:Math.max(Date.now(),(CV.p.mod||0)+1)}});later();back();toast('Converted text removed')});$('#dlgyes').textContent='Remove'}}
+  const exportPaper=()=>download(`${(CV.ref.key||'paper').replace(/[^\w-]+/g,'')} converted.json`,JSON.stringify(CV.p),'application/json');
+
+  /* --- start: from the shelf --- */
+  const inp=document.createElement('input');inp.type='file';inp.accept='.json,application/json';inp.className='hide';document.body.append(inp);let target=null;
+  function pick(d,ref){target={d,ref};inp.click()}
+  inp.onchange=async()=>{const f=inp.files[0],t=target;inp.value='';if(!f||!t)return;let x=null;try{x=JSON.parse(await f.text());x=x&&!x.gone&&tidy({...x},t.ref.id)}catch{}
+    if(!x)return dialog('<h3>This is not a converted paper</h3><p>Nothing was changed. Choose a file made with “Export as a file”, or one converted for GALAXY.</p>');
+    const have=await get(t.ref.id),sq=s=>s.toLowerCase().replace(/[^\p{L}\d]/gu,''),same=!x.title||!t.ref.title||sq(x.title).startsWith(sq(t.ref.title).slice(0,40))||sq(t.ref.title).startsWith(sq(x.title).slice(0,40)),put2=async()=>{x.src.outside=1;x.made=Date.now();x.mod=x.made;x.cid=nid().slice(0,8);delete x.ok;const r=await read(x.id)||{};await write(x.id,{...r,p:x});later();renderShelf();view(t.d,t.ref,x)};
+    if(!same||have){dialog(`<h3>Use this file?</h3>${same?'':`<p>It was made for “${esc(x.title)}”, but this paper is “${esc(t.ref.title)}”.</p>`}${have?'<p>It replaces the converted text you have now. Export that first if you may want it back.</p>':''}`,put2);$('#dlgyes').textContent='Use it'}else put2()};
+  let running=false;
+  async function convert(d,ref){
+    if(running)return toast('Another paper is being converted');running=true;const ctl={stop:false},epub=/\.epub$/i.test(d.name);
+    dialog(`<h3>Converting</h3><p id="cv-say">Opening “${esc(cleanName(d.name))}”…</p><progress id="cv-pr" max="1" value="0"></progress><p class="muted">The original file is not changed.</p>`);$('#dlgno').textContent='Stop';
+    const say=(t,v)=>{const e=$('#cv-say');if(e){e.textContent=t;$('#cv-pr').value=v||0}},end=()=>{ctl.stop=true},off=()=>{$('#dlgno').removeEventListener('click',end);$('#dlg').removeEventListener('cancel',end)};$('#dlgno').addEventListener('click',end);$('#dlg').addEventListener('cancel',end);const shut=()=>{off();if(!ctl.stop)$('#dlg').close()};
+    try{const blob=await loadBytes(d);stop(ctl);const o=await(epub?rawEpub:rawPdf)(blob,say,ctl),old=await get(ref.id),p=assemble(o.raw,{type:epub?'epub':'pdf',name:baseName(d.name),count:o.count},ref,old);
+      if(epub)p.src.map=o.srcs;if(o.ocr)p.pages[0].u='This PDF is a scan with words recognised by a computer. Expect misread words, and compare them with the original.';
+      const r=await read(p.id)||{};await write(p.id,{...r,p});shut();later();renderShelf();view(d,ref,p)}
+    catch(e){shut();if(e.message==='stopped')toast('Stopped. Nothing was changed.');else if(e.scan)scan(d,ref,e.pages);else{console.error(e);dialog(`<h3>This file could not be converted</h3><p>${esc(e.message||e)}</p><p class="muted">Nothing was changed. You can still read it as usual.</p>`)}}
+    finally{running=false}}
+  function scan(d,ref,n){dialog(`<h3>This PDF is a scan</h3><p>Its ${n} page${n===1?' is a picture':'s are pictures'}, so there are no words to convert.</p><p>If you had it converted elsewhere, you can bring that file in. The original pages will show beside the text.</p><div class="cvmenu"><button class="p" id="cv-imp">Import a converted file</button></div>`);$('#cv-imp').onclick=()=>{$('#dlg').close();pick(d,ref)}}
+  async function start(d){
+    const r0=docRef(d),have=r0&&await get(r0.id);if(have)return view(d,r0,have);
+    const go=()=>{const r=docRef(d)||lib.refs.find(x=>x.pdf&&x.pdf===d.path);if(!r)return toast('Save the details first');const d2=shelfDocs().find(x=>docRef(x)===r&&x.name.slice(-4)===d.name.slice(-4))||d;convert(d2,r)};
+    if(r0&&r0.authors.length&&r0.year&&r0.title){dialog(`<h3>Convert this paper?</h3><p>${esc(r0.authors.map(a=>[a.given,a.family].filter(Boolean).join(' ')).join(', '))}, ${esc(r0.year)}<br><b>${esc(r0.title)}</b></p><p class="muted">Citations will use these details. The original file is not changed.</p><div class="cvmenu"><button id="cv-det">Correct the details</button><button id="cv-imp">Import a converted file</button></div>`,go);$('#dlgyes').textContent='Convert';$('#cv-det').onclick=()=>{$('#dlg').close();detailsDialog(d,go)};$('#cv-imp').onclick=()=>{$('#dlg').close();pick(d,r0)};return}
+    detailsDialog(d,go);$('#dlgbody').querySelector('p').insertAdjacentHTML('beforebegin','<p>First check the author, year and title. Your citations will use them.</p>');$('#dlgyes').textContent='Save and convert'}
+  $('#r-list').addEventListener('click',e=>{const b=e.target.closest('button[data-cvt]');if(!b)return;const d=shelfDocs().find(x=>x.id===b.dataset.cvt);if(d)start(d)});
+  const button=(d,r)=>{const m=r&&meta.get(safeId(r.id)),has=m&&!m.gone;return`<button data-cvt="${esc(d.id)}">${has?(m.doubts&&!m.ok?`Check text (${m.doubts})`:'Converted text'):'Convert'}</button>`};
+  /* corrected page numbers for the reader: only after you tapped Done, and only for the same PDF */
+  const labels=async(ref,count)=>{const p=ref&&await get(ref.id);return p&&p.ok&&p.src.type==='pdf'&&(p.src.count||p.pages.length)===count&&p.pages.length===count?p.pages.map(g=>g.label):null};
+  return{put,newer,files,sync,sent,button,labels,get,isPrivate,start,view,tidy,merge2,_:{CV,assemble,shape,sentences,retext,rawPdf,rawEpub,read,write,meta}};
+})();
+/*/paper*/
 
 loadForm(blank());render();
 if(ready()){pull()}

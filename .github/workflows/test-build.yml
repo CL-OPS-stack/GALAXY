@@ -1,0 +1,54 @@
+name: Build a test app (not released)
+
+# Runs only on work branches. It makes "GALAXY Test", a separate app with its own ID and its own
+# empty storage, so it can sit beside the real GALAXY. It uses no signing secrets and makes no release.
+on:
+  push:
+    branches: ['stage-*']
+
+permissions:
+  contents: read
+
+jobs:
+  test-apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Make the Android project
+        run: |
+          mkdir -p build/www
+          cp index.html manifest.webmanifest sw.js icon.svg icon-192.png icon-512.png build/www/
+          cp -r vendor build/www/
+          cd build
+          npm init -y > /dev/null
+          npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor/filesystem@6 @capacitor/share@6
+          npx cap init "GALAXY Test" ph.galaxy.research.test --web-dir www
+          npx cap add android
+          for d in android/app/src/main/res/mipmap-*; do
+            for f in ic_launcher ic_launcher_round ic_launcher_foreground; do cp ../icon-512.png "$d/$f.png"; done
+          done
+          rm -rf android/app/src/main/res/mipmap-anydpi-v26
+          npx cap sync android
+
+      - name: Build the test APK
+        working-directory: build/android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug --no-daemon
+          cp app/build/outputs/apk/debug/app-debug.apk ../../GALAXY-Test.apk
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GALAXY-Test
+          path: GALAXY-Test.apk
+          retention-days: 14

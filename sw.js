@@ -1,10 +1,10 @@
-const C = 'galaxy-v31';
+const C = 'galaxy-v32';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png'];
-const CDN = [
-  'https://cdn.jsdelivr.net/npm/pdfjs-dist@6.2.108/legacy/build/pdf.min.mjs',
-  'https://cdn.jsdelivr.net/npm/pdfjs-dist@6.2.108/legacy/build/pdf.worker.min.mjs',
-  'https://cdn.jsdelivr.net/npm/pako@1.0.11/dist/pako_inflate.min.js',
-  'https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js'
+// The PDF reader and its helpers ship with the app
+const VENDOR = [
+  'vendor/pdfjs/build/pdf.min.js', 'vendor/pdfjs/build/pdf.worker.min.js',
+  'vendor/pdfjs/wasm/openjpeg.wasm', 'vendor/pdfjs/wasm/jbig2.wasm', 'vendor/pdfjs/wasm/qcms_bg.wasm',
+  'vendor/pako_inflate.min.js', 'vendor/pdf-lib.min.js'
 ];
 const STATIC_HOSTS = ['cdn.jsdelivr.net', 'cdnjs.cloudflare.com', 'fonts.googleapis.com', 'fonts.gstatic.com'];
 
@@ -12,8 +12,8 @@ self.addEventListener('install', e => {
   e.waitUntil((async () => {
     const c = await caches.open(C);
     await c.addAll(SHELL);
-    // PDF engine for the reader and highlight import, so they work offline; a failure here must not block install
-    await Promise.all(CDN.map(u => fetch(u, { mode: 'cors' }).then(r => r.ok && c.put(u, r)).catch(() => {})));
+    // a failure here must not block install
+    await Promise.all(VENDOR.map(u => c.add(u).catch(() => {})));
   })());
   self.skipWaiting();
 });
@@ -27,6 +27,15 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
   const u = new URL(e.request.url);
+
+  // The PDF reader never changes within a version: cache first
+  if (u.origin === location.origin && u.pathname.includes('/vendor/')) {
+    e.respondWith(caches.match(e.request).then(hit => hit || fetch(e.request).then(r => {
+      if (r.ok) { const copy = r.clone(); caches.open(C).then(c => c.put(e.request, copy)); }
+      return r;
+    })));
+    return;
+  }
 
   // App files: network first so updates arrive, cache when offline
   if (u.origin === location.origin) {

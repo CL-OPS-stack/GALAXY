@@ -3,7 +3,6 @@ name: Build GALAXY Android app
 on:
   push:
     branches: [main]
-    paths-ignore: ['android-keystore/**']
   workflow_dispatch:
 
 permissions:
@@ -24,21 +23,15 @@ jobs:
         with:
           node-version: '20'
 
-      # One signing key, made on the first run and kept in the repo,
-      # so every new version installs over the old one without losing data.
-      - name: Signing key
+      # The signing key lives only in GitHub Secrets, never in the repo.
+      - name: Check the signing secrets are set
+        env:
+          KEYSTORE_B64: ${{ secrets.GALAXY_KEYSTORE_B64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.GALAXY_KEYSTORE_PASSWORD }}
         run: |
-          if [ ! -f android-keystore/galaxy.jks ]; then
-            mkdir -p android-keystore
-            keytool -genkeypair -keystore android-keystore/galaxy.jks -alias galaxy \
-              -keyalg RSA -keysize 2048 -validity 10000 \
-              -storepass galaxy-app -keypass galaxy-app \
-              -dname "CN=GALAXY, O=CL-OPS-stack, C=PH"
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add android-keystore/galaxy.jks
-            git commit -m "Add GALAXY app signing key"
-            git push
+          if [ -z "$KEYSTORE_B64" ] || [ -z "$KEYSTORE_PASSWORD" ]; then
+            echo "::error::Add GALAXY_KEYSTORE_B64 and GALAXY_KEYSTORE_PASSWORD in Settings > Secrets and variables > Actions, then run this again."
+            exit 1
           fi
 
       - name: Make the Android project
@@ -48,7 +41,7 @@ jobs:
           cd build
           npm init -y > /dev/null
           npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor/filesystem@6 @capacitor/share@6
-          npx cap init GALAXY ph.galaxy.app --web-dir www
+          npx cap init GALAXY ph.galaxy.research --web-dir www
           npx cap add android
           for d in android/app/src/main/res/mipmap-*; do
             for f in ic_launcher ic_launcher_round ic_launcher_foreground; do cp ../icon-512.png "$d/$f.png"; done
@@ -57,16 +50,27 @@ jobs:
           sed -i "s/versionCode 1$/versionCode ${{ github.run_number }}/; s/versionName \"1.0\"/versionName \"1.${{ github.run_number }}\"/" android/app/build.gradle
           npx cap sync android
 
-      - name: Build and sign the APK
+      - name: Build the APK
         working-directory: build/android
         run: |
           chmod +x gradlew
           ./gradlew assembleRelease --no-daemon
+
+      - name: Sign the APK
+        working-directory: build/android
+        env:
+          KEYSTORE_B64: ${{ secrets.GALAXY_KEYSTORE_B64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.GALAXY_KEYSTORE_PASSWORD }}
+        run: |
+          KS="$RUNNER_TEMP/galaxy-signing.p12"
+          trap 'rm -f "$KS"' EXIT
+          umask 077
+          printf '%s' "$KEYSTORE_B64" | base64 -d > "$KS"
           BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
           "$BT/zipalign" -p -f 4 app/build/outputs/apk/release/app-release-unsigned.apk aligned.apk
-          "$BT/apksigner" sign --ks ../../android-keystore/galaxy.jks \
-            --ks-pass pass:galaxy-app --key-pass pass:galaxy-app \
-            --out ../../GALAXY.apk aligned.apk
+          "$BT/apksigner" sign --ks "$KS" --ks-type PKCS12 --ks-key-alias galaxy \
+            --ks-pass env:KEYSTORE_PASSWORD --out ../../GALAXY.apk aligned.apk
+          "$BT/apksigner" verify --print-certs ../../GALAXY.apk
 
       - name: Publish to Releases
         uses: softprops/action-gh-release@v2

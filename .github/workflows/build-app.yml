@@ -27,7 +27,7 @@ jobs:
       - name: Check the signing secrets are set
         env:
           KEYSTORE_B64: ${{ secrets.GALAXY_KEYSTORE_B64 }}
-          KEYSTORE_PASSWORD: ${{ secrets.GALAXY_KEYSTORE_PASSWORD }}
+          KEYSTORE_PASSWORD: ${{ secrets.GALAXY_KEYSTORE_PASSWORD || secrets.GALAXY_KEYSTORE_PASSW0RD }}
         run: |
           if [ -z "$KEYSTORE_B64" ] || [ -z "$KEYSTORE_PASSWORD" ]; then
             echo "::error::Add GALAXY_KEYSTORE_B64 and GALAXY_KEYSTORE_PASSWORD in Settings > Secrets and variables > Actions, then run this again."
@@ -60,7 +60,7 @@ jobs:
         working-directory: build/android
         env:
           KEYSTORE_B64: ${{ secrets.GALAXY_KEYSTORE_B64 }}
-          KEYSTORE_PASSWORD: ${{ secrets.GALAXY_KEYSTORE_PASSWORD }}
+          KEYSTORE_PASSWORD: ${{ secrets.GALAXY_KEYSTORE_PASSWORD || secrets.GALAXY_KEYSTORE_PASSW0RD }}
         run: |
           KS="$RUNNER_TEMP/galaxy-signing.p12"
           trap 'rm -f "$KS"' EXIT

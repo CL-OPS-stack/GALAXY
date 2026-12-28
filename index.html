@@ -44,6 +44,7 @@ header{position:sticky;top:0;z-index:5;background:rgba(11,13,26,.92);backdrop-fi
 header .wrap{display:flex;align-items:center;gap:12px;padding-top:10px;padding-bottom:10px}
 .logo{font:700 24px 'Space Grotesk';letter-spacing:.04em;display:flex;gap:8px;align-items:center}
 #sync{margin-left:auto;font-size:13px;color:var(--dim);text-align:right}
+#sync.bad{color:#ffb4a8;font-weight:600;flex:0 1 210px;min-width:0}
 nav{display:flex;gap:6px;overflow-x:auto;padding:8px 16px;max-width:1240px;margin:0 auto}
 nav button{flex:none}
 nav button.on{border-color:var(--acc);color:var(--acc)}
@@ -665,13 +666,45 @@ dialog::backdrop{background:rgba(0,0,0,.6)}
 })();
 </script>
 <script>
-{
+(async()=>{
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
-const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v));saveOk(k);return true}catch(e){saveBad(k,e);return false}}};
+/* saves that failed on this device: the status line says so until they work again */
+const badSaves=new Set();let syncMsg=$('#sync').textContent;
+const showSync=()=>{const t=$('#sync');t.classList.toggle('bad',!!badSaves.size);t.textContent=badSaves.size?'⚠ New changes NOT saved on this device. Back up in Settings.'+(/^Synced/.test(syncMsg)?' · '+syncMsg:''):syncMsg};
+function saveBad(k,e){console.error('could not save',k,e);const first=!badSaves.has(k);badSaves.add(k);showSync();if(first)setTimeout(()=>toast('Not saved: this device may be out of space. Keep GALAXY open and save a backup.'),50)}
+function saveOk(k){if(badSaves.delete(k))showSync()}
+/* the library: browser storage while it is small, the larger on-device database once it isn't */
+const LIB_LS_MAX=3500000;
+const libDb=()=>libDb.p||(libDb.p=new Promise((res,rej)=>{const r=indexedDB.open('galaxy-lib',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}).catch(e=>{libDb.p=null;throw e}));
+const libRead=async()=>{const db=await libDb();return new Promise((res,rej)=>{const g=db.transaction('kv').objectStore('kv').get('lib');g.onsuccess=()=>res(g.result?JSON.parse(g.result):null);g.onerror=()=>rej(g.error)})};
+const libWrite=async t=>{const db=await libDb();return new Promise((res,rej)=>{const x=db.transaction('kv','readwrite');x.objectStore('kv').put(t,'lib');x.oncomplete=res;x.onerror=x.onabort=()=>rej(x.error||new Error('storage full'))})};
+let libNext=null,libBusy=false;
+function saveLib(){
+  const t=JSON.stringify(lib);
+  if(t.length<=LIB_LS_MAX)try{localStorage.setItem('galaxy.lib',t);libNext=null;saveOk('galaxy.lib');return}catch{}
+  libNext=t;if(!libBusy)libFlush();
+}
+async function libFlush(){
+  libBusy=true;
+  while(libNext!==null){const t=libNext;
+    try{await libWrite(t);
+      /* the old small copy goes only after the big one is safely stored, and only if nothing newer was saved meanwhile */
+      if(libNext===t){localStorage.removeItem('galaxy.lib');libNext=null;store.set('galaxy.libbig',1);saveOk('galaxy.lib')}
+    }catch(e){saveBad('galaxy.lib',e);if(libNext===t)break}}
+  libBusy=false;
+}
 let cfg=store.get('galaxy.cfg',{owner:'',repo:'',branch:'main',data:'galaxy',vault:'vault/Literature',token:''});
-let lib=store.get('galaxy.lib',{version:1,refs:[],deleted:{}});
+let lib=store.get('galaxy.lib',null);
+if(!lib&&store.get('galaxy.libbig',0)){
+  try{lib=await libRead().catch(()=>new Promise(r=>setTimeout(r,500)).then(libRead));if(!lib)throw new Error('empty')}
+  catch(e){console.error(e);/* never start empty over a library that exists */
+    if(!confirm('GALAXY could not open the library saved on this device. Close GALAXY and open it again.\n\nOnly if that keeps happening: tap OK to start fresh and load your library from GitHub.')){$('#sync').textContent='Library not opened. Close GALAXY and open it again.';return}
+    lib=null}
+}
+lib=lib||{version:1,refs:[],deleted:{}};
 lib.deleted=lib.deleted||{};
 const ZPAL=[['#ffd400','Claim'],['#ff6666','Objection'],['#5fb236','Definition'],['#2ea8e5','My Thoughts/ My Response'],['#a28ae5','To cite'],['#e56eee','Question'],['#f19837','Example'],['#aaaaaa','Other']];
 lib.colors=lib.colors||ZPAL.map(([hex,label])=>({hex,label}));
@@ -683,7 +716,7 @@ const palOf=r=>isLegal(r)?lib.lcolors:lib.colors;
 const rgb=h=>{const m=/^#?([0-9a-f]{6})$/i.exec(h||'');const n=m?parseInt(m[1],16):0xaaaaaa;return[n>>16,n>>8&255,n&255]};
 function catOf(hex,pal=lib.colors){const a=rgb(hex);let best=pal.length-1,d=1e9;pal.forEach((c,i)=>{const b=rgb(c.hex),x=(a[0]-b[0])**2+(a[1]-b[1])**2+(a[2]-b[2])**2;if(x<d){d=x;best=i}});return best}
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.remove('hide');clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.add('hide'),2600)};
-const setSync=m=>$('#sync').textContent=m;
+const setSync=m=>{syncMsg=m;showSync()};
 const ready=()=>cfg.owner&&cfg.repo&&cfg.token;
 const vaultPath=()=>(lib.obsPath||cfg.vault||'vault/Literature').replace(/^\/+|\/+$/g,'');
 
@@ -764,11 +797,22 @@ function merge(a,b){
 /* offline queue: files waiting to be committed (IndexedDB, falls back to memory) */
 const memQ=new Map();
 const idbOpen=()=>idbOpen.p||(idbOpen.p=new Promise((res,rej)=>{try{const r=indexedDB.open('galaxy',2);r.onupgradeneeded=()=>{const d=r.result;if(!d.objectStoreNames.contains('q'))d.createObjectStore('q');if(!d.objectStoreNames.contains('pdf'))d.createObjectStore('pdf')};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}}));
-async function qPut(path,file){try{const db=await idbOpen();await new Promise((res,rej)=>{const t=db.transaction('q','readwrite');t.objectStore('q').put(file,path);t.oncomplete=res;t.onerror=()=>rej(t.error)})}catch{memQ.set(path,file)}}
-async function qAll(){let out=[...memQ.entries()];try{const db=await idbOpen();out=out.concat(await new Promise((res,rej)=>{const t=db.transaction('q');const s=t.objectStore('q'),k=s.getAllKeys(),v=s.getAll();t.oncomplete=()=>res(k.result.map((x,i)=>[x,v.result[i]]));t.onerror=()=>rej(t.error)}))}catch{}return out}
-async function qDel(keys){keys.forEach(k=>memQ.delete(k));try{const db=await idbOpen();await new Promise(res=>{const t=db.transaction('q','readwrite');keys.forEach(k=>t.objectStore('q').delete(k));t.oncomplete=res;t.onerror=res})}catch{}}
+/* every queued file carries its own mark (q), so finishing an upload never removes a newer version queued meanwhile */
+async function qPut(path,file){file={...file,q:uid()};memQ.delete(path);
+  try{const db=await idbOpen();await new Promise((res,rej)=>{const t=db.transaction('q','readwrite');t.objectStore('q').put(file,path);t.oncomplete=res;t.onerror=t.onabort=()=>rej(t.error||new Error('storage full'))});memQ.delete(path);if(!memQ.size)saveOk('queue')}
+  catch(e){memQ.set(path,file);saveBad('queue',e)}}
+async function qAll(){let out=[];try{const db=await idbOpen();out=await new Promise((res,rej)=>{const t=db.transaction('q');const s=t.objectStore('q'),k=s.getAllKeys(),v=s.getAll();t.oncomplete=()=>res(k.result.map((x,i)=>[x,v.result[i]]));t.onerror=()=>rej(t.error)})}catch{}
+  return[...out.filter(x=>!memQ.has(x[0])),...memQ.entries()]}
+async function qDel(items){
+  const mem=new Set();for(const[k,f]of items)if(memQ.has(k)&&memQ.get(k).q===f.q){memQ.delete(k);mem.add(k)}
+  if(!memQ.size)saveOk('queue');
+  try{const db=await idbOpen();await new Promise(res=>{const t=db.transaction('q','readwrite'),s=t.objectStore('q');
+    for(const[k,f]of items){if(mem.has(k)){s.delete(k);continue}const g=s.get(k);g.onsuccess=()=>{if(g.result&&g.result.q===f.q)s.delete(k)}}
+    t.oncomplete=t.onerror=t.onabort=res})}catch{}}
 let busy=false,dirty=false,timer;
-function changed(){lib.updated=Date.now();store.set('galaxy.lib',lib);render();if(ready()){dirty=true;setSync(navigator.onLine?'Unsaved changes…':'Offline · saved on this device');clearTimeout(timer);timer=setTimeout(push,1500)}}
+/* files that only fit in memory get another try at being stored */
+function qRetry(){for(const[k,f]of[...memQ])qPut(k,f)}
+function changed(){qRetry();lib.updated=Date.now();saveLib();render();if(ready()){dirty=true;setSync(navigator.onLine?'Unsaved changes…':'Offline · saved on this device');clearTimeout(timer);timer=setTimeout(push,1500)}}
 async function push(){
   if(!ready())return;
   if(!navigator.onLine){setSync('Offline · saved on this device, syncs when online');return}
@@ -778,7 +822,7 @@ async function push(){
     const q=await qAll();annDiff();
     for(let i=0;;i++){
       try{
-        const rm=await readRemote();
+        const rm=await readRemote();annDiff();
         if(!rm.idx&&rm.legacy&&!store.get('galaxy.split',false)){
           /* storage not upgraded yet: keep the old single file, and offer the upgrade */
           lib=merge(lib,rm.legacy);
@@ -796,8 +840,11 @@ async function push(){
         break;
       }catch(e){if(i<3&&(e.status===422||e.status===409)){setSync('Someone else saved first — merging…');continue}throw e}
     }
-    const sk=new Set((commit.skipped||[]).map(x=>x.path));await qDel(q.map(x=>x[0]).filter(k=>!sk.has(k)));store.set('galaxy.toobig',(commit.skipped||[]).map(x=>({path:x.path,size:x.size,why:x.why})));annSnap();
-    store.set('galaxy.lib',lib);store.set('galaxy.lastsync',Date.now());render();const tb=store.get('galaxy.toobig',[]);setSync('Synced '+new Date().toLocaleTimeString()+(tb.length?` · ${tb.length} file${tb.length>1?'s':''} waiting (too big — tap Shrink)`:''));if(tb.length&&!push.warned){push.warned=1;toast(`${baseName(tb[0].path)} is ${(tb[0].size/1048576).toFixed(1)} MB — over the ${SAFE_MB} MB upload limit. Tap Shrink on it in Read.`)}renderBackup();if(typeof renderShelf==='function'&&!$('#t-read').classList.contains('hide'))renderShelf();
+    const sk=new Set((commit.skipped||[]).map(x=>x.path));await qDel(q.filter(x=>!sk.has(x[0])));
+    /* anything queued while this sync ran goes up next */
+    const was=new Map(q.map(x=>[x[0],x[1].q]));if((await qAll()).some(([k,f])=>!was.has(k)||was.get(k)!==f.q))dirty=true;
+    store.set('galaxy.toobig',(commit.skipped||[]).map(x=>({path:x.path,size:x.size,why:x.why})));if(annDiff())dirty=true;annSnap();
+    saveLib();store.set('galaxy.lastsync',Date.now());render();const tb=store.get('galaxy.toobig',[]);setSync('Synced '+new Date().toLocaleTimeString()+(tb.length?` · ${tb.length} file${tb.length>1?'s':''} waiting (too big — tap Shrink)`:''));if(tb.length&&!push.warned){push.warned=1;toast(`${baseName(tb[0].path)} is ${(tb[0].size/1048576).toFixed(1)} MB — over the ${SAFE_MB} MB upload limit. Tap Shrink on it in Read.`)}renderBackup();if(typeof renderShelf==='function'&&!$('#t-read').classList.contains('hide'))renderShelf();
     const oq=store.get('galaxy.obsq',[]);
     if(oq.length&&cfg.zNotes!==false){const L=lib.refs.filter(r=>oq.includes(r.id));store.set('galaxy.obsq',[]);
       if(L.length)obsidianPush(L).then(zmsg).catch(e=>{markObs(oq);zmsg('Obsidian update failed: '+(e.status||e.message))})}
@@ -810,7 +857,7 @@ async function pull(){
   try{const rm=await readRemote();annDiff();
     if(rm.idx){store.set('galaxy.split',true);lib=merge(lib,remoteLib(rm));draftsSync(rm)}
     if(rm.legacy&&(rm.legacy.refs||[]).length)lib=merge(lib,rm.legacy);
-    annSnap();store.set('galaxy.lib',lib);render();$('#s-vault').value=vaultPath();setSync('Synced '+new Date().toLocaleTimeString());
+    annSnap();saveLib();render();$('#s-vault').value=vaultPath();setSync('Synced '+new Date().toLocaleTimeString());
     if(!rm.idx&&rm.legacy&&!store.get('galaxy.split',false))setTimeout(offerUpgrade,800)}
   catch(e){setSync('Pull failed: '+(e.status||e.message))}
 }
@@ -850,11 +897,11 @@ function splitFiles(L,idx){
   return out;
 }
 /* deleted highlights leave a dated marker so another device can't bring them back */
-function annDiff(){const S=store.get('galaxy.annsync',null);if(!S)return;const now=Date.now();let ch=false;
+function annDiff(){const S=store.get('galaxy.annsync',null);if(!S)return false;const now=Date.now();let ch=false;
   for(const r of lib.refs){const cur=new Set((r.annotations||[]).map(a=>a.id));
     for(const id of S[r.id]||[])if(!cur.has(id)&&!(r.adel&&r.adel[id])){(r.adel=r.adel||{})[id]=now;r.mod=now;ch=true}
     for(const a of r.annotations||[])if(r.adel&&r.adel[a.id]&&!((a.m||0)>r.adel[a.id])){a.m=now+1;r.mod=now;ch=true}}
-  if(ch)store.set('galaxy.lib',lib)}
+  if(ch)saveLib();return ch}
 function annSnap(){const S={};for(const r of lib.refs)S[r.id]=(r.annotations||[]).map(a=>a.id);store.set('galaxy.annsync',S)}
 if(!store.get('galaxy.annsync',null))annSnap();
 /* one-time upgrade from library.json */
@@ -865,7 +912,7 @@ async function upgradeStorage(){
     files.push(sha?{path:`${cfg.data}/library.backup-${new Date().toISOString().slice(0,10)}.json`,sha}:{path:`${cfg.data}/library.backup-${new Date().toISOString().slice(0,10)}.json`,content:JSON.stringify(rm.legacy,null,1)})}
   files.push({path:legacyPath(),content:JSON.stringify(STUB,null,1)});
   await commit(files,`GALAXY: move library to data/ (${lib.refs.length} refs; old file kept as backup)`,rm.head);
-  store.set('galaxy.split',true);annSnap();store.set('galaxy.lib',lib);render();return 'done';
+  store.set('galaxy.split',true);if(annDiff())setTimeout(push,500);annSnap();saveLib();render();return 'done';
 }
 function offerUpgrade(){
   if(offerUpgrade.shown||store.get('galaxy.split',false)||!navigator.onLine)return;offerUpgrade.shown=1;
@@ -1347,7 +1394,7 @@ async function ensureFigData(refs){
       const blob=await(await gh(`${R()}/contents/${encPath(t.path)}?ref=${encodeURIComponent(cfg.branch)}`,{},'application/vnd.github.raw+json')).blob();
       const u=URL.createObjectURL(blob);try{a.data=await figJpeg(u)}finally{URL.revokeObjectURL(u)}}
     r.mod=Date.now();fixed++}catch{}}
-  ensureFigData.tree=null;if(fixed){store.set('galaxy.lib',lib);changed()}return fixed;
+  ensureFigData.tree=null;if(fixed){saveLib();changed()}return fixed;
 }
 async function obsidianPush(refs,progress=()=>{}){
   await ensureFigData(refs);
@@ -1597,7 +1644,7 @@ function repairPage(n,sh){if(!sh||!RD.ref)return;let ch=false;for(const a of RD.
 /* ---------- Reader ---------- */
 const PDFJS_BASE='https://cdn.jsdelivr.net/npm/pdfjs-dist@6.2.108/';
 async function pdfGet(id){try{const db=await idbOpen();return await new Promise((res,rej)=>{const t=db.transaction('pdf');const g=t.objectStore('pdf').get(id);g.onsuccess=()=>res(g.result||null);g.onerror=()=>rej(g.error)})}catch{return null}}
-async function pdfPut(id,blob){try{const db=await idbOpen();await new Promise((res,rej)=>{const t=db.transaction('pdf','readwrite');t.objectStore('pdf').put(blob,id);t.oncomplete=res;t.onerror=()=>rej(t.error)})}catch{}}
+async function pdfPut(id,blob){try{const db=await idbOpen();await new Promise((res,rej)=>{const t=db.transaction('pdf','readwrite');t.objectStore('pdf').put(blob,id);t.oncomplete=res;t.onerror=t.onabort=()=>rej(t.error||new Error('storage full'))});return true}catch(e){console.error('book not kept on this device',id,e);return false}}
 const encPath=p=>p.split('/').map(encodeURIComponent).join('/');
 const baseName=p=>p.split('/').pop();
 const cleanName=n=>n.replace(/\.(pdf|epub|html?)$/i,'').replace(/[_]+/g,' ').replace(/\s+/g,' ').trim();
@@ -1733,7 +1780,7 @@ $('#r-file').onchange=async e=>{
       const taken=new Set(shelfDocs().map(d=>d.path)),docs=[];
       for(const[i,it]of items.entries()){
         let nm=safeName($(`[data-an="${i}"]`).value)||cleanName(it.f.name),path=`${dir}/${nm}${it.ext}`,k=2;while(taken.has(path))path=`${dir}/${nm} (${k++})${it.ext}`;taken.add(path);
-        const d={id:path,path,name:baseName(path),size:it.f.size};await pdfPut(path,it.f);
+        const d={id:path,path,name:baseName(path),size:it.f.size};if(!await pdfPut(path,it.f))saveBad('book '+path);
         if(ready())await qPut(path,{path,base64:await fileB64(it.f)});
         const m=it.m;if(!lib.refs.some(r=>(m.doi&&r.doi&&r.doi.toLowerCase()===m.doi.toLowerCase())||r.pdf===path)){
           const r=blank({type:m.type||'other',title:m.title,authors:m.authors,year:m.year,publisher:m.publisher||'',isbn:m.isbn||'',doi:m.doi||'',container:m.container||'',volume:m.volume||'',issue:m.issue||'',pages:m.pages||'',
@@ -1810,7 +1857,7 @@ async function openDoc(d){
     if(/\.(epub|html?)$/i.test(d.name)){
       RD.epub=isClip(d.name)?await openHtmlData(blob):await openEpubData(blob);RD.epub.titles=[];RD.count=RD.epub.spine.length;RD.pdf=null;RD.mode='text';const m=RD.epub.meta;
       if(m.title)$('#rtitle').textContent=m.title;
-      if(!RD.ref){const g=guessRef({name:(m.title||d.name)+'.epub'},{doi:'',first:[m.title,...m.creators].join(' ')});if(g){RD.ref=g;g.readerDoc=d.id;if(d.path&&!g.pdf)g.pdf=d.path;store.set('galaxy.lib',lib)}}
+      if(!RD.ref){const g=guessRef({name:(m.title||d.name)+'.epub'},{doi:'',first:[m.title,...m.creators].join(' ')});if(g){RD.ref=g;g.readerDoc=d.id;if(d.path&&!g.pdf)g.pdf=d.path;saveLib()}}
       $('#r-mode').classList.add('hide');$('#r-pen').classList.add('hide');$('#r-area').classList.add('hide');$('#rpages').classList.add('hide');$('#rtext').classList.remove('hide');$('#rtext').classList.add('epubmode');$('#rscroll').classList.add('textmode','epub');$('#rtext').style.zoom=RD.ezoom||1;
       RD.n=rpos()[d.id]?.n||1;$('#r-ink').classList.add('hide');applyEp();RD.dark=EP.theme==='night'||EP.theme==='black';$('#rview').classList.toggle('dark',RD.dark);$('#r-dark').classList.toggle('on',RD.dark);
       $('#rview').classList.add('epubui','immersive');if(!store.get('galaxy.eptip',false)){store.set('galaxy.eptip',true);setTimeout(()=>dialog('<h3>Annotating this book</h3><p>• <b>Select text</b> (long-press) to highlight, underline, strike, copy or add a note.</p><p>• <b>Tap a picture or table</b> to save it as a figure.</p><p>• <b>Tap the middle</b> of the page for the toolbar: notes, highlights list, search, contents and Aa settings.</p><p>• <b>Tap a highlight</b> to change or delete it.</p>'),600)}$('#rview').classList.toggle('eppages',EPM());
@@ -1822,7 +1869,7 @@ async function openDoc(d){
     RD.labels=await RD.pdf.getPageLabels().catch(()=>null);RD.count=RD.pdf.numPages;
     if(!RD.ref){const p1=await RD.pdf.getPage(1),tc=await p1.getTextContent(),first=tc.items.map(i=>i.str).join(' ');
       const g=guessRef({name:d.name},{doi:(first.match(/10\.\d{4,9}\/[^\s"<>]+/)||[''])[0].replace(/[.,;)]$/,''),first});
-      if(g){RD.ref=g;g.readerDoc=d.id;if(d.path&&!g.pdf)g.pdf=d.path;store.set('galaxy.lib',lib)} RD.first=first}
+      if(g){RD.ref=g;g.readerDoc=d.id;if(d.path&&!g.pdf)g.pdf=d.path;saveLib()} RD.first=first}
     buildPages(rpos()[d.id]?.n||1);renderPal();setTimeout(upgradeAnchors,1200);
   }catch(e){$('#rpno').textContent='';const hr=RD.ref,hn=(hr?.annotations||[]).length;$('#rpages').innerHTML=`<div class="card" style="max-width:560px;margin:20px auto;color:var(--ink)">${esc(e.message||e)}${hn?`<p class="muted">The book file isn’t here, but its ${hn} highlight${hn>1?'s are':' is'} saved.</p><button class="p" id="r-showhl">Show highlights</button>`:''}</div>`;if(hn)$('#r-showhl').onclick=()=>hlView(hr,{noOpen:1})}
 }
@@ -2771,7 +2818,7 @@ async function imSave(){const v=id=>($('#'+id)?.value||'').trim(),country=v('im-
   const taken=new Set(shelfDocs().map(d=>d.path));let path=`${dir}/${nm}.${isPdf?'pdf':'html'}`,k=2;while(taken.has(path))path=`${dir}/${nm} (${k++}).${isPdf?'pdf':'html'}`;
   const src=IM.x.src||'';let blob;
   if(isPdf)blob=IM.x.pdf;else blob=new Blob([`<!DOCTYPE html>\n<html><head><meta charset="utf-8"><title>${esc(IM.title)}</title><meta name="galaxy-source" content="${esc(src)}"></head>\n<body><h1 align="center">${esc(IM.title||'Constitution of '+country)}</h1>\n${IM.page}\n<p><small>${IM.ct||src.includes('constituteproject')?'Source: Constitute (constituteproject.org), Comparative Constitutions Project — CC BY-NC. ':''}${esc(src)}</small></p></body></html>`],{type:'text/html'});
-  const d={id:path,path,name:baseName(path),size:blob.size};await pdfPut(path,blob);
+  const d={id:path,path,name:baseName(path),size:blob.size};if(!await pdfPut(path,blob))saveBad('book '+path);
   if(ready())await qPut(path,isPdf?{path,base64:await fileB64(blob)}:{path,content:await blob.text()});
   const r=blank({type:'constitution',title:!IM.title||/^[A-Za-z .'-]+ \d{4}\b/.test(IM.title)?`Constitution of ${country}${year?` (${year})`:''}`:IM.title,year,jur:j.id,textStatus:tstat,url:src,publisher:IM.ct||src.includes('constituteproject')?'Constitute Project':'',pdf:path,readerDoc:path,collections:['Constitutions'],status:'to-read',inForce});r.key=makeKey(r);
   lib.refs.push(r);
@@ -2955,7 +3002,7 @@ function wbCompare(){const R=provRefs();if(!R.length){$('#wb-body').innerHTML='<
     <p class="muted" style="font-size:13px">Each column shows <ins>words added</ins> and <del>words removed</del> compared with the column before it.</p><div id="cp-out"></div>`;
   $('#cp-topic').onchange=()=>{WB.topic=$('#cp-topic').value;wbCompare()};
   $('#wb-body').querySelectorAll('[data-col]').forEach(c=>c.onchange=()=>{WB.cols=$$('[data-col]:checked').map(x=>x.dataset.col);wbCompare()});
-  WB.topic=T;if(!(lib.compared||[]).includes(T)){lib.compared=[...(lib.compared||[]),T].slice(-60);store.set('galaxy.lib',lib)}
+  WB.topic=T;if(!(lib.compared||[]).includes(T)){lib.compared=[...(lib.compared||[]),T].slice(-60);saveLib()}
   const C=R.filter(r=>on.includes(r.id));if(!C.length)return $('#cp-out').innerHTML='<p class="muted">Tick at least one column.</p>';
   const cols=C.map(r=>(r.annotations||[]).filter(p=>isProv(p)&&topicHas(p,T)).sort(provSort).flatMap(p=>units(r,p)));
   if(!cols.some(c=>c.length))return $('#cp-out').innerHTML=`<p class="muted">No provisions are tagged “${esc(T)}” yet. Use <b>Tag provisions</b> to add it.</p>`;
@@ -3246,7 +3293,7 @@ async function saveClip(X){
   const dir='books/'+(safeName(v('cl-dir'))||'Philippine Law');
   const page=`<!DOCTYPE html>\n<html><head><meta charset="utf-8"><title>${esc(m.title)}</title><meta name="galaxy-source" content="${esc(m.url)}"><meta name="galaxy-clipped" content="${new Date().toISOString()}"></head>\n<body><h1 align="center">${esc(X.title||m.title)}</h1>\n${X.html}\n<p><small>Source: ${esc(m.url)}</small></p></body></html>`;
   const taken=new Set(shelfDocs().map(d=>d.path));let nm=clipFileName(m),path=`${dir}/${nm}.html`,k=2;while(taken.has(path))path=`${dir}/${nm} (${k++}).html`;
-  const blob=new Blob([page],{type:'text/html'}),d={id:path,path,name:baseName(path),size:blob.size};await pdfPut(path,blob);
+  const blob=new Blob([page],{type:'text/html'}),d={id:path,path,name:baseName(path),size:blob.size};if(!await pdfPut(path,blob))saveBad('book '+path);
   if(ready())await qPut(path,{path,content:page});
   const r=blank({type:m.type,title:m.title,year:(m.dapproved||m.year||'').slice(0,4),url:m.url,lkind:m.lkind,lnum:m.lnum,lseries:m.lseries,lshort:m.lshort,dapproved:m.dapproved,pdf:path,readerDoc:path,collections:[shelfName(dir)],status:'to-read',clipped:new Date().toISOString().slice(0,10)});
   r.key=makeKey(r);lib.refs.push(r);
@@ -3472,13 +3519,15 @@ function showResult(d,oldB,newB,v,o,preset,raster){
 }
 async function replaceDoc(d,oldB,newB,preset,localOnly){
   try{await origDo('put',d.id,{blob:oldB,date:Date.now(),name:d.name,size:oldB.size})}catch{toast('Could not keep a copy of the original — cancelled');return}
-  await pdfPut(d.id,newB);const r=docRef(d);
+  if(!await pdfPut(d.id,newB)){toast('Not enough room on this device — the book was left as it was');return}
+  const r=docRef(d);
   if(r){r.compressed={preset,date:new Date().toISOString().slice(0,10),before:oldB.size,after:newB.size,...(localOnly?{thisDeviceOnly:true}:{})};r.mod=Date.now()}
   if(d.path&&!localOnly&&ready()){await qPut(d.path,{path:d.path,base64:await fileB64(newB)});const sh=store.get('galaxy.shelf',[]);const e=sh.find(x=>x.id===d.id);if(e){e.size=newB.size;store.set('galaxy.shelf',sh)}}
   changed();renderShelf();toast(localOnly?'Replaced on this device (too big to upload)':navigator.onLine?'Replaced — uploading':'Replaced — uploads when online');
 }
 async function restoreOrig(d){const v=await origDo('get',d.id).catch(()=>null);if(!v)return toast('No original kept for this book');
-  await pdfPut(d.id,v.blob);const r=docRef(d);if(r){delete r.compressed;r.mod=Date.now()}
+  if(!await pdfPut(d.id,v.blob)){toast('Not enough room on this device — nothing was changed');return}
+  const r=docRef(d);if(r){delete r.compressed;r.mod=Date.now()}
   if(d.path&&ready())await qPut(d.path,{path:d.path,base64:await fileB64(v.blob)});await origDo('del',d.id);
   const sh=store.get('galaxy.shelf',[]),e=sh.find(x=>x.id===d.id);if(e){e.size=v.blob.size;store.set('galaxy.shelf',sh)}changed();renderShelf();toast('Original restored')}
 
@@ -3502,7 +3551,7 @@ function setAnchor(a,col,hit){
   let ch=false;if(a.lost){delete a.lost;ch=true}
   if(!a.anc){a.anc={pre:col.slice(Math.max(0,hit[0]-32),hit[0]),suf:col.slice(hit[0]+hit[1],hit[0]+hit[1]+32),off:hit[0]};ch=true}
   return ch}
-function anchorsTouched(r){r.mod=Date.now();store.set('galaxy.lib',lib);clearTimeout(anchorsTouched.t);anchorsTouched.t=setTimeout(()=>{changed();if(typeof updBadge==='function')updBadge()},2500)}
+function anchorsTouched(r){r.mod=Date.now();saveLib();clearTimeout(anchorsTouched.t);anchorsTouched.t=setTimeout(()=>{changed();if(typeof updBadge==='function')updBadge()},2500)}
 const anchorable=a=>a.src==='reader'&&(a.kind==='highlight'||a.kind==='provision')&&a.text;
 /* PDF page view: keep the saved position; if a highlight has none (made in text view or by an older version), place it from its quote */
 function anchorPdfLayer(n,tl,div){const r=RD.ref;if(!r)return;
@@ -3600,7 +3649,7 @@ if(location.protocol==='file:')window.__G={get lib(){return lib},get RD(){return
 const S=['owner','repo','branch','data','vault','token'];
 S.forEach(k=>$('#s-'+k).value=cfg[k]||'');$('#s-vault').value=vaultPath();
 $('#s-save').onclick=async()=>{S.forEach(k=>cfg[k]=$('#s-'+k).value.trim());cfg.branch=cfg.branch||'main';cfg.data=cfg.data||'galaxy';store.set('galaxy.cfg',cfg);
-  if(cfg.vault&&cfg.vault!==lib.obsPath){lib.obsPath=cfg.vault;lib.obsPathMod=Date.now();store.set('galaxy.lib',lib)}
+  if(cfg.vault&&cfg.vault!==lib.obsPath){lib.obsPath=cfg.vault;lib.obsPathMod=Date.now();saveLib()}
   $('#s-out').textContent='Checking…';
   try{const r=await gh(R());$('#s-out').textContent=(/^github_pat_/.test(cfg.token)?'':'⚠ This is not a fine-grained token. Safer: create a fine-grained token limited to this one repo with Contents read/write only. ')+`Connected to ${r.full_name} (${r.private?'private':'PUBLIC — consider making it private'}). ${r.permissions?.push===false?'Token cannot write!':''}`;await pull();if(lib.refs.length)push()}
   catch(e){$('#s-out').textContent='Could not reach repo: '+(e.status||'')+' — check owner, name and token.'}};
@@ -3902,7 +3951,7 @@ if(!navigator.onLine)setSync('Offline · everything saves on this device');
 setInterval(()=>{if(cfg.zAuto!==false&&document.visibilityState==='visible')zsync(false)},5*60e3);
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'&&Date.now()-(zsync.last||0)>60e3)zsync(false)});
 setTimeout(()=>zsync(false),1500);
-}
+})();
 </script>
 </body>
 </html>

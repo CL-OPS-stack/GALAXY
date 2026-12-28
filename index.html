@@ -275,7 +275,7 @@ nav button.on{border-color:var(--acc);color:var(--acc)}
     <div class="pill">
       <button id="r-undo" class="ib" data-ic="undo" title="Undo" aria-label="Undo" disabled></button>
       <button id="r-redo" class="ib" data-ic="redo" title="Redo" aria-label="Redo" disabled></button>
-      <button id="r-cards" class="ib" data-ic="card" title="Index cards" aria-label="Index cards"></button>
+      <button id="r-cards" class="ib" data-ic="card" title="Notebook" aria-label="Notebook"></button>
       <button id="r-notes" class="ib" data-ic="layers" title="Annotations" aria-label="Annotations"><span id="r-badge" class="badge hide"></span></button>
       <button id="r-bm" class="ib" data-ic="bookmark" title="Bookmark this page" aria-label="Bookmark this page"></button>
       <button id="r-find" class="ib" data-ic="search" title="Search in this book" aria-label="Search in this book"></button>
@@ -297,7 +297,7 @@ nav button.on{border-color:var(--acc);color:var(--acc)}
     <button class="rt" id="r-color" title="Colour" aria-label="Colour"><span id="r-cdot"></span></button>
     <button class="rt" id="r-size" data-ic="size" title="Text size" aria-label="Text size"></button>
   </div>
-  <aside id="cards" class="hide" aria-label="Index cards"></aside>
+  <aside id="cards" class="hide" aria-label="Notebook"></aside><div id="cnudge" class="hide" role="status"></div>
   <div id="r-pal" class="pop hide"></div>
   <div id="r-epop" class="pop hide"></div>
   <div id="r-sizepop" class="pop hide"><button id="r-zout" aria-label="Smaller">A−</button><span id="r-zval"></span><button id="r-zin" aria-label="Bigger">A+</button></div>
@@ -327,14 +327,23 @@ nav button.on{border-color:var(--acc);color:var(--acc)}
 .rpage .cdl{position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply}.cdl i{position:absolute;border-radius:2px}.cdl .s{background:#8eeadd}.cdl .t{background:#ffd27a}.cdl .o{outline:3px solid #0b8577;outline-offset:1px}#rview.dark .cdl{mix-blend-mode:screen;opacity:.45}
 ::highlight(gxsel){background:#8eeadd;color:#111}::highlight(gxterm){background:#ffd27a;color:#111}
 #cards button{min-height:44px;padding:6px 13px;font-size:15px}#cards button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#04201c;font-weight:600}#cards h2{font-size:21px;margin:0}
-.cd-top{position:sticky;top:0;z-index:2;background:var(--panel);display:flex;gap:6px;padding:12px 0 10px;margin-bottom:6px;border-bottom:1px solid var(--line)}.cd-top .r{margin-left:auto}#cards .seg{display:flex;gap:6px}#cards .seg.wide{margin:8px 0 12px}#cards .seg.wide button{flex:1}
+.cd-top{position:sticky;top:0;z-index:2;background:var(--panel);padding:12px 0 2px;margin-bottom:8px;border-bottom:1px solid var(--line)}.cd-top .r{margin-left:auto}#cards .seg{display:flex;gap:6px}#cards .seg.wide{margin:8px 0 12px}#cards .seg.wide button{flex:1}
 #cards label,.cd-l{display:block;font-size:14px;font-weight:600;color:var(--acc);margin:14px 0 5px}#cards textarea{min-height:0;line-height:1.45}.cd-n{color:var(--dim);font-size:15px;margin:10px 0}.cd-n b{color:var(--ink)}.cd-hd{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:10px 0}.cd-hd span{color:var(--dim)}.cd-mean{margin:8px 0;font-size:17px}
 .cd-crop{background:#fff;border-radius:6px;padding:4px;max-height:180px;overflow:auto}.cd-crop img{display:block;max-width:100%}.cd-k{display:flex;flex-wrap:wrap;gap:6px}#cards .cd-k button{padding:4px 11px}
 #cards .cd-lnk{border:0;background:none;padding:0;color:var(--acc);text-decoration:underline;text-underline-offset:3px}.cd-say{border-left:4px solid var(--acc);background:#1c2350;padding:10px 12px;border-radius:4px;margin:10px 0;font-size:15px}.cd-say div{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .cd-save{position:sticky;bottom:-16px;background:var(--panel);display:flex;gap:8px;padding:10px 0 16px;margin:14px 0 -16px}.cd-save .p{flex:1}.cd-add{width:100%;border-style:dashed!important;margin-top:10px;background:none}
-#cards .ic{display:block;width:100%;text-align:left;border:0;border-radius:4px;color:#1b1f3d;padding:0 0 7px;margin:0 0 10px;font-weight:400;background:repeating-linear-gradient(transparent 0 23px,#d3d8f0 23px 24px) 0 34px/100% 100% no-repeat,#f4f5fc}#cards .ic.on{box-shadow:0 0 0 3px var(--acc)}.ic .h{display:flex;justify-content:space-between;align-items:center;gap:8px;height:34px;padding:0 12px;border-bottom:2px solid #ff7a6b;font-size:14px;color:#4d558a}.ic .h b{color:#1b1f3d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ic .h span{flex:none}.ic .b,.ic .m{padding:0 12px;line-height:24px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}.ic .m{color:#0a5d54;font-weight:600}.ic img{display:block;max-width:calc(100% - 24px);max-height:120px;margin:6px 12px;background:#fff}
+#cards .ic{display:block;width:100%;text-align:left;border:0;border-radius:4px;color:#1b1f3d;padding:0 0 7px;margin:0 0 10px;font-weight:400;background:repeating-linear-gradient(transparent 0 23px,#d3d8f0 23px 24px) 0 34px/100% 100% no-repeat,#f4f5fc}.ic .h{display:flex;justify-content:space-between;align-items:center;gap:8px;height:34px;padding:0 12px;border-bottom:2px solid #ff7a6b;font-size:14px;color:#4d558a}.ic .h b{color:#1b1f3d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ic .h span{flex:none}.ic .b,.ic .m{padding:0 12px;line-height:24px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}.ic .m{font-weight:600}.ic .b{color:#4d558a;font-size:14px;-webkit-line-clamp:2}
+.cd-r{display:flex;gap:6px;align-items:center}.cd-in{max-width:780px;margin:0 auto}
+.nb{background:#f4f5fc;color:#1b1f3d;border-radius:4px;padding:16px 14px 18px;font:17px/1.55 Georgia,'Times New Roman',serif}.nb .ph{font:700 17px/1.3 'Space Grotesk',Inter,sans-serif;color:#4d558a;margin:18px 0 8px;padding-bottom:4px;border-bottom:2px solid #ff7a6b}.nb .ph:first-child{margin-top:0}
+.nq,.nt{border-radius:6px;padding:4px 6px;margin:0 -6px 8px}.nq.on,.nt.on{background:#d8f3ee;box-shadow:0 0 0 2px #0b8577}.nq .q{border-left:4px solid var(--c);padding:2px 0 2px 12px;margin:0;font-size:inherit;cursor:pointer}.nq .q p{margin:0}.nq .q .e{color:#5c6394}.nq small{font:13px/1.6 Inter,sans-serif;color:#4d558a}.nq small b{color:#0a5d54}.nq img{display:block;max-width:100%;max-height:220px;background:#fff;margin:4px 0}
+#cards .nb textarea{display:block;width:100%;background:none;border:0;border-radius:4px;color:#1b1f3d;padding:4px 0;resize:none;overflow:hidden;font:inherit}#cards .nb .nq textarea{padding:4px 0 4px 16px;color:#0a5d54;font-family:Inter,sans-serif;font-size:16px}#cards .nb .th{font:700 20px/1.3 'Space Grotesk',Inter,sans-serif}#cards .nb textarea::placeholder{color:#5c6394}
+#cards .tl{margin:8px 0 6px}#cards .nb .tl button{background:#fff;color:#1b1f3d;border-color:#8d96c8;font:15px Inter,sans-serif;padding:4px 10px}#cards .nb .tl .p{background:#0a6d62;border-color:#0a6d62;color:#fff}#cards .nb .tl .d{color:#a5341f;border-color:#a5341f}
+#cards .nb .sx{display:block;width:100%;text-align:left;background:none;border:1px dashed #8d96c8;color:#0a5d54;font:15px Inter,sans-serif;margin:4px 0 10px}
+.cd-src{background:#f4f5fc;color:#1b1f3d;border-radius:4px;padding:10px 14px;font:16px/1.5 Georgia,serif;max-height:230px;overflow:auto;margin-bottom:8px}.cd-src p{margin:0 0 4px}.cd-src .t{color:#0a5d54;font-family:Inter,sans-serif}.cd-src small{font:13px Inter,sans-serif;color:#4d558a}.cd-src img{max-width:100%}
+#cnudge{position:absolute;left:50%;transform:translateX(-50%);bottom:92px;z-index:7;display:flex;background:var(--panel);border:1px solid var(--acc);border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.35);max-width:min(560px,88vw)}#cnudge.hide{display:none}#cnudge button{border:0;background:none;color:var(--ink);font-size:15px}#rview.cards #cnudge{left:calc(50% - 196px)}#rview.cwide #cnudge{display:none}
+#rview.cwide #cards{width:auto;left:0;z-index:12}#rview.cwide .cg{columns:2;column-gap:12px}#rview.cwide .cg .ic{break-inside:avoid}#rview.cwide .nb{padding:28px 34px;font-size:18px}
 #cards .kw{display:grid;grid-template-columns:62px minmax(0,1fr);gap:8px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:8px 0;font-size:15px;line-height:1.4}.kw b{color:var(--hot);font-weight:600}.kw mark{background:#ffd27a;color:#111;border-radius:2px;padding:0 2px}
-@media(max-width:900px){#cards{top:auto;left:0;width:auto;height:46%;border-left:0;border-top:2px solid var(--line)}#rview.cards #rscroll{right:0;bottom:46%}#rview.cards #rtop{right:8px}#rview.cards #rbottom{right:0;bottom:calc(46% + 10px)}#rview.cards .fab{right:16px;bottom:calc(46% + 16px)}#rview.cards #ephead,#rview.cards #epfoot{right:0}#rview.cards #epfoot{bottom:calc(46% + 14px)}#rview.cards .slide{width:min(560px,72vw)}#rview.cards #rrail{max-height:calc(54% - 90px)}}
+@media(max-width:900px){#cards{top:auto;left:0;width:auto;height:46%;border-left:0;border-top:2px solid var(--line)}#rview.cards #rscroll{right:0;bottom:46%}#rview.cards #rtop{right:8px}#rview.cards #rbottom{right:0;bottom:calc(46% + 10px)}#rview.cards .fab{right:16px;bottom:calc(46% + 16px)}#rview.cards #ephead,#rview.cards #epfoot{right:0}#rview.cards #epfoot{bottom:calc(46% + 14px)}#rview.cards .slide{width:min(560px,72vw)}#rview.cards #rrail{max-height:calc(54% - 90px)}#rview.cards #cnudge{left:50%;bottom:calc(46% + 80px)}#rview.cwide #cards{height:auto;top:0}#rview.cwide .cg{columns:1}}
 </style>
 <!--/cards-->
 <!--cv-->
@@ -1474,13 +1483,15 @@ function hlMd(r){
   if(!A.length&&!PV.length&&!r.highlights)return '—';
   if(statusOf(r)==='unofficial translation')return '> [!warning] Unofficial translation — not an official text.\n\n'+hlMdBody(r,PV,A);
   return hlMdBody(r,PV,A)}
-function hlCards(r,C){if(!C.length)return '';const bid=a=>' ^h'+String(a.id).replace(/[^a-z0-9]/gi,'').slice(-8),ind=t=>t.split('\n').map(x=>x?'    '+x:'').join('\n'),
-  pg=a=>{const L=[a,...(a.parts||[])].map(x=>x.page).filter(Boolean);return!L.length?'':/^\d/.test(L[0])?L[0]===L[L.length-1]?` (p. ${L[0]})`:` (pp. ${L[0]}–${L[L.length-1]})`:` (${L[0]})`};
-  const T=C.filter(a=>a.card==='term').sort((a,b)=>a.text.localeCompare(b.text)),O=C.filter(a=>a.card!=='term').sort((a,b)=>(a.pno||pnum(a.page))-(b.pno||pnum(b.page))||((a.rects?.[0]?.[1]??a.rect?.[1]??0)-(b.rects?.[0]?.[1]??b.rect?.[1]??0)));
-  return[T.length&&'### Key terms\n'+T.map(a=>`- **${a.text}**${a.comment?': '+a.comment.replace(/\s*\n+\s*/g,' '):''}${bid(a)}`).join('\n'),
-    O.length&&'### Index cards\n'+O.map(a=>`- **${CARDS.KIND[a.card]||'Card'}**${a.text?` “${a.text.replace(/\s+/g,' ').trim()}”`:''}${pg(a)}${bid(a)}${a.kind==='image'&&(a.data||a.img)?`\n    - ${a.data?`![Picture](${a.data})`:`![[${a.img}]]`}`:''}${a.comment?a.comment.includes('\n')?`\n\n${ind('In my words:\n'+a.comment)}\n`:`\n    - In my words: ${a.comment}`:''}`).join('\n')].filter(Boolean).join('\n\n')}
+function hlCards(r,C){if(!C.length)return '';const bid=a=>' ^h'+String(a.id).replace(/[^a-z0-9]/gi,'').slice(-8),ind=t=>t.split('\n').map(x=>x?'    '+x:'').join('\n'),one=t=>String(t||'').replace(/\s+/g,' ').trim();
+  const pg=a=>{const L=[a,...(a.parts||[])].map(x=>x.page).filter(Boolean);return!L.length?'':/^\d/.test(L[0])?L[0]===L[L.length-1]?` (p. ${L[0]})`:` (pp. ${L[0]}–${L[L.length-1]})`:` (${L[0]})`},id=new Map((r.annotations||[]).map(a=>[a.id,a]));
+  const key=a=>a.ord??((a.pno||pnum(a.page))*10+(a.rects?.[0]?.[1]??a.rect?.[1]??(a.anc?Math.min(.99,a.anc.off/1e6):0))),by=(a,b)=>key(a)-key(b),srcOf=c=>id.get((c.from||[])[0]);
+  const T=C.filter(a=>a.card==='term').sort((a,b)=>a.text.localeCompare(b.text)),K=C.filter(a=>a.card&&a.card!=='term').sort((a,b)=>key(srcOf(a)||a)-key(srcOf(b)||b)),N=C.filter(a=>a.nb&&!a.card).sort(by);
+  return[T.length&&'### Key terms\n'+T.map(a=>`- **${a.text}**${a.comment?': '+one(a.comment):''}${bid(a)}`).join('\n'),
+    K.length&&'### Index cards\n'+K.map(a=>{const s=srcOf(a),q=one(s?s.text:a.qt);return`- **${a.card}**: ${one(a.comment)}${pg(s||a)}${bid(a)}${q?`\n    - “${q}”`:''}`}).join('\n'),
+    N.length&&'### Notebook\n'+N.map(a=>a.nb==='h'?`\n#### ${one(a.comment)}\n`:a.nb==='t'?`\n${a.comment.trim()}\n`:`\n> ${a.kind==='image'&&(a.data||a.img)?(a.data?`![Picture](${a.data})`:`![[${a.img}]]`)+(a.text?'\n> ':''):''}${a.text?`“${one(a.text)}”`:''}${pg(a)}${bid(a)}\n${a.comment?`\n${a.comment.trim()}\n`:''}`).join('')].filter(Boolean).join('\n\n')}
 function hlMdBody(r,PV,A){
-  const cardMd=hlCards(r,A.filter(a=>a.card));A=A.filter(a=>!a.card);
+  const cardMd=hlCards(r,A.filter(a=>a.card||a.nb));A=A.filter(a=>!a.card&&!a.nb);
   const pal=palOf(r),groups=pal.map(()=>[]);A.forEach(a=>groups[catOf(a.color,pal)].push(a));
   let out=groups.map((g,i)=>{if(!g.length)return '';const lab=pal[i].label,cite=/cite/i.test(lab);
     return `### ${lab}\n`+g.sort((x,y)=>pnum(x.page)-pnum(y.page)).map(a=>{
@@ -2082,7 +2093,7 @@ $('#rscroll').addEventListener('scroll',()=>{RD.lastScroll=performance.now();if(
 /* highlights on the page */
 const refAnns=()=>RD.ref?.annotations||[];
 /* what to paint on page n: whole highlights, and the later parts of passages that run on; key terms are lit up only when asked for */
-const annsOn=n=>refAnns().flatMap(a=>a.card==='term'?[]:[...(onPage(a,n)?[a]:[]),...(a.parts||[]).map((p,i)=>p.pno===n&&{id:a.id,_a:a,_p:i+1,pno:n,text:p.q,rects:p.rects,color:a.color,style:a.style,kind:'highlight'}).filter(Boolean)]);
+const annsOn=n=>refAnns().flatMap(a=>a.card||a.nb==='t'||a.nb==='h'?[]:[...(onPage(a,n)?[a]:[]),...(a.parts||[]).map((p,i)=>p.pno===n&&{id:a.id,_a:a,_p:i+1,pno:n,text:p.q,rects:p.rects,color:a.color,style:a.style,kind:'highlight'}).filter(Boolean)]);
 function P(){return palOf(RD.ref)}
 function PC(i){const p=P();return p[i]||p[0]}
 function drawHL(n){
@@ -2156,7 +2167,7 @@ function checkSel(){
 document.addEventListener('selectionchange',()=>{clearTimeout(selT);selT=setTimeout(checkSel,250)});
 /* tap a highlight to edit it */
 function editAnn(a){
-  if(a.card||CARDS.isOpen())return CARDS.openCard(a);
+  if(a.card||a.nb||a._a||CARDS.isOpen())return CARDS.openCard(a);
   let ci=catOf(a.color,P());
   dialog(`<h3>${esc(fmtPage(a.page))} · ${esc(PC(ci).label)}${a.kind==='note'?' · sticky note':''}</h3>${a.text?`<p>“${esc(a.text)}”</p>`:''}${a.kind==='image'&&(a.data||a.thumb)?`<img src="${esc(a.data||'data:image/png;base64,'+a.thumb)}" style="max-width:100%;border-radius:6px;background:#fff">`:''}${a.text?`<div class="row"><button id="redcp">Copy</button><button id="redcc">Copy + cite</button></div>`:''}<label>Note</label><textarea id="rednote">${esc(a.comment||'')}</textarea><label>Colour</label>
     <div class="row" id="redc">${P().map((c,i)=>`<button data-ec="${i}" style="border-left:8px solid ${esc(c.hex)}${i===ci?';outline:2px solid var(--acc)':''}">${esc(c.label)}</button>`).join('')}</div>
@@ -2237,7 +2248,7 @@ $('#r-zin').onclick=()=>zoom(1.15);$('#r-zout').onclick=()=>zoom(1/1.15);
 /* highlights panel */
 function showPanel(){
   if(RD.ref&&!showPanel.busy&&(RD.ref.annotations||[]).some(a=>a.kind==='image'&&!a.data)&&navigator.onLine){showPanel.busy=1;ensureFigData([RD.ref]).then(n=>{showPanel.busy=0;if(n&&!$('#rpanel').classList.contains('hide'))showPanel()})}
-  const A=[...refAnns()].filter(a=>!isProv(a)).sort((a,b)=>(a.pno||pnum(a.page))-(b.pno||pnum(b.page)));$('#rpanel').dataset.k='hl';
+  const A=[...refAnns()].filter(a=>!isProv(a)&&!a.card&&!CARDS.typed(a)).sort((a,b)=>(a.pno||pnum(a.page))-(b.pno||pnum(b.page)));$('#rpanel').dataset.k='hl';
   $('#rpanel').innerHTML=`<div class="row" style="justify-content:space-between"><h3 style="margin:0">${A.length} highlights</h3><button id="rpclose">Close</button></div>
     <p class="muted">${RD.ref?'@'+esc(RD.ref.key)+' · Obsidian note: '+esc((cfg.oFolder||vaultPath())+'/'+RD.ref.key):'Make your first highlight to add this PDF to your library.'}</p>`+
     A.map(a=>`<div class="it" style="--c:${esc(a.color)}" data-j="${esc(a.id)}"><b>${esc(fmtPage(a.page))}</b> · ${esc(P()[catOf(a.color,P())].label)}${a.lost?' · <span class="lostb">⚠ text not found</span>':''}${a.kind==='note'?' · sticky note':a.kind==='table'?' · table':a.kind==='image'?' · figure':a.kind==='ink'?' · pen':a.style&&a.style!=='highlight'?' · '+a.style:''}${a.kind==='image'&&(a.data||a.thumb)?`<br><img src="${esc(a.data||'data:image/png;base64,'+a.thumb)}" alt="Figure" style="max-width:100%;margin-top:6px;border-radius:6px;background:#fff">`:''}${a.text?`<br>${esc(a.text.slice(0,180))}`:a.kind==='note'?`<div class="mdn" style="max-height:180px;overflow:hidden">${mdLite(a.comment)}</div>`:a.kind==='ink'?'<br>Pen drawing':''}${a.comment&&(a.text||a.kind==='image'||a.kind==='table')?`<div class="mdn" style="max-height:180px;overflow:hidden;margin-top:4px">${mdLite(a.comment)}</div>`:''}</div>`).join('');
@@ -4066,6 +4077,8 @@ function renderSky(){skBuild();skSeg();skSub();skCard();skFade();skKey();skSize(
 /* every book opened counts as a visit; the Library tab carries the reminder */
 {const _d=drawHL;drawHL=function(n){_d(n);CARDS.paint(n)}}
 {const _f=fillText;fillText=async function(){const o=await _f.apply(this,arguments);if(CARDS.isOpen())CARDS.paint();return o}}
+{const _s=showPno;showPno=function(){_s.apply(this,arguments);CARDS.nudge()}}
+{const _o=openDoc;openDoc=async function(){const o=await _o.apply(this,arguments);CARDS.opened();return o}}
 {const _b=buildPages;buildPages=async function(){CARDS.moved();return _b.apply(this,arguments)}}
 {const _e=epShow;epShow=function(){const o=_e.apply(this,arguments);CARDS.moved();return o}}
 {const _u=applyOp;applyOp=function(){const o=_u.apply(this,arguments);CARDS.refresh();return o}}
@@ -4073,12 +4086,12 @@ function renderSky(){skBuild();skSeg();skSub();skCard();skFade();skKey();skSize(
 {const _skRender=render;render=function(){_skRender();try{skNudge();if(!$('#t-sky').classList.contains('hide'))renderSky()}catch(e){console.warn(e)}}}
 
 /*cards*/
-/* ---------- index cards: draw a box (or tap a sentence) on the real page ---------- */
-/* A card is a highlight with card:'passage'|'term'|'quote'|'note'|'figure', so syncing, undo, backup and Obsidian work as they always did.
-   "In my words" is the highlight's note. q = the words exactly as they stand in the file, when the card's text was tidied or corrected.
+/* ---------- the notebook: draw a box (or tap a sentence) on the real page ---------- */
+/* Notes, key terms and index cards are all highlights with a few extra fields, so syncing, undo, backup and Obsidian work as they always did.
+   q = the words exactly as they stand in the file, when the card's text was tidied or corrected.
    parts = the rest of a passage that goes on elsewhere (next page or column). */
 const CARDS=(()=>{
-  const KIND={passage:'Essential passage',term:'Key term',quote:'Quotation',note:'Footnote',figure:'Figure'},KS=Object.keys(KIND);
+  const KIND={passage:'Passage',term:'Key term',figure:'Figure'};
   const rv=$('#rview'),sc=$('#rscroll'),pn=$('#cards');
   let cur=null,view='p',sel=null,term=null,more=false,find='',adjust=false;
   const flow=()=>RD.mode==='text',isOpen=()=>rv.classList.contains('cards');
@@ -4148,7 +4161,7 @@ const CARDS=(()=>{
     if(!drag)return;if(!drag.b&&Math.hypot(e.clientX-drag.at[0],e.clientY-drag.at[1])<9)return;
     const r=sc.getBoundingClientRect(),ox=drag.o[0]-sc.scrollLeft+r.left,oy=drag.o[1]-sc.scrollTop+r.top;drag.b={x:Math.min(ox,e.clientX),y:Math.min(oy,e.clientY),w:Math.abs(e.clientX-ox),h:Math.abs(e.clientY-oy)};box(drag.b,'bxd');
     if(!EPM()){if(e.clientY>r.bottom-30)sc.scrollTop+=9;else if(e.clientY<r.top+30)sc.scrollTop-=9}});
-  const up=e=>{if(!pts.delete(e.pointerId))return;sc.querySelector('.bxd')?.remove();const g=drag;drag=null;if(!g||pts.size||e.type==='pointercancel')return;
+  const up=e=>{if(!pts.delete(e.pointerId))return;if(mk&&drag){keep();if((mk.idea||'').trim())saveCard(true);mk=null}tidyEmpty();sc.querySelector('.bxd')?.remove();const g=drag;drag=null;if(!g||pts.size||e.type==='pointercancel')return;
     if(g.b){if(g.b.w>8&&g.b.h>6)pick(g.b,g.fix);return}if(!g.fix)tap(...g.at)};
   sc.addEventListener('pointerup',up);sc.addEventListener('pointercancel',up);
   function pick(b,fix){const[cx,cy]=toC(b.x,b.y),B={cx,cy,w:b.w,h:b.h},whole=cur?cur.whole:true;
@@ -4192,85 +4205,178 @@ const CARDS=(()=>{
     for(const n of pick){const pg=await pdf.getPage(n),tc=await pg.getTextContent();if(RD.pdf!==pdf)return;const L=[];for(const it of tc.items){if(!it.str.trim())continue;const y=it.transform[5],l=L.find(q=>Math.abs(q.y-y)<3);l?l.t+=' '+it.str:L.push({y,t:it.str})}L.sort((a,b)=>b.y-a.y);const s=new Set();for(const l of[...L.slice(0,2),...L.slice(-3)])for(const m of l.t.trim().matchAll(/^\d{1,4}\b|\b\d{1,4}$/g))s.add(+m[0]-n);s.forEach(d=>v.set(d,(v.get(d)||0)+1))}
     const b=[...v].sort((a,b)=>b[1]-a[1])[0];if(b&&b[0]!==0&&b[1]>=Math.max(3,pick.length*.5)){offer={off:b[0]};if(!cur)draw()}}
   function setOff(off){const r=ensureRef();r.pgoff=off;r.mod=Date.now();changed();$$('#rpages .rpage .pno').forEach((e,i)=>e.textContent='p. '+pageLabel(i+1));showPno();offer=null;
-    /* cards made before the correction follow it; highlights that are not cards stay as they were saved */
-    const now=Date.now();let ch=false;for(const a of r.annotations||[])if(a.card&&a.pno)for(const x of[a,...(a.parts||[])]){const l=pageLabel(x.pno);if(x.page!==l){x.page=l;a.m=now;ch=true}}if(ch){r.mod=now;queueAnnFiles(r);markObs([r.id]);changed()}
+    /* notes made with the box follow the correction; older highlights stay as they were saved */
+    const now=Date.now();let ch=false;for(const a of r.annotations||[])if((a.card||a.nb)&&a.pno)for(const x of[a,...(a.parts||[])]){const l=pageLabel(x.pno);if(x.page!==l){x.page=l;a.m=now;ch=true}}for(const c of r.annotations||[])if(isCard(c)){const s=src(c)[0];if(s&&s.page!==c.page){c.page=s.page;c.m=now;ch=true}}if(ch){r.mod=now;queueAnnFiles(r);markObs([r.id]);changed()}
     if(cur&&!cur.id&&cur.f)cur.pic?cur.f.page=pageLabel(cur.f.pno):fill()}
   const canFix=()=>!!RD.pdf&&!RD.plab;
   function fixPage(){const n=cur?.f?.pno||RD.n;dialog(`<h3>Which number is printed on this page?</h3><p class="muted">This is page ${n} of the file. Type the number you see on the page itself. GALAXY counts the other pages from it, and your cards will cite it.</p><input id="cd-pg" inputmode="numeric" autocomplete="off" value="${esc(/^\d+$/.test(pageLabel(n))?pageLabel(n):'')}" aria-label="Printed page number">`,()=>{const v=$('#cd-pg').value.trim();if(!/^\d{1,5}$/.test(v))return toast('Type a number, such as 521');keep();setOff(+v-n);draw();toast(`This is now page ${v}`)});$('#dlgyes').textContent='Save'}
-  /* --- saving --- */
-  const redraw=ns=>{if(flow())units().forEach(u=>ns.includes(+u.dataset.n)&&fillText(u,true));else ns.forEach(n=>drawHL(n))};
+  /* --- the notebook --- */
+  /* A paper's notebook is its highlights in reading order, plus text and headings typed between them (nb:'t' | 'h').
+     nb:1 marks a note made with the box. ord places an item by hand; without it an item stands where it is in the paper.
+     An index card is its own item: card = its kind, comment = the idea, from = the notes it came from, qt = their words at the time. */
+  const CK=['Claim','Reason','Objection','Reply','Definition'],isCard=a=>a.card&&a.card!=='term',typed=a=>a.nb==='t'||a.nb==='h';
+  const all=()=>refAnns().filter(a=>!isProv(a)&&a.kind!=='ink'),notes=()=>all().filter(a=>!a.card),cardsL=()=>all().filter(isCard),terms=()=>all().filter(a=>a.card==='term');
+  let H=null; /* the paper's own headings: {h:[{t,n,k}],two:Set of two-column pages,len} */
+  const spot=(n,x,y)=>n*10+(H&&H.two.has(n)&&x>.48?1:0)+Math.max(0,Math.min(.999,y));
+  const pos=a=>{const n=a.pno||pnum(a.page),r=a.rects&&a.rects[0]||a.rect;return r?spot(n,r[0],r[1]):a.at?spot(n,a.at[0],a.at[1]):n*10+(a.anc?Math.min(.99,a.anc.off/1e6):0)},key=a=>a.ord??pos(a);
+  const byKey=(a,b)=>key(a)-key(b)||(a.m||0)-(b.m||0),items=()=>notes().sort(byKey);
+  const src=c=>(c.from||[]).map(i=>refAnns().find(a=>a.id===i)).filter(Boolean),cKey=c=>{const s=src(c)[0];return s?key(s):c.ord??1e9},carded=()=>new Set(cardsL().flatMap(c=>c.from||[]));
+  /* where the paper's sections begin */
+  async function headings(){
+    const doc=RD.doc,E=RD.epub,sig=String(doc.sha||doc.size||''),box=store.get('galaxy.heads',{}),hit=box[doc.id];let o=null;
+    if(hit&&hit.s===sig)o=hit;else{o={s:sig,h:[],two:[],len:[]};
+      if(E&&!E.clip){for(let i=0;i<E.spine.length;i++){if(RD.doc!==doc)return;const c=await chapterHTML(i,E).catch(()=>null);if(!c)continue;const{col,map,nodes}=colNodes(c);o.len[i+1]=col.length;
+          for(const e of c.querySelectorAll('h1,h2,h3')){const t=e.textContent.replace(/\s+/g,' ').trim(),nd=nodes.find(([x])=>e.contains(x)&&x.nodeValue.trim());if(!t||!nd)continue;const at=nd[1]+nd[0].nodeValue.search(/\S/),k=map.findIndex(m=>m>=at);o.h.push([t.slice(0,120),i+1,0,k/1e6])}await new Promise(r=>setTimeout(r,30))}}
+      else if(RD.pdf&&RD.count<=700){try{const ctl={get stop(){return RD.doc!==doc}},{raw}=await PAPER._.rawPdf(await loadBytes(doc),()=>{},ctl);raw.forEach((g,i)=>{const P=g.blocks.filter(b=>b.x&&b.k!=='h'),L=P.filter(b=>b.x[2]<.55).length,R2=P.filter(b=>b.x[0]>.45).length;if(L&&R2)o.two.push(i+1);for(const b of g.blocks)if(b.k==='h'&&b.x&&/\p{L}/u.test(b.t))o.h.push([b.t.slice(0,120),i+1,b.x[0],b.x[1]])})}catch(e){if(RD.doc!==doc)return}}
+      if(!o.h.length&&RD.doc===doc&&RD.pdf){const ol=await pdfOutline().catch(()=>[]);o.h=ol.filter(x=>x.n).map(x=>[String(x.title).slice(0,120),x.n,0,0])}
+      if(RD.doc!==doc)return;box[doc.id]={...o,t:Date.now()};const ks=Object.keys(box).sort((a,b)=>box[b].t-box[a].t);for(const k of ks.slice(40))delete box[k];store.set('galaxy.heads',box)}
+    H={two:new Set(o.two),len:o.len||[],h:[]};H.h=o.h.map(([t,n,x,y])=>({t,n,k:spot(n,x,Math.max(0,y-.004))})).sort((a,b)=>a.k-b.k);
+    if(isOpen()&&!cur&&!mk&&!busyTyping())draw();nudge()}
+  const secOf=k=>{let i=-1;if(H)for(let j=0;j<H.h.length&&H.h[j].k<=k;j++)i=j;return i};
+  /* notes and headings in one line, so something can be put between any two of them */
+  const line=()=>[...items().map(a=>({a,k:key(a)})),...(H?H.h.map(h=>({h,k:h.k})):[])].sort((x,y)=>x.k-y.k||(x.h?-1:1));
+  const mid=(a,b)=>b===undefined?(a===undefined?RD.n*10+.5:a+.4):a===undefined?b-.4:(a+b)/2;
+  function after(a){const L=line(),i=L.findIndex(x=>x.a===a);return mid(L[i].k,L[i+1]?.k)}
+  function move(a,d){const L=line(),used=new Set(items().filter(x=>x!==a).map(x=>secOf(key(x)))),i=L.findIndex(x=>x.a===a);let j=i+d;while(L[j]&&L[j].h&&!used.has(H.h.indexOf(L[j].h)))j+=d;if(!L[j])return toast(d<0?'It is already first':'It is already last');
+    const b={ord:a.ord},o=d<0?mid(L[j-1]?.k,L[j].k):mid(L[j].k,L[j+1]&&L[j+1].a!==a?L[j+1].k:L[j+2]?.k);a.ord=o;stamp(a);rec({t:'edit',ref:RD.ref,a,before:b,after:{ord:o}});draw();reveal(a)}
+  const reveal=a=>pn.querySelector(`[data-n="${CSS.escape(String(a.id))}"]`)?.scrollIntoView({block:'nearest'});
+  /* saving while typing, without redrawing under the finger */
+  let typT=null;const commitT=()=>{clearTimeout(typT);typT=null;const r=RD.ref;if(!r)return;r.mod=Date.now();queueAnnFiles(r);markObs([r.id]);changed()};
+  function stamp(a){a.m=Math.max(Date.now(),(a.m||0)+1);clearTimeout(typT);typT=setTimeout(commitT,700)}
+  const busyTyping=()=>/TEXTAREA|INPUT/.test(document.activeElement?.tagName||'')&&pn.contains(document.activeElement);
+  function add(a){const r=ensureRef();r.annotations=r.annotations||[];const n={id:uid(),m:Date.now(),src:'reader',color:PC(RD.ci).hex,...a};r.annotations.push(n);if(r.status==='to-read')r.status='reading';rec({t:'add',ref:r,a:n});r.mod=Date.now();queueAnnFiles(r);markObs([r.id]);changed();return n}
+  function write(kind,ord){tidyEmpty();const a=add({kind:'note',nb:kind,comment:'',text:'',page:'',ord});sel=a;fresh=a.id;draw();const e=pn.querySelector(`[data-n="${a.id}"] textarea`);if(e){e.focus();e.scrollIntoView({block:'center'})}}
+  let fresh=null;function tidyEmpty(){const r=RD.ref;if(!r)return;const x=(r.annotations||[]).filter(a=>typed(a)&&!(a.comment||'').trim());if(x.length){r.annotations=r.annotations.filter(a=>!x.includes(a));RD.hist=RD.hist.filter(h=>!x.includes(h.a));updHist();stamp({})}fresh=null}
+  /* --- saving a note --- */
+  const redraw=ns=>flow()?Promise.all(units().filter(u=>ns.includes(+u.dataset.n)).map(u=>fillText(u,true))):ns.forEach(n=>drawHL(n));
   const pagesOf=a=>[...new Set([a.pno,...(a.parts||[]).map(p=>p.pno)].filter(Boolean))];
-  async function save(){
-    const text=($('#cd-t')?.value??cur.text??'').replace(/\s+/g,' ').trim(),mine=$('#cd-m').value.trim();
-    if(cur.id){const a=refAnns().find(x=>x.id===cur.id);if(!a){cur=null;return draw()}const before={text:a.text,comment:a.comment,card:a.card,q:a.q},after={text:a.kind==='image'||text?text:a.text,comment:mine,card:cur.kind||a.card,q:a.q};if(a.kind!=='image'&&after.text!==a.text&&!a.q)after.q=a.text;
-      if(JSON.stringify(before)!==JSON.stringify(after)){Object.assign(a,after);a.m=Date.now();rec({t:'edit',ref:RD.ref,a,before,after});touchRef()}sel=a;cur=null;ov();return draw()}
-    const r=ensureRef(),f=cur.f,id=uid(),kind=cur.kind,pic=kind==='figure'?cur.crop:cur.pic;let a={id,m:Date.now(),src:'reader',card:kind,comment:mine,color:PC(RD.ci).hex};
+  async function save(card){
+    const text=($('#cd-t')?.value??cur.text??'').replace(/\s+/g,' ').trim(),mine=$('#cd-m').value.trim(),kind=cur.kind;
+    if(cur.id){const a=refAnns().find(x=>x.id===cur.id);if(!a){cur=null;return draw()}const before={text:a.text,comment:a.comment,q:a.q},after={text:a.kind==='image'||text?text:a.text,comment:mine,q:a.q};if(a.kind==='highlight'&&!a.card&&after.text!==a.text&&!a.q)after.q=a.text;
+      if(JSON.stringify(before)!==JSON.stringify(after)){Object.assign(a,after);a.m=Date.now();rec({t:'edit',ref:RD.ref,a,before,after});touchRef()}if(a.card==='term')term=a;else sel=a;cur=null;ov();draw();return reveal(a)}
     if(kind==='term'&&!text)return toast('Type the term first');
-    if(pic&&kind!=='term'){const file=`${r.key}-p${String(pageLabel(pic.n)).replace(/\W+/g,'')}-${id.slice(-5)}.png`,b64=pic.url.split(',')[1];if(ready()){const p=`${vaultPath()}/attachments/${file}`;await qPut(p,{path:p,base64:b64})}
-      a={...a,kind:'image',page:pageLabel(pic.n),pno:pic.n,text:kind==='figure'&&!cur.pic?'':text,rect:pic.rect,img:file,data:await figJpeg(pic.url),thumb:pic.small?b64:''}}
+    const r=ensureRef(),f=cur.f,id=uid(),pic=kind==='figure'?cur.crop:cur.pic;let a={id,comment:mine,...(kind==='term'?{card:'term'}:{nb:1})};
+    if(pic&&kind!=='term'){const wasPic=cur.pic,file=`${r.key}-p${String(pageLabel(pic.n)).replace(/\W+/g,'')}-${id.slice(-5)}.png`,b64=pic.url.split(',')[1];if(ready()){const p=`${vaultPath()}/attachments/${file}`;await qPut(p,{path:p,base64:b64})}
+      a={...a,kind:'image',page:pageLabel(pic.n),pno:pic.n,text:kind==='figure'&&!wasPic?'':text,rect:pic.rect,img:file,data:await figJpeg(pic.url),thumb:pic.small?b64:''}}
     else{a={...a,kind:'highlight',style:'highlight',...f,text};if(!a.q&&squash(text)!==squash(f.text))a.q=f.text}
-    r.annotations=r.annotations||[];r.annotations.push(a);if(r.status==='to-read')r.status='reading';r.mod=Date.now();queueAnnFiles(r);markObs([r.id]);rec({t:'add',ref:r,a});changed();toast('Card saved');if(!isOpen())return;
-    cur=null;more=false;ov();if(kind==='term'){view='t';term=a;sel=null}else sel=a;redraw(pagesOf(a));draw();pn.scrollTop=0}
-  function openCard(a){if(!isOpen())open();if(a.card==='term'){cur=null;view='t';term=a;return draw()}cur={id:a.id,kind:a.card||'',text:a.text||'',mine:a.comment||'',w:[],boxes:[],f:{page:a.page,pno:a.pno},crop:a.kind==='image'?{url:a.data||(a.thumb?'data:image/png;base64,'+a.thumb:'')}:null,pic:a.kind==='image',old:!a.card};sel=a;more=false;ov();draw();pn.scrollTop=0}
-  async function show(a){sel=a;draw();if(!a.pno&&!a.page)return;const n=a.pno||pnum(a.page);await jumpTo(n);if(flow()){const m=$(`#rtext mark[data-id="${CSS.escape(String(a.id))}"]`);if(m)revealEl(m)}else{const d=RD.pages[n-1],y=(a.rects&&a.rects[0]?a.rects[0][1]:a.rect?a.rect[1]:0);if(d)sc.scrollTop=d.offsetTop+y*d.offsetHeight-sc.clientHeight*.22;paint()}}
+    a=add(a);if(!isOpen())return;cur=null;more=false;ov();
+    if(kind==='term'){view='t';term=a;sel=null}else{view='n';sel=a}await redraw(pagesOf(a));if(!isOpen())return;if(card)return make([a.id]);draw();if(a.nb)reveal(a);else pn.scrollTop=0;toast(kind==='term'?'Key term saved':'Added to the notebook')}
+  /* tapping something on the page, or an old highlight, finds it in the notebook */
+  function openCard(a){if(!isOpen())open();cur=null;mk=null;more=false;ov();a=a._a||a;if(a.card==='term'){view='t';term=a;draw();pn.scrollTop=0}else if(isCard(a))make(null,a);else{view='n';sel=a;draw();reveal(a);if(!flow())paint()}}
+  function edit(a){cur={id:a.id,kind:a.card==='term'?'term':'passage',text:a.text||'',mine:a.comment||'',w:[],boxes:[],f:{page:a.page,pno:a.pno},crop:a.kind==='image'?{url:a.data||(a.thumb?'data:image/png;base64,'+a.thumb:'')}:null,pic:a.kind==='image'};ov();draw();pn.scrollTop=0}
+  async function show(a){if(rv.classList.contains('cwide'))wide(false);const s=isCard(a)?src(a)[0]||a:a;if(typed(s)||(!s.pno&&!s.page))return toast('This has no place in the paper');sel=s;if(!s.card)view='n';draw();reveal(s);const n=s.pno||pnum(s.page);await jumpTo(n);if(flow()){const m=$(`#rtext mark[data-id="${CSS.escape(String(s.id))}"]`);if(m)revealEl(m)}else{const d=RD.pages[n-1],y=(s.rects&&s.rects[0]?s.rects[0][1]:s.rect?s.rect[1]:0);if(d)sc.scrollTop=d.offsetTop+y*d.offsetHeight-sc.clientHeight*.22;paint()}}
+  /* --- making index cards out of notes --- */
+  let mk=null;
+  function make(ids,c){tidyEmpty();cur=null;ov();mk=c?{ids:c.from||[],i:0,id:c.id,kind:c.card,idea:c.comment||'',one:true}:{q:ids,i:0,kind:'Claim',idea:'',one:ids.length===1,made:0};view=c?'c':view;draw();pn.scrollTop=0;if(!c&&!rv.classList.contains('cwide'))$('#mk-i')?.focus({preventScroll:true})}
+  const mkSrc=()=>mk.id?mk.ids.map(i=>refAnns().find(a=>a.id===i)).filter(Boolean):[refAnns().find(a=>a.id===mk.q[mk.i])].filter(Boolean);
+  function saveCard(quiet){const idea=(mk.idea||'').trim(),kind=(mk.kind||'').trim()||'Claim';if(!idea){if(!quiet)toast('Write the idea in your own words first');return false}
+    if(mk.id){const a=refAnns().find(x=>x.id===mk.id);if(a){const before={comment:a.comment,card:a.card},after={comment:idea,card:kind};if(before.comment!==idea||before.card!==kind){Object.assign(a,after);a.m=Date.now();rec({t:'edit',ref:RD.ref,a,before,after});commitT()}}}
+    else{const s=mkSrc()[0];if(!s)return false;add({kind:'note',card:kind,comment:idea,text:'',page:s.page||'',from:[s.id],qt:(s.text||'').slice(0,1200)});mk.made++}
+    return true}
+  function next(){mk.i++;mk.idea='';if(mk.i>=mk.q.length){const n=mk.made,one=mk.one;mk=null;view=n?'c':'n';draw();pn.scrollTop=0;if(n)toast(one?'Index card made':`${n} index card${n===1?'':'s'} made`)}else{draw();pn.scrollTop=0;$('#mk-i')?.focus({preventScroll:true})}}
+  const kinds=()=>[...new Set([...CK,...lib.refs.flatMap(r=>(r.annotations||[]).filter(isCard).map(a=>a.card)),...(mk&&mk.kind?[mk.kind]:[])])];
+  function makeView(){const s=mkSrc(),c=mk.id&&refAnns().find(a=>a.id===mk.id),th=!mk.id&&s[0]&&(s[0].comment||'').trim();
+    return`<div class="cd-hd"><h2>${mk.id?'Index card':'Make a card'}</h2>${!mk.one?`<span>${mk.i+1} of ${mk.q.length}</span>`:''}</div>
+    ${s.map(a=>`<div class="cd-src">${a.kind==='image'&&(a.data||a.thumb)?`<img src="${esc(a.data||'data:image/png;base64,'+a.thumb)}" alt="Picture of the passage">`:''}${a.text?`<p>${esc(a.text)}</p>`:''}${mk.id&&a.comment?`<p class="t">${esc(a.comment)}</p>`:''}<small>${esc(pp(a))}</small></div>`).join('')||(c&&c.qt?`<div class="cd-src"><p>${esc(c.qt)}</p><small>${esc(fmtPage(c.page))} · the note was deleted</small></div>`:'')}
+    <label for="mk-i">The idea, in one sentence of my own</label><textarea id="mk-i" rows="3">${esc(mk.idea)}</textarea>${th?`<div class="cd-say">Your note says: ${esc(th)}<div><button data-x="useth">Use this</button></div></div>`:''}
+    <span class="cd-l">What does it do in the argument?</span><div class="cd-k">${kinds().map(k=>`<button data-ck="${esc(k)}" aria-pressed="${mk.kind===k}">${esc(k)}</button>`).join('')}<button data-x="ownk">Own label</button></div>
+    ${!mk.id&&!th?'<p class="cd-n">Can’t say it in one sentence yet? Skip it, and reread the passage later.</p>':''}
+    ${mk.id?`<div class="cd-k" style="margin-top:14px"><button data-x="mkshow">Show on the page</button><button data-x="mkcopy">Copy with citation</button><button data-x="mkdel" class="d">Delete</button></div>`:''}
+    <div class="cd-save"><button class="p" data-x="mksave">Save card</button><button data-x="${mk.id||mk.one?'mkno':'mkskip'}">${mk.id||mk.one?'Cancel':'Skip'}</button>${!mk.one&&!mk.id?'<button data-x="mkno">Stop</button>':''}</div>`}
+  /* --- the quiet reminder at the next heading --- */
+  let nT;const here=()=>RD.epub?RD.n*10+Math.min(.99,(RD.frac||0)*(H.len[RD.n]||0)/1e6):RD.n*10+(RD.frac||0);
+  const waiting=i=>{const C=carded();return items().filter(a=>!typed(a)&&a.kind!=='table'&&(a.text||a.kind==='image')&&!C.has(a.id)&&secOf(key(a))===i)};
+  function nudge(){clearTimeout(nT);nT=setTimeout(()=>{const e=$('#cnudge');if(!e||!RD.doc||!H||!H.h.length||mk||cur||$('#rview').classList.contains('hide'))return;const i=secOf(here());if(i<1)return e.classList.add('hide');
+      const done=store.get('galaxy.nudged',{}),id=j=>RD.doc.id+'|'+H.h[j].k.toFixed(2);let j=i-1;while(j>=0&&!waiting(j).length)j--;if(j<0||waiting(j).length<2||done[id(j)]){if(!e.classList.contains('hide')&&(j<0||e.dataset.j!==String(j)))e.classList.add('hide');return}
+      e.dataset.j=j;e.innerHTML=`<button data-u="go">${waiting(j).length} notes in “${esc(H.h[j].t.length>42?H.h[j].t.slice(0,40)+'…':H.h[j].t)}”. Make cards?</button><button data-u="no" aria-label="Not now">×</button>`;e.classList.remove('hide')},900)}
+  $('#cnudge').onclick=e=>{const b=e.target.closest('button');if(!b)return;const j=+$('#cnudge').dataset.j,d=store.get('galaxy.nudged',{});d[RD.doc.id+'|'+H.h[j].k.toFixed(2)]=1;store.set('galaxy.nudged',d);$('#cnudge').classList.add('hide');if(b.dataset.u==='go'){if(!isOpen())open();const q=waiting(j).map(a=>a.id);if(q.length)make(q)}};
   /* --- the panel --- */
-  const name=a=>KIND[a.card]||(a.kind==='note'?'Note':a.kind==='table'?'Table':a.kind==='image'?'Figure':'Highlight'),fixed=a=>!a.card&&a.pno&&!RD.epub&&/^\d+$/.test(a.page||'')&&pageLabel(a.pno)!==String(a.page)?pageLabel(a.pno):null,pp=a=>{if(fixed(a))return`p. ${fixed(a)} (saved as ${a.page})`;const L=[a,...(a.parts||[])].map(x=>x.page).filter(Boolean);return!L.length?'':L[0]===L[L.length-1]?fmtPage(L[0]):/^\d/.test(L[0])?`pp. ${L[0]}–${L[L.length-1]}`:fmtPage(L[0])};
-  const cards=()=>refAnns().filter(a=>!isProv(a)&&a.kind!=='ink'),pos=a=>(a.pno||pnum(a.page))*10+(a.rects&&a.rects[0]?a.rects[0][1]:a.rect?a.rect[1]:a.anc?Math.min(.99,a.anc.off/1e6):0);
-  const hasTerm=(a,q)=>{const T=(a.text||'').split(/\s+/).map(nrm);for(let i=0;i+q.length<=T.length;i++)if(q.every((x,k)=>T[i+k]===x))return true;return false};
-  const one=a=>`<button class="ic${a===sel?' on':''}" data-c="${esc(a.id)}"><span class="h"><b>${name(a)}</b><span>${esc(pp(a))}</span></span>${a.kind==='image'&&(a.data||a.thumb)?`<img src="${esc(a.data||'data:image/png;base64,'+a.thumb)}" alt="Picture of the passage">`:''}${a.text?`<span class="b">${esc(a.text)}</span>`:''}${a.comment?`<span class="m">${esc(a.comment)}</span>`:''}${!a.text&&!a.comment&&a.kind!=='image'?'<span class="b"> </span>':''}</button>`;
+  const fixed=a=>!a.nb&&!a.card&&a.pno&&!RD.epub&&/^\d+$/.test(a.page||'')&&pageLabel(a.pno)!==String(a.page)?pageLabel(a.pno):null;
+  const pp=a=>{if(fixed(a))return`p. ${fixed(a)} (saved as ${a.page})`;const L=[a,...(a.parts||[])].map(x=>x.page).filter(Boolean);return!L.length?'':L[0]===L[L.length-1]?fmtPage(L[0]):/^\d/.test(L[0])?`pp. ${L[0]}–${L[L.length-1]}`:fmtPage(L[0])};
+  const hasTerm=(a,q)=>{const T=((a.text||'')+' '+(a.comment||'')+' '+(a.qt||'')).split(/\s+/).map(nrm);for(let i=0;i+q.length<=T.length;i++)if(q.every((x,k)=>T[i+k]===x))return true;return false};
+  const one=a=>{const s=src(a)[0],q=s?s.text:a.qt;return`<button class="ic" data-c="${esc(a.id)}"><span class="h"><b>${esc(a.card)}</b><span>${esc(s?pp(s):fmtPage(a.page))}</span></span><span class="m">${esc(a.comment)}</span>${q?`<span class="b">${esc(q)}</span>`:''}</button>`};
   function draw(){
-    if(!isOpen())return;handles();paint();const box=RD.tool==='box',pagesMode=EPM();
-    let h=`<div class="cd-top"><div class="seg"><button data-x="box" aria-pressed="${box}">Box</button><button data-x="move" aria-pressed="${!box}">${pagesMode?'Read':'Scroll'}</button></div>${pagesMode?'<button data-x="pv" aria-label="Previous page">‹</button><button data-x="nx" aria-label="Next page">›</button>':''}<button data-x="close" class="r">Close</button></div>`;
-    if(cur)h+=editor();else if(more)h+='';else if(view==='t'&&term&&refAnns().includes(term))h+=termView();else{term=null;h+=list()}
-    const y=pn.scrollTop;pn.innerHTML=h;pn.scrollTop=y;if(!cur&&view==='t')counts()}
-  function editor(){const nu=!cur.id,img=cur.crop&&cur.crop.url,k=cur.kind,scan=nu&&cur.pic,ks=KS.filter(x=>x!=='figure'||(!flow()&&(cur.crop||cur.id))),pg=cur.f&&cur.f.page;
-    return`<div class="cd-hd"><h2>${nu?'New card':name(refAnns().find(a=>a.id===cur.id)||{})}</h2>${nu&&canFix()?`<button data-x="pgfix" aria-label="Correct the page number">${esc(cur.w.length?pp({...cur.f,card:1}):fmtPage(pg))}</button>`:`<span>${esc(nu&&cur.w.length?pp({...cur.f,card:1}):fmtPage(pg))}</span>`}</div>
+    if(!isOpen())return;handles();paint();const box=RD.tool==='box',pg=EPM(),w=rv.classList.contains('cwide');
+    let h=`<div class="cd-top"><div class="cd-r">${w?'':`<div class="seg"><button data-x="box" aria-pressed="${box}">Box</button><button data-x="move" aria-pressed="${!box}">${pg?'Read':'Scroll'}</button></div>${pg?'<button data-x="pv" aria-label="Previous page">‹</button><button data-x="nx" aria-label="Next page">›</button>':''}`}<button data-x="wide" class="r">${w?'Beside the paper':'Full page'}</button><button data-x="close">Close</button></div>${cur||mk?'':`<div class="seg wide"><button data-x="vn" aria-pressed="${view==='n'}">Notebook</button><button data-x="vc" aria-pressed="${view==='c'}">Cards${cardsL().length?' '+cardsL().length:''}</button><button data-x="vt" aria-pressed="${view==='t'}">Key terms</button></div>`}</div><div class="cd-in">`;
+    if(mk)h+=makeView();else if(cur)h+=editor();else if(view==='t'&&term&&refAnns().includes(term))h+=termView();else{term=null;h+=view==='n'?book():view==='c'?cardView():termList()}
+    const y=pn.scrollTop;pn.innerHTML=h+'</div>';pn.scrollTop=y;pn.querySelectorAll('.nb textarea').forEach(grow);if(!cur&&!mk&&view==='t')counts()}
+  const grow=t=>{t.style.height='auto';t.style.height=t.scrollHeight+2+'px'};
+  function editor(){const nu=!cur.id,img=cur.crop&&cur.crop.url,k=cur.kind,scan=nu&&cur.pic,ks=['passage','term',...(!flow()&&cur.crop?['figure']:[])],pg=cur.f&&cur.f.page,lab=cur.w.length?pp({...cur.f,nb:1}):fmtPage(pg);
+    return`<div class="cd-hd"><h2>${nu?(k==='term'?'New key term':'New note'):k==='term'?'Key term':'Edit note'}</h2>${nu&&canFix()?`<button data-x="pgfix" aria-label="Correct the page number">${esc(lab)}</button>`:`<span>${esc(lab)}</span>`}</div>
     ${more?'<div class="cd-say">Now draw a box around the rest of the passage, or tap its sentence. You can move to another page first.<div><button data-x="nomore">Cancel</button></div></div>':''}
     ${img?`<div class="cd-crop"><img src="${esc(cur.crop.url)}" alt="The passage in the original"></div>`:''}
-    ${k==='figure'&&!scan&&nu?'':`<label for="cd-t">${scan?'Words in the picture':k==='term'?'Term':cur.pic?'Words in the picture':'Words from the file'}</label>${scan?'<p class="cd-n">This page is a picture, so its words can’t be read yet. Type them if you want to search or quote them.</p>':''}<textarea id="cd-t" rows="${k==='term'?1:scan?3:5}">${esc(cur.text||'')}</textarea>`}
-    <label for="cd-m">${k==='term'?'What it means here, in my words':'In my words'}</label><textarea id="cd-m" rows="3">${esc(cur.mine||'')}</textarea>
-    <span class="cd-l">What is it?</span><div class="cd-k">${ks.map(x=>`<button data-k="${x}" aria-pressed="${k===x}">${KIND[x]}</button>`).join('')}</div>
-    ${nu&&cur.w.length&&k!=='term'?`<span class="cd-l">Adjust</span><div class="cd-k">${cur.boxes.length?`<button data-x="whole" aria-pressed="${cur.whole}">Whole sentences</button><button data-x="exact" aria-pressed="${!cur.whole}">Only the box</button>`:''}<button data-x="more">Add another box</button></div>`:''}
-    ${!nu?`<div class="cd-k" style="margin-top:14px"><button data-x="show">Show on the page</button><button data-x="copy">Copy with citation</button><button data-x="del" class="d">Delete</button></div>`:''}
-    <div class="cd-save"><button class="p" data-x="save">Save card</button><button data-x="drop">${nu?'Discard':'Cancel'}</button></div>`}
-  function list(){const A=cards().filter(a=>a.card!=='term'),T=cards().filter(a=>a.card==='term'),f=find.toLowerCase(),ok=a=>!f||((a.text||'')+' '+(a.comment||'')).toLowerCase().includes(f);
-    const o=offer?`<div class="cd-say">This is page ${1} of the file, but the printed number looks like <b>${1+offer.off}</b>. Your citations should use the printed numbers.<div><button data-x="useoff" class="p">Use printed numbers</button><button data-x="keepoff">Keep the file’s</button></div></div>`:'';
-    return`${o}<div class="seg wide"><button data-x="byp" aria-pressed="${view==='p'}">By passage</button><button data-x="byt" aria-pressed="${view==='t'}">By key term</button></div>`+(view==='p'?
-      `${A.length>7||find?`<input id="cd-q" placeholder="Search your cards" value="${esc(find)}" aria-label="Search your cards">`:''}${A.length?A.filter(ok).sort((x,y)=>pos(x)-pos(y)).map(one).join('')||'<p class="cd-n">No card has those words.</p>':`<p class="cd-n"><b>Draw a box around a passage</b>, or tap one sentence. It becomes a card here.</p><p class="cd-n">${EPM()?'To turn the page, use the arrows above, or swipe with two fingers.':'To move the page, use two fingers or tap Scroll.'}</p>`}`:
-      `${T.sort((x,y)=>x.text.localeCompare(y.text)).map(a=>`<button class="ic" data-c="${esc(a.id)}"><span class="h"><b>${esc(a.text)}</b><span data-cnt="${esc(a.id)}"></span></span>${a.comment?`<span class="m">${esc(a.comment)}</span>`:'<span class="b"> </span>'}</button>`).join('')||'<p class="cd-n">No key terms yet.</p><p class="cd-n">Draw a box around a word and choose <b>Key term</b>. Every place it appears lights up.</p>'}<button data-x="addterm" class="cd-add">Type a key term</button>`)+(canFix()&&!offer?`<p class="cd-n"><button data-x="pgfix" class="cd-lnk">Correct the page numbers</button></p>`:'')}
-  async function counts(){const scan=!RD.epub&&await noText();for(const a of cards().filter(a=>a.card==='term')){const L=await places(a.text).catch(()=>[]),e=pn.querySelector(`[data-cnt="${CSS.escape(String(a.id))}"]`);if(e)e.textContent=scan?'':`${L.length} place${L.length===1?'':'s'}`}}
+    ${k==='figure'&&!scan&&nu?'':`<label for="cd-t">${k==='term'?'Term':cur.pic?'Words in the picture':'Words from the paper'}</label>${scan?'<p class="cd-n">This page is a picture, so its words can’t be read yet. Type them if you want to search or quote them.</p>':''}<textarea id="cd-t" rows="${k==='term'?1:scan?3:5}">${esc(cur.text||'')}</textarea>`}
+    <label for="cd-m">${k==='term'?'What it means here, in my words':'My thought (optional)'}</label><textarea id="cd-m" rows="2">${esc(cur.mine||'')}</textarea>
+    ${nu?`<div class="cd-k" style="margin-top:14px">${ks.map(x=>`<button data-k="${x}" aria-pressed="${k===x}">${KIND[x]}</button>`).join('')}</div>`:''}
+    ${nu&&cur.w.length&&k!=='term'?`<div class="cd-k" style="margin-top:8px">${cur.boxes.length?`<button data-x="whole" aria-pressed="${cur.whole}">Whole sentences</button><button data-x="exact" aria-pressed="${!cur.whole}">Only the box</button>`:''}<button data-x="more">Add another box</button></div>`:''}
+    <div class="cd-save"><button class="p" data-x="save">${nu?(k==='term'?'Save key term':'Add to notebook'):'Save'}</button>${nu&&k!=='term'?'<button data-x="savecard">Make a card</button>':''}<button data-x="drop">${nu?'Discard':'Cancel'}</button></div>`}
+  const offerBox=()=>offer?`<div class="cd-say">This is page 1 of the file, but the printed number looks like <b>${1+offer.off}</b>. Your citations should use the printed numbers.<div><button data-x="useoff" class="p">Use printed numbers</button><button data-x="keepoff">Keep the file’s</button></div></div>`:'';
+  /* the document itself */
+  function book(){const L=items(),C=new Map();for(const c of cardsL())for(const i of c.from||[])C.set(i,(C.get(i)||0)+1);const f=find.toLowerCase(),S=f?L.filter(a=>((a.text||'')+' '+(a.comment||'')).toLowerCase().includes(f)):L;let sec=-2,o='';
+    if(!L.length)return offerBox()+`<p class="cd-n"><b>Draw a box around a passage</b>, or tap one sentence. Its words go into this notebook.</p><p class="cd-n">${EPM()?'To turn the page, use the arrows above, or swipe with two fingers.':'To move the page, use two fingers or tap Scroll.'}</p><div class="cd-k"><button data-x="wend">Write something</button></div>${fixLink()}`;
+    for(const a of S){const i=secOf(key(a)),on=a===sel,id=esc(a.id);
+      if(i!==sec&&H&&H.h.length){if(!f)o+=secEnd(sec);sec=i;if(i>=0)o+=`<h3 class="ph">${esc(H.h[i].t)}</h3>`}
+      if(typed(a)){o+=`<div class="nt${on?' on':''}" data-n="${id}"><textarea class="${a.nb==='h'?'th':'tt'}" data-id="${id}" rows="1" placeholder="${a.nb==='h'?'Heading':'Write here'}" aria-label="${a.nb==='h'?'Heading':'Text'}">${esc(a.comment||'')}</textarea>${on?tools(a):''}</div>`;continue}
+      const n=C.get(a.id);o+=`<div class="nq${on?' on':''}" data-n="${id}" style="--c:${esc(a.color||'#8d96c8')}"><div class="q" data-p="${id}" role="button" tabindex="0">${a.kind==='image'&&(a.data||a.thumb)?`<img src="${esc(a.data||'data:image/png;base64,'+a.thumb)}" alt="Picture of the passage">`:''}${a.kind==='table'?'<p>Table</p>':a.text?`<p>${esc(a.text)}</p>`:a.kind==='image'?'':'<p class="e">Sticky note</p>'}<small>${esc(pp(a))}${a.lost?' · not found in the text':''}${n?` · <b>${n} card${n>1?'s':''}</b>`:''}</small></div>${on||a.comment?`<textarea class="tt" data-id="${id}" rows="1" placeholder="My thought" aria-label="My thought">${esc(a.comment||'')}</textarea>`:''}${on?tools(a):''}</div>`}
+    if(!f)o+=secEnd(sec);
+    return`${offerBox()}${L.length>9||find?`<input id="cd-q" placeholder="Search this notebook" value="${esc(find)}" aria-label="Search this notebook">`:''}<div class="nb">${o||'<p class="cd-n">Nothing has those words.</p>'}</div><div class="cd-k" style="margin-top:12px"><button data-x="wend">Write</button><button data-x="hend">Heading</button><button data-x="cpnb">Copy notebook</button></div>${fixLink()}`}
+  function secEnd(i){if(i<0||!H||!H.h[i])return'';const n=waiting(i).length;return n>1?`<button class="sx" data-sec="${i}">${n} notes in this section. Make cards?</button>`:''}
+  const fixLink=()=>canFix()&&!offer?'<p class="cd-n"><button data-x="pgfix" class="cd-lnk">Correct the page numbers</button></p>':'';
+  const tools=a=>`<div class="cd-k tl">${!typed(a)&&(a.text||a.kind==='image')?'<button data-x="mkone" class="p">Make a card</button>':''}<button data-x="wbel">Write below</button><button data-x="hbel">Heading below</button><button data-x="mup" aria-label="Move up">↑</button><button data-x="mdn" aria-label="Move down">↓</button>${!typed(a)?'<button data-x="shown">Show on the page</button>':''}${!typed(a)&&a.kind!=='table'&&(a.text||a.kind==='image')?'<button data-x="ednote">Fix words</button>':''}<button data-x="deln" class="d">Delete</button></div>`;
+  function cardView(){const L=cardsL().sort((a,b)=>cKey(a)-cKey(b)),f=find.toLowerCase(),S=L.filter(a=>!f||((a.comment||'')+' '+(a.qt||'')+' '+a.card).toLowerCase().includes(f));
+    if(!L.length)return'<p class="cd-n"><b>No index cards yet.</b></p><p class="cd-n">Take notes first. After a section, choose the few ideas you will use and tap <b>Make a card</b> on those notes.</p>';
+    return`${L.length>7||find?`<input id="cd-q" placeholder="Search your cards" value="${esc(find)}" aria-label="Search your cards">`:''}<div class="cg">${S.map(one).join('')||'<p class="cd-n">No card has those words.</p>'}</div>`}
+  function termList(){const T=terms();return`${T.sort((x,y)=>x.text.localeCompare(y.text)).map(a=>`<button class="ic" data-c="${esc(a.id)}"><span class="h"><b>${esc(a.text)}</b><span data-cnt="${esc(a.id)}"></span></span>${a.comment?`<span class="m">${esc(a.comment)}</span>`:'<span class="b"> </span>'}</button>`).join('')||'<p class="cd-n">No key terms yet.</p><p class="cd-n">Draw a box around a word and choose <b>Key term</b>. Every place it appears lights up.</p>'}<button data-x="addterm" class="cd-add">Type a key term</button>`}
+  async function counts(){const scan=!RD.epub&&await noText();for(const a of terms()){const L=await places(a.text).catch(()=>[]),e=pn.querySelector(`[data-cnt="${CSS.escape(String(a.id))}"]`);if(e)e.textContent=scan?'':`${L.length} place${L.length===1?'':'s'}`}}
   const noText=async()=>{if(!RD.pdf)return false;const N=RD.count;let c=0;for(const n of new Set([1,Math.ceil(N/2),N]))c+=(await unitText(n)).length;return c<80};
-  function termView(){const q=termWords(term.text),mine=cards().filter(a=>a.card!=='term'&&hasTerm(a,q)).sort((x,y)=>pos(x)-pos(y));
-    setTimeout(async()=>{const t=term,e=()=>pn.querySelector('#cd-pl');if(!e())return;if(!RD.epub&&await noText()){if(e())e().innerHTML='<p class="cd-n">This file is a scan, so only your own cards can be searched.</p>';return}const L=await places(t.text,n=>{if(e()&&term===t)e().innerHTML=`<p class="cd-n">Looking… ${n} of ${RD.count}</p>`});if(term!==t||!e())return;
+  function termView(){const q=termWords(term.text),C=cardsL().filter(a=>hasTerm(a,q)),N=items().filter(a=>!typed(a)&&hasTerm(a,q));
+    setTimeout(async()=>{const t=term,e=()=>pn.querySelector('#cd-pl');if(!e())return;if(!RD.epub&&await noText()){if(e())e().innerHTML='<p class="cd-n">This file is a scan, so only your own notes and cards can be searched.</p>';return}const L=await places(t.text,n=>{if(e()&&term===t)e().innerHTML=`<p class="cd-n">Looking… ${n} of ${RD.count}</p>`});if(term!==t||!e())return;
       e().innerHTML=`<span class="cd-l">${L.length} place${L.length===1?'':'s'} in the text, first to last</span>`+L.slice(0,400).map(x=>`<button class="kw" data-go="${x.n}"><b>${esc(fmtPage(pageLabel(x.n)))}</b><span>${esc(x.pre)}<mark>${esc(x.hit)}</mark>${esc(x.post)}</span></button>`).join('')+(L.length>400?`<p class="cd-n">Showing the first 400.</p>`:'')},0);
     return`<div class="cd-hd"><button data-x="back">All key terms</button></div><h2>${esc(term.text)}</h2>${term.comment?`<p class="cd-mean">${esc(term.comment)}</p>`:'<p class="cd-n">You have not written what it means here yet.</p>'}<div class="cd-k"><button data-x="edterm">Edit</button><button data-x="delterm" class="d">Delete</button></div>
-    ${mine.length?`<span class="cd-l">In ${mine.length} of your cards</span>${mine.map(one).join('')}`:''}<div id="cd-pl"><p class="cd-n">Looking…</p></div>`}
-  function open(){rv.classList.add('cards');rv.classList.remove('immersive');$('#rpanel').classList.add('hide');pn.classList.remove('hide');view='p';cur=null;sel=null;term=null;more=false;find='';tool('box');fit();draw();guessPages().catch(()=>{})}
-  function close(){if(!isOpen())return;keepWork();cur=null;sel=null;term=null;more=false;ov();rv.classList.remove('cards');pn.classList.add('hide');if(RD.tool==='box')tool('select');paint();fit()}
-  /* leaving with something written: the card is saved, never lost */
-  function keepWork(){if(!cur||!isOpen()||!$('#cd-m'))return;keep();const a=cur.id&&refAnns().find(x=>x.id===cur.id),changed=a?(cur.mine||'').trim()!==(a.comment||'')||(cur.text||'')!==(a.text||''):!!(cur.mine||'').trim();if(changed&&(cur.kind!=='term'||(cur.text||'').trim()))save()}
-  function confirmDrop(then){dialog('<h3>Discard this card?</h3><p>What you wrote on it will be lost.</p>',then);$('#dlgyes').textContent='Discard'}
+    ${C.length?`<span class="cd-l">In ${C.length} of your cards</span>${C.map(one).join('')}`:''}${N.length?`<span class="cd-l">In ${N.length} of your notes</span>${N.map(a=>`<button class="kw" data-nn="${esc(a.id)}"><b>${esc(pp(a).replace(/ \(.*/,''))}</b><span>${esc((a.text||a.comment||'').slice(0,150))}</span></button>`).join('')}`:''}<div id="cd-pl"><p class="cd-n">Looking…</p></div>`}
+  /* the notebook as plain text with page citations */
+  function text(r=RD.ref,own=false){let o='',sec=-2;for(const a of items()){if(own&&!a.nb)continue;const i=secOf(key(a));if(i!==sec&&H&&H.h.length){sec=i;if(i>=0)o+=`\n\n## ${H.h[i].t}`}
+      if(a.nb==='h')o+=`\n\n### ${a.comment}`;else if(a.nb==='t')o+=`\n\n${a.comment}`;else o+=`${a.text?`\n\n> ${a.text}${pp(a)?` (${citeWithPage(r,fixed(a)||a.page,a.text)})`:''}`:a.kind==='image'?`\n\n> [picture] (${citeWithPage(r,a.page,'')})`:''}${a.comment?`\n\n${a.comment}`:''}`}return`# ${r.title}${o}\n`}
+  function wide(v){rv.classList.toggle('cwide',v);if(v&&RD.tool==='box')tool('select');else if(!v)tool('box');draw()}
+  function open(){rv.classList.add('cards');rv.classList.remove('immersive');$('#rpanel').classList.add('hide');pn.classList.remove('hide');view='n';cur=null;mk=null;sel=null;term=null;more=false;find='';tool('box');fit();draw();if(!H)headings().catch(e=>console.warn('headings',e));guessPages().catch(()=>{})}
+  function close(){if(!isOpen())return;keepWork();cur=null;mk=null;sel=null;term=null;more=false;ov();rv.classList.remove('cards','cwide');pn.classList.add('hide');if(RD.tool==='box')tool('select');paint();fit();nudge()}
+  /* leaving with something written: it is saved, never lost */
+  function keepWork(){if(!isOpen())return;keep();if(mk){if((mk.idea||'').trim())saveCard(true);mk=null}else if(cur&&$('#cd-m')){const a=cur.id&&refAnns().find(x=>x.id===cur.id),ch=a?(cur.mine||'').trim()!==(a.comment||'')||(cur.text||'')!==(a.text||''):!!(cur.mine||'').trim();if(ch&&(cur.kind!=='term'||(cur.text||'').trim()))save()}tidyEmpty();if(typT)commitT()}
+  function confirmDrop(then){dialog('<h3>Discard this?</h3><p>What you wrote will be lost.</p>',then);$('#dlgyes').textContent='Discard'}
   const tool=t=>{RD.tool=t;syncRail();hideTool();closePops();try{getSelection().removeAllRanges()}catch{}};
   const fit=()=>{if(RD.pdf&&RD.mode==='page'&&Math.abs(pageWidth()-(RD.pages[0]?.offsetWidth||0))>40)buildPages(RD.n)};
-  const keep=()=>{if(!cur)return;const t=$('#cd-t'),m=$('#cd-m');if(t)cur.text=t.value;if(m)cur.mine=m.value};
-  pn.addEventListener('input',e=>{keep();if(e.target.id==='cd-q'){find=e.target.value;const p=e.target.selectionStart;draw();const q=$('#cd-q');q.focus();q.setSelectionRange(p,p)}});
-  pn.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;keep();const x=b.dataset.x;
+  const keep=()=>{const i=$('#mk-i');if(mk&&i)mk.idea=i.value;if(!cur)return;const t=$('#cd-t'),m=$('#cd-m');if(t)cur.text=t.value;if(m)cur.mine=m.value};
+  let bef=null;
+  pn.addEventListener('focusin',e=>{const id=e.target.dataset.id;if(!id)return;const a=refAnns().find(x=>String(x.id)===id);bef=a&&{a,c:a.comment||''};if(a&&sel!==a&&typed(a)){sel=a;pn.querySelectorAll('.nt.on,.nq.on').forEach(x=>{x.classList.remove('on');x.querySelector('.tl')?.remove()});const d=e.target.closest('.nt');d.classList.add('on');d.insertAdjacentHTML('beforeend',tools(a))}});
+  pn.addEventListener('focusout',e=>{if(!bef||e.target.dataset.id!==String(bef.a.id))return;const a=bef.a,b=bef.c;bef=null;if((a.comment||'')!==b)rec({t:'edit',ref:RD.ref,a,before:{comment:b},after:{comment:a.comment}})});
+  pn.addEventListener('input',e=>{const id=e.target.dataset.id;if(id){const a=refAnns().find(x=>String(x.id)===id);if(a){a.comment=e.target.value;stamp(a);grow(e.target)}return}keep();if(e.target.id==='cd-q'){find=e.target.value;const p=e.target.selectionStart;draw();const q=$('#cd-q');q.focus();q.setSelectionRange(p,p)}});
+  pn.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset.p){e.preventDefault();e.target.click()}if(e.key==='Enter'&&e.target.classList.contains('th')){e.preventDefault();e.target.blur()}});
+  pn.addEventListener('click',async e=>{const b=e.target.closest('button');keep();
+    if(!b){const q=e.target.closest('[data-p]');if(q){const a=refAnns().find(z=>String(z.id)===q.dataset.p);tidyEmpty();sel=sel===a?null:a;draw();if(!flow())paint()}return}
+    const x=b.dataset.x;
     if(b.dataset.k){const was=cur.kind;cur.kind=b.dataset.k;if(cur.kind==='term'&&was!=='term'&&!cur.id&&cur.whole&&cur.boxes.length)return redo(false);return draw()}
-    if(b.dataset.c){const a=refAnns().find(z=>String(z.id)===b.dataset.c);if(!a)return;if(a.card==='term'){term=a;view='t';draw();pn.scrollTop=0;return}if(a===sel)return openCard(a);return show(a)}
-    if(b.dataset.go){const n=+b.dataset.go;await jumpTo(n);setTimeout(()=>paint(),500);return}
-    const A={box(){tool('box');draw()},move(){tool('select');draw()},pv(){epFlip(-1)},nx(){epFlip(1)},close,
-      byp(){view='p';term=null;draw()},byt(){view='t';term=null;sel=null;draw()},back(){term=null;draw()},
-      whole(){redo(true)},exact(){redo(false)},more(){more=true;tool('box');draw()},nomore(){more=false;draw()},save,drop(){const go=()=>{cur=null;more=false;ov();draw()};cur&&!cur.id&&(cur.mine||'').trim()?confirmDrop(go):go()},
-      show(){const a=refAnns().find(z=>z.id===cur.id);cur=null;if(a)show(a)},copy(){copyText(`“${cur.text}” (${citeWithPage(RD.ref,cur.f.page,cur.text)})`)},
-      pgfix:fixPage,del(){const a=refAnns().find(z=>z.id===cur.id);cur=null;sel=null;if(a)removeAnn(a);draw()},delterm(){const a=term;term=null;removeAnn(a);draw()},
-      edterm(){cur={id:term.id,kind:'term',text:term.text,mine:term.comment||'',w:[],boxes:[],f:{page:term.page,pno:term.pno}};draw()},
-      addterm(){cur={kind:'term',text:'',mine:'',w:[],boxes:[],f:{text:'',page:pageLabel(RD.n),pno:RD.n,rects:null}};draw();$('#cd-t').focus()},
+    if(b.dataset.ck){mk.kind=b.dataset.ck;return draw()}
+    if(b.dataset.sec){const q=waiting(+b.dataset.sec).map(a=>a.id);if(q.length)make(q);return}
+    if(b.dataset.c){const a=refAnns().find(z=>String(z.id)===b.dataset.c);if(!a)return;if(a.card==='term'){term=a;view='t';draw();pn.scrollTop=0;return}return make(null,a)}
+    if(b.dataset.nn){const a=refAnns().find(z=>String(z.id)===b.dataset.nn);if(a)openCard(a);return}
+    if(b.dataset.go){if(rv.classList.contains('cwide'))wide(false);const n=+b.dataset.go;await jumpTo(n);setTimeout(()=>paint(),500);return}
+    const go=v=>()=>{tidyEmpty();view=v;term=null;find='';draw();pn.scrollTop=0};
+    const A={box(){tool('box');draw()},move(){tool('select');draw()},pv(){epFlip(-1)},nx(){epFlip(1)},close,wide(){wide(!rv.classList.contains('cwide'))},vn:go('n'),vc:go('c'),vt:go('t'),back(){term=null;draw()},
+      whole(){redo(true)},exact(){redo(false)},more(){more=true;tool('box');draw()},nomore(){more=false;draw()},save(){save()},savecard(){save(true)},drop(){const g=()=>{cur=null;more=false;ov();draw()};cur&&!cur.id&&(cur.mine||'').trim()?confirmDrop(g):g()},pgfix:fixPage,
+      mkone(){make([sel.id])},wbel(){write('t',after(sel))},hbel(){write('h',after(sel))},mup(){move(sel,-1)},mdn(){move(sel,1)},shown(){show(sel)},ednote(){edit(sel)},deln(){const a=sel;sel=null;removeAnn(a);draw()},
+      wend(){const L=items();write('t',L.length?after(L[L.length-1]):RD.n*10+.5)},hend(){const L=items();write('h',L.length?after(L[L.length-1]):RD.n*10+.5)},cpnb(){copyText(text())},
+      useth(){mk.idea=(mkSrc()[0].comment||'').trim();draw()},ownk(){dialog('<h3>Your own label</h3><p class="muted">Such as: Example, Assumption, Question.</p><input id="mk-k" maxlength="30" aria-label="Label">',()=>{const v=$('#mk-k').value.trim();if(v&&v.toLowerCase()!=='term'){mk.kind=v[0].toUpperCase()+v.slice(1);draw()}});$('#dlgyes').textContent='Use it'},
+      mksave(){if(saveCard()){if(mk.id){mk=null;view='c';draw();toast('Saved')}else next()}},mkskip(){next()},mkno(){const g=()=>{const n=mk.made;mk=null;if(n)view='c';draw()};(mk.idea||'').trim()&&!mk.id?confirmDrop(g):g()},
+      mkshow(){const a=refAnns().find(z=>z.id===mk.id);if(saveCard(true)||true){mk=null;show(a)}},mkcopy(){const a=refAnns().find(z=>z.id===mk.id),s=src(a)[0];copyText(`${mk.idea} (${citeWithPage(RD.ref,s?fixed(s)||s.page:a.page,'')})`)},mkdel(){const a=refAnns().find(z=>z.id===mk.id);mk=null;view='c';if(a)removeAnn(a);draw()},
+      delterm(){const a=term;term=null;removeAnn(a);draw()},edterm(){edit(term)},addterm(){cur={kind:'term',text:'',mine:'',w:[],boxes:[],f:{text:'',page:pageLabel(RD.n),pno:RD.n,rects:null}};draw();$('#cd-t').focus()},
       useoff(){setOff(offer.off);draw();toast('Citations now use the printed page numbers')},keepoff(){const k=store.get('galaxy.pgkeep',{});k[RD.doc.id]=1;store.set('galaxy.pgkeep',k);offer=null;draw()}};
     if(A[x])A[x]()});
   $('#r-cards').onclick=()=>isOpen()?close():open();
   /* page turned, zoomed or redrawn: the box no longer fits, the chosen words stay */
   const moved=()=>{if(!isOpen())return;if(cur&&cur.box){cur.box=null;cur.boxes=[]}ov();paint();const e=pn.querySelector('[data-x="whole"]');if(e&&cur&&!cur.boxes.length)draw()};
-  return{open,close,openCard,isOpen,paint,moved,draw,KIND,refresh:()=>{if(isOpen()&&!cur)draw()},reset(){keepWork();cur=null;sel=null;term=null;more=false;offer=null;ov();cache.clear();rv.classList.remove('cards');pn.classList.add('hide');HL('gxsel',[]);HL('gxterm',[])},_:{words,take,shape,get cur(){return cur},places}};
+  /* a paper that already has notes gets its headings read, so the reminder works with the panel closed */
+  const opened=()=>{const d=RD.doc;setTimeout(()=>{if(RD.doc===d&&!H&&notes().some(a=>a.nb))headings().catch(()=>{})},3000)};
+  return{open,close,openCard,isOpen,paint,moved,draw,nudge,opened,isCard,typed,refresh:()=>{if(isOpen()&&!cur&&!mk&&!busyTyping())draw()},reset(){keepWork();cur=null;mk=null;sel=null;term=null;more=false;offer=null;H=null;ov();cache.clear();rv.classList.remove('cards','cwide');pn.classList.add('hide');$('#cnudge').classList.add('hide');HL('gxsel',[]);HL('gxterm',[])},_:{words,take,shape,get cur(){return cur},places,get H(){return H},text}};
 })();
 /*/cards*/
 

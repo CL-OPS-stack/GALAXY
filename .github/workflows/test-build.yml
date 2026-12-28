@@ -40,6 +40,12 @@ jobs:
           rm -rf android/app/src/main/res/mipmap-anydpi-v26
           npx cap sync android
 
+      # keep the throwaway debug key between test builds, so a new test app installs over the last one
+      - uses: actions/cache@v4
+        with:
+          path: ~/.android/debug.keystore
+          key: galaxy-test-debug-key
+
       - name: Build the test APK
         working-directory: build/android
         run: |

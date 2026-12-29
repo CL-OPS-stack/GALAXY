@@ -1,4 +1,4 @@
-const C = 'galaxy-v33';
+const C = 'galaxy-v34';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png'];
 // The PDF reader and its helpers ship with the app
 const VENDOR = [

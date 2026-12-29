@@ -149,7 +149,7 @@ nav button.on{border-color:var(--acc);color:var(--acc)}
   <div id="rshelf" class="card">
     <div class="row" style="justify-content:space-between">
       <h2 style="margin:0">Read</h2>
-      <div class="row"><button id="r-newfolder">＋ New folder</button><button id="r-refresh">Refresh</button><button id="r-clip">＋ Clip a law</button><label class="p" style="display:inline-flex;align-items:center;min-height:44px;padding:10px 14px;border-radius:10px;background:var(--acc);color:#04201c;font-weight:600;cursor:pointer;margin:0">＋ Add books &amp; articles<input type="file" id="r-file" accept="application/pdf,.pdf,application/epub+zip,.epub" multiple hidden></label></div>
+      <div class="row"><button id="ix-open">Index cards</button><button id="r-newfolder">＋ New folder</button><button id="r-refresh">Refresh</button><button id="r-clip">＋ Clip a law</button><label class="p" style="display:inline-flex;align-items:center;min-height:44px;padding:10px 14px;border-radius:10px;background:var(--acc);color:#04201c;font-weight:600;cursor:pointer;margin:0">＋ Add books &amp; articles<input type="file" id="r-file" accept="application/pdf,.pdf,application/epub+zip,.epub" multiple hidden></label></div>
     </div>
     <p class="muted">PDFs and EPUBs in your GitHub repo appear here. Highlight with your colours; every highlight goes to GALAXY and into that paper's Obsidian note.</p>
     <input id="r-q" placeholder="Search your shelf" style="margin-bottom:6px">
@@ -329,10 +329,10 @@ nav button.on{border-color:var(--acc);color:var(--acc)}
 #cards button{min-height:44px;padding:6px 13px;font-size:15px}#cards button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#04201c;font-weight:600}#cards h2{font-size:21px;margin:0}
 .cd-top{position:sticky;top:0;z-index:2;background:var(--panel);padding:12px 0 2px;margin-bottom:8px;border-bottom:1px solid var(--line)}.cd-top .r{margin-left:auto}#cards .seg{display:flex;gap:6px}#cards .seg.wide{margin:8px 0 12px}#cards .seg.wide button{flex:1}
 #cards label,.cd-l{display:block;font-size:14px;font-weight:600;color:var(--acc);margin:14px 0 5px}#cards textarea{min-height:0;line-height:1.45}.cd-n{color:var(--dim);font-size:15px;margin:10px 0}.cd-n b{color:var(--ink)}.cd-hd{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:10px 0}.cd-hd span{color:var(--dim)}.cd-mean{margin:8px 0;font-size:17px}
-.cd-crop{background:#fff;border-radius:6px;padding:4px;max-height:180px;overflow:auto}.cd-crop img{display:block;max-width:100%}.cd-k{display:flex;flex-wrap:wrap;gap:6px}#cards .cd-k button{padding:4px 11px}
-#cards .cd-lnk{border:0;background:none;padding:0;color:var(--acc);text-decoration:underline;text-underline-offset:3px}.cd-rd{color:var(--acc)}.cd-er{color:#ffb4a8}.nq small .ck{color:#a5341f}.cd-say{border-left:4px solid var(--acc);background:#1c2350;padding:10px 12px;border-radius:4px;margin:10px 0;font-size:15px}.cd-say div{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.cd-crop{background:#fff;border-radius:6px;padding:4px;max-height:180px;overflow:auto}.cd-crop img{display:block;max-width:100%}.cd-k{display:flex;flex-wrap:wrap;gap:6px}#cards .cd-k button{padding:4px 11px}#cards .ic.on{box-shadow:0 0 0 3px var(--acc)}
+#cards .cd-lnk{border:0;background:none;padding:0;color:var(--acc);text-decoration:underline;text-underline-offset:3px}.cd-pv{font-size:14px;margin:0 0 8px}.cd-pv:empty{display:none}.cd-pv.ok{color:var(--ok)}.cd-say.w{border-color:var(--hot);background:#3a1f2c}#dlgbody .chk{display:flex;gap:10px;align-items:flex-start;margin:10px 0}#dlgbody .chk input{width:22px;height:22px;flex:none;margin:0}.cd-rd{color:var(--acc)}.cd-er{color:#ffb4a8}.nq small .ck{color:#a5341f}.cd-say{border-left:4px solid var(--acc);background:#1c2350;padding:10px 12px;border-radius:4px;margin:10px 0;font-size:15px}.cd-say div{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .cd-save{position:sticky;bottom:-16px;background:var(--panel);display:flex;gap:8px;padding:10px 0 16px;margin:14px 0 -16px}.cd-save .p{flex:1}.cd-add{width:100%;border-style:dashed!important;margin-top:10px;background:none}
-#cards .ic{display:block;width:100%;text-align:left;border:0;border-radius:4px;color:#1b1f3d;padding:0 0 7px;margin:0 0 10px;font-weight:400;background:repeating-linear-gradient(transparent 0 23px,#d3d8f0 23px 24px) 0 34px/100% 100% no-repeat,#f4f5fc}.ic .h{display:flex;justify-content:space-between;align-items:center;gap:8px;height:34px;padding:0 12px;border-bottom:2px solid #ff7a6b;font-size:14px;color:#4d558a}.ic .h b{color:#1b1f3d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ic .h span{flex:none}.ic .b,.ic .m{padding:0 12px;line-height:24px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}.ic .m{font-weight:600}.ic .b{color:#4d558a;font-size:14px;-webkit-line-clamp:2}
+#cards .ic,#ixw .ic{display:block;width:100%;text-align:left;border:0;border-radius:4px;color:#1b1f3d;padding:0 0 7px;margin:0 0 10px;font-weight:400;background:repeating-linear-gradient(transparent 0 23px,#d3d8f0 23px 24px) 0 34px/100% 100% no-repeat,#f4f5fc}.ic.on{box-shadow:0 0 0 3px var(--acc)}.ic .h{display:flex;justify-content:space-between;align-items:center;gap:8px;height:34px;padding:0 12px;border-bottom:2px solid #ff7a6b;font-size:14px;color:#4d558a}.ic .h b{color:#1b1f3d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ic .h span{flex:none}.ic .b,.ic .m{padding:0 12px;line-height:24px;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}.ic .m{font-weight:600}.ic .b{color:#4d558a;font-size:14px;-webkit-line-clamp:2}
 .cd-r{display:flex;gap:6px;align-items:center}.cd-in{max-width:780px;margin:0 auto}
 .nb{background:#f4f5fc;color:#1b1f3d;border-radius:4px;padding:16px 14px 18px;font:17px/1.55 Georgia,'Times New Roman',serif}.nb .ph{font:700 17px/1.3 'Space Grotesk',Inter,sans-serif;color:#4d558a;margin:18px 0 8px;padding-bottom:4px;border-bottom:2px solid #ff7a6b}.nb .ph:first-child{margin-top:0}
 .nq,.nt{border-radius:6px;padding:4px 6px;margin:0 -6px 8px}.nq.on,.nt.on{background:#d8f3ee;box-shadow:0 0 0 2px #0b8577}.nq .q{border-left:4px solid var(--c);padding:2px 0 2px 12px;margin:0;font-size:inherit;cursor:pointer}.nq .q p{margin:0}.nq .q .e{color:#5c6394}.nq small{font:13px/1.6 Inter,sans-serif;color:#4d558a}.nq small b{color:#0a5d54}.nq img{display:block;max-width:100%;max-height:220px;background:#fff;margin:4px 0}
@@ -342,10 +342,19 @@ nav button.on{border-color:var(--acc);color:var(--acc)}
 .cd-src{background:#f4f5fc;color:#1b1f3d;border-radius:4px;padding:10px 14px;font:16px/1.5 Georgia,serif;max-height:230px;overflow:auto;margin-bottom:8px}.cd-src p{margin:0 0 4px}.cd-src .t{color:#0a5d54;font-family:Inter,sans-serif}.cd-src small{font:13px Inter,sans-serif;color:#4d558a}.cd-src img{max-width:100%}
 #cnudge{position:absolute;left:50%;transform:translateX(-50%);bottom:92px;z-index:7;display:flex;background:var(--panel);border:1px solid var(--acc);border-radius:12px;box-shadow:0 6px 20px rgba(0,0,0,.35);max-width:min(560px,88vw)}#cnudge.hide{display:none}#cnudge button{border:0;background:none;color:var(--ink);font-size:15px}#rview.cards #cnudge{left:calc(50% - 196px)}#rview.cwide #cnudge{display:none}
 #rview.cwide #cards{width:auto;left:0;z-index:12}#rview.cwide .cg{columns:2;column-gap:12px}#rview.cwide .cg .ic{break-inside:avoid}#rview.cwide .nb{padding:28px 34px;font-size:18px}
+#cards .cd-by,#ixw .cd-by{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}.cd-ob{margin:0 0 10px;align-items:center}.cd-ob input{flex:1 1 150px;width:auto;min-height:44px}
+.og-h{display:flex;align-items:center;gap:10px;margin:14px 0 8px}.og-h h3,.og-t{font:700 17px/1.25 'Space Grotesk',Inter,sans-serif;margin:0;color:var(--ink)}.og-t{margin:16px 0 8px}.og-h h3 small{display:block;font:13px Inter,sans-serif;color:var(--dim)}.og-h>span{color:var(--dim);font-size:14px}.og-h button{margin-left:auto;border:0!important;background:none!important;color:var(--acc);padding:4px!important}
+.ic .tg{display:block;padding:0 12px;line-height:24px;font-size:13px;color:#0a5d54;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.cd-sort{position:sticky;bottom:-16px;z-index:3;background:#1c2350;border-top:2px solid var(--acc);margin:10px -16px -16px;padding:12px 16px 16px}.cd-sort .cd-k{margin-top:8px;max-height:150px;overflow:auto}
+.cd-so summary{min-height:44px;display:flex;align-items:center;color:var(--acc);font-weight:600;font-size:15px;cursor:pointer;margin-top:8px}.cd-so .new,#cards .new{border-style:dashed!important}.cd-br{align-items:center;margin-top:8px}.cd-br span{flex-basis:100%;color:var(--dim);font-size:14px}
+#ixw{position:fixed;inset:0;z-index:30;background:var(--bg);color:var(--ink);display:grid;grid-template-rows:auto minmax(0,1fr)}#ixw.hide{display:none}.ix-top{display:flex;align-items:center;gap:14px;padding:12px 20px;border-bottom:1px solid var(--line);background:var(--panel)}.ix-top h1{font-size:24px;margin:0}.ix-top span{color:var(--dim)}.ix-top button{margin-left:auto}
+.ix-b{overflow:auto;padding:12px 20px 16px;display:flex;flex-direction:column}.ix-b.one{display:block;max-width:760px;width:100%;margin:0 auto}#ixw button{min-height:44px;padding:6px 13px;font-size:15px}#ixw button[aria-pressed=true]:not(.ic){background:var(--acc);border-color:var(--acc);color:#04201c;font-weight:600}#ixw .og-w{display:flex;gap:16px;overflow-x:auto;flex:1;align-items:flex-start;padding-bottom:8px}#ixw .og{flex:0 0 322px;background:var(--panel);border-radius:8px;padding:0 12px 6px}#ixw label,#ixw .cd-l{display:block;font-size:14px;font-weight:600;color:var(--acc);margin:14px 0 5px}#ixw .cd-sort{margin:10px -20px -16px;padding:12px 20px 16px}
+#cards .ic.on,#ixw .ic.on{background-color:#f3f4ff;color:#141733;font-weight:400}.ix-b.one h2:first-child,.ix-b.one h1{display:none}
+#cards .kw.e{grid-template-columns:minmax(0,1fr);gap:2px}
 #cards .kw{display:grid;grid-template-columns:62px minmax(0,1fr);gap:8px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:8px 0;font-size:15px;line-height:1.4}.kw b{color:var(--hot);font-weight:600}.kw mark{background:#ffd27a;color:#111;border-radius:2px;padding:0 2px}
 @media(max-width:900px){#cards{top:auto;left:0;width:auto;height:46%;border-left:0;border-top:2px solid var(--line)}#rview.cards #rscroll{right:0;bottom:46%}#rview.cards #rtop{right:8px}#rview.cards #rbottom{right:0;bottom:calc(46% + 10px)}#rview.cards .fab{right:16px;bottom:calc(46% + 16px)}#rview.cards #ephead,#rview.cards #epfoot{right:0}#rview.cards #epfoot{bottom:calc(46% + 14px)}#rview.cards .slide{width:min(560px,72vw)}#rview.cards #rrail{max-height:calc(54% - 90px)}#rview.cards #cnudge{left:50%;bottom:calc(46% + 80px)}#rview.cwide #cards{height:auto;top:0}#rview.cwide .cg{columns:1}}
 </style>
 <!--/cards-->
+<div id="ixw" class="hide" aria-label="Index cards from all papers"></div>
 <!--cv-->
 <div id="cvw" class="hide" data-v="both">
   <div id="cv-bar"><button data-cv="back" aria-label="Close">Close</button><div id="cv-name"><b id="cv-title"></b><span id="cv-type"></span></div>
@@ -1484,11 +1493,11 @@ function hlMd(r){
   if(statusOf(r)==='unofficial translation')return '> [!warning] Unofficial translation — not an official text.\n\n'+hlMdBody(r,PV,A);
   return hlMdBody(r,PV,A)}
 function hlCards(r,C){if(!C.length)return '';const bid=a=>' ^h'+String(a.id).replace(/[^a-z0-9]/gi,'').slice(-8),ind=t=>t.split('\n').map(x=>x?'    '+x:'').join('\n'),one=t=>String(t||'').replace(/\s+/g,' ').trim();
-  const pg=a=>{const L=[a,...(a.parts||[])].map(x=>x.page).filter(Boolean);return!L.length?'':/^\d/.test(L[0])?L[0]===L[L.length-1]?` (p. ${L[0]})`:` (pp. ${L[0]}–${L[L.length-1]})`:` (${L[0]})`},id=new Map((r.annotations||[]).map(a=>[a.id,a]));
+  const pg=a=>{const L=[a,...(a.parts||[])].map(x=>x.page).filter(Boolean);const f=String(L[0]).split('–')[0],e=String(L[L.length-1]).split('–').pop();return!L.length?'':` (${/^\d/.test(f)&&/^\d/.test(e)&&f!==e?`pp. ${f}–${e}`:fmtPage(L[0])})`},id=new Map((r.annotations||[]).map(a=>[a.id,a]));
   const key=a=>a.ord??((a.pno||pnum(a.page))*10+(a.rects?.[0]?.[1]??a.rect?.[1]??(a.anc?Math.min(.99,a.anc.off/1e6):0))),by=(a,b)=>key(a)-key(b),srcOf=c=>id.get((c.from||[])[0]);
   const T=C.filter(a=>a.card==='term').sort((a,b)=>a.text.localeCompare(b.text)),K=C.filter(a=>a.card&&a.card!=='term').sort((a,b)=>key(srcOf(a)||a)-key(srcOf(b)||b)),N=C.filter(a=>a.nb&&!a.card).sort(by);
   return[T.length&&'### Key terms\n'+T.map(a=>`- **${a.text}**${a.comment?': '+one(a.comment):''}${bid(a)}`).join('\n'),
-    K.length&&'### Index cards\n'+K.map(a=>{const s=srcOf(a),q=one(s?s.text:a.qt);return`- **${a.card}**: ${one(a.comment)}${pg(s||a)}${bid(a)}${q?`\n    - “${q}”`:''}`}).join('\n'),
+    K.length&&'### Index cards\n'+K.map(a=>{const s=srcOf(a),q=one(s?s.text:a.qt);return`- **${a.card}**: ${one(a.comment)}${pg(s||a)}${bid(a)}${q?`\n    - “${q}”`:''}${(a.th||[]).length?`\n    - Theme: ${a.th.join('; ')}`:''}${(a.ar||[]).length?`\n    - Argument: ${a.ar.join('; ')}`:''}${(a.ts||[]).length?`\n    - My thesis: ${a.ts.map(t=>t.t+(t.r?` (${t.r.toLowerCase()})`:'')).join('; ')}`:''}`}).join('\n'),
     N.length&&'### Notebook\n'+N.map(a=>a.nb==='h'?`\n#### ${one(a.comment)}\n`:a.nb==='t'?`\n${a.comment.trim()}\n`:`\n> ${a.kind==='image'&&(a.data||a.img)?(a.data?`![Picture](${a.data})`:`![[${a.img}]]`)+(a.text?'\n> ':''):''}${a.text?`“${one(a.text)}”`:''}${pg(a)}${bid(a)}\n${a.comment?`\n${a.comment.trim()}\n`:''}`).join('')].filter(Boolean).join('\n\n')}
 function hlMdBody(r,PV,A){
   const cardMd=hlCards(r,A.filter(a=>a.card||a.nb));A=A.filter(a=>!a.card&&!a.nb);
@@ -1781,11 +1790,17 @@ const baseName=p=>p.split('/').pop();
 const cleanName=n=>n.replace(/\.(pdf|epub|html?)$/i,'').replace(/[_]+/g,' ').replace(/\s+/g,' ').trim();
 const RD={doc:null,pdf:null,L:null,pages:[],zoom:store.get('galaxy.rzoom',1),mode:'page',ref:null,labels:null,n:1,sel:null,dark:store.get('galaxy.rdark',false),ezoom:store.get('galaxy.rezoom',1),tfont:store.get('galaxy.rtfont',19)};
 const rpos=()=>store.get('galaxy.readpos',{});
-const pageLabel=n=>RD.epub?(RD.epub.clip?'':'ch. '+n):((RD.plab&&RD.plab[n-1])||(RD.ref?.pgoff!=null&&n+RD.ref.pgoff>0?String(n+RD.ref.pgoff):rawLabel(n)));
+/* the number printed on page n of a PDF, counted from what you typed or accepted; [3] = a page before the numbering starts */
+const RV={i:1,v:5,x:10,l:50,c:100},unroman=t=>[...t].reduce((a,c,i)=>a+(RV[c]<(RV[t[i+1]]||0)?-RV[c]:RV[c]),0),roman=n=>{let o='';for(const[v,t]of[[100,'c'],[90,'xc'],[50,'l'],[40,'xl'],[10,'x'],[9,'ix'],[5,'v'],[4,'iv'],[1,'i']])while(n>=v){o+=t;n-=v}return o};
+/* null: this file has no map. 0: the page has no number of its own. A map value can be a number or a small roman numeral. */
+const pageOf=(m,n)=>{let i=m.length-1;while(i>0&&m[i][0]>n)i--;const[f,v]=m[i],ro=typeof v==='string',b=ro?unroman(v):v,k=b+(n-f),x=m[i+1];if(k<1)return 0;if(x&&n>=f&&typeof x[1]===typeof v){const y=ro?unroman(x[1]):x[1];if(y>b&&k>=y)return 0}return ro?roman(k):k};
+const pageNum=n=>{const r=RD.ref,m=r?.pgmap||(r?.pgoff!=null?[[1,1+r.pgoff]]:null);if(!m||!m.length)return null;if(r.pgtwo){const s=[...m].reverse().find(x=>x[0]<=n)||m[0],v=s[1]+2*(n-s[0]);return v}return pageOf(m,n)};
+const pageAt=(n,x)=>{const v=pageNum(n);return v===null?pageLabel(n):RD.ref.pgtwo&&x>.5?String(v+1):v>0||typeof v==='string'?String(v):`[${n}]`};
+const pageLabel=n=>{if(RD.epub)return RD.epub.clip?'':epName(RD.epub,n);const v=pageNum(n);return v!==null?(v>0||typeof v==='string'?(RD.ref.pgtwo?`${v}–${v+1}`:String(v)):`[${n}]`):(RD.plab&&RD.plab[n-1])||rawLabel(n)};
 /* which page an older highlight belongs to is decided by the file's own numbering, never by corrected numbers */
-const rawLabel=n=>RD.epub?pageLabel(n):((RD.labels&&RD.labels[n-1])||String(n)),onPage=(a,n)=>a.pno?a.pno===n:String(a.page)===rawLabel(n);
-const locText=n=>RD.epub?(RD.epub.clip?'this page':'ch. '+n):'p. '+pageLabel(n);
-const fmtPage=p=>/^\d/.test(String(p))?'p. '+p:String(p||'');
+const rawLabel=n=>RD.epub?(RD.epub.clip?'':'ch. '+n):((RD.labels&&RD.labels[n-1])||String(n)),onPage=(a,n)=>a.pno?a.pno===n:String(a.page)===rawLabel(n);
+const locText=n=>RD.epub?(RD.epub.clip?'this page':'ch. '+n):fmtPage(pageLabel(n));
+const fmtPage=p=>/^(\d|[ivxlc]+$)/.test(String(p))?(/[–-]/.test(p)?'pp. ':'p. ')+p:String(p||'');
 
 /* shelf */
 const FOLDER_BAD=/[\\/:*?"<>|#%]/;
@@ -1988,7 +2003,7 @@ async function openDoc(d){
   try{
     const blob=await loadBytes(d);
     if(/\.(epub|html?)$/i.test(d.name)){
-      RD.epub=isClip(d.name)?await openHtmlData(blob):await openEpubData(blob);RD.epub.titles=[];RD.count=RD.epub.spine.length;RD.pdf=null;RD.mode='text';const m=RD.epub.meta;
+      RD.epub=isClip(d.name)?await openHtmlData(blob):await openEpubData(blob);RD.epub.titles=[];if(!RD.epub.clip)epPageWait(RD.epub);RD.count=RD.epub.spine.length;RD.pdf=null;RD.mode='text';const m=RD.epub.meta;
       if(m.title)$('#rtitle').textContent=m.title;
       if(!RD.ref){const g=guessRef({name:(m.title||d.name)+'.epub'},{doi:'',first:[m.title,...m.creators].join(' ')});if(g){RD.ref=g;g.readerDoc=d.id;if(d.path&&!g.pdf)g.pdf=d.path;saveLib()}}
       $('#r-mode').classList.add('hide');$('#r-pen').classList.add('hide');$('#r-area').classList.add('hide');$('#rpages').classList.add('hide');$('#rtext').classList.remove('hide');$('#rtext').classList.add('epubmode');$('#rscroll').classList.add('textmode','epub');$('#rtext').style.zoom=RD.ezoom||1;
@@ -2012,7 +2027,7 @@ let rObs;
 async function buildPages(go){
   const N=RD.pdf.numPages,p1=await RD.pdf.getPage(1),v=p1.getViewport({scale:1}),W=pageWidth(),H=W*v.height/v.width;
   if(rObs)rObs.disconnect();
-  $('#rpages').innerHTML=Array.from({length:N},(_,i)=>`<div class="rpage" data-n="${i+1}" style="width:${W}px;height:${H}px"><div class="pno">p. ${esc(pageLabel(i+1))}</div></div>`).join('');
+  $('#rpages').innerHTML=Array.from({length:N},(_,i)=>`<div class="rpage" data-n="${i+1}" style="width:${W}px;height:${H}px"><div class="pno">${esc(fmtPage(pageLabel(i+1)))}</div></div>`).join('');
   RD.pages=[...$$('#rpages .rpage')];
   rObs=new IntersectionObserver(es=>es.forEach(en=>{const n=+en.target.dataset.n;if(en.isIntersecting)renderPage(en.target);else if(Math.abs(n-RD.n)>6)unrender(en.target)}),{root:$('#rscroll'),rootMargin:'1200px 0px'});
   RD.pages.forEach(p=>rObs.observe(p));
@@ -2132,7 +2147,7 @@ function saveSel(ci,comment){
   if(RD.mode==='page'){const pd=el.closest('.rpage');if(!pd)return;n=+pd.dataset.n;const pr=pd.getBoundingClientRect();
     rects=mergeRects([...s.range.getClientRects()].filter(q=>q.width>1&&q.height>1&&q.top+q.height/2>=pr.top&&q.top+q.height/2<=pr.bottom).map(q=>[(q.left-pr.left)/pr.width,(q.top-pr.top)/pr.height,q.width/pr.width,q.height/pr.height]))}
   else{const tp=el.closest('.tpage');if(!tp)return;n=+tp.dataset.n}
-  addAnnotations(r,[{kind:'highlight',src:'reader',style:RD.style,page:pageLabel(n),pno:n,text:s.text,comment:comment||'',color:col.hex,rects}]);rec({t:'add',ref:r,a:lastAdded(r)});
+  addAnnotations(r,[{kind:'highlight',src:'reader',style:RD.style,page:rects&&rects[0]?pageAt(n,rects[0][0]+rects[0][2]/2):RD.epub&&!RD.epub.clip?epPageOf2(RD.epub,n,el.closest('.tpage'),s.range.startContainer):pageLabel(n),pno:n,text:s.text,comment:comment||'',color:col.hex,rects}]);rec({t:'add',ref:r,a:lastAdded(r)});
   try{getSelection().removeAllRanges()}catch{}RD.sel=null;hideTool();
   if(RD.mode==='page')drawHL(n);else fillText($(`#rtext .tpage[data-n="${n}"]`),true);
   changed();toast(`Saved · ${col.label} · ${locText(n)}`);
@@ -2225,7 +2240,7 @@ async function fillText(tp,force){
   if(!tp||(tp.dataset.f&&!force))return;tp.dataset.f='1';const n=+tp.dataset.n;
   if(!tp._p){const page=await RD.pdf.getPage(n),tc=await page.getTextContent();RD.shifts=RD.shifts||{};if(!(n in RD.shifts))RD.shifts[n]=detectShift(tc.items.map(i=>i.str).join(' '));const sh=RD.shifts[n];tp._p=paras(tc).map(p=>unshift(p,sh,{cap:true}))}
   const anns=annsOn(n);
-  const used=new Set();tp.innerHTML=`<div class="tpno">p. ${esc(pageLabel(n))}</div>`+tnotes(n)+(tp._p.length?tp._p.map(p=>`<p>${markUp(p,anns,used)}</p>`).join(''):'<p class="muted">(no text on this page — it may be a scan)</p>');
+  const used=new Set();tp.innerHTML=`<div class="tpno">${esc(fmtPage(pageLabel(n)))}</div>`+tnotes(n)+(tp._p.length?tp._p.map(p=>`<p>${markUp(p,anns,used)}</p>`).join(''):'<p class="muted">(no text on this page — it may be a scan)</p>');
 }
 let tObs;
 function buildText(){
@@ -2356,7 +2371,7 @@ async function copyText(t){let ok=false;try{await navigator.clipboard.writeText(
 function citeWithPage(r,page,text){const st=store.get('galaxy.style','turabian');
   if(isLegal(r)){const q=text&&squash(text).slice(0,120),pv=q&&q.length>6&&(r.annotations||[]).filter(isProv).find(p=>squash(p.text).includes(q));return pv?provCite(r,pv).replace(/\.$/,''):plainT(phCite(r,{form:'full'}))}
   if(st==='turabian'||st==='ph')return plainT(tShort(r,page)).replace(/\.[”"]?$/,m=>m.length>1?'”':'');if(st==='ieee')return plainT(intext(r,st,1));
-  const c=plainT(intext(r,st,1)),pg=/^\d/.test(String(page))?`p. ${page}`:String(page||'');return pg?c.replace(/\)$/,`, ${pg})`):c}
+  const c=plainT(intext(r,st,1)),pg=fmtPage(page);return pg?c.replace(/\)$/,`, ${pg})`):c}
 /* figures (area capture) */
 let box=null;
 $('#rpages').addEventListener('pointerdown',e=>{if(RD.tool!=='area')return;const pd=e.target.closest('.rpage');if(!pd||pd.dataset.r!=='1')return;e.preventDefault();
@@ -2454,8 +2469,29 @@ async function openEpubData(blob){
         for(const p of d.getElementsByTagName('navPoint')){let dd=0;for(let q=p.parentNode;q&&q.localName==='navPoint';q=q.parentNode)dd++;const lab=p.getElementsByTagName('text')[0],src=p.getElementsByTagName('content')[0]?.getAttribute('src');
           if(lab&&src)toc.push({title:lab.textContent.trim(),n:sidx(resolveP(np,src))||null,d:dd})}}}
   }catch{}
-  return {z,spine,toc,meta:{title:md('title')[0]||'',creators:md('creator'),publisher:md('publisher')[0]||'',year:((md('date')[0]||'').match(/\d{4}/)||[''])[0],isbn,lang:md('language')[0]||''},urls:[]};
+  const plist=new Map();
+  try{const items=[...opf.querySelectorAll('manifest > item')],nav=items.find(i=>(i.getAttribute('properties')||'').split(/\s+/).includes('nav')),add=(b,h,l)=>{if(h&&l&&h.includes('#'))plist.set(resolveP(b,h.split('#')[0])+'#'+h.split('#')[1],l.replace(/\s+/g,' ').trim())};
+    if(nav){const np=resolveP(opfPath,nav.getAttribute('href')),d=new DOMParser().parseFromString(await zipText(z,np)||'','application/xhtml+xml');for(const t of d.getElementsByTagName('nav'))if(/page-list/.test(t.getAttribute('epub:type')||''))for(const a of t.getElementsByTagName('a'))add(np,a.getAttribute('href'),a.textContent)}
+    if(!plist.size)for(const it of items.filter(i=>/dtbncx/.test(i.getAttribute('media-type')||''))){const np=resolveP(opfPath,it.getAttribute('href')),d=new DOMParser().parseFromString(await zipText(z,np)||'','application/xml');for(const p of d.getElementsByTagName('pageTarget'))add(np,p.getElementsByTagName('content')[0]?.getAttribute('src'),p.getElementsByTagName('text')[0]?.textContent||p.getAttribute('value')||'')}
+  }catch{}
+  return {z,spine,toc,plist,meta:{title:md('title')[0]||'',creators:md('creator'),publisher:md('publisher')[0]||'',year:((md('date')[0]||'').match(/\d{4}/)||[''])[0],isbn,lang:md('language')[0]||''},urls:[]};
 }
+/* printed page numbers inside an EPUB: page-break marks, the book's own page list, or ids such as page_12.
+   Reads every chapter once: which mark is where, the last page before each chapter, and each chapter's title. */
+const EPB=e=>/pagebreak/.test((e.getAttribute('epub:type')||'')+(e.getAttribute('role')||'')),EPID=/^(?:page|pg|p)[-_.]?0*(\d{1,4}|[ivxlc]{1,7})$/i;
+const epMark=(E,i,e)=>{const c=t=>String(t||'').replace(/^\s*(?:page|p\.?|pg\.?)\s*/i,'').replace(/[[\]()]/g,'').trim(),ok=t=>/^(?:\d{1,5}|[ivxlc]{1,8})$/i.test(t)?t:'';
+  const l=E.plist&&e.id&&E.plist.get(E.spine[i].href+'#'+e.id);if(l&&ok(c(l)))return c(l);if(EPB(e)){for(const t of[e.getAttribute('title'),e.getAttribute('aria-label'),e.textContent])if(ok(c(t)))return c(t);const m=EPID.exec(e.id||'')||/(\d{1,4})$/.exec(e.id||'');return m?m[1]:''}
+  if(E.pids&&e.id&&!/^p\d/i.test(e.id)){const m=EPID.exec(e.id);if(m)return m[1]}return''};
+async function epPages(E){
+  const D=[];for(const it of E.spine){let d=new DOMParser().parseFromString(await zipText(E.z,it.href)||'','application/xhtml+xml');if(d.querySelector('parsererror'))d=new DOMParser().parseFromString(await zipText(E.z,it.href)||'','text/html');D.push(d)}
+  let ids=0,typed=0;for(const d of D)for(const e of d.querySelectorAll('[id],[role],[title],[aria-label]')){if(EPB(e))typed++;else if(e.id&&EPID.test(e.id)&&!/^p\d/i.test(e.id)&&!e.textContent.trim())ids++}
+  E.pids=!typed&&!(E.plist&&E.plist.size)&&ids>=5;const o={last:[],title:[],any:false};let cur='',t='';
+  D.forEach((d,i)=>{o.last[i+1]=cur;const T=E.toc.find(x=>x.n===i+1)?.title||(d.querySelector('h1,h2')?.textContent||'').replace(/\s+/g,' ').trim();if(T)t=T;o.title[i+1]=t;for(const e of d.querySelectorAll('[id],[role],[title],[aria-label]')){const l=epMark(E,i,e);if(l){cur=l;o.any=true}}});
+  E.pg=o;return o}
+const epPageWait=E=>E.pgP||(E.pgP=epPages(E).catch(e=>{console.warn('epub pages',e);return E.pg={last:[],title:[],any:false}}));
+/* the page (or, without one, the chapter) where a spot in the text stands */
+function epPageOf2(E,n,box,node){let l=E.pg?.last[n]||'';if(box&&node)for(const e of box.querySelectorAll('[id],[role],[title],[aria-label]')){const p=e.compareDocumentPosition(node);if(!(p&4))break;const m=epMark(E,n-1,e);if(m)l=m}return l||epName(E,n)}
+const epName=(E,n)=>{const t=E?.pg?.title[n];return t?`“${t.length>80?t.slice(0,78)+'…':t}”`:'ch. '+n};
 const BAD=new Set(['script','iframe','object','embed','form','input','button','textarea','select','video','audio','canvas','link','meta','title','base','noscript','frame','frameset','applet']);
 const MIME={jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',gif:'image/gif',svg:'image/svg+xml',webp:'image/webp',ttf:'font/ttf',otf:'font/otf',woff:'font/woff',woff2:'font/woff2',css:'text/css'};
 async function zipURL(path,E=RD.epub){
@@ -4167,8 +4203,7 @@ const CARDS=(()=>{
     return{w:out,page}}
   const snap=(w,u)=>({n:w.n,i:w.i,t:w.t,o:w.o,sup:w.sup,r:w.r,pg:flow()&&RD.epub?printed(u,w):''});
   /* an EPUB may carry the printed page numbers inside its text */
-  function printed(u,w){if(u._pb===undefined||u._pbc!==u.querySelector('.epubc')){u._pbc=u.querySelector('.epubc');u._pb=[...u.querySelectorAll('[role="doc-pagebreak"],[id],[title]')].filter(e=>/pagebreak/.test((e.getAttribute('epub:type')||'')+(e.getAttribute('role')||''))).map(e=>({e,l:(e.getAttribute('title')||e.getAttribute('aria-label')||e.textContent||(e.id||'').replace(/\D+/g,'')).replace(/^page\s*/i,'').trim()})).filter(x=>x.l)}
-    let l='';for(const x of u._pb)if(x.e.compareDocumentPosition(w.parts[0][0])&4)l=x.l;else break;return l}
+  const printed=(u,w)=>RD.epub.clip?'':epPageOf2(RD.epub,+u.dataset.n,u,w.parts[0][0]);
   const order=L=>[...new Map(L.map(w=>[w.n+':'+w.i,w])).values()].sort((a,b)=>a.n-b.n||a.i-b.i);
   function clean(L){let o='',p=null;const joined=new Set(L.map(w=>w.t.toLowerCase().replace(/[^\p{L}-]/gu,'')));
     for(const w of L){if(w.sup)continue;if(p&&w.r&&/[a-zà-ÿ]-$/.test(p.t)&&/^[a-zà-ÿ]/.test(w.t)&&(w.n!==p.n||Math.abs(w.r[1]-p.r[1])>p.r[3]*.5)){const a=(/[\p{L}-]+-$/u.exec(p.t)||[''])[0],b=(/^[\p{L}]+/u.exec(w.t)||[''])[0];o=joined.has((a+b).toLowerCase())?o+w.t:o.slice(0,-1)+w.t}
@@ -4176,7 +4211,7 @@ const CARDS=(()=>{
   const strips=L=>mergeRects(L.filter(w=>w.r).map(w=>[...w.r]));
   /* turn chosen words into the fields of a highlight */
   function shape(L){const text=clean(L),G=[];for(const w of L){const g=G[G.length-1],p=g&&g[g.length-1];if(p&&p.n===w.n&&(w.r||w.i-p.i===1))g.push(w);else G.push([w])}
-    const raw=g=>g.map(w=>w.o||w.t).join(' '),one=g=>({page:g[0].pg||pageLabel(g[0].n),pno:g[0].n,...(g[0].r?{rects:strips(g)}:{rects:null})}),q=raw(G[0]);
+    const raw=g=>g.map(w=>w.o||w.t).join(' '),one=g=>({page:g[0].pg?(g[g.length-1].pg!==g[0].pg&&/^\d+$/.test(g[0].pg)&&/^\d+$/.test(g[g.length-1].pg)?g[0].pg+'–'+g[g.length-1].pg:g[0].pg):g[0].r?[...new Set([g[0],g[g.length-1]].map(w=>pageAt(w.n,w.r[0]+w.r[2]/2)))].join('–'):pageLabel(g[0].n),pno:g[0].n,...(g[0].r?{rects:strips(g)}:{rects:null})}),q=raw(G[0]);
     const o={text,...one(G[0])};if(G.length>1||squash(q)!==squash(text))o.q=q;if(G.length>1)o.parts=G.slice(1,13).map(g=>({...one(g),q:raw(g)}));return o}
   /* --- drawing --- */
   let drag=null;const pts=new Map(),ov=()=>$$('#rscroll .bxo').forEach(e=>e.remove());
@@ -4206,7 +4241,7 @@ const CARDS=(()=>{
   function noWords(b,page,adding){if(flow()||!page)return toast('No words in that box');const c=crop(b,page);if(!c)return;const[cx,cy]=toC(b.x,b.y),n=+page.dataset.n,B={cx,cy,w:b.w,h:b.h};more=false;
     if(adding&&cur){cur.boxes=[];cur.box=null}
     else{const text=(page.querySelector('.textLayer')?.textContent||'').trim().length>80;
-      cur={pic:c,fig:c,crop:c,scan:true,kind:cur&&!cur.id&&cur.scan?cur.kind:text?'figure':'passage',mine:cur&&!cur.id?cur.mine||'':'',f:{text:'',page:pageLabel(n),pno:n},box:B,boxes:[],w:[],low:[],seq:0};if(text){draw();return}}
+      cur={pic:c,fig:c,crop:c,scan:true,kind:cur&&!cur.id&&cur.scan?cur.kind:text?'figure':'passage',mine:cur&&!cur.id?cur.mine||'':'',f:{text:'',page:pageAt(n,c.rect[0]+c.rect[2]/2),pno:n},box:B,boxes:[],w:[],low:[],seq:0};if(text){draw();return}}
     readBox(c)}
   async function readBox(c){const me=cur,doc=RD.doc;me.reading=true;me.err='';draw();
     try{const o=await OCR.box(RD.pdf,c.n,c.rect);if(cur!==me||RD.doc!==doc)return;keep();me.reading=false;const q=me.seq++*10000;let k=0;const W=[],low=[];
@@ -4215,10 +4250,6 @@ const CARDS=(()=>{
       else me.err='No words were found in this box. If it is a figure, choose Figure. Otherwise type the words.'}
     catch(e){console.warn('ocr',e);if(cur!==me)return;keep();me.reading=false;me.err='The words could not be read this time. Type them, or draw the box again.'}
     if(cur===me){const f=document.activeElement?.id,p=document.activeElement?.selectionStart;draw();if(f==='cd-m'||f==='cd-t'){const e=$('#'+f);e.focus({preventScroll:true});try{e.setSelectionRange(p,p)}catch{}}}}
-  /* a scan can't tell its printed page numbers, so look at the heads and feet of a few pages */
-  async function scanPages(n){if(scanPages.d===RD.doc.id||RD.plab||RD.ref?.pgoff!=null||store.get('galaxy.pgkeep',{})[RD.doc.id])return;const doc=RD.doc,pdf=RD.pdf;scanPages.d=doc.id;const v=new Map();
-    for(const m of[n,n+1,n+2,n-1,n+3]){if(m<1||m>RD.count)continue;try{const s=new Set();for(const r of await OCR.edges(pdf,m)){const L=await OCR.read(await OCR.piece(pdf,m,r));if(RD.doc!==doc)return;for(const l of L)for(const w of[l[0],l[l.length-1]]){const k=/^\W*(\d{1,4})\W*$/.exec(w.t);if(k&&w.c>50)s.add(+k[1]-m)}}s.forEach(d=>v.set(d,(v.get(d)||0)+1))}catch{return}}
-    const b=[...v].sort((x,y)=>y[1]-x[1]);if(b[0]&&b[0][0]!==0&&b[0][1]>=2&&!(b[1]&&b[1][1]===b[0][1])){offer={off:b[0][0]};if(isOpen()&&!cur&&!mk&&!busyTyping())draw()}}
   function crop(b,page){const c=page&&page.querySelector('canvas,img.pimg');if(!c)return null;const r=page.getBoundingClientRect(),x=Math.max(0,(b.x-r.left)/r.width),y=Math.max(0,(b.y-r.top)/r.height),w=Math.min(1-x,(b.x+b.w-r.left)/r.width-x),h=Math.min(1-y,(b.y+b.h-r.top)/r.height-y);if(w<.01||h<.004)return null;
     const cw=c.naturalWidth||c.width,ch=c.naturalHeight||c.height,o=document.createElement('canvas');o.width=Math.max(1,Math.round(w*cw));o.height=Math.max(1,Math.round(h*ch));o.getContext('2d').drawImage(c,x*cw,y*ch,o.width,o.height,0,0,o.width,o.height);return{url:o.toDataURL('image/png'),rect:[x,y,w,h].map(v=>+v.toFixed(4)),n:+page.dataset.n,small:o.width*o.height<250000}}
   function fill(){cur.f=shape(cur.w);cur.text=cur.f.text;cur.pic=null}
@@ -4248,22 +4279,73 @@ const CARDS=(()=>{
     for(let n=1;n<=RD.count;n++){const x=await unitText(n);if(RD.doc!==doc)return o;const T=[...x.matchAll(/\S+/g)].map(m=>({t:m[0],a:m.index,b:m.index+m[0].length}));for(let i=0;i+q.length<=T.length;i++)if(q.every((w,k)=>nrm(T[i+k].t)===w)){const a=T[i].a,b=T[i+q.length-1].b;o.push({n,pre:(a>58?'…':'')+x.slice(Math.max(0,a-58),a).replace(/^\S*\s/,''),hit:x.slice(a,b),post:x.slice(b,b+64).replace(/\s\S*$/,'')+'…'})}if(say&&n%15===0)say(n)}
     cache.set(key,o);return o}
   /* --- printed page numbers --- */
-  let offer=null;
-  async function guessPages(){offer=null;if(!RD.pdf||RD.plab||RD.ref?.pgoff!=null||store.get('galaxy.pgkeep',{})[RD.doc.id])return;const pdf=RD.pdf,N=RD.count;if(N<3||(RD.labels&&RD.labels.some((l,i)=>l!==String(i+1))))return;
-    const pick=[...new Set(Array.from({length:Math.min(14,N)},(_,i)=>1+Math.round(i*(N-1)/Math.max(1,Math.min(14,N)-1))))],v=new Map();
-    for(const n of pick){const pg=await pdf.getPage(n),tc=await pg.getTextContent();if(RD.pdf!==pdf)return;const L=[];for(const it of tc.items){if(!it.str.trim())continue;const y=it.transform[5],l=L.find(q=>Math.abs(q.y-y)<3);l?l.t+=' '+it.str:L.push({y,t:it.str})}L.sort((a,b)=>b.y-a.y);const s=new Set();for(const l of[...L.slice(0,2),...L.slice(-3)])for(const m of l.t.trim().matchAll(/^\d{1,4}\b|\b\d{1,4}$/g))s.add(+m[0]-n);s.forEach(d=>v.set(d,(v.get(d)||0)+1))}
-    const b=[...v].sort((a,b)=>b[1]-a[1])[0];if(b&&b[0]!==0&&b[1]>=Math.max(3,pick.length*.5)){offer={off:b[0]};if(!cur)draw()}}
-  function setOff(off){const r=ensureRef();r.pgoff=off;r.mod=Date.now();changed();$$('#rpages .rpage .pno').forEach((e,i)=>e.textContent='p. '+pageLabel(i+1));showPno();offer=null;
+  /* r.pgmap = [[file page, number printed on it], …]: each entry counts from its page onward. r.pgtwo: each sheet shows two pages, and the number is the left one. */
+  let offer=null;const seen=new Map(); /* numbers read off each page: [{v,x,s}] */
+  const hasText=async n=>((await unitText(n))||'').trim().length>80;
+  function nums(n){const k=RD.doc.id+'|'+n;if(!seen.has(k)){const doc=RD.doc,pdf=RD.pdf;seen.set(k,(async()=>{const o=[],add=(t,x)=>{const m=/^[^\p{L}\d]*(\d{1,4}|[ivxlc]{1,7})[^\p{L}\d]*$/u.exec(t);if(m)o.push({v:/\d/.test(m[1])?+m[1]:m[1],x})};
+      const pg=await pdf.getPage(n),W=pg.getViewport({scale:1}).width,tc=await pg.getTextContent(),L=[];
+      for(const it of tc.items){if(!it.str.trim())continue;const x=it.transform[4]/W,y=it.transform[5],l=L.find(q=>Math.abs(q.y-y)<3);l?l.i.push({t:it.str,x,w:it.width/W}):L.push({y,i:[{t:it.str,x,w:it.width/W}]})}
+      if(L.length>3){L.sort((a,b)=>b.y-a.y);for(const l of new Set([...L.slice(0,2),...L.slice(-3)])){l.i.sort((a,b)=>a.x-b.x);const f=l.i[0],e=l.i[l.i.length-1],fw=f.t.trim().split(/\s+/),ew=e.t.trim().split(/\s+/);add(fw[0],f.x);if(e!==f||ew.length>1)add(ew[ew.length-1],e.x+e.w)}}
+      else for(const r of await OCR.edges(pdf,n)){const R=await OCR.read(await OCR.piece(pdf,n,r));for(const l of R){const f=l[0],e=l[l.length-1],cw=2500*r[2];if(f.c>50)add(f.t,r[0]+f.x0/cw*r[2]);if(e!==f&&e.c>50)add(e.t,r[0]+e.x1/cw*r[2])}}
+      return o})().catch(()=>{seen.delete(k);return[]}))}return seen.get(k)}
+  const wideSheet=async n=>{const v=(await RD.pdf.getPage(n)).getViewport({scale:1});return v.width>v.height*1.12};
+  /* compare several pages: a printed number goes up by one from page to page (or by two on double sheets) */
+  /* how far the printed number is from the file's own count, for each number on a page */
+  const gaps=async n=>(await nums(n)).map(q=>typeof q.v==='number'?'n'+(q.v-n):'r'+(unroman(q.v)-n));
+  /* the numbering can start late, change from roman, or stop for a picture: find each place where the count changes */
+  async function follow(pages,got){const N=RD.count,doc=RD.doc,P=[...pages].sort((a,b)=>a-b),H=new Map(),C=new Map();for(const n of P){const g=[...new Set(await gaps(n))];H.set(n,g);for(const k of g)C.set(k,(C.get(k)||0)+1)}
+    const good=async(n,k)=>C.get(k)>1||(n<N&&(await gaps(n+1)).includes(k))||(n>1&&(await gaps(n-1)).includes(k)),L=[];for(const n of P){for(const k of H.get(n).sort((a,b)=>C.get(b)-C.get(a)))if(await good(n,k)){L.push([n,k]);break}if(RD.doc!==doc)return null}
+    if(L.length<Math.max(2,Math.ceil(got*.5)))return null;const M=[],val=(n,k)=>{const v=n+ +k.slice(1);return k[0]==='r'?roman(v):v};let p=null;
+    for(const[n,k]of L){if(p&&p[1]===k){p=[n,k];continue}if(!p)M.push([n,val(n,k)]);else{let a=p[0],b=n;while(b-a>10){const m=(a+b)>>1,g=await gaps(m);if(g.includes(p[1]))a=m;else if(g.includes(k))b=m;else break}for(let m=a+1;m<b;m++){const g=await gaps(m);if(g.includes(p[1]))a=m;else if(g.includes(k)){b=m;break}}
+        const one=1- +k.slice(1);M.push(p[1][0]==='r'&&k[0]==='n'&&one>a&&one<b?[one,1]:[b,val(b,k)])}p=[n,k]}
+    return M}
+  async function detect(pages){offer=null;if(!RD.pdf||RD.plab||RD.ref?.pgmap||RD.ref?.pgoff!=null||store.get('galaxy.pgkeep',{})[RD.doc.id])return;const doc=RD.doc,a=new Map(),d=new Map();let w=0,got=0;
+    for(const n of pages){const N=(await nums(n)).filter(q=>typeof q.v==='number');if(RD.doc!==doc)return;if(N.length)got++;for(const v of new Set(N.map(q=>q.v-n)))a.set(v,(a.get(v)||0)+1);
+      if(await wideSheet(n)){w++;for(const l of N)if(l.x<.5&&N.some(r=>r.x>.5&&r.v===l.v+1))d.set(l.v-2*n,(d.get(l.v-2*n)||0)+1)}}
+    const t=[...d].sort((x,y)=>y[1]-x[1])[0];
+    if(w&&t&&t[1]>=2)offer={two:true,map:[[1,t[0]+2]]};
+    else if(!(RD.labels&&RD.labels.some((l,i)=>l!==String(i+1)))){const m=await follow(pages,got);if(RD.doc!==doc)return;if(m&&!(m.length===1&&m[0][0]===m[0][1]))offer={map:m}}
+    if(offer&&isOpen()&&!cur&&!mk&&!busyTyping())draw()}
+  async function guessPages(){if(!RD.pdf||RD.count<3)return;const N=RD.count,k=Math.min(N<=60?N:14,N),p=[...new Set(Array.from({length:k},(_,i)=>1+Math.round(i*(N-1)/Math.max(1,k-1))))];if(await hasText(Math.ceil(N/2))||await hasText(Math.min(3,N)))await detect(p)}
+  async function scanPages(n){if(scanPages.d===RD.doc.id)return;scanPages.d=RD.doc.id;await detect([n,n+1,n+2,n-1,n+3].filter(m=>m>0&&m<=RD.count))}
+  /* where on the sheet a note sits decides left or right on double sheets */
+  const pageFor=x=>RD.epub?x.page:pageAt(x.pno,x.rects&&x.rects[0]?x.rects[0][0]+x.rects[0][2]/2:x.rect?x.rect[0]+x.rect[2]/2:.2);
+  function setMap(map,two){const r=ensureRef();r.pgmap=map;r.pgtwo=!!two;delete r.pgoff;r.mod=Date.now();changed();$$('#rpages .rpage .pno').forEach((e,i)=>e.textContent=fmtPage(pageLabel(i+1)));showPno();offer=null;
     /* notes made with the box follow the correction; older highlights stay as they were saved */
-    const now=Date.now();let ch=false;for(const a of r.annotations||[])if((a.card||a.nb)&&a.pno)for(const x of[a,...(a.parts||[])]){const l=pageLabel(x.pno);if(x.page!==l){x.page=l;a.m=now;ch=true}}for(const c of r.annotations||[])if(isCard(c)){const s=src(c)[0];if(s&&s.page!==c.page){c.page=s.page;c.m=now;ch=true}}if(ch){r.mod=now;queueAnnFiles(r);markObs([r.id]);changed()}
-    if(cur&&!cur.id&&cur.f){if(cur.pic)cur.f.page=pageLabel(cur.f.pno);else{const t=cur.text;fill();cur.text=t}}}
-  const canFix=()=>!!RD.pdf&&!RD.plab;
-  function fixPage(){const n=cur?.f?.pno||RD.n;dialog(`<h3>Which number is printed on this page?</h3><p class="muted">This is page ${n} of the file. Type the number you see on the page itself. GALAXY counts the other pages from it, and your cards will cite it.</p><input id="cd-pg" inputmode="numeric" autocomplete="off" value="${esc(/^\d+$/.test(pageLabel(n))?pageLabel(n):'')}" aria-label="Printed page number">`,()=>{const v=$('#cd-pg').value.trim();if(!/^\d{1,5}$/.test(v))return toast('Type a number, such as 521');keep();setOff(+v-n);draw();toast(`This is now page ${v}`)});$('#dlgyes').textContent='Save'}
+    const now=Date.now();let ch=0;for(const a of r.annotations||[])if((a.card||a.nb)&&a.pno)for(const x of[a,...(a.parts||[])]){const l=pageFor(x);if(l&&x.page!==l){x.page=l;a.m=now;ch++}}
+    for(const c of r.annotations||[])if(isCard(c)){const s=src(c)[0];if(s&&s.page!==c.page){c.page=s.page;c.m=now;ch++}}if(ch){r.mod=now;queueAnnFiles(r);markObs([r.id]);changed()}
+    if(cur&&!cur.id&&cur.f&&cur.f.pno){if(!cur.w.length)cur.f.page=pageLabel(cur.f.pno);else{const t=cur.text;fill();cur.text=t}cur.pv=null}return ch}
+  const mapNow=()=>RD.ref?.pgmap||(RD.ref?.pgoff!=null?[[1,1+RD.ref.pgoff]]:null);
+  const fileMap=()=>{const L=RD.labels;if(!L||!L.some((l,i)=>l!==String(i+1)))return null;const m=[];for(let i=0;i<L.length;i++){const v=/^\d+$/.test(L[i])?+L[i]:/^[ivxlc]+$/.test(L[i])?L[i]:null;if(v===null)continue;if(!m.length||String(pageOf(m,i+1))!==L[i])m.push([i+1,v])}return m.length?m:null};
+  const mapFrom=(n,v)=>{const m=mapNow()||fileMap();if(!m)return[[n,v]];const b=m.filter(s=>s[0]<n);return[...b,[n,v]]};
+  const canFix=()=>!!RD.pdf;
+  async function fixPage(at){const n=typeof at==='number'?at:cur?.f?.pno||RD.n,had=!!mapNow(),wd=await wideSheet(n),l=/^(\d+|[ivxlc]+$)/.exec(pageLabel(n));
+    dialog(`<h3>Which number is printed on this page?</h3><p class="muted">This is page ${n} of the file. Type the number you see on the page itself. Your notes and cards will cite it.</p><input id="cd-pg" autocomplete="off" value="${esc(l?l[0]:'')}" aria-label="Printed page number">
+      <label class="chk"><input type="radio" name="pgw" id="pg-all" ${had?'':'checked'}> Count the whole file from this page</label><label class="chk"><input type="radio" name="pgw" ${had?'checked':''}> Only from this page onward <span class="muted">(when pages were skipped, or pictures have no number)</span></label>
+      ${wd||RD.ref?.pgtwo?`<label class="chk"><input type="checkbox" id="pg-two" ${RD.ref?.pgtwo?'checked':''}> Each sheet shows two pages. The number above is the left one.</label>`:''}`,()=>{const t=$('#cd-pg').value.trim().toLowerCase();if(!/^(\d{1,5}|[ivxlc]{1,8})$/.test(t))return toast('Type a number, such as 521 or xii');const v=/\d/.test(t)?+t:t,all=$('#pg-all').checked,two=!!$('#pg-two')?.checked;keep();const c=setMap(all?[[n,v]]:mapFrom(n,v),two);draw();toast(`This is now page ${v}`+(c?`. ${c} note${c>1?'s':''} updated`:''))});$('#dlgyes').textContent='Save'}
+  /* is the number a note cites really the one printed on its page? */
+  async function verify(n,page){if(RD.epub)return{s:/^\d|^[ivxlc]+$/i.test(page)?'epub':'none'};const N=await nums(n),want=String(page).split('–'),has=v=>N.some(q=>String(q.v)===String(v));if(want.some(has))return{s:'ok'};
+    const step=RD.ref?.pgtwo?2:1;for(const q of N){const ro=typeof q.v==='string',b=ro?unroman(q.v):q.v;for(const d of[1,-1]){if(n+d<1||n+d>RD.count)continue;if((await nums(n+d)).some(z=>typeof z.v===typeof q.v&&(ro?unroman(z.v):z.v)===b+d*step))return{s:'bad',v:RD.ref?.pgtwo&&q.x>.5?q.v-1:q.v}}}
+    const m=mapNow(),i=m?m.findLastIndex(x=>x[0]<=n):-1,x=m&&m[i+1];if(/^\[/.test(want[0]))return{s:'gap'};if(x&&i>=0){let seen=false;for(let k=n+1;k<Math.min(x[0],n+12)&&!seen;k++)seen=(await nums(k)).some(q=>String(q.v)===String(pageNum(k)));if(!seen)return{s:'gap'}}return{s:'none'}}
+  async function checkCur(){const me=cur;if(!me||me.id||me.pv||!me.f||!me.f.pno||me.reading)return;me.pv={s:'…'};const r=await verify(me.f.pno,me.f.page).catch(()=>({s:'none'}));if(cur!==me)return;me.pv=r;const e=$('#cd-pv');if(e)e.outerHTML=pvLine()}
+  const pvLine=()=>{const p=cur&&cur.pv;if(!cur||cur.id||!p||p.s==='…')return'<p class="cd-n cd-pv" id="cd-pv"></p>';const l=esc(cur.f.page);
+    return p.s==='ok'?`<p class="cd-n cd-pv ok" id="cd-pv">Page number checked: it is printed on this page.</p>`:p.s==='bad'?`<div class="cd-say w" id="cd-pv">The number printed on this page looks like <b>${p.v}</b>, not ${l}.<div><button data-x="pguse" class="p">Use ${p.v}${mapNow()||fileMap()?' from here on':''}</button><button data-x="pgfix">Type it myself</button></div></div>`:
+      p.s==='gap'?`<div class="cd-say w" id="cd-pv">No number is printed on this page, and the numbering changes near it. The note says <b>${l}</b>. Please check it.<div><button data-x="pgfix">Type the page number</button></div></div>`:
+      p.s==='epub'?`<p class="cd-n cd-pv ok" id="cd-pv">Page number taken from the page marks inside this EPUB.</p>`:RD.epub?`<p class="cd-n cd-pv" id="cd-pv">This EPUB has no printed page numbers here, so the note cites the chapter.</p>`:`<p class="cd-n cd-pv" id="cd-pv">No number is printed on this page. It is counted from the pages around it.</p>`};
+  /* go through every page that has a note */
+  async function checkAll(){const A=notes().filter(a=>a.nb===1&&a.pno),doc=RD.doc;if(!A.length)return toast('No notes yet');if(RD.epub){const p=A.filter(a=>/^(\d|[ivxlc]+$)/i.test(a.page)).length;return dialog(`<h3>Page numbers</h3><p>${p} of ${A.length} notes have a printed page number from the EPUB.${p<A.length?' The others cite their chapter, because the EPUB has no page marks there.':''}</p>`)}
+    dialog('<h3>Checking page numbers</h3><p id="pc-s">Looking at each page…</p>');const by=new Map();for(const a of A)for(const x of[a,...(a.parts||[])])by.has(x.pno)||by.set(x.pno,x.page);const R=[];let i=0;
+    for(const[n,p]of[...by].sort((a,b)=>a[0]-b[0])){const e=$('#pc-s');if(!e||!$('#dlg').open||RD.doc!==doc)return;e.textContent=`Page ${++i} of ${by.size}`;R.push([n,p,await verify(n,p).catch(()=>({s:'none'}))])}
+    if(!$('#pc-s')||RD.doc!==doc)return;const c=s=>R.filter(r=>r[2].s===s),gap=c('gap'),bad=c('bad'),pl=(k,w)=>`${k} page${k===1?'':'s'} ${w}`;
+    dialog(`<h3>Page numbers</h3><p>${pl(c('ok').length,c('ok').length===1?'has its number printed on it, and it matches.':'have their number printed on them, and they match.')}</p>${c('none').length?`<p>${pl(c('none').length,c('none').length===1?'has no printed number, so it is counted from the pages around it':'have no printed number, so they are counted from the pages around them')}: ${c('none').map(r=>esc(fmtPage(r[1]))).join(', ')}.</p>`:''}
+      ${gap.length?`<p>Please check ${gap.map(r=>`${esc(fmtPage(r[1]))} (page ${r[0]} of the file)`).join(', ')}: no number is printed there and the numbering changes near it.</p>`:''}
+      ${bad.length?`<p><b>${bad.length===1?'One page looks':bad.length+' pages look'} wrong:</b></p>${bad.map(r=>`<p>Your note says ${esc(fmtPage(r[1]))}, but <b>${r[2].v}</b> is printed there. <button data-pc="${r[0]}" data-v="${r[2].v}">Correct from here on</button></p>`).join('')}`:''}`);
+    $('#dlgbody').onclick=e=>{const b=e.target.closest('[data-pc]');if(!b)return;$('#dlgbody').onclick=null;setMap(mapFrom(+b.dataset.pc,/\d/.test(b.dataset.v)?+b.dataset.v:b.dataset.v),RD.ref.pgtwo);$('#dlg').close();draw();checkAll()}}
   /* --- the notebook --- */
   /* A paper's notebook is its highlights in reading order, plus text and headings typed between them (nb:'t' | 'h').
      nb:1 marks a note made with the box. ord places an item by hand; without it an item stands where it is in the paper.
      An index card is its own item: card = its kind, comment = the idea, from = the notes it came from, qt = their words at the time. */
-  const CK=['Claim','Reason','Objection','Reply','Definition'],isCard=a=>a.card&&a.card!=='term',typed=a=>a.nb==='t'||a.nb==='h';
+  const CK=['Claim','Reason','Objection','Reply','Definition','Example'],isCard=a=>a.card&&a.card!=='term',typed=a=>a.nb==='t'||a.nb==='h';
   const all=()=>refAnns().filter(a=>!isProv(a)&&a.kind!=='ink'),notes=()=>all().filter(a=>!a.card),cardsL=()=>all().filter(isCard),terms=()=>all().filter(a=>a.card==='term');
   let H=null; /* the paper's own headings: {h:[{t,n,k}],two:Set of two-column pages,len} */
   const spot=(n,x,y)=>n*10+(H&&H.two.has(n)&&x>.48?1:0)+Math.max(0,Math.min(.999,y));
@@ -4300,40 +4382,85 @@ const CARDS=(()=>{
   const redraw=ns=>flow()?Promise.all(units().filter(u=>ns.includes(+u.dataset.n)).map(u=>fillText(u,true))):ns.forEach(n=>drawHL(n));
   const pagesOf=a=>[...new Set([a.pno,...(a.parts||[]).map(p=>p.pno)].filter(Boolean))];
   async function save(card){
+    if(RD.epub&&!RD.epub.clip&&!RD.epub.pg){const me=cur;keep();await epPageWait(RD.epub);if(cur!==me)return;if(!cur.id&&cur.w.length){const u=units();cur.w.forEach(w=>{const t=u.find(z=>+z.dataset.n===w.n),x=t&&wordsOf(t)[w.i];if(x)w.pg=printed(t,x)});const t=cur.text;fill();cur.text=t}}
     const text=($('#cd-t')?.value??cur.text??'').replace(/\s+/g,' ').trim(),mine=$('#cd-m').value.trim(),kind=cur.kind;
-    if(cur.id){const a=refAnns().find(x=>x.id===cur.id);if(!a){cur=null;return draw()}const before={text:a.text,comment:a.comment,q:a.q,chk:a.chk},after={text:a.kind==='image'||text?text:a.text,comment:mine,q:a.q,chk:a.ocr?(cur.text=text,lowOf()):a.chk};if(a.kind==='highlight'&&!a.card&&after.text!==a.text&&!a.q)after.q=a.text;
+    if(cur.id){const a=refAnns().find(x=>x.id===cur.id);if(!a){cur=null;return draw()}const before={text:a.text,comment:a.comment,q:a.q,chk:a.chk},after={text:a.kind==='image'||text?text:a.text,comment:mine,q:a.q,chk:a.ocr?(cur.text=text,lowOf()):a.chk};if(a.card==='term'){before.th=a.th||[];after.th=cur.th||[]}if(a.kind==='highlight'&&!a.card&&after.text!==a.text&&!a.q)after.q=a.text;
       if(JSON.stringify(before)!==JSON.stringify(after)){Object.assign(a,after);a.m=Date.now();rec({t:'edit',ref:RD.ref,a,before,after});touchRef()}if(a.card==='term')term=a;else sel=a;cur=null;ov();draw();return reveal(a)}
     if(cur.reading&&!cur.typed&&kind!=='figure'){cur.save=!!card;return toast('Still reading. It will be added when the words are ready.')}
     if(kind==='term'&&!text)return toast('Type the term first');
-    const r=ensureRef(),f=cur.f,id=uid(),pic=kind==='figure'?cur.fig||cur.crop:cur.pic,low=cur.scan&&kind!=='figure'&&!cur.pic?(cur.text=text,lowOf()):null;let a={id,...(low?{ocr:1,...(low.length?{chk:low}:{})}:{}),comment:mine,...(kind==='term'?{card:'term'}:{nb:1})};
+    const r=ensureRef(),f=cur.f,id=uid(),pic=kind==='figure'?cur.fig||cur.crop:cur.pic,low=cur.scan&&kind!=='figure'&&!cur.pic?(cur.text=text,lowOf()):null;let a={id,...(low?{ocr:1,...(low.length?{chk:low}:{})}:{}),comment:mine,...(kind==='term'?{card:'term',th:cur.th||[]}:{nb:1})};
     if(pic&&kind!=='term'){const wasPic=cur.pic,file=`${r.key}-p${String(pageLabel(pic.n)).replace(/\W+/g,'')}-${id.slice(-5)}.png`,b64=pic.url.split(',')[1];if(ready()){const p=`${vaultPath()}/attachments/${file}`;await qPut(p,{path:p,base64:b64})}
-      a={...a,kind:'image',page:pageLabel(pic.n),pno:pic.n,text:kind==='figure'&&!wasPic?'':text,rect:pic.rect,img:file,data:await figJpeg(pic.url),thumb:pic.small?b64:''}}
+      a={...a,kind:'image',page:pageAt(pic.n,pic.rect[0]+pic.rect[2]/2),pno:pic.n,text:kind==='figure'&&!wasPic?'':text,rect:pic.rect,img:file,data:await figJpeg(pic.url),thumb:pic.small?b64:''}}
     else{a={...a,kind:'highlight',style:'highlight',...f,text};if(!a.q&&squash(text)!==squash(f.text))a.q=f.text}
     a=add(a);if(!isOpen())return;cur=null;more=false;ov();
     if(kind==='term'){view='t';term=a;sel=null}else{view='n';sel=a}await redraw(pagesOf(a));if(!isOpen())return;if(card)return make([a.id]);draw();if(a.nb)reveal(a);else pn.scrollTop=0;toast(kind==='term'?'Key term saved':'Added to the notebook')}
   /* tapping something on the page, or an old highlight, finds it in the notebook */
   function openCard(a){if(!isOpen())open();cur=null;mk=null;more=false;ov();a=a._a||a;if(a.card==='term'){view='t';term=a;draw();pn.scrollTop=0}else if(isCard(a))make(null,a);else{view='n';sel=a;draw();reveal(a);if(!flow())paint()}}
-  function edit(a){cur={id:a.id,kind:a.card==='term'?'term':'passage',text:a.text||'',mine:a.comment||'',w:[],boxes:[],f:{page:a.page,pno:a.pno},crop:a.kind==='image'?{url:a.data||(a.thumb?'data:image/png;base64,'+a.thumb:'')}:null,pic:a.kind==='image',low:a.chk||[]};ov();draw();pn.scrollTop=0;
+  function edit(a){cur={th:[...(a.th||[])],id:a.id,kind:a.card==='term'?'term':'passage',text:a.text||'',mine:a.comment||'',w:[],boxes:[],f:{page:a.page,pno:a.pno},crop:a.kind==='image'?{url:a.data||(a.thumb?'data:image/png;base64,'+a.thumb:'')}:null,pic:a.kind==='image',low:a.chk||[]};ov();draw();pn.scrollTop=0;
     if(a.ocr&&a.rects&&a.rects[0]&&RD.pdf){const me=cur,u=a.rects.reduce(uni);OCR.piece(RD.pdf,a.pno,[Math.max(0,u[0]-.01),Math.max(0,u[1]-.004),Math.min(1,u[2]+.02),u[3]+.008]).then(c=>{if(cur===me){me.crop={url:c.toDataURL('image/png')};keep();draw()}}).catch(()=>{})}}
   async function show(a){if(rv.classList.contains('cwide'))wide(false);const s=isCard(a)?src(a)[0]||a:a;if(typed(s)||(!s.pno&&!s.page))return toast('This has no place in the paper');sel=s;if(!s.card)view='n';draw();reveal(s);const n=s.pno||pnum(s.page);await jumpTo(n);if(flow()){const m=$(`#rtext mark[data-id="${CSS.escape(String(s.id))}"]`);if(m)revealEl(m)}else{const d=RD.pages[n-1],y=(s.rects&&s.rects[0]?s.rects[0][1]:s.rect?s.rect[1]:0);if(d)sc.scrollTop=d.offsetTop+y*d.offsetHeight-sc.clientHeight*.22;paint()}}
   /* --- making index cards out of notes --- */
   let mk=null;
-  function make(ids,c){tidyEmpty();cur=null;ov();mk=c?{ids:c.from||[],i:0,id:c.id,kind:c.card,idea:c.comment||'',one:true}:{q:ids,i:0,kind:'Claim',idea:'',one:ids.length===1,made:0};view=c?'c':view;draw();pn.scrollTop=0;if(!c&&!rv.classList.contains('cwide'))$('#mk-i')?.focus({preventScroll:true})}
-  const mkSrc=()=>mk.id?mk.ids.map(i=>refAnns().find(a=>a.id===i)).filter(Boolean):[refAnns().find(a=>a.id===mk.q[mk.i])].filter(Boolean);
-  function saveCard(quiet){const idea=(mk.idea||'').trim(),kind=(mk.kind||'').trim()||'Claim';if(!idea){if(!quiet)toast('Write the idea in your own words first');return false}
-    if(mk.id){const a=refAnns().find(x=>x.id===mk.id);if(a){const before={comment:a.comment,card:a.card},after={comment:idea,card:kind};if(before.comment!==idea||before.card!==kind){Object.assign(a,after);a.m=Date.now();rec({t:'edit',ref:RD.ref,a,before,after});commitT()}}}
-    else{const s=mkSrc()[0];if(!s)return false;add({kind:'note',card:kind,comment:idea,text:'',page:s.page||'',from:[s.id],qt:(s.text||'').slice(0,1200)});mk.made++}
+  function make(ids,c,rf){tidyEmpty();cur=null;ov();mk=c?{r:rf||RD.ref,ids:c.from||[],i:0,id:c.id,kind:c.card,idea:c.comment||'',one:true,th:[...(c.th||[])],ar:[...(c.ar||[])],ts:(c.ts||[]).map(x=>({...x}))}:{r:RD.ref,q:ids,i:0,kind:'Claim',idea:'',one:ids.length===1,made:0,th:[],ar:[],ts:[]};view=c?'c':view;draw();pn.scrollTop=0;if(!c&&!rv.classList.contains('cwide'))$('#mk-i')?.focus({preventScroll:true})}
+  const mkA=()=>(mk.r?.annotations||[]),mkSrc=()=>mk.id?mk.ids.map(i=>mkA().find(a=>a.id===i)).filter(Boolean):[mkA().find(a=>a.id===mk.q[mk.i])].filter(Boolean);
+  function saveCard(quiet){const idea=(mk.idea||'').trim(),kind=(mk.kind||'').trim()||'Claim',so={th:mk.th||[],ar:mk.ar||[],ts:mk.ts||[]};if(!idea){if(!quiet)toast('Write the idea in your own words first');return false}
+    if(mk.id){const a=mkA().find(x=>x.id===mk.id);if(a){const g=o=>({comment:o.comment,card:o.card,th:o.th||[],ar:o.ar||[],ts:o.ts||[]}),before=g(a),after={comment:idea,card:kind,...so};if(JSON.stringify(before)!==JSON.stringify(after)){Object.assign(a,after);a.m=Math.max(Date.now(),(a.m||0)+1);const r=mk.r;if(r===RD.ref)rec({t:'edit',ref:r,a,before,after});r.mod=Date.now();queueAnnFiles(r);markObs([r.id]);changed()}}}
+    else{const s=mkSrc()[0];if(!s)return false;add({kind:'note',card:kind,comment:idea,text:'',page:s.page||'',from:[s.id],qt:(s.text||'').slice(0,1200),...so});mk.made++}
     return true}
-  function next(){mk.i++;mk.idea='';if(mk.i>=mk.q.length){const n=mk.made,one=mk.one;mk=null;view=n?'c':'n';draw();pn.scrollTop=0;if(n)toast(one?'Index card made':`${n} index card${n===1?'':'s'} made`)}else{draw();pn.scrollTop=0;$('#mk-i')?.focus({preventScroll:true})}}
+  function next(){mk.i++;mk.idea='';mk.th=[];mk.ar=[];mk.ts=[];if(mk.i>=mk.q.length){const n=mk.made,one=mk.one;mk=null;view=n?'c':'n';draw();pn.scrollTop=0;if(n)toast(one?'Index card made':`${n} index card${n===1?'':'s'} made`)}else{draw();pn.scrollTop=0;$('#mk-i')?.focus({preventScroll:true})}}
   const kinds=()=>[...new Set([...CK,...lib.refs.flatMap(r=>(r.annotations||[]).filter(isCard).map(a=>a.card)),...(mk&&mk.kind?[mk.kind]:[])])];
-  function makeView(){const s=mkSrc(),c=mk.id&&refAnns().find(a=>a.id===mk.id),th=!mk.id&&s[0]&&(s[0].comment||'').trim();
+  function makeView(){const s=mkSrc(),c=mk.id&&mkA().find(a=>a.id===mk.id),th=!mk.id&&s[0]&&(s[0].comment||'').trim();
     return`<div class="cd-hd"><h2>${mk.id?'Index card':'Make a card'}</h2>${!mk.one?`<span>${mk.i+1} of ${mk.q.length}</span>`:''}</div>
-    ${s.map(a=>`<div class="cd-src">${a.kind==='image'&&(a.data||a.thumb)?`<img src="${esc(a.data||'data:image/png;base64,'+a.thumb)}" alt="Picture of the passage">`:''}${a.text?`<p>${esc(a.text)}</p>`:''}${mk.id&&a.comment?`<p class="t">${esc(a.comment)}</p>`:''}<small>${esc(pp(a))}</small></div>`).join('')||(c&&c.qt?`<div class="cd-src"><p>${esc(c.qt)}</p><small>${esc(fmtPage(c.page))} · the note was deleted</small></div>`:'')}
+    ${s.map(a=>`<div class="cd-src">${a.kind==='image'&&(a.data||a.thumb)?`<img src="${esc(a.data||'data:image/png;base64,'+a.thumb)}" alt="Picture of the passage">`:''}${a.text?`<p>${esc(a.text)}</p>`:''}${mk.id&&a.comment?`<p class="t">${esc(a.comment)}</p>`:''}<small>${ix?esc(paper(mk.r))+', ':''}${esc(mk.r===RD.ref?pp(a):fmtPage(a.page))}</small></div>`).join('')||(c&&c.qt?`<div class="cd-src"><p>${esc(c.qt)}</p><small>${esc(fmtPage(c.page))} · the note was deleted</small></div>`:'')}
     <label for="mk-i">The idea, in one sentence of my own</label><textarea id="mk-i" rows="3">${esc(mk.idea)}</textarea>${th?`<div class="cd-say">Your note says: ${esc(th)}<div><button data-x="useth">Use this</button></div></div>`:''}
     <span class="cd-l">What does it do in the argument?</span><div class="cd-k">${kinds().map(k=>`<button data-ck="${esc(k)}" aria-pressed="${mk.kind===k}">${esc(k)}</button>`).join('')}<button data-x="ownk">Own label</button></div>
+    ${sortRows()}
     ${!mk.id&&!th?'<p class="cd-n">Can’t say it in one sentence yet? Skip it, and reread the passage later.</p>':''}
     ${mk.id?`<div class="cd-k" style="margin-top:14px"><button data-x="mkshow">Show on the page</button><button data-x="mkcopy">Copy with citation</button><button data-x="mkdel" class="d">Delete</button></div>`:''}
     <div class="cd-save"><button class="p" data-x="mksave">Save card</button><button data-x="${mk.id||mk.one?'mkno':'mkskip'}">${mk.id||mk.one?'Cancel':'Skip'}</button>${!mk.one&&!mk.id?'<button data-x="mkno">Stop</button>':''}</div>`}
+  /* --- arranging index cards --- */
+  /* th = themes, ar = arguments, ts = [{t: thesis, r: how it bears on it}], ax = place inside each argument. All are the reader's own words. */
+  const BY={page:'Page',kind:'Kind',th:'Theme',ar:'Argument',ts:'Thesis'},ONE={kind:'kind',th:'theme',ar:'argument',ts:'thesis'},BEAR=['Supports','Goes against','Background'];
+  let by='page',sorting=false,picked=new Set(),ix=null; /* ix: the screen with the cards of every paper */
+  const everyCard=()=>lib.refs.flatMap(r=>(r.annotations||[]).filter(isCard).map(a=>({a,r}))),shown=()=>ix?everyCard():cardsL().map(a=>({a,r:RD.ref}));
+  const from=({a,r})=>(a.from||[]).map(i=>(r.annotations||[]).find(x=>x.id===i)).filter(Boolean);
+  const labels=(a,k)=>k==='kind'?[a.card]:k==='ts'?(a.ts||[]).map(x=>x.t):a[k]||[];
+  const names=k=>{if(k==='kind')return kinds();const m=new Map();for(const{a}of everyCard())for(const n of labels(a,k))m.set(n,(m.get(n)||0)+1);if(k==='th')for(const r of lib.refs)for(const a of r.annotations||[])if(a.card==='term')for(const n of a.th||[])m.has(n)||m.set(n,0);if(mk)for(const n of k==='ts'?(mk.ts||[]).map(x=>x.t):mk[k]||[])m.has(n)||m.set(n,0);return[...m.keys()].sort((x,y)=>x.localeCompare(y))};
+  const place=o=>{const s=from(o)[0];return(s?(s.ord??((s.pno||pnum(s.page))*10+((s.rects?.[0]||s.rect)?.[1]||0))):1e9)},paper=r=>[(r.authors[0]||{}).family||(r.authors[0]||{}).given||'',r.year].filter(Boolean).join(' ')||r.title;
+  const inPaper=(x,y)=>x.r===y.r?(x.r===RD.ref&&RD.doc?cKey(x.a)-cKey(y.a):place(x)-place(y)):paper(x.r).localeCompare(paper(y.r))||x.r.title.localeCompare(y.r.title);
+  const inArg=n=>(x,y)=>{const kx=x.a.ax?.[n],ky=y.a.ax?.[n];if(kx!=null&&ky!=null&&kx!==ky)return kx-ky;const i=c=>{const k=CK.indexOf(c.a.card);return k<0?CK.length:k};return kx!=null&&ky==null?-1:ky!=null&&kx==null?1:i(x)-i(y)||inPaper(x,y)};
+  function groups(L){if(by==='page'){if(!ix)return[{n:'',L:L.sort(inPaper)}];const m=new Map();for(const o of L.sort(inPaper)){if(!m.has(o.r))m.set(o.r,[]);m.get(o.r).push(o)}return[...m].map(([r,L])=>({n:r.title,sub:paper(r),L}))}
+    const o=names(by).map(n=>({n,L:L.filter(x=>labels(x.a,by).includes(n)).sort(by==='ar'?inArg(n):by==='ts'?(x,y)=>BEAR.indexOf(bear(x.a,n))-BEAR.indexOf(bear(y.a,n))||inPaper(x,y):inPaper)})).filter(g=>g.L.length||g.n===by);
+    const rest=L.filter(x=>!labels(x.a,by).length).sort(inPaper);if(rest.length)o.push({n:`No ${ONE[by]} yet`,none:true,L:rest});return o}
+  const bear=(a,n)=>(a.ts||[]).find(x=>x.t===n)?.r||'';
+  const cardHtml=(o,g)=>{const{a,r}=o,s=from(o)[0],q=s?s.text:a.qt,pg=s?(r===RD.ref&&RD.doc?pp(s):fmtPage(s.page)):fmtPage(a.page),b=by==='ts'&&g&&!g.none?bear(a,g.n):'',tags=[...(by!=='th'?a.th||[]:[]),...(by!=='ar'?a.ar||[]:[]),...(by!=='ts'?(a.ts||[]).map(x=>x.t):[])];
+    return`<button class="ic${picked.has(a.id)?' on':''}" data-c="${esc(a.id)}" ${sorting?`aria-pressed="${picked.has(a.id)}"`:''}><span class="h"><b>${esc(a.card)}</b><span>${esc(ix?[paper(r),pg].filter(Boolean).join(', '):pg)}</span></span><span class="m">${esc(a.comment)}</span>${b?`<span class="tg"><b>${esc(b)}</b> this thesis</span>`.replace('Background</b> this','Background</b> to this'):''}${q?`<span class="b">${esc(q)}</span>`:''}${tags.length?`<span class="tg">${tags.map(esc).join(' · ')}</span>`:''}</button>`};
+  const byBar=()=>`<div class="cd-by" role="group" aria-label="Arrange cards by">${Object.entries(BY).map(([k,v])=>`<button data-by="${k}" aria-pressed="${by===k}">${ix&&k==='page'?'Paper':v}</button>`).join('')}</div>`;
+  function board(){const A=shown(),f=find.toLowerCase(),L=A.filter(({a,r})=>!f||[a.comment,a.qt,a.card,...labels(a,'th'),...labels(a,'ar'),...labels(a,'ts'),r.title,paper(r)].join(' ').toLowerCase().includes(f));
+    if(!A.length)return`<p class="cd-n"><b>No index cards yet.</b></p><p class="cd-n">Take notes first. After a section, choose the few ideas you will use and tap <b>Make a card</b> on those notes.</p>${!ix&&everyCard().length?'<div class="cd-k"><button data-x="ixopen">Cards from all papers</button></div>':''}`;
+    const G=groups(L);return`${byBar()}<div class="cd-k cd-ob"><button data-x="sort" aria-pressed="${sorting}">${sorting?'Done sorting':'Sort cards'}</button>${ix?'':'<button data-x="ixopen">All papers</button>'}${A.length>7||find?`<input id="cd-q" placeholder="Search cards" value="${esc(find)}" aria-label="Search cards">`:''}</div>
+      ${sorting?`<p class="cd-n">${by==='page'?'Choose Kind, Theme, Argument or Thesis first. Then tap cards to pick them.':`Tap cards to pick them, then choose where they go.`}</p>`:''}
+      <div class="og-w ${by}">${G.map((g,i)=>`<section class="og">${g.n?`<div class="og-h"><h3>${esc(g.n)}${g.sub?`<small>${esc(g.sub)}</small>`:''}</h3><span>${g.L.length}</span>${!g.none&&by!=='page'&&!(by==='kind'&&CK.includes(g.n))?`<button data-rn="${esc(g.n)}" aria-label="Rename ${esc(g.n)}">Rename</button>`:''}</div>`:''}<div class="cg">${g.L.map(o=>cardHtml(o,g)).join('')}</div></section>`).join('')||'<p class="cd-n">No card has those words.</p>'}</div>${sorting&&by!=='page'?sortBar():''}`}
+  function sortBar(){const P=shown().filter(o=>picked.has(o.a.id)),n=P.length;if(!n)return'';const has=x=>P.every(o=>labels(o.a,by).includes(x));
+    return`<div class="cd-sort">${by==='kind'?`Kind of ${n===1?'this card':`these ${n} cards`}:`:`Put ${n===1?'this card':`these ${n} cards`} in:`}<div class="cd-k">${names(by).map(x=>`<button data-put="${esc(x)}" aria-pressed="${has(x)}">${esc(x)}</button>`).join('')}<button data-x="putnew">New ${ONE[by]}</button>${by==='ar'&&n===1&&(P[0].a.ar||[]).length?'<button data-x="aup">Earlier</button><button data-x="adn">Later</button>':''}</div>${by==='ts'&&P.some(o=>(o.a.ts||[]).length)?`<div class="cd-k" style="margin-top:6px">${BEAR.map(b=>`<button data-br="${b}" aria-pressed="${P.every(o=>(o.a.ts||[]).length&&o.a.ts.every(t=>t.r===b))}">${b}</button>`).join('')}</div>`:''}</div>`}
+  /* change cards and save them, whichever paper they belong to */
+  function alter(L,f){const now=Date.now(),R=new Set();for(const o of L){const b=JSON.stringify([o.a.card,o.a.th,o.a.ar,o.a.ts,o.a.ax]);f(o.a,o.r);if(JSON.stringify([o.a.card,o.a.th,o.a.ar,o.a.ts,o.a.ax])!==b){o.a.m=Math.max(now,(o.a.m||0)+1);R.add(o.r)}}for(const r of R){r.mod=now;queueAnnFiles(r)}if(R.size){markObs([...R].map(r=>r.id));changed()}return R.size}
+  const setL=(a,k,n,on)=>{if(k==='kind'){if(on)a.card=n;return}if(k==='ts'){const t=(a.ts||[]).filter(x=>x.t!==n);if(on)t.push((a.ts||[]).find(x=>x.t===n)||{t:n,r:''});a.ts=t}else a[k]=[...(a[k]||[]).filter(x=>x!==n),...(on?[n]:[])];if(k==='ar'&&!on&&a.ax)delete a.ax[n]};
+  function put(n){const P=shown().filter(o=>picked.has(o.a.id)),on=by==='kind'||!P.every(o=>labels(o.a,by).includes(n));alter(P,a=>setL(a,by,n,on));draw()}
+  const askName=(k,then,old)=>{dialog(`<h3>${old?'Rename this '+ONE[k]:'New '+ONE[k]}</h3><p class="muted">${k==='th'?'Such as: Knowledge of necessity.':k==='ar'?'Name the argument, such as: Against possible worlds.':k==='ts'?'A question, a claim or just a direction. You can rename it any time.':'Such as: Assumption, Question.'}</p><input id="og-n" maxlength="140" value="${esc(old||'')}" aria-label="Name">${old?'<p class="muted">Leave it empty to remove it. The cards stay.</p>':''}`,()=>{const v=$('#og-n').value.replace(/\s+/g,' ').trim();if(k==='kind'&&v.toLowerCase()==='term')return toast('“Term” is used for key terms');if(v||old)then(k==='kind'&&v?v[0].toUpperCase()+v.slice(1):v)});$('#dlgyes').textContent=old?'Save':'Add';$('#og-n').focus()};
+  function rename(n){askName(by,v=>{if(v===n)return;const k=by;if(k==='kind'&&!v)return toast('A card needs a kind');alter(everyCard().filter(o=>labels(o.a,k).includes(n)),a=>{const r=bear(a,n),x=a.ax?.[n];setL(a,k,n,false);if(v){setL(a,k,v,true);if(k==='ts')a.ts.find(t=>t.t===v).r=r;if(x!=null)a.ax={...a.ax,[v]:x}}});if(k==='th')alter(lib.refs.flatMap(r=>(r.annotations||[]).filter(a=>a.card==='term'&&(a.th||[]).includes(n)).map(a=>({a,r}))),a=>{a.th=[...a.th.filter(x=>x!==n),...(v?[v]:[])]});draw()},n)}
+  function shift(d){const o=shown().find(o=>picked.has(o.a.id));for(const n of o.a.ar||[]){const L=shown().filter(x=>(x.a.ar||[]).includes(n)).sort(inArg(n)),i=L.findIndex(x=>x.a===o.a),j=i+d;if(!L[j])continue;[L[i],L[j]]=[L[j],L[i]];alter(L,a=>{a.ax={...a.ax,[n]:L.findIndex(x=>x.a===a)}})}draw()}
+  /* the choices on one card */
+  const pickRow=(k,t)=>{const L=names(k),on=k==='ts'?(mk.ts||[]).map(x=>x.t):mk[k]||[];return`<span class="cd-l">${t}</span><div class="cd-k">${L.map(n=>`<button data-lb="${k}" data-v="${esc(n)}" aria-pressed="${on.includes(n)}">${esc(n)}</button>`).join('')}<button data-lb="${k}" class="new">New ${ONE[k]}</button></div>`};
+  const sortRows=()=>`<details class="cd-so"${mk.open||(mk.th||[]).length||(mk.ar||[]).length||(mk.ts||[]).length?' open':''}><summary>Theme, argument and thesis</summary>${pickRow('th','Theme')}${pickRow('ar','Argument it belongs to')}${pickRow('ts','My thesis it bears on')}${(mk.ts||[]).map(t=>`<div class="cd-k cd-br"><span>“${esc(t.t)}”:</span>${BEAR.map(b=>`<button data-bt="${esc(t.t)}" data-v="${b}" aria-pressed="${t.r===b}">${b}</button>`).join('')}</div>`).join('')}</details>`;
+  /* the screen for all papers */
+  const ixEl=$('#ixw');
+  function ixOpen(){keepWork();if(mk)mk=null;cur=null;ix={};sorting=false;picked.clear();find='';if(by==='page')by='kind';ixEl.classList.remove('hide');draw();ixEl.scrollTop=0}
+  function ixClose(){if(!ix)return;if(mk&&(mk.idea||'').trim())saveCard(true);mk=null;ix=null;sorting=false;picked.clear();find='';ixEl.classList.add('hide');ixEl.innerHTML='';draw()}
+  function ixDraw(){const n=everyCard().length,y=ixEl.querySelector('.ix-b')?.scrollTop||0,x=ixEl.querySelector('.og-w')?.scrollLeft||0;ixEl.innerHTML=`<div class="ix-top"><h1>${mk?'Index card':'Index cards'}</h1><span>${mk?'':`${n} from ${new Set(everyCard().map(o=>o.r)).size} paper${new Set(everyCard().map(o=>o.r)).size===1?'':'s'}`}</span><button data-x="ixclose">Close</button></div><div class="ix-b${mk?' one':''}">${mk?makeView():board()}</div>`;ixEl.querySelector('.ix-b').scrollTop=mk?0:y;const w=ixEl.querySelector('.og-w');if(w)w.scrollLeft=x}
+  /* open a card's own page, in whichever paper it comes from */
+  async function goTo(o){if(o.r===RD.ref&&RD.doc){if(ix)ixClose();if(!isOpen())open();return show(o.a)}const d=shelfDocs().find(x=>docRef(x)===o.r);if(!d)return toast('The file of this paper is not on your shelf');ixClose();if(RD.doc)close();document.querySelector('[data-t="read"]')?.click();await openDoc(d);for(let i=0;i<60&&RD.pdf&&RD.pages.length<RD.count;i++)await new Promise(k=>setTimeout(k,50));await new Promise(k=>setTimeout(k,200));if(RD.ref!==o.r)return;open();show(o.a)}
+  $('#ix-open').onclick=()=>ixOpen();
   /* --- the quiet reminder at the next heading --- */
   let nT;const here=()=>RD.epub?RD.n*10+Math.min(.99,(RD.frac||0)*(H.len[RD.n]||0)/1e6):RD.n*10+(RD.frac||0);
   const waiting=i=>{const C=carded();return items().filter(a=>!typed(a)&&a.kind!=='table'&&(a.text||a.kind==='image')&&!C.has(a.id)&&secOf(key(a))===i)};
@@ -4342,27 +4469,29 @@ const CARDS=(()=>{
       e.dataset.j=j;e.innerHTML=`<button data-u="go">${waiting(j).length} notes in “${esc(H.h[j].t.length>42?H.h[j].t.slice(0,40)+'…':H.h[j].t)}”. Make cards?</button><button data-u="no" aria-label="Not now">×</button>`;e.classList.remove('hide')},900)}
   $('#cnudge').onclick=e=>{const b=e.target.closest('button');if(!b)return;const j=+$('#cnudge').dataset.j,d=store.get('galaxy.nudged',{});d[RD.doc.id+'|'+H.h[j].k.toFixed(2)]=1;store.set('galaxy.nudged',d);$('#cnudge').classList.add('hide');if(b.dataset.u==='go'){if(!isOpen())open();const q=waiting(j).map(a=>a.id);if(q.length)make(q)}};
   /* --- the panel --- */
-  const fixed=a=>!a.nb&&!a.card&&a.pno&&!RD.epub&&/^\d+$/.test(a.page||'')&&pageLabel(a.pno)!==String(a.page)?pageLabel(a.pno):null;
-  const pp=a=>{if(fixed(a))return`p. ${fixed(a)} (saved as ${a.page})`;const L=[a,...(a.parts||[])].map(x=>x.page).filter(Boolean);return!L.length?'':L[0]===L[L.length-1]?fmtPage(L[0]):/^\d/.test(L[0])?`pp. ${L[0]}–${L[L.length-1]}`:fmtPage(L[0])};
+  const fixed=a=>!a.nb&&!a.card&&a.pno&&!RD.epub&&refAnns().includes(a)&&/^\d+$/.test(a.page||'')&&pageNum(a.pno)>0&&pageFor(a)!==String(a.page)?pageFor(a):null;
+  const pp=a=>{if(fixed(a))return`p. ${fixed(a)} (saved as ${a.page})`;const L=[a,...(a.parts||[])].map(x=>x.page).filter(Boolean);const f=String(L[0]).split('–')[0],e=String(L[L.length-1]).split('–').pop();return!L.length?'':/^\d/.test(f)&&/^\d/.test(e)&&f!==e?`pp. ${f}–${e}`:fmtPage(L[0])};
   const hasTerm=(a,q)=>{const T=((a.text||'')+' '+(a.comment||'')+' '+(a.qt||'')).split(/\s+/).map(nrm);for(let i=0;i+q.length<=T.length;i++)if(q.every((x,k)=>T[i+k]===x))return true;return false};
   const one=a=>{const s=src(a)[0],q=s?s.text:a.qt;return`<button class="ic" data-c="${esc(a.id)}"><span class="h"><b>${esc(a.card)}</b><span>${esc(s?pp(s):fmtPage(a.page))}</span></span><span class="m">${esc(a.comment)}</span>${q?`<span class="b">${esc(q)}</span>`:''}</button>`};
   function draw(){
-    if(!isOpen())return;handles();paint();const box=RD.tool==='box',pg=EPM(),w=rv.classList.contains('cwide');
+    if(ix)return ixDraw();if(!isOpen())return;handles();paint();const box=RD.tool==='box',pg=EPM(),w=rv.classList.contains('cwide');
     let h=`<div class="cd-top"><div class="cd-r">${w?'':`<div class="seg"><button data-x="box" aria-pressed="${box}">Box</button><button data-x="move" aria-pressed="${!box}">${pg?'Read':'Scroll'}</button></div>${pg?'<button data-x="pv" aria-label="Previous page">‹</button><button data-x="nx" aria-label="Next page">›</button>':''}`}<button data-x="wide" class="r">${w?'Beside the paper':pg?'Full':'Full page'}</button><button data-x="close">Close</button></div>${cur||mk?'':`<div class="seg wide"><button data-x="vn" aria-pressed="${view==='n'}">Notebook</button><button data-x="vc" aria-pressed="${view==='c'}">Cards${cardsL().length?' '+cardsL().length:''}</button><button data-x="vt" aria-pressed="${view==='t'}">Key terms</button></div>`}</div><div class="cd-in">`;
     if(mk)h+=makeView();else if(cur)h+=editor();else if(view==='t'&&term&&refAnns().includes(term))h+=termView();else{term=null;h+=view==='n'?book():view==='c'?cardView():termList()}
     const y=pn.scrollTop;pn.innerHTML=h+'</div>';pn.scrollTop=y;pn.querySelectorAll('.nb textarea').forEach(grow);if(!cur&&!mk&&view==='t')counts()}
   const grow=t=>{t.style.height='auto';t.style.height=t.scrollHeight+2+'px'};
   const lowOf=()=>[...new Set(cur.low||[])].filter(t=>(cur.text||'').includes(t)).slice(0,14);
-  function editor(){const nu=!cur.id,img=cur.crop&&cur.crop.url,k=cur.kind,scan=nu&&cur.scan,ks=['passage','term',...(!flow()&&cur.crop?['figure']:[])],pg=cur.f&&cur.f.page,lab=cur.w.length?pp({...cur.f,nb:1}):fmtPage(pg);
+  function editor(){const nu=!cur.id,img=cur.crop&&cur.crop.url,k=cur.kind,scan=nu&&cur.scan,ks=['passage','term',...(!flow()&&cur.crop?['figure']:[])],pg=cur.f&&cur.f.page,lab=cur.w.length?pp({...cur.f,nb:1}):fmtPage(pg);if(nu)setTimeout(checkCur,0);
     return`<div class="cd-hd"><h2>${nu?(k==='term'?'New key term':'New note'):k==='term'?'Key term':'Edit note'}</h2>${nu&&canFix()?`<button data-x="pgfix" aria-label="Correct the page number">${esc(lab)}</button>`:`<span>${esc(lab)}</span>`}</div>
+    ${nu&&k!=='term'?pvLine():''}
     ${more?'<div class="cd-say">Now draw a box around the rest of the passage, or tap its sentence. You can move to another page first.<div><button data-x="nomore">Cancel</button></div></div>':''}
     ${img?`<div class="cd-crop">${(cur.crops&&k!=='figure'?cur.crops:[k==='figure'&&cur.fig?cur.fig.url:cur.crop.url]).map(u=>`<img src="${esc(u)}" alt="The passage in the original">`).join('')}</div>`:''}
     ${k==='figure'&&nu?'':`<label for="cd-t">${k==='term'?'Term':cur.scan||cur.pic?'Words read from the picture':'Words from the paper'}</label>${cur.reading?'<p class="cd-n cd-rd" role="status">Reading the words…</p>':cur.err?`<p class="cd-n cd-er">${esc(cur.err)}</p>`:''}<textarea id="cd-t" rows="${k==='term'?1:5}">${esc(cur.text||'')}</textarea>${lowOf().length?`<div class="cd-say">Compare ${lowOf().length>1?'these words':'this word'} with the picture:<div>${lowOf().map(t=>`<button data-w="${esc(t)}">${esc(t)}</button>`).join('')}<button data-x="lowok" class="p">All correct</button></div></div>`:''}`}
     <label for="cd-m">${k==='term'?'What it means here, in my words':'My thought (optional)'}</label><textarea id="cd-m" rows="2">${esc(cur.mine||'')}</textarea>
+    ${k==='term'?`<span class="cd-l">Theme</span><div class="cd-k">${[...new Set([...names('th'),...(cur.th||[])])].map(n=>`<button data-tt="${esc(n)}" aria-pressed="${(cur.th||[]).includes(n)}">${esc(n)}</button>`).join('')}<button data-x="ttnew" class="new">New theme</button></div>`:''}
     ${nu?`<div class="cd-k" style="margin-top:14px">${ks.map(x=>`<button data-k="${x}" aria-pressed="${k===x}">${KIND[x]}</button>`).join('')}</div>`:''}
     ${nu&&cur.w.length&&k!=='term'?`<div class="cd-k" style="margin-top:8px">${cur.boxes.length&&!cur.scan?`<button data-x="whole" aria-pressed="${cur.whole}">Whole sentences</button><button data-x="exact" aria-pressed="${!cur.whole}">Only the box</button>`:''}<button data-x="more">Add another box</button></div>`:''}
     <div class="cd-save"><button class="p" data-x="save">${nu?(k==='term'?'Save key term':'Add to notebook'):'Save'}</button>${nu&&k!=='term'?'<button data-x="savecard">Make a card</button>':''}<button data-x="drop">${nu?'Discard':'Cancel'}</button></div>`}
-  const offerBox=()=>offer?`<div class="cd-say">Page ${Math.max(RD.n,1-offer.off)} of the file has the number <b>${Math.max(RD.n,1-offer.off)+offer.off}</b> printed on it. Your citations should use the printed numbers.<div><button data-x="useoff" class="p">Use printed numbers</button><button data-x="keepoff">Keep the file’s</button></div></div>`:'';
+  const offerBox=()=>{if(!offer)return'';const at=n=>offer.two?offer.map[0][1]+2*(n-offer.map[0][0]):pageOf(offer.map,n);let n=RD.n;while(!(at(n)>0||typeof at(n)==='string')&&n<RD.count)n++;const v=at(n);return`<div class="cd-say">${offer.two?`Each sheet of this file shows two pages. Sheet ${n} has <b>${v}</b> and <b>${v+1}</b> printed on it.`:`Page ${n} of the file has the number <b>${v}</b> printed on it.`} ${offer.map.length>1?`The count changes ${offer.map.length-1} time${offer.map.length>2?'s':''} in this file, and GALAXY follows it.`:''} Your citations should use the printed numbers.<div><button data-x="useoff" class="p">Use printed numbers</button><button data-x="keepoff">Keep the file’s</button></div></div>`};
   /* the document itself */
   function book(){const L=items(),C=new Map();for(const c of cardsL())for(const i of c.from||[])C.set(i,(C.get(i)||0)+1);const f=find.toLowerCase(),S=f?L.filter(a=>((a.text||'')+' '+(a.comment||'')).toLowerCase().includes(f)):L;let sec=-2,o='';
     if(!L.length)return offerBox()+`<p class="cd-n"><b>Draw a box around a passage</b>, or tap one sentence. Its words go into this notebook.</p><p class="cd-n">${EPM()?'To turn the page, use the arrows above, or swipe with two fingers.':'To move the page, use two fingers or tap Scroll.'}</p><div class="cd-k"><button data-x="wend">Write something</button></div>${fixLink()}`;
@@ -4373,17 +4502,15 @@ const CARDS=(()=>{
     if(!f)o+=secEnd(sec);
     return`${offerBox()}${L.length>9||find?`<input id="cd-q" placeholder="Search this notebook" value="${esc(find)}" aria-label="Search this notebook">`:''}<div class="nb">${o||'<p class="cd-n">Nothing has those words.</p>'}</div><div class="cd-k" style="margin-top:12px"><button data-x="wend">Write</button><button data-x="hend">Heading</button><button data-x="cpnb">Copy notebook</button></div>${fixLink()}`}
   function secEnd(i){if(i<0||!H||!H.h[i])return'';const n=waiting(i).length;return n>1?`<button class="sx" data-sec="${i}">${n} notes in this section. Make cards?</button>`:''}
-  const fixLink=()=>canFix()&&!offer?'<p class="cd-n"><button data-x="pgfix" class="cd-lnk">Correct the page numbers</button></p>':'';
+  const fixLink=()=>`<p class="cd-n">${notes().some(a=>a.nb===1)?'<button data-x="pgall" class="cd-lnk">Check the page numbers</button>':''}${canFix()?' <button data-x="pgfix" class="cd-lnk">Correct them</button>':''}</p>`;
   const tools=a=>`<div class="cd-k tl">${!typed(a)&&(a.text||a.kind==='image')?'<button data-x="mkone" class="p">Make a card</button>':''}<button data-x="wbel">Write below</button><button data-x="hbel">Heading below</button><button data-x="mup" aria-label="Move up">↑</button><button data-x="mdn" aria-label="Move down">↓</button>${!typed(a)?'<button data-x="shown">Show on the page</button>':''}${!typed(a)&&a.kind!=='table'&&(a.text||a.kind==='image')?'<button data-x="ednote">Fix words</button>':''}<button data-x="deln" class="d">Delete</button></div>`;
-  function cardView(){const L=cardsL().sort((a,b)=>cKey(a)-cKey(b)),f=find.toLowerCase(),S=L.filter(a=>!f||((a.comment||'')+' '+(a.qt||'')+' '+a.card).toLowerCase().includes(f));
-    if(!L.length)return'<p class="cd-n"><b>No index cards yet.</b></p><p class="cd-n">Take notes first. After a section, choose the few ideas you will use and tap <b>Make a card</b> on those notes.</p>';
-    return`${L.length>7||find?`<input id="cd-q" placeholder="Search your cards" value="${esc(find)}" aria-label="Search your cards">`:''}<div class="cg">${S.map(one).join('')||'<p class="cd-n">No card has those words.</p>'}</div>`}
-  function termList(){const T=terms();return`${T.sort((x,y)=>x.text.localeCompare(y.text)).map(a=>`<button class="ic" data-c="${esc(a.id)}"><span class="h"><b>${esc(a.text)}</b><span data-cnt="${esc(a.id)}"></span></span>${a.comment?`<span class="m">${esc(a.comment)}</span>`:'<span class="b"> </span>'}</button>`).join('')||'<p class="cd-n">No key terms yet.</p><p class="cd-n">Draw a box around a word and choose <b>Key term</b>. Every place it appears lights up.</p>'}<button data-x="addterm" class="cd-add">Type a key term</button>`}
+  const cardView=()=>board();
+  function termList(){const T=terms().sort((x,y)=>x.text.localeCompare(y.text)),TH=[...new Set(T.flatMap(a=>a.th||[]))].sort((x,y)=>x.localeCompare(y)),row=a=>`<button class="ic" data-c="${esc(a.id)}"><span class="h"><b>${esc(a.text)}</b><span data-cnt="${esc(a.id)}"></span></span>${a.comment?`<span class="m">${esc(a.comment)}</span>`:'<span class="b"> </span>'}</button>`;return`${(TH.length?[...TH.map(t=>`<h3 class="og-t">${esc(t)}</h3>`+T.filter(a=>(a.th||[]).includes(t)).map(row).join('')),T.some(a=>!(a.th||[]).length)?'<h3 class="og-t">No theme yet</h3>'+T.filter(a=>!(a.th||[]).length).map(row).join(''):''].join(''):T.map(row).join(''))||'<p class="cd-n">No key terms yet.</p><p class="cd-n">Draw a box around a word and choose <b>Key term</b>. Every place it appears lights up.</p>'}<button data-x="addterm" class="cd-add">Type a key term</button>`}
   async function counts(){const scan=!RD.epub&&await noText();for(const a of terms()){const L=await places(a.text).catch(()=>[]),e=pn.querySelector(`[data-cnt="${CSS.escape(String(a.id))}"]`);if(e)e.textContent=scan?'':`${L.length} place${L.length===1?'':'s'}`}}
   const noText=async()=>{if(!RD.pdf)return false;const N=RD.count;let c=0;for(const n of new Set([1,Math.ceil(N/2),N]))c+=(await unitText(n)).length;return c<80};
   function termView(){const q=termWords(term.text),C=cardsL().filter(a=>hasTerm(a,q)),N=items().filter(a=>!typed(a)&&hasTerm(a,q));
     setTimeout(async()=>{const t=term,e=()=>pn.querySelector('#cd-pl');if(!e())return;if(!RD.epub&&await noText()){if(e())e().innerHTML='<p class="cd-n">This file is a scan, so a term is found only in the passages you have boxed.</p>';return}const L=await places(t.text,n=>{if(e()&&term===t)e().innerHTML=`<p class="cd-n">Looking… ${n} of ${RD.count}</p>`});if(term!==t||!e())return;
-      e().innerHTML=`<span class="cd-l">${L.length} place${L.length===1?'':'s'} in the text, first to last</span>`+L.slice(0,400).map(x=>`<button class="kw" data-go="${x.n}"><b>${esc(fmtPage(pageLabel(x.n)))}</b><span>${esc(x.pre)}<mark>${esc(x.hit)}</mark>${esc(x.post)}</span></button>`).join('')+(L.length>400?`<p class="cd-n">Showing the first 400.</p>`:'')},0);
+      e().innerHTML=`<span class="cd-l">${L.length} place${L.length===1?'':'s'} in the text, first to last</span>`+L.slice(0,400).map(x=>`<button class="kw${RD.epub?' e':''}" data-go="${x.n}"><b>${esc(fmtPage(pageLabel(x.n)))}</b><span>${esc(x.pre)}<mark>${esc(x.hit)}</mark>${esc(x.post)}</span></button>`).join('')+(L.length>400?`<p class="cd-n">Showing the first 400.</p>`:'')},0);
     return`<div class="cd-hd"><button data-x="back">All key terms</button></div><h2>${esc(term.text)}</h2>${term.comment?`<p class="cd-mean">${esc(term.comment)}</p>`:'<p class="cd-n">You have not written what it means here yet.</p>'}<div class="cd-k"><button data-x="edterm">Edit</button><button data-x="delterm" class="d">Delete</button></div>
     ${C.length?`<span class="cd-l">In ${C.length} of your cards</span>${C.map(one).join('')}`:''}${N.length?`<span class="cd-l">In ${N.length} of your notes</span>${N.map(a=>`<button class="kw" data-nn="${esc(a.id)}"><b>${esc(pp(a).replace(/ \(.*/,''))}</b><span>${esc((a.text||a.comment||'').slice(0,150))}</span></button>`).join('')}`:''}<div id="cd-pl"><p class="cd-n">Looking…</p></div>`}
   /* the notebook as plain text with page citations */
@@ -4393,7 +4520,7 @@ const CARDS=(()=>{
   function open(){rv.classList.add('cards');rv.classList.remove('immersive');$('#rpanel').classList.add('hide');pn.classList.remove('hide');view='n';cur=null;mk=null;sel=null;term=null;more=false;find='';tool('box');fit();draw();if(!H)headings().catch(e=>console.warn('headings',e));guessPages().catch(()=>{})}
   function close(){if(!isOpen())return;keepWork();cur=null;mk=null;sel=null;term=null;more=false;ov();rv.classList.remove('cards','cwide');pn.classList.add('hide');if(RD.tool==='box')tool('select');paint();fit();nudge()}
   /* leaving with something written: it is saved, never lost */
-  function keepWork(){if(!isOpen())return;keep();if(mk){if((mk.idea||'').trim())saveCard(true);mk=null}else if(cur&&$('#cd-m')){const a=cur.id&&refAnns().find(x=>x.id===cur.id),ch=a?(cur.mine||'').trim()!==(a.comment||'')||(cur.text||'')!==(a.text||''):!!(cur.mine||'').trim();if(ch&&(cur.kind!=='term'||(cur.text||'').trim()))save()}tidyEmpty();if(typT)commitT()}
+  function keepWork(){if(!isOpen()&&!ix)return;keep();if(mk){if((mk.idea||'').trim())saveCard(true);mk=null}else if(cur&&$('#cd-m')){const a=cur.id&&refAnns().find(x=>x.id===cur.id),ch=a?(cur.mine||'').trim()!==(a.comment||'')||(cur.text||'')!==(a.text||''):!!(cur.mine||'').trim();if(ch&&(cur.kind!=='term'||(cur.text||'').trim()))save()}tidyEmpty();if(typT)commitT()}
   function confirmDrop(then){dialog('<h3>Discard this?</h3><p>What you wrote will be lost.</p>',then);$('#dlgyes').textContent='Discard'}
   const tool=t=>{RD.tool=t;syncRail();hideTool();closePops();try{getSelection().removeAllRanges()}catch{}};
   const fit=()=>{if(RD.pdf&&RD.mode==='page'&&Math.abs(pageWidth()-(RD.pages[0]?.offsetWidth||0))>40)buildPages(RD.n)};
@@ -4401,9 +4528,16 @@ const CARDS=(()=>{
   let bef=null;
   pn.addEventListener('focusin',e=>{const id=e.target.dataset.id;if(!id)return;const a=refAnns().find(x=>String(x.id)===id);bef=a&&{a,c:a.comment||''};if(a&&sel!==a&&typed(a)){sel=a;pn.querySelectorAll('.nt.on,.nq.on').forEach(x=>{x.classList.remove('on');x.querySelector('.tl')?.remove()});const d=e.target.closest('.nt');d.classList.add('on');d.insertAdjacentHTML('beforeend',tools(a))}});
   pn.addEventListener('focusout',e=>{if(!bef||e.target.dataset.id!==String(bef.a.id))return;const a=bef.a,b=bef.c;bef=null;if((a.comment||'')!==b)rec({t:'edit',ref:RD.ref,a,before:{comment:b},after:{comment:a.comment}})});
-  pn.addEventListener('input',e=>{const id=e.target.dataset.id;if(id){const a=refAnns().find(x=>String(x.id)===id);if(a){a.comment=e.target.value;stamp(a);grow(e.target)}return}keep();if(e.target.id==='cd-q'){find=e.target.value;const p=e.target.selectionStart;draw();const q=$('#cd-q');q.focus();q.setSelectionRange(p,p)}});
+  for(const host of[pn,ixEl])host.addEventListener('input',e=>{const id=e.target.dataset.id;if(id){const a=refAnns().find(x=>String(x.id)===id);if(a){a.comment=e.target.value;stamp(a);grow(e.target)}return}keep();if(e.target.id==='cd-q'){find=e.target.value;const p=e.target.selectionStart;draw();const q=$('#cd-q');q.focus();q.setSelectionRange(p,p)}});
   pn.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset.p){e.preventDefault();e.target.click()}if(e.key==='Enter'&&e.target.classList.contains('th')){e.preventDefault();e.target.blur()}});
-  pn.addEventListener('click',async e=>{const b=e.target.closest('button');keep();
+  for(const host of[pn,ixEl])host.addEventListener('click',async e=>{const b=e.target.closest('button');keep();const so=e.target.closest('.cd-so');if(so&&mk)mk.open=e.target.closest('summary')?!so.open:true;
+    if(b){const d=b.dataset;
+      if(d.by){by=d.by;picked.clear();return draw()}if(d.rn)return rename(d.rn);if(d.put)return put(d.put);
+      if(d.br){alter(shown().filter(o=>picked.has(o.a.id)),a=>{a.ts=(a.ts||[]).map(t=>({...t,r:t.r===d.br?'':d.br}))});return draw()}
+      if(d.lb){const tog=n=>{const k=d.lb;if(k==='ts')mk.ts=mk.ts.some(x=>x.t===n)?mk.ts.filter(x=>x.t!==n):[...mk.ts,{t:n,r:''}];else mk[k]=mk[k].includes(n)?mk[k].filter(x=>x!==n):[...mk[k],n];draw()};return d.v?tog(d.v):askName(d.lb,n=>{const has=d.lb==='ts'?mk.ts.some(x=>x.t===n):mk[d.lb].includes(n);has||tog(n)})}
+      if(d.bt){mk.ts=mk.ts.map(t=>t.t===d.bt?{...t,r:t.r===d.v?'':d.v}:t);return draw()}
+      if(d.tt){cur.th=(cur.th||[]).includes(d.tt)?cur.th.filter(x=>x!==d.tt):[...(cur.th||[]),d.tt];return draw()}
+      if(d.c&&(sorting||ix)){const o=shown().find(o=>String(o.a.id)===d.c);if(o){if(sorting){picked.has(o.a.id)?picked.delete(o.a.id):picked.add(o.a.id);return draw()}return make(null,o.a,o.r)}}}
     if(!b){const q=e.target.closest('[data-p]');if(q){const a=refAnns().find(z=>String(z.id)===q.dataset.p);tidyEmpty();sel=sel===a?null:a;draw();if(!flow())paint()}return}
     const x=b.dataset.x;
     if(b.dataset.k){const was=cur.kind;cur.kind=b.dataset.k;if(cur.kind==='term'&&was!=='term'&&!cur.id&&cur.whole&&cur.boxes.length)return redo(false);if(cur.scan&&cur.kind!=='figure'&&!cur.w.length&&!cur.reading&&!cur.err)return readBox(cur.fig);return draw()}
@@ -4413,23 +4547,24 @@ const CARDS=(()=>{
     if(b.dataset.c){const a=refAnns().find(z=>String(z.id)===b.dataset.c);if(!a)return;if(a.card==='term'){term=a;view='t';draw();pn.scrollTop=0;return}return make(null,a)}
     if(b.dataset.nn){const a=refAnns().find(z=>String(z.id)===b.dataset.nn);if(a)openCard(a);return}
     if(b.dataset.go){if(rv.classList.contains('cwide'))wide(false);const n=+b.dataset.go;await jumpTo(n);setTimeout(()=>paint(),500);return}
-    const go=v=>()=>{tidyEmpty();view=v;term=null;find='';draw();pn.scrollTop=0};
-    const A={box(){tool('box');draw()},move(){tool('select');draw()},pv(){epFlip(-1)},nx(){epFlip(1)},close,wide(){wide(!rv.classList.contains('cwide'))},vn:go('n'),vc:go('c'),vt:go('t'),back(){term=null;draw()},
-      whole(){redo(true)},exact(){redo(false)},more(){more=true;tool('box');draw()},nomore(){more=false;draw()},save(){save()},savecard(){save(true)},drop(){const g=()=>{cur=null;more=false;ov();draw()};cur&&!cur.id&&(cur.mine||'').trim()?confirmDrop(g):g()},pgfix:fixPage,
+    const go=v=>()=>{tidyEmpty();sorting=false;picked.clear();view=v;term=null;find='';draw();pn.scrollTop=0};
+    const A={sort(){sorting=!sorting;picked.clear();draw()},ixopen:ixOpen,ixclose:ixClose,putnew(){askName(by,n=>put(n))},aup(){shift(-1)},adn(){shift(1)},ttnew(){askName('th',n=>{cur.th=[...new Set([...(cur.th||[]),n])];draw()})},box(){tool('box');draw()},move(){tool('select');draw()},pv(){epFlip(-1)},nx(){epFlip(1)},close,wide(){wide(!rv.classList.contains('cwide'))},vn:go('n'),vc:go('c'),vt:go('t'),back(){term=null;draw()},
+      whole(){redo(true)},exact(){redo(false)},more(){more=true;tool('box');draw()},nomore(){more=false;draw()},save(){save()},savecard(){save(true)},drop(){const g=()=>{cur=null;more=false;ov();draw()};cur&&!cur.id&&(cur.mine||'').trim()?confirmDrop(g):g()},pgfix(){fixPage()},pguse(){setMap(mapFrom(cur.f.pno,cur.pv.v),RD.ref?.pgtwo);draw()},pgall(){checkAll()},
       lowok(){cur.low=[];draw()},mkone(){make([sel.id])},wbel(){write('t',after(sel))},hbel(){write('h',after(sel))},mup(){move(sel,-1)},mdn(){move(sel,1)},shown(){show(sel)},ednote(){edit(sel)},deln(){const a=sel;sel=null;removeAnn(a);draw()},
       wend(){const L=items();write('t',L.length?after(L[L.length-1]):RD.n*10+.5)},hend(){const L=items();write('h',L.length?after(L[L.length-1]):RD.n*10+.5)},cpnb(){copyText(text())},
       useth(){mk.idea=(mkSrc()[0].comment||'').trim();draw()},ownk(){dialog('<h3>Your own label</h3><p class="muted">Such as: Example, Assumption, Question.</p><input id="mk-k" maxlength="30" aria-label="Label">',()=>{const v=$('#mk-k').value.trim();if(v&&v.toLowerCase()!=='term'){mk.kind=v[0].toUpperCase()+v.slice(1);draw()}});$('#dlgyes').textContent='Use it'},
       mksave(){if(saveCard()){if(mk.id){mk=null;view='c';draw();toast('Saved')}else next()}},mkskip(){next()},mkno(){const g=()=>{const n=mk.made;mk=null;if(n)view='c';draw()};(mk.idea||'').trim()&&!mk.id?confirmDrop(g):g()},
-      mkshow(){const a=refAnns().find(z=>z.id===mk.id);if(saveCard(true)||true){mk=null;show(a)}},mkcopy(){const a=refAnns().find(z=>z.id===mk.id),s=src(a)[0];copyText(`${mk.idea} (${citeWithPage(RD.ref,s?fixed(s)||s.page:a.page,'')})`)},mkdel(){const a=refAnns().find(z=>z.id===mk.id);mk=null;view='c';if(a)removeAnn(a);draw()},
+      mkshow(){const r=mk.r,a=mkA().find(z=>z.id===mk.id);saveCard(true);mk=null;goTo({a,r})},mkcopy(){const a=mkA().find(z=>z.id===mk.id),s=mkSrc()[0];copyText(`${mk.idea} (${citeWithPage(mk.r,s?mk.r===RD.ref&&fixed(s)||s.page:a.page,'')})`)},mkdel(){const r=mk.r,a=mkA().find(z=>z.id===mk.id);mk=null;view='c';if(a){if(r===RD.ref&&RD.doc)removeAnn(a);else{r.annotations=r.annotations.filter(x=>x!==a);r.mod=Date.now();queueAnnFiles(r);markObs([r.id]);changed();toast('Card deleted')}}draw()},
       delterm(){const a=term;term=null;removeAnn(a);draw()},edterm(){edit(term)},addterm(){cur={kind:'term',text:'',mine:'',w:[],boxes:[],f:{text:'',page:pageLabel(RD.n),pno:RD.n,rects:null}};draw();$('#cd-t').focus()},
-      useoff(){setOff(offer.off);draw();toast('Citations now use the printed page numbers')},keepoff(){const k=store.get('galaxy.pgkeep',{});k[RD.doc.id]=1;store.set('galaxy.pgkeep',k);offer=null;draw()}};
+      useoff(){setMap(offer.map,offer.two);draw();toast('Citations now use the printed page numbers')},keepoff(){const k=store.get('galaxy.pgkeep',{});k[RD.doc.id]=1;store.set('galaxy.pgkeep',k);offer=null;draw()}};
     if(A[x])A[x]()});
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&ix&&!$('#dlg').open)ixClose()});
   $('#r-cards').onclick=()=>isOpen()?close():open();
   /* page turned, zoomed or redrawn: the box no longer fits, the chosen words stay */
   const moved=()=>{if(!isOpen())return;if(cur&&cur.box){cur.box=null;cur.boxes=[]}ov();paint();const e=pn.querySelector('[data-x="whole"]');if(e&&cur&&!cur.boxes.length)draw()};
   /* a paper that already has notes gets its headings read, so the reminder works with the panel closed */
   const opened=()=>{const d=RD.doc;setTimeout(()=>{if(RD.doc===d&&!H&&notes().some(a=>a.nb))headings().catch(()=>{})},3000)};
-  return{open,close,openCard,isOpen,paint,moved,draw,nudge,opened,isCard,typed,refresh:()=>{if(isOpen()&&!cur&&!mk&&!busyTyping())draw()},reset(){scanPages.d=null;keepWork();cur=null;mk=null;sel=null;term=null;more=false;offer=null;H=null;ov();cache.clear();rv.classList.remove('cards','cwide');pn.classList.add('hide');$('#cnudge').classList.add('hide');HL('gxsel',[]);HL('gxterm',[])},_:{words,take,shape,get cur(){return cur},places,get H(){return H},text}};
+  return{open,close,openCard,isOpen,paint,moved,draw,nudge,opened,isCard,typed,refresh:()=>{if((ix||isOpen())&&!cur&&!mk&&!busyTyping())draw()},ixOpen,ixClose,reset(){scanPages.d=null;seen.clear();keepWork();cur=null;mk=null;sel=null;term=null;more=false;offer=null;H=null;ov();cache.clear();rv.classList.remove('cards','cwide');pn.classList.add('hide');$('#cnudge').classList.add('hide');HL('gxsel',[]);HL('gxterm',[])},_:{words,take,shape,get cur(){return cur},places,get H(){return H},text}};
 })();
 /*/cards*/
 
@@ -4686,7 +4821,7 @@ PAPER=(()=>{
   addEventListener('popstate',()=>close());
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden'&&saveT){flush();later()}});
   let rs;addEventListener('resize',()=>{if(CV.p){clearTimeout(rs);rs=setTimeout(()=>{if(!CV.p)return;CV.shown='';picture()},200)}});
-  function finish(){const n=spots().length,go=()=>{CV.p.ok=Date.now();touch();toast('Saved. New highlights and citations will use these page numbers.');back()};
+  function finish(){const n=spots().length,go=()=>{CV.p.ok=Date.now();touch();{const r=CV.ref;if(r&&CV.p.src.type==='pdf'&&(r.pgmap||r.pgoff!=null)){r.pgmap=null;r.pgtwo=false;delete r.pgoff;r.mod=Date.now();changed()}}toast('Saved. New highlights and citations will use these page numbers.');back()};
     if(!n)return go();dialog(`<h3>${n} place${n>1?'s are':' is'} still marked “to check”</h3><p>You can finish now and check them later. They stay marked.</p>`,go);$('#dlgyes').textContent='Finish anyway'}
   function menu(){dialog(`<h3>This converted paper</h3><div class="cvmenu"><button id="cvm-ex">Export as a file</button><button id="cvm-im">Import a converted file instead</button><button id="cvm-re">Convert again from the original</button><button class="d" id="cvm-rm">Remove the converted text</button></div><p class="muted">Your original file and your highlights are not touched by any of these.</p>`);
     $('#cvm-ex').onclick=()=>{$('#dlg').close();exportPaper()};$('#cvm-im').onclick=()=>{$('#dlg').close();pick(CV.d,CV.ref)};

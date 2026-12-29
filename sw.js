@@ -4,7 +4,7 @@ const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icon.svg', 'icon-192
 const VENDOR = [
   'vendor/pdfjs/build/pdf.min.js', 'vendor/pdfjs/build/pdf.worker.min.js',
   'vendor/pdfjs/wasm/openjpeg.wasm', 'vendor/pdfjs/wasm/jbig2.wasm', 'vendor/pdfjs/wasm/qcms_bg.wasm',
-  'vendor/pako_inflate.min.js', 'vendor/pdf-lib.min.js'
+  'vendor/pako_inflate.min.js', 'vendor/pdf-lib.min.js', 'vendor/ocr/eng.traineddata'
 ];
 const STATIC_HOSTS = ['cdn.jsdelivr.net', 'cdnjs.cloudflare.com', 'fonts.googleapis.com', 'fonts.gstatic.com'];
 

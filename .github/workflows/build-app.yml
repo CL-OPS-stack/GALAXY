@@ -39,6 +39,7 @@ jobs:
           mkdir -p build/www
           cp index.html manifest.webmanifest sw.js icon.svg icon-192.png icon-512.png build/www/
           cp -r vendor build/www/
+          bash tools/get-ocr.sh build/www
           cd build
           npm init -y > /dev/null
           npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor/filesystem@6 @capacitor/share@6

@@ -29,6 +29,7 @@ jobs:
           mkdir -p build/www
           cp index.html manifest.webmanifest sw.js icon.svg icon-192.png icon-512.png build/www/
           cp -r vendor build/www/
+          bash tools/get-ocr.sh build/www
           cd build
           npm init -y > /dev/null
           npm install @capacitor/core@6 @capacitor/cli@6 @capacitor/android@6 @capacitor/filesystem@6 @capacitor/share@6
@@ -39,6 +40,12 @@ jobs:
           done
           rm -rf android/app/src/main/res/mipmap-anydpi-v26
           npx cap sync android
+
+      - name: Check that words are read from a scanned page
+        run: |
+          pip install playwright > /dev/null
+          python -m playwright install --with-deps chromium > /dev/null
+          python tools/ocr_check.py build/www
 
       # keep the throwaway debug key between test builds, so a new test app installs over the last one
       - uses: actions/cache@v4

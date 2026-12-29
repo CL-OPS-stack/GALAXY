@@ -126,17 +126,12 @@ nav button.on{border-color:var(--acc);color:var(--acc)}
 #rtool button.c{width:34px;height:34px;min-height:34px;padding:0;border-radius:50%;border:2px solid rgba(255,255,255,.7)}
 #rtool button.n{min-height:34px;padding:4px 10px;font-size:14px}
 #rtool .st{min-height:34px;padding:4px 9px;font-size:13px}#rtool .st.on{border-color:var(--acc);color:var(--acc)}#rtool .sep{width:1px;height:26px;background:var(--line)}
-#r-pal{display:flex;gap:8px;align-items:center;padding:6px 10px;background:var(--bg);border-bottom:1px solid var(--line);flex-wrap:wrap}#r-pal.hide{display:none}
-#r-pal button.c{width:32px;height:32px;min-height:32px;padding:0;border-radius:50%;border:2px solid rgba(255,255,255,.5)}#r-pal button.c.on{outline:3px solid var(--acc);outline-offset:2px}
 .rpage svg.ilayer{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;overflow:visible}
 .rpage svg.ilayer polyline{fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
 .rpage .nlayer{position:absolute;inset:0;z-index:4;pointer-events:none}
 .rpage .nlayer .sn{position:absolute;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:4px 4px 12px 4px;pointer-events:auto;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.4);border:1px solid rgba(0,0,0,.25)}
 .tnote{font:14px/1.4 Inter,sans-serif;background:#fff8d6;color:#333;padding:8px 10px;margin:0 0 12px;border-radius:6px;cursor:pointer}
 .rpage .hlayer .ul{opacity:1;mix-blend-mode:normal;background:transparent!important}
-#rview.tool-pen .rpage,#rview.tool-erase .rpage{cursor:crosshair}
-#rview.tool-pen .textLayer,#rview.tool-erase .textLayer{pointer-events:none}
-#rview.tool-pen #rpages{touch-action:none}
 #rview.dark .rpage svg.ilayer{filter:none}
 #rpanel{position:fixed;right:0;top:0;bottom:0;width:min(380px,92vw);z-index:25;background:var(--panel);border-left:1px solid var(--line);overflow:auto;padding:14px}
 #rpanel .it{border-left:6px solid var(--c);padding:6px 10px;margin:8px 0;background:#0e1129;border-radius:6px;font-size:14px;cursor:pointer}
@@ -176,18 +171,13 @@ nav button.on{border-color:var(--acc);color:var(--acc)}
 .ib svg,.rt svg,.fab svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .badge{position:absolute;top:2px;right:0;background:#c0392b;color:#fff;font:600 11px/18px Inter,sans-serif;min-width:18px;height:18px;border-radius:9px;padding:0 4px;text-align:center}
 #rtitle{color:#24433a;font-weight:600;font-size:15px;max-width:34vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:10px}
-#rrail{position:absolute;left:10px;top:70px;z-index:6;display:flex;flex-direction:column;gap:8px;background:#eef4f0;border-radius:32px;padding:8px;box-shadow:0 2px 8px rgba(0,0,0,.12);max-height:calc(100% - 170px);overflow:auto;scrollbar-width:none}
-.rt{width:50px;height:50px;min-height:50px;padding:0;border:0;border-radius:50%;background:#f6e8d2;color:#3b3226;display:grid;place-items:center;flex:none}
-.rt.on{background:#2f6f5e;color:#fff}.rt.hide{display:none}
-#r-cdot{width:24px;height:24px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.35)}
 .pop{position:absolute;z-index:9;background:#eef4f0;border-radius:16px;padding:10px;box-shadow:0 6px 24px rgba(0,0,0,.25);display:flex;gap:8px;flex-wrap:wrap;align-items:center;color:#24433a}
 .pop.hide{display:none}
-#r-pal{left:76px;bottom:150px;max-width:300px}#r-sizepop{left:76px;bottom:96px}#r-sizepop button{background:#f6e8d2;color:#3b3226;border:0}
-#r-pal button.c{width:36px;height:36px;min-height:36px;padding:0;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.25)}#r-pal button.c.on{outline:3px solid #2f6f5e;outline-offset:2px}
+#r-sizepop{right:12px;top:70px}#r-sizepop button{background:#f6e8d2;color:#3b3226;border:0}
 #r-menu{right:10px;top:64px;flex-direction:column;align-items:stretch;min-width:250px}
 #r-menu button{background:transparent;border:0;color:#24433a;display:flex;gap:10px;align-items:center;text-align:left;border-radius:10px}
 #r-menu button svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-#rscroll{position:absolute;inset:0;overflow:auto;padding:70px 12px 96px 84px;-webkit-overflow-scrolling:touch}
+#rscroll{position:absolute;inset:0;overflow:auto;padding:70px 12px 96px;-webkit-overflow-scrolling:touch}
 #rbottom{position:absolute;left:0;right:0;bottom:10px;z-index:6;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none}
 #rbottom>*{pointer-events:auto}
 .chip2{display:flex;gap:6px;align-items:center;background:#eef4f0;border:0;border-radius:18px;padding:4px 12px;min-height:34px;color:#24433a;font-size:13px;box-shadow:0 2px 8px rgba(0,0,0,.12)}
@@ -204,13 +194,12 @@ nav button.on{border-color:var(--acc);color:var(--acc)}
 .textLayer .hit{background:rgba(255,200,0,.55)!important;color:transparent}mark.hit{background:#ffd54f!important}
 .rpage .hlayer .area{opacity:1;mix-blend-mode:normal;background:transparent;border:2px dashed}
 .rpage .arect{position:absolute;border:2px dashed #2f6f5e;background:rgba(47,111,94,.12);z-index:5;pointer-events:none}
-#rview.tool-area .rpage{cursor:crosshair}#rview.tool-area .textLayer{pointer-events:none}#rview.tool-area #rpages{touch-action:none}
 #rview.inkoff svg.ilayer{display:none}
 #rview.dark{background:#121815;color:#dbe7e0}
-#rview.dark .pill,#rview.dark #rrail,#rview.dark .pop,#rview.dark .chip2,#rview.dark .slide,#rview.dark #rtool,#rview.dark #rpanel{background:#1e2823;color:#dbe7e0}
+#rview.dark .pill,#rview.dark .pop,#rview.dark .chip2,#rview.dark .slide,#rview.dark #rtool,#rview.dark #rpanel{background:#1e2823;color:#dbe7e0}
 #rview.dark .ib,#rview.dark #rtitle,#rview.dark #rpno,#rview.dark #r-menu button,#rview.dark .chip2{color:#dbe7e0}#rview.dark .rt{background:#2d3a33;color:#e9dfcf}#rview.dark .rt.on{background:#5ee0d0;color:#062a25}
 #rview.dark #rscroll{background:#121815}
-@media(max-width:700px){#rrail{top:auto;bottom:100px;left:8px;right:8px;flex-direction:row;overflow-x:auto;max-height:none;border-radius:32px}#rscroll{padding:64px 6px 176px}#r-pal,#r-sizepop{left:8px;bottom:170px}#rtitle{max-width:40vw}.slide{width:88vw}.fab{bottom:180px}}
+@media(max-width:700px){#rscroll{padding:64px 6px 176px}#rtitle{max-width:40vw}.slide{width:88vw}.fab{bottom:180px}}
 </style>
 <style>
 #rtext.epubmode{max-width:var(--ep-w,760px);background:var(--ep-bg,#fffdf8);color:var(--ep-fg,#1d1d1d);padding:48px clamp(18px,6vw,72px) 140px;border-radius:6px;box-shadow:0 2px 14px rgba(0,0,0,.18);margin:0 auto 60px}
@@ -233,18 +222,18 @@ nav button.on{border-color:var(--acc);color:var(--acc)}
 #r-epop #ep-zv{min-width:56px;text-align:center;font-size:14px}
 #r-epop .eptog{display:flex;gap:10px;align-items:center;font-size:14px;color:inherit;margin:0}#r-epop .eptog input{width:22px;min-height:22px;flex:none;accent-color:#2f6f5e}
 #rview.dark #r-epop .seg button:not(.sw){background:#2d3a33;color:#e9dfcf}
-#rview.immersive #rtop,#rview.immersive #rrail,#rview.immersive #rbottom,#rview.immersive .fab{opacity:0;pointer-events:none}
-#rtop,#rrail,#rbottom,.fab{transition:opacity .2s}
+#rview.immersive #rtop,#rview.immersive #rbottom,#rview.immersive .fab{opacity:0;pointer-events:none}
+#rtop,#rbottom,.fab{transition:opacity .2s}
 #rview.immersive #rscroll{padding-top:24px}
 @media(max-width:700px){#r-epop{left:8px;right:8px;width:auto;bottom:170px}}
-@media (prefers-reduced-motion:reduce){#rtop,#rrail,#rbottom,.fab{transition:none}}
+@media (prefers-reduced-motion:reduce){#rtop,#rbottom,.fab{transition:none}}
 </style>
 <style>
 #ephead,#epfoot{position:absolute;left:0;right:0;text-align:center;font:12px/1.2 Inter,system-ui,sans-serif;color:var(--ep-fg);opacity:.55;z-index:2;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 70px}
 #ephead{top:14px}#epfoot{bottom:14px}
 #rview:not(.epubui) #ephead,#rview:not(.epubui) #epfoot{display:none}
 #rview.epubui{background:var(--ep-bg);color:var(--ep-fg)}
-#rview.epubui #rrail,#rview.epubui .fab,#rview.epubui #r-undo,#rview.epubui #r-redo,#rview.epubui #r-dark{display:none}
+#rview.epubui .fab,#rview.epubui #r-undo,#rview.epubui #r-redo,#rview.epubui #r-dark{display:none}
 #rview.epubui .eponly{display:grid}#rview:not(.epubui) .eponly{display:none}
 #rview.epubui #rtop{top:0;left:0;right:0;padding:8px;background:var(--ep-bar);box-shadow:0 1px 0 var(--ep-rule)}
 #rview.epubui #rtop .pill{background:transparent;box-shadow:none}
@@ -282,18 +271,7 @@ nav button.on{border-color:var(--acc);color:var(--acc)}
       <button id="r-more" class="ib" data-ic="dots" title="More" aria-label="More"></button>
     </div>
   </div>
-  <div id="rrail">
-    <button class="rt" data-t="highlight" data-ic="highlight" title="Highlight" aria-label="Highlight"></button>
-    <button class="rt" data-t="underline" data-ic="underline" title="Underline" aria-label="Underline"></button>
-    <button class="rt" data-t="strike" data-ic="strike" title="Strikethrough" aria-label="Strikethrough"></button>
-    <button class="rt" id="r-pen" data-t="pen" data-ic="pen" title="Pen" aria-label="Pen"></button>
-    <button class="rt" id="r-area" data-t="area" data-ic="area" title="Capture a figure or table" aria-label="Capture a figure or table"></button>
-    <button class="rt" id="r-erase" data-t="erase" data-ic="erase" title="Eraser" aria-label="Eraser"></button>
-    <button class="rt" id="r-color" title="Colour" aria-label="Colour"><span id="r-cdot"></span></button>
-    <button class="rt" id="r-size" data-ic="size" title="Text size" aria-label="Text size"></button>
-  </div>
   <aside id="cards" class="hide" aria-label="Notebook"></aside><div id="cnudge" class="hide" role="status"></div>
-  <div id="r-pal" class="pop hide"></div>
   <div id="r-epop" class="pop hide"></div>
   <div id="r-sizepop" class="pop hide"><button id="r-zout" aria-label="Smaller">A−</button><span id="r-zval"></span><button id="r-zin" aria-label="Bigger">A+</button></div>
   <div id="r-menu" class="pop hide">
@@ -301,6 +279,7 @@ nav button.on{border-color:var(--acc);color:var(--acc)}
     <button data-m="copyall" data-ic="copy">Copy all annotations</button>
     <button data-m="figures" data-ic="figure">Figures from this book</button>
     <button data-m="ref" data-ic="book">Edit reference details</button>
+    <button data-m="size" data-ic="size">Page size</button>
   </div>
   <div id="ephead"></div><div id="epfoot"></div>
   <div id="rscroll"><div id="rpages"></div><div id="rtext" class="hide"></div></div>
@@ -360,10 +339,10 @@ body.pj #rview,body.pj #ixw,body.pj #cvw{top:56px}body.pj #rpanel{top:56px}
 #ixw .mr,#cards .mr,#pjw-l .mr{display:block;width:100%;margin:0 0 10px;color:var(--acc)}.say{display:block!important;margin:0 0 10px!important}.say span{display:block;font-size:14px;color:var(--acc);margin-bottom:4px}#ixw textarea[data-say]{width:100%;font-size:15px;min-height:62px}.og-w.gap .og{flex-basis:300px}.gi{margin:0 0 12px}.gi .ic{margin-bottom:0!important}.gi .gp{display:block;width:100%;text-align:left;background:#f4f5fc!important;color:#1b1f3d!important;border:0!important;border-radius:4px;padding:10px 12px!important}.gp b,.gp span{display:block;overflow-wrap:anywhere}.gp span{font-size:14px;margin-top:4px;color:#3f467a}.gp i{font-style:normal;font-weight:600;color:#0a5d54}.gp textarea{margin-top:8px}#ixw .gi .sk{min-height:44px!important;border:0;background:none;color:var(--dim);font-size:14px;padding:2px 4px!important}.sayu{display:block;width:100%;text-align:left;margin:0 0 8px;border:1px solid var(--acc)}.sayu b{display:block;font-size:13px;color:var(--acc)}.sayu span{overflow-wrap:anywhere;font-weight:400}#ixw .cd-lnk{border:0;background:none;padding:0;color:var(--acc);text-decoration:underline}
 #pjw-d{counter-reset:fn}#pjw-d a.fn{counter-increment:fn;font-size:0;border:0;padding:4px 1px;user-select:all}#pjw-d a.fn::after{content:counter(fn);font:600 13px Inter,sans-serif;vertical-align:super;color:#0a5d54}#pjw-d a.hit::after{background:#5ee0d0}#pjw-f{max-width:816px;margin:0 auto;background:#fff;color:#1a1a1a;padding:0 clamp(28px,9%,90px) 60px}#pjw-f.hide{display:none}#pjw-f::before{content:'';display:block;width:150px;border-top:1px solid #777;margin-bottom:10px}#pjw-f button{display:block;width:100%;text-align:left;border:0;background:none;color:#1a1a1a;font:16px/1.4 'EB Garamond',Georgia,serif;padding:6px 0;min-height:44px;overflow-wrap:anywhere}#pjw-g:has(#pjw-f:not(.hide)) #pjw-d{min-height:560px;padding-bottom:40px}#pjw-x [aria-pressed=true]{color:var(--acc)}#pjw-t sup{font-size:11px}
 #pjw-l .cd-k button{padding:4px 12px}#pjwr .cd-by{display:flex;overflow-x:auto;scrollbar-width:none;gap:6px;margin:4px -14px 8px;padding:0 14px}#pjwr .cd-by::-webkit-scrollbar{display:none}#pjwr .cd-by button{flex:none}#pjw-x{position:absolute;z-index:5;min-width:200px;max-width:92%;max-height:65%;overflow:auto;background:var(--panel);border:1px solid var(--acc);border-radius:12px;padding:6px}#pjw-x.hide{display:none}#pjw-x button{display:block;width:100%;text-align:left;border:0;background:none;color:var(--ink);padding:6px 12px;overflow-wrap:anywhere}#pjw-x p{margin:8px 12px;color:var(--dim);max-width:260px}#pjw-x .k-h1{font-size:22px;font-weight:700}#pjw-x .k-h2{font-size:18px;font-weight:700}#pjw-x .k-h3{font-style:italic;font-weight:600}#pjw-x .k-q{padding-left:30px}#pjw-x .o-h1{font-weight:700}#pjw-x .o-h2{padding-left:26px}#pjw-x .o-h3{padding-left:42px;color:var(--dim)}#pjw-t svg{display:block;margin:0 auto}#pjw-k{min-width:100px!important;border:1px solid var(--line)!important}#pjw-d h3{font:italic 600 19px/1.35 'EB Garamond',Georgia,serif;color:#1a1a1a;margin:18px 0 8px}#pjwr .cd-by button{padding:4px 11px}#pjwr .cd-by [aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#04201c;font-weight:600}
-.thn{color:var(--acc);font-size:14px;padding:0 0 8px 14px}.ic .tg.nm2{color:#5a6296}.shr>button{width:100%;text-align:left;margin:0 0 8px;padding:8px 12px!important}.shr .lkr{margin-left:12px}.lkr button{min-height:44px}#pj-a{max-height:46vh;overflow:auto;margin-top:8px}#pj-a label{align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);margin:0}#pj-a small{display:block;color:var(--dim)}#pj-a label.hide{display:none}
+.arh{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;margin:14px 0 8px;padding:8px 10px;border-left:3px solid var(--acc);background:#1c2350}.arh b{flex:1 1 60%;overflow-wrap:anywhere}.arh span{font-size:14px;color:var(--acc)}.arh.no{border-left-color:#ff7a6b}.arh.no span{color:#ff9d90}#ixw .arh button,#cards .arh button{margin-left:auto;border:0;background:none;color:var(--acc);padding:2px 4px;text-decoration:underline}.tr{padding:10px 0;border-bottom:1px solid var(--line)}.tr .cd-k{margin-top:6px}#dlg .cd-k{display:flex;flex-wrap:wrap;gap:6px}#dlg .cd-k button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#04201c;font-weight:600}.thn{color:var(--acc);font-size:14px;padding:0 0 8px 14px}.ic .tg.nm2{color:#5a6296}.shr>button{width:100%;text-align:left;margin:0 0 8px;padding:8px 12px!important}.shr .lkr{margin-left:12px}.lkr button{min-height:44px}#pj-a{max-height:46vh;overflow:auto;margin-top:8px}#pj-a label{align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line);margin:0}#pj-a small{display:block;color:var(--dim)}#pj-a label.hide{display:none}
 #cards .kw.e{grid-template-columns:minmax(0,1fr);gap:2px}
 #cards .kw{display:grid;grid-template-columns:62px minmax(0,1fr);gap:8px;width:100%;text-align:left;border:0;border-bottom:1px solid var(--line);border-radius:0;background:none;padding:8px 0;font-size:15px;line-height:1.4}.kw b{color:var(--hot);font-weight:600}.kw mark{background:#ffd27a;color:#111;border-radius:2px;padding:0 2px}
-@media(max-width:900px){#cards{top:auto;left:0;width:auto;height:46%;border-left:0;border-top:2px solid var(--line)}#rview.cards #rscroll{right:0;bottom:46%}#rview.cards #rtop{right:8px}#rview.cards #rbottom{right:0;bottom:calc(46% + 10px)}#rview.cards .fab{right:16px;bottom:calc(46% + 16px)}#rview.cards #ephead,#rview.cards #epfoot{right:0}#rview.cards #epfoot{bottom:calc(46% + 14px)}#rview.cards .slide{width:min(560px,72vw)}#rview.cards #rrail{max-height:calc(54% - 90px)}#rview.cards #cnudge{left:50%;bottom:calc(46% + 80px)}#rview.cwide #cards{height:auto;top:0}#rview.cwide .cg{columns:1}}
+@media(max-width:900px){#cards{top:auto;left:0;width:auto;height:46%;border-left:0;border-top:2px solid var(--line)}#rview.cards #rscroll{right:0;bottom:46%}#rview.cards #rtop{right:8px}#rview.cards #rbottom{right:0;bottom:calc(46% + 10px)}#rview.cards .fab{right:16px;bottom:calc(46% + 16px)}#rview.cards #ephead,#rview.cards #epfoot{right:0}#rview.cards #epfoot{bottom:calc(46% + 14px)}#rview.cards .slide{width:min(560px,72vw)}#rview.cards #cnudge{left:50%;bottom:calc(46% + 80px)}#rview.cwide #cards{height:auto;top:0}#rview.cwide .cg{columns:1}}
 </style>
 <!--/cards-->
 <div id="ixw" class="hide" aria-label="Index cards from all papers"></div>
@@ -1841,12 +1820,12 @@ async function openDoc(d){
       RD.epub=isClip(d.name)?await openHtmlData(blob):await openEpubData(blob);RD.epub.titles=[];if(!RD.epub.clip)epPageWait(RD.epub);RD.count=RD.epub.spine.length;RD.pdf=null;RD.mode='text';const m=RD.epub.meta;
       if(m.title)$('#rtitle').textContent=m.title;
       if(!RD.ref){const g=guessRef({name:(m.title||d.name)+'.epub'},{doi:'',first:[m.title,...m.creators].join(' ')});if(g){RD.ref=g;g.readerDoc=d.id;if(d.path&&!g.pdf)g.pdf=d.path;saveLib()}}
-      $('#r-mode').classList.add('hide');$('#r-pen').classList.add('hide');$('#r-area').classList.add('hide');$('#rpages').classList.add('hide');$('#rtext').classList.remove('hide');$('#rtext').classList.add('epubmode');$('#rscroll').classList.add('textmode','epub');$('#rtext').style.zoom=RD.ezoom||1;
+      $('#r-mode').classList.add('hide');$('#rpages').classList.add('hide');$('#rtext').classList.remove('hide');$('#rtext').classList.add('epubmode');$('#rscroll').classList.add('textmode','epub');$('#rtext').style.zoom=RD.ezoom||1;
       RD.n=rpos()[d.id]?.n||1;$('#r-ink').classList.add('hide');applyEp();RD.dark=EP.theme==='night'||EP.theme==='black';$('#rview').classList.toggle('dark',RD.dark);$('#r-dark').classList.toggle('on',RD.dark);
       $('#rview').classList.add('epubui','immersive');if(!store.get('galaxy.eptip',false)){store.set('galaxy.eptip',true);setTimeout(()=>dialog('<h3>Annotating this book</h3><p>• <b>Select text</b> (long-press) to highlight, underline, strike, copy or add a note.</p><p>• <b>Tap a picture or table</b> to save it as a figure.</p><p>• <b>Tap the middle</b> of the page for the toolbar: notes, highlights list, search, contents and Aa settings.</p><p>• <b>Tap a highlight</b> to change or delete it.</p>'),600)}$('#rview').classList.toggle('eppages',EPM());
       if(EPM()){$('#rtext').style.zoom='';await epLoad(RD.n,rpos()[d.id]?.f||0)}else buildText();showPno();renderPal();setTimeout(upgradeAnchors,1200);return;
     }
-    RD.epub=null;$('#rview').classList.remove('epubui','eppages','immersive');$('#r-ink').classList.remove('hide');$('#r-mode').classList.remove('hide');$('#r-pen').classList.remove('hide');$('#r-area').classList.remove('hide');$('#rtext').classList.remove('epubmode');$('#rscroll').classList.remove('epub');$('#rtext').style.zoom='';
+    RD.epub=null;$('#rview').classList.remove('epubui','eppages','immersive');$('#r-mode').classList.remove('hide');$('#rtext').classList.remove('epubmode');$('#rscroll').classList.remove('epub');$('#rtext').style.zoom='';
     RD.L=await pdfjs();try{RD.task?.destroy()}catch{}
     RD.task=RD.L.getDocument({worker:await pdfWorker(),data:new Uint8Array(await blob.arrayBuffer()),cMapUrl:PDFJS_BASE+'cmaps/',cMapPacked:true,standardFontDataUrl:PDFJS_BASE+'standard_fonts/',wasmUrl:PDFJS_BASE+'wasm/'});RD.pdf=await RD.task.promise;
     RD.labels=await RD.pdf.getPageLabels().catch(()=>null);RD.count=RD.pdf.numPages;
@@ -1982,7 +1961,7 @@ function saveSel(ci,comment){
   if(RD.mode==='page'){const pd=el.closest('.rpage');if(!pd)return;n=+pd.dataset.n;const pr=pd.getBoundingClientRect();
     rects=mergeRects([...s.range.getClientRects()].filter(q=>q.width>1&&q.height>1&&q.top+q.height/2>=pr.top&&q.top+q.height/2<=pr.bottom).map(q=>[(q.left-pr.left)/pr.width,(q.top-pr.top)/pr.height,q.width/pr.width,q.height/pr.height]))}
   else{const tp=el.closest('.tpage');if(!tp)return;n=+tp.dataset.n}
-  addAnnotations(r,[{kind:'highlight',src:'reader',style:RD.style,page:rects&&rects[0]?pageAt(n,rects[0][0]+rects[0][2]/2):RD.epub&&!RD.epub.clip?epPageOf2(RD.epub,n,el.closest('.tpage'),s.range.startContainer):pageLabel(n),pno:n,text:s.text,comment:comment||'',color:col.hex,rects}]);rec({t:'add',ref:r,a:lastAdded(r)});
+  addAnnotations(r,[{kind:'highlight',src:'reader',style:RD.epub?RD.style:'highlight',page:rects&&rects[0]?pageAt(n,rects[0][0]+rects[0][2]/2):RD.epub&&!RD.epub.clip?epPageOf2(RD.epub,n,el.closest('.tpage'),s.range.startContainer):pageLabel(n),pno:n,text:s.text,comment:comment||'',color:col.hex,rects}]);rec({t:'add',ref:r,a:lastAdded(r)});
   try{getSelection().removeAllRanges()}catch{}RD.sel=null;hideTool();
   if(RD.mode==='page')drawHL(n);else fillText($(`#rtext .tpage[data-n="${n}"]`),true);
   changed();toast(`Saved · ${col.label} · ${locText(n)}`);
@@ -2032,10 +2011,10 @@ function touchRef(){const r=RD.ref;if(!r)return;r.mod=Date.now();queueAnnFiles(r
 $('#rpages').addEventListener('click',e=>{
   const s=getSelection();if(s&&!s.isCollapsed)return;const pd=e.target.closest('.rpage');if(!pd)return;
   const[x,y]=ptOf(e,pd),n=+pd.dataset.n;
-  if(RD.tool==='pen'||RD.tool==='box')return;
+  if(RD.tool==='box')return;
   const sn=e.target.closest('.sn');const a=sn?refAnns().find(z=>String(z.id)===sn.dataset.nid):hitAnn(n,x,y,pd);
-  if(RD.tool==='erase'){if(a)removeAnn(a);return}
-  if(a&&a.kind!=='ink')editAnn(a);
+  if(a&&a.kind==='ink'){dialog('<h3>Delete this drawing?</h3><p>Undo brings it back while the paper is open.</p>',()=>removeAnn(a));$('#dlgyes').textContent='Delete';return}
+  if(a)editAnn(a);
 });
 $('#rscroll').addEventListener('click',e=>{
   if(RD.mode!=='text'||RD.tool!=='select'||e.target.closest('mark,img,a,button,input,.tnote,.elink,textarea'))return;const sel=getSelection();if(sel&&!sel.isCollapsed)return;
@@ -2045,7 +2024,6 @@ $('#rscroll').addEventListener('click',e=>{
 });
 $('#rtext').addEventListener('click',e=>{
   if(RD.tool==='box')return;
-  if(RD.tool==='erase'){const m=e.target.closest('mark[data-id],.tnote');if(m){const a=refAnns().find(x=>String(x.id)===(m.dataset.id||m.dataset.nid));if(a)removeAnn(a)}return}
   if(RD.epub&&RD.tool==='select'){const sel=getSelection(),fig=e.target.closest('.epubc img,.epubc svg,.epubc table');if(fig&&(!sel||sel.isCollapsed)&&!e.target.closest('.elink')){const sv=fig.closest('svg')||fig;epubFigure(sv.tagName.toLowerCase()==='svg'&&sv.querySelector('image')?sv:fig);return}}
   const tn=e.target.closest('.tnote');if(tn){const a=refAnns().find(x=>String(x.id)===tn.dataset.nid);if(a)editAnn(a);return}
   const L=e.target.closest('.elink');if(L&&RD.epub){const h=L.dataset.href;if(/^https?:/i.test(h)){window.open(h,'_blank','noopener');return}epubNote(h).then(ok=>{if(ok)return;const i=RD.epub.spine.findIndex(x=>x.href===h.split('#')[0]);if(i>=0){const tp=$(`#rtext .tpage[data-n="${i+1}"]`);fillText(tp).then(()=>$('#rscroll').scrollTop=tp.offsetTop-10)}});return}
@@ -2112,23 +2090,9 @@ const IC={card:'M3 5h18v14H3zM3 9.5h18M7 13h10M7 16h6',back:'M15 18l-6-6 6-6',un
 const svgI=k=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[k]}"/></svg>`;
 $$('[data-ic]').forEach(b=>b.insertAdjacentHTML('afterbegin',svgI(b.dataset.ic)));
 RD.tool='select';RD.style=store.get('galaxy.rstyle','highlight');RD.ci=store.get('galaxy.rci',0);RD.hist=[];RD.fut=[];RD.inkOff=false;
-const TEXT_T=['highlight','underline','strike'];
-function syncRail(){$$('#rrail .rt[data-t]').forEach(b=>b.classList.toggle('on',RD.tool==='select'?b.dataset.t===RD.style:b.dataset.t===RD.tool));
-  ['pen','erase','area','box'].forEach(x=>$('#rview').classList.toggle('tool-'+x,RD.tool===x));$('#r-cdot').style.background=PC(RD.ci).hex||'#ffd400'}
-function setTool(t){
-  if(TEXT_T.includes(t)){RD.style=t;store.set('galaxy.rstyle',t);RD.tool='select'}else RD.tool=RD.tool===t?'select':t;
-  syncRail();hideTool();closePops();try{getSelection().removeAllRanges()}catch{}
-  const tip={pen:'Pen: draw on the page. Tap the pen again to scroll.',erase:'Eraser: tap a highlight, note, drawing or figure to remove it.',area:'Figure: drag a box around a figure or table.'}[RD.tool];
-  if(tip)toast(tip);else if(TEXT_T.includes(t))toast(`${t[0].toUpperCase()+t.slice(1)}: select text, then pick a colour`);
-}
-function closePops(except){['#r-pal','#r-sizepop','#r-menu','#r-epop'].forEach(p=>{if(p!==except)$(p).classList.add('hide')})}
-function renderPal(){if(RD.ci>=P().length)RD.ci=0;$('#rbadge')&&$('#rbadge').classList.toggle('hide',true||statusOf(RD.ref));$('#r-pal').innerHTML=P().map((c,i)=>`<button class="c${i===RD.ci?' on':''}" data-pc="${i}" title="${esc(c.label)}" aria-label="${esc(c.label)}" style="background:${esc(c.hex)}"></button>`).join('')+`<span style="font-size:13px;width:100%">${esc(lib.colors[RD.ci].label)} · used by pen, notes and figures</span>`;syncRail()}
-$('#r-pal').onclick=e=>{const b=e.target.closest('button[data-pc]');if(!b)return;RD.ci=+b.dataset.pc;store.set('galaxy.rci',RD.ci);renderPal()};
-$('#rrail').onclick=e=>{const b=e.target.closest('.rt');if(!b)return;
-  if(b.id==='r-color'){closePops('#r-pal');$('#r-pal').classList.toggle('hide');return}
-  if(b.id==='r-size'&&RD.epub){closePops('#r-epop');renderEpop();$('#r-epop').classList.toggle('hide');return}
-  if(b.id==='r-size'){closePops('#r-sizepop');$('#r-zval').textContent=RD.epub?Math.round((RD.ezoom||1)*100)+'%':RD.mode==='text'?RD.tfont+'px':Math.round(RD.zoom*100)+'%';$('#r-sizepop').classList.toggle('hide');return}
-  const t=b.dataset.t;if(RD.epub&&(t==='pen'||t==='area'))return toast('This tool works on PDF pages');if(RD.mode==='text'&&(t==='pen'||t==='area'))return toast('Switch back to page view for this tool');setTool(t)};
+function syncRail(){$('#rview').classList.toggle('tool-box',RD.tool==='box')}
+function closePops(except){['#r-sizepop','#r-menu','#r-epop'].forEach(p=>{if(p!==except)$(p).classList.add('hide')})}
+function renderPal(){if(RD.ci>=P().length)RD.ci=0;$('#r-ink').classList.toggle('hide',!!RD.epub||!refAnns().some(a=>a.kind==='ink'))}
 ['#r-zin','#r-zout'].forEach(id=>$(id).addEventListener('click',()=>setTimeout(()=>$('#r-zval').textContent=RD.epub?Math.round((RD.ezoom||1)*100)+'%':RD.mode==='text'?RD.tfont+'px':Math.round(RD.zoom*100)+'%',50)));
 $('#r-more').onclick=()=>{closePops('#r-menu');$('#r-menu').classList.toggle('hide')};
 $('#rscroll').addEventListener('pointerdown',()=>closePops(),true);
@@ -2196,22 +2160,9 @@ function citeWithPage(r,page,text){const st=store.get('galaxy.style','turabian')
   if(isLegal(r)){const q=text&&squash(text).slice(0,120),pv=q&&q.length>6&&(r.annotations||[]).filter(isProv).find(p=>squash(p.text).includes(q));return pv?provCite(r,pv).replace(/\.$/,''):plainT(phCite(r,{form:'full'}))}
   if(st==='turabian'||st==='ph')return plainT(tShort(r,page)).replace(/\.[”"]?$/,m=>m.length>1?'”':'');if(st==='ieee')return plainT(intext(r,st,1));
   const c=plainT(intext(r,st,1)),pg=fmtPage(page);return pg?c.replace(/\)$/,`, ${pg})`):c}
-/* figures (area capture) */
-let box=null;
-$('#rpages').addEventListener('pointerdown',e=>{if(RD.tool!=='area')return;const pd=e.target.closest('.rpage');if(!pd||pd.dataset.r!=='1')return;e.preventDefault();
-  const d=document.createElement('div');d.className='arect';pd.appendChild(d);box={pd,d,a:ptOf(e,pd),b:ptOf(e,pd)};try{pd.setPointerCapture(e.pointerId)}catch{}});
-$('#rpages').addEventListener('pointermove',e=>{if(!box)return;box.b=ptOf(e,box.pd);const[x1,y1]=box.a,[x2,y2]=box.b;Object.assign(box.d.style,{left:Math.min(x1,x2)*100+'%',top:Math.min(y1,y2)*100+'%',width:Math.abs(x2-x1)*100+'%',height:Math.abs(y2-y1)*100+'%'})});
-async function endBox(){if(!box)return;const{pd,d,a,b}=box;box=null;d.remove();const x=Math.min(a[0],b[0]),y=Math.min(a[1],b[1]),w=Math.abs(b[0]-a[0]),h=Math.abs(b[1]-a[1]);if(w<.03||h<.02)return;
-  const c=pd.querySelector('canvas,img.pimg'),cw=c.naturalWidth||c.width,ch=c.naturalHeight||c.height,o=document.createElement('canvas');o.width=Math.round(w*cw);o.height=Math.round(h*ch);o.getContext('2d').drawImage(c,x*cw,y*ch,o.width,o.height,0,0,o.width,o.height);
-  const b64=o.toDataURL('image/png').split(',')[1],jpg=await figJpeg(o.toDataURL('image/png')),n=+pd.dataset.n,r=ensureRef(),id=uid(),file=`${r.key}-p${String(pageLabel(n)).replace(/\W+/g,'')}-${id.slice(-5)}.png`;
-  const rect=[x,y,w,h].map(v=>+v.toFixed(4));
-  if(ready()){const p=`${vaultPath()}/attachments/${file}`;await qPut(p,{path:p,base64:b64})}
-  addAnnotations(r,[{kind:'image',src:'reader',page:pageLabel(n),pno:n,text:'',comment:'',color:PC(RD.ci).hex,rect,img:file,data:jpg,thumb:o.width*o.height<250000?b64:''}]);rec({t:'add',ref:r,a:lastAdded(r)});
-  changed();drawHL(n);setTool('area');
-  dialog(`<h3>Figure saved · ${esc(locText(n))}</h3><img src="data:image/png;base64,${b64}" style="max-width:100%;border-radius:6px;background:#fff"><label>Caption or note (optional)</label><textarea id="fignote"></textarea>`,()=>{const a=lastAdded(r),t=$('#fignote').value.trim();if(t){const before={comment:a.comment};a.comment=t;rec({t:'edit',ref:r,a,before,after:{comment:t}});touchRef()}});}
-$('#rpages').addEventListener('pointerup',endBox);$('#rpages').addEventListener('pointercancel',endBox);
 /* more menu */
 $('#r-menu').onclick=async e=>{const b=e.target.closest('button[data-m]');if(!b)return;closePops();const r=RD.ref;
+  if(b.dataset.m==='size'){$('#r-zval').textContent=RD.epub?Math.round((RD.ezoom||1)*100)+'%':RD.mode==='text'?RD.tfont+'px':Math.round(RD.zoom*100)+'%';$('#r-sizepop').classList.remove('hide');return}
   if(b.dataset.m==='ref'){detailsDialog(RD.doc,x=>{RD.ref=x;renderPal();$('#rtitle').textContent=x.title||$('#rtitle').textContent});return}
   if(!r||!(r.annotations||[]).length)return toast('No annotations in this book yet');
   await ensureFigData([r]);const md=`# ${r.title}\n${plainT(fmt(r,store.get('galaxy.style','turabian'),1))}\n\n${hlMd(r)}\n`;
@@ -2227,19 +2178,6 @@ function hitAnn(n,x,y,pd){
     ||A.find(a=>a.rects&&a.rects.some(r=>x>=r[0]&&x<=r[0]+r[2]&&y>=r[1]-.004&&y<=r[1]+r[3]+.004))
     ||A.find(a=>a.kind==='image'&&a.rect&&x>=a.rect[0]&&x<=a.rect[0]+a.rect[2]&&y>=a.rect[1]&&y<=a.rect[1]+a.rect[3]));
 }
-let stroke=null;
-$('#rpages').addEventListener('pointerdown',e=>{
-  if(RD.tool!=='pen')return;const pd=e.target.closest('.rpage');if(!pd||pd.dataset.r!=='1')return;e.preventDefault();
-  const svg=pd.querySelector('svg.ilayer'),pl=document.createElementNS('http://www.w3.org/2000/svg','polyline');
-  pl.setAttribute('stroke',PC(RD.ci).hex);pl.setAttribute('class','live');svg.appendChild(pl);
-  stroke={pd,pl,pts:[ptOf(e,pd)],n:+pd.dataset.n};try{pd.setPointerCapture(e.pointerId)}catch{}
-});
-$('#rpages').addEventListener('pointermove',e=>{if(!stroke)return;const p=ptOf(e,stroke.pd),l=stroke.pts[stroke.pts.length-1];
-  if(Math.hypot(p[0]-l[0],p[1]-l[1])<.002)return;stroke.pts.push(p);stroke.pl.setAttribute('points',stroke.pts.map(q=>q.join(',')).join(' '))});
-const endStroke=()=>{if(!stroke)return;const s=stroke;stroke=null;s.pl.remove();if(s.pts.length<2)return;
-  const r=ensureRef();addAnnotations(r,[{kind:'ink',src:'reader',page:pageLabel(s.n),pno:s.n,text:'',comment:'',color:PC(RD.ci).hex,points:s.pts}]);rec({t:'add',ref:r,a:lastAdded(r)});changed();drawHL(s.n)};
-$('#rpages').addEventListener('pointerup',endStroke);$('#rpages').addEventListener('pointercancel',endStroke);
-
 renderPal();
 
 /* ---------- EPUB: unzip, parse, clean, render as reflowed chapters ---------- */
@@ -3421,9 +3359,9 @@ const CARDS=(()=>{
   async function show(a){if(rv.classList.contains('cwide'))wide(false);const s=isCard(a)?src(a)[0]||a:a;if(typed(s)||(!s.pno&&!s.page))return toast('This has no place in the paper');sel=s;if(!s.card)view='n';draw();reveal(s);const n=s.pno||pnum(s.page);await jumpTo(n);if(flow()){const m=$(`#rtext mark[data-id="${CSS.escape(String(s.id))}"]`);if(m)revealEl(m)}else{const d=RD.pages[n-1],y=(s.rects&&s.rects[0]?s.rects[0][1]:s.rect?s.rect[1]:0);if(d)sc.scrollTop=d.offsetTop+y*d.offsetHeight-sc.clientHeight*.22;paint()}}
   /* --- making index cards out of notes --- */
   let mk=null;
-  function make(ids,c,rf){tidyEmpty();cur=null;ov();mk=c?{r:rf||RD.ref,ids:c.from||[],i:0,id:c.id,kind:c.card,idea:c.comment||'',one:true,th:[...(c.th||[])],ar:[...(c.ar||[])],ts:(c.ts||[]).map(x=>({...x}))}:{r:RD.ref,q:ids,i:0,kind:'Claim',idea:'',one:ids.length===1,made:0,th:[],ar:[],ts:[]};view=c?'c':view;draw();pn.scrollTop=0;if(!c&&!rv.classList.contains('cwide'))$('#mk-i')?.focus({preventScroll:true})}
+  function make(ids,c,rf){tidyEmpty();cur=null;ov();mk=c?{r:rf||RD.ref,ids:c.from||[],i:0,id:c.id,kind:c.card,idea:c.comment||'',one:true,th:[...(c.th||[])],ar:[...(c.ar||[])],ts:(c.ts||[]).map(x=>({...x})),had:(c.ar||[]).length}:{r:RD.ref,q:ids,i:0,kind:'Claim',idea:'',one:ids.length===1,made:0,th:[],ar:[],ts:[]};view=c?'c':view;draw();pn.scrollTop=0;if(!c&&!rv.classList.contains('cwide'))$('#mk-i')?.focus({preventScroll:true})}
   const mkA=()=>(mk.r?.annotations||[]),mkSrc=()=>mk.id?mk.ids.map(i=>mkA().find(a=>a.id===i)).filter(Boolean):[mkA().find(a=>a.id===mk.q[mk.i])].filter(Boolean);
-  function saveCard(quiet){const idea=(mk.idea||'').trim(),kind=(mk.kind||'').trim()||'Claim',so={th:mk.th||[],ar:mk.ar||[],ts:mk.ts||[]};if(!idea){if(!quiet)toast('Write the idea in your own words first');return false}
+  function saveCard(quiet){const idea=(mk.idea||'').trim(),kind=(mk.kind||'').trim()||'Claim',so={th:mk.th||[],ar:mk.ar||[],ts:mk.ts||[]};if(so.ar.length)inherit(so,theses());else if(mk.had)so.ts=[];if(!idea){if(!quiet)toast('Write the idea in your own words first');return false}
     if(mk.id){const a=mkA().find(x=>x.id===mk.id);if(a){const g=o=>({comment:o.comment,card:o.card,th:o.th||[],ar:o.ar||[],ts:o.ts||[]}),before=g(V(a)),after={comment:idea,card:kind,...so},pjx=ix&&ix.pj;if(JSON.stringify(before)!==JSON.stringify(after)){if(pjx){const v=clone(keep5(V(a)));Object.assign(v,{card:kind,...so});a.comment=idea;sortTo(a,v)}else Object.assign(a,after);a.m=Math.max(Date.now(),(a.m||0)+1);const r=mk.r;if(r===RD.ref&&!pjx)rec({t:'edit',ref:r,a,before,after});r.mod=Date.now();queueAnnFiles(r);markObs([r.id]);changed()}}}
     else{const s=mkSrc()[0];if(!s)return false;add({kind:'note',card:kind,comment:idea,text:'',page:s.page||'',from:[s.id],qt:(s.text||'').slice(0,1200),...so});mk.made++}
     return true}
@@ -3456,7 +3394,7 @@ const CARDS=(()=>{
   const everyCard=()=>lib.refs.filter(inIt).flatMap(r=>(r.annotations||[]).filter(isCard).map(a=>({a:V(a),r}))),shown=()=>ix?everyCard():cardsL().map(a=>({a,r:RD.ref}));
   const byId=()=>new Map(everyCard().map(o=>[String(o.a.id),o]));
   /* long lists open in parts */
-  const PART=25,MANY=30;let grown={},wideG=0;const part=(k,L,f)=>{const n=PART+(grown[k]||0);return L.slice(0,n).map(f).join('')+(L.length>n?`<button class="mr" data-gr="${esc(k)}">Show more (${L.length-n} left)</button>`:'')};
+  const PART=25,MANY=30;let grown={},wideG=0;const part=(k,L,f)=>{const n=PART+(grown[k]||0);return L.slice(0,n).map((x,j)=>f(x,j,L)).join('')+(L.length>n?`<button class="mr" data-gr="${esc(k)}">Show more (${L.length-n} left)</button>`:'')};
   const where=o=>{const s=from(o)[0],p=s?s.page:o.a.page;return[paper(o.r),fmtPage(p)].filter(Boolean).join(', ')};
   /* cards sorted into the same place are connected: kind of place -> name -> cards */
   const PLACE=[['ar','argument'],['th','theme'],['ts','thesis']];
@@ -3474,18 +3412,20 @@ const CARDS=(()=>{
       const R=L.filter(o=>!met.has(String(o.a.id))).sort(inPaper);
       return[...M.sort((x,y)=>PLACE.findIndex(z=>z[0]===x.k)-PLACE.findIndex(z=>z[0]===y.k)||y.p-x.p),...(R.length?[{n:'Not connected yet',none:true,L:R}]:[])]}
     if(by==='page'){if(!ix)return[{n:'',L:L.sort(inPaper)}];const m=new Map();for(const o of L.sort(inPaper)){if(!m.has(o.r))m.set(o.r,[]);m.get(o.r).push(o)}return[...m].map(([r,L])=>({n:r.title,sub:paper(r),L}))}
-    const o=names(by).map(n=>({n,L:L.filter(x=>labels(x.a,by).includes(n)).sort(by==='ar'?inArg(n):by==='ts'?(x,y)=>BEAR.indexOf(bear(x.a,n))-BEAR.indexOf(bear(y.a,n))||inPaper(x,y):inPaper)})).filter(g=>g.L.length||g.n===by);
+    if(by==='ts')return thesisGroups(L);
+    const o=names(by).map(n=>({n,L:L.filter(x=>labels(x.a,by).includes(n)).sort(by==='ar'?inArg(n):inPaper)})).filter(g=>g.L.length||g.n===by);
     const rest=L.filter(x=>!labels(x.a,by).length).sort(inPaper);if(rest.length)o.push({n:`No ${ONE[by]} yet`,none:true,L:rest});return o}
   const bear=(a,n)=>(a.ts||[]).find(x=>x.t===n)?.r||'';
-  const cardHtml=(o,g)=>{const{a,r}=o,s=from(o)[0],q=s?s.text:a.qt,pg=s?(r===RD.ref&&RD.doc?pp(s):fmtPage(s.page)):fmtPage(a.page),b=by==='ts'&&g&&!g.none?bear(a,g.n):'',tags=[...(by!=='th'?a.th||[]:[]),...(by!=='ar'?a.ar||[]:[]),...(by!=='ts'?(a.ts||[]).map(x=>x.t):[])];
-    const SH=shares(a,cardHtml.I).filter(x=>x.k!==(g&&g.k||by)),shs=PLACE.map(([k,w])=>{const X=SH.filter(x=>x.k===k);if(!X.length)return'';const C=[...new Map(X.flatMap(x=>x.L).map(o=>[o.a.id,o])).values()];return`<span class="tg"><b>Same ${w}:</b> ${cnt(C,r)}</span>`}).join(''),K=shs;
+  const cardHtml=(o,g)=>{const{a,r}=o,s=from(o)[0],q=quoteOf(o),pg=s?(r===RD.ref&&RD.doc?pp(s):fmtPage(s.page)):fmtPage(a.page),b='',tags=[...(by!=='th'?a.th||[]:[]),...(by!=='ar'&&!o.sub?a.ar||[]:[]),...(by!=='ts'?(a.ts||[]).map(x=>x.t):[])];
+    const SH=shares(a,cardHtml.I).filter(x=>x.k!==(g&&g.k||by)&&!(by==='ts'&&x.k==='ar')),shs=PLACE.map(([k,w])=>{const X=SH.filter(x=>x.k===k);if(!X.length)return'';const C=[...new Map(X.flatMap(x=>x.L).map(o=>[o.a.id,o])).values()];return`<span class="tg"><b>Same ${w}:</b> ${cnt(C,r)}</span>`}).join(''),K=shs;
     return`<button class="ic${picked.has(a.id)?' on':''}" data-c="${esc(a.id)}" ${sorting?`aria-pressed="${picked.has(a.id)}"`:''}><span class="h"><b class="hk">${esc(a.card)}</b>${ix||r!==RD.ref?`<span class="ct">${esc(paper(r))}</span>`:''}<span class="pg">${esc(pg)}</span></span><span class="m">${esc(a.comment)}</span>${b?`<span class="tg"><b>${esc(b)}</b> this thesis</span>`.replace('Background</b> this','Background</b> to this'):''}${K}${q?`<span class="b">${esc(q)}</span>`:''}${tags.length?`<span class="tg nm2">${tags.map(esc).join(' · ')}</span>`:''}</button>`};
   const byBar=()=>`<div class="cd-by" role="group" aria-label="Arrange cards by">${Object.entries(BY).filter(([k])=>k!=='gap'||ix&&!ix.write).map(([k,v])=>`<button data-by="${k}" aria-pressed="${by===k}">${ix&&k==='page'?'Paper':v}</button>`).join('')}</div>`;
+  const thn=o=>`<div class="thn">then ${/^[aeiou]/i.test(o.a.card)?'an':'a'} ${esc(o.a.card.toLowerCase())}</div>`;
   function board(){const A=shown();cardHtml.I=places2();const f=find.toLowerCase(),L=A.filter(({a,r})=>!f||[a.comment,a.qt,a.card,...labels(a,'th'),...labels(a,'ar'),...labels(a,'ts'),r.title,paper(r)].join(' ').toLowerCase().includes(f));
     if(!A.length)return`<p class="cd-n"><b>No index cards yet.</b></p><p class="cd-n">${ix&&ix.pj?'Open a paper’s tab, take notes, and tap <b>Make a card</b> on the few ideas you will use. Cards from all the tabs meet here.':'Take notes first. After a section, choose the few ideas you will use and tap <b>Make a card</b> on those notes.'}</p>${!ix&&everyCard().length?'<div class="cd-k"><button data-x="ixopen">Cards from all papers</button></div>':''}`;
-    if(by==='gap')return gapView();const G=groups(L);return`${byBar()}<div class="cd-k cd-ob"><button data-x="sort" aria-pressed="${sorting}">${sorting?'Done sorting':'Sort cards'}</button>${ix?'':'<button data-x="ixopen">All papers</button>'}${A.length>7||find?`<input id="cd-q" placeholder="Search cards" value="${esc(find)}" aria-label="Search cards">`:''}</div>
-      ${sorting?`<p class="cd-n">${by==='page'||by==='ln'?'Choose Kind, Theme, Argument or Thesis first, then tap cards to put them there. Cards from different papers in the same place are connected.':`Tap cards to pick them, then choose where they go.`}</p>`:''}
-      <div class="og-w ${by}">${G.slice(0,MANY+wideG).map((g,i)=>`<section class="og">${g.n?`<div class="og-h"><h3>${esc(g.n)}${g.sub?`<small>${esc(g.sub)}</small>`:''}</h3><span>${g.L.length}</span>${!g.none&&by!=='page'&&!(by==='kind'&&CK.includes(g.n))?`<button data-rn="${esc(g.n)}" aria-label="Rename ${esc(g.n)}">Rename</button>`:''}${ix&&ix.pj&&(g.k||/^(ar|ts|th)$/.test(by)&&!g.none)?`<button data-wa="${esc(g.n)}">Write about this</button>`:''}</div>`:''}${sayBox(g)}<div class="cg">${part((g.k||by)+g.n,g.L,(o,j)=>(g.k==='ar'&&j?`<div class="thn">then ${/^[aeiou]/i.test(o.a.card)?'an':'a'} ${esc(o.a.card.toLowerCase())}</div>`:'')+cardHtml(o,g))}</div></section>`).join('')+(G.length>MANY+wideG?`<section class="og"><button class="mr" data-gr="*">Show ${Math.min(MANY,G.length-MANY-wideG)} more groups (${G.length-MANY-wideG} left)</button></section>`:'')||'<p class="cd-n">No card has those words.</p>'}</div>${sorting&&(by!=='page'||picked.size>1)?sortBar():''}`}
+    if(by==='gap')return gapView();const G=groups(L);return`${byBar()}<div class="cd-k cd-ob">${by==='ts'?`<button data-x="toarg">${places2().ar.size?'Put cards in arguments':'Start with an argument'}</button>`:`<button data-x="sort" aria-pressed="${sorting}">${sorting?'Done sorting':'Sort cards'}</button>`}${ix?'':'<button data-x="ixopen">All papers</button>'}${A.length>7||find?`<input id="cd-q" placeholder="Search cards" value="${esc(find)}" aria-label="Search cards">`:''}</div>
+      ${by==='ts'?`<p class="cd-n">${places2().ar.size?'A thesis rests on arguments, and an argument rests on cards. Tap “Add to a thesis” on an argument.':'A thesis rests on arguments. First put cards together as one argument: a claim, its reasons, the objections. Then say which thesis the argument supports.'}</p>`:''}${sorting?`<p class="cd-n">${by==='page'||by==='ln'?'Choose Kind, Theme or Argument first, then tap cards to put them there. Cards from different papers in the same place are connected.':`Tap cards to pick them, then choose where they go.`}</p>`:''}
+      <div class="og-w ${by}">${G.slice(0,MANY+wideG).map((g,i)=>`<section class="og">${g.n?`<div class="og-h"><h3>${esc(g.n)}${g.sub?`<small>${esc(g.sub)}</small>`:''}</h3><span>${g.c??g.L.length}</span>${!g.none&&by!=='page'&&!(by==='kind'&&CK.includes(g.n))?`<button data-rn="${esc(g.n)}" aria-label="Rename ${esc(g.n)}">Rename</button>`:''}${ix&&ix.pj&&(g.k||/^(ar|ts|th)$/.test(by)&&!g.none)?`<button data-wa="${esc(g.n)}">Write about this</button>`:''}</div>`:''}${sayBox(g)}<div class="cg">${part((g.k||by)+g.n,g.L,(o,j,X)=>{const h=argHead(o,X[j-1]);return h+((g.k==='ar'||by==='ar'&&!g.none||o.sub)&&j&&!h?thn(o):'')+cardHtml(o,g)})}</div></section>`).join('')+(G.length>MANY+wideG?`<section class="og"><button class="mr" data-gr="*">Show ${Math.min(MANY,G.length-MANY-wideG)} more groups (${G.length-MANY-wideG} left)</button></section>`:'')||'<p class="cd-n">No card has those words.</p>'}</div>${sorting&&(by!=='page'||picked.size>1)?sortBar():''}`}
   /* my own sentence about how the cards in one place relate. Kept with the project */
   const sayKey=g=>(g.k||(/^(ar|th|ts)$/.test(by)&&!g.none?by:''));
   const sayBox=g=>{const k=sayKey(g);if(!k||!ix||!ix.pj||ix.write)return'';const t=PJ.say(k,g.n);return`<label class="say"><span>How do these relate?</span><textarea rows="2" data-say="${esc(k+'|'+g.n)}" placeholder="In one or two sentences of my own">${esc(t)}</textarea></label>`};
@@ -3497,6 +3437,8 @@ const CARDS=(()=>{
     G.push({id:'ob',n:'Objections with no reply',s:'Your own thesis often begins here.',L:open});
     const C=A.filter(is('claim')).sort(inPaper);G.push({id:'re',n:'Claims with no reason',s:'Why should anyone believe it?',L:C.filter(o=>!inA(o,'reason'))},{id:'no',n:'Claims with no objection',s:'What would someone who disagrees say?',L:C.filter(o=>!inA(o,'objection'))});
     G.push({id:'on',n:'Arguments that rest on one paper',s:'Does anyone else say this, or deny it?',R:[...I.ar].filter(([,L])=>new Set(L.map(o=>o.r)).size===1).sort((a,b)=>a[0].localeCompare(b[0])).map(([n,L])=>({id:n,h:`<button class="gp" data-ga="${esc(n)}"><b>${esc(n)}</b><span>${L.length} card${L.length>1?'s':''}, all from ${esc(paper(L[0].r))}</span></button>`}))});
+    {const TH=theses(I),B=new Map();for(const[n,m]of TH)for(const[t,v]of m){if(!B.has(t))B.set(t,[]);B.get(t).push([n,v||'Supports'])}if(I.ar.size)G.push({id:'nt',n:'Arguments without a thesis',s:'What do they show?',R:[...TH].filter(x=>!x[1].size).sort((a,b)=>a[0].localeCompare(b[0])).map(([n])=>({id:n,h:`<button class="gp" data-at="${esc(n)}"><b>${esc(n)}</b><span>Tap to add it to a thesis</span></button>`}))});
+      G.push({id:'ta',n:'Theses with nothing against them',s:'What is the strongest argument against yours?',R:[...B].filter(x=>!x[1].some(y=>y[1]==='Goes against')).map(([t,X])=>({id:t,h:`<div class="gp"><b>${esc(t)}</b><span>${X.length} argument${X.length>1?'s':''}, all for it</span></div>`}))})}
     const T=new Map();for(const r of lib.refs)if(inIt(r))for(const a of r.annotations||[])if(a.card==='term'&&a.text){const k=a.text.toLowerCase().replace(/\s+/g,' ').trim();if(!T.has(k))T.set(k,[]);T.get(k).push({a,r})}
     G.push({id:'te',n:'One term in several papers',s:'Do the authors mean the same thing?',R:[...T].filter(([,L])=>new Set(L.map(o=>o.r)).size>1).sort((a,b)=>a[0].localeCompare(b[0])).map(([k,L])=>({id:k,h:`<div class="gp"><b>${esc(L[0].a.text)}</b>${L.slice(0,8).map(o=>`<span><i>${esc(paper(o.r))}, ${esc(fmtPage(o.a.page))}</i> ${o.a.comment?esc(o.a.comment):'<em>No meaning written yet.</em>'}</span>`).join('')}${L.length>8?`<span>and ${L.length-8} more</span>`:''}</div>`}))});
     if(pj){const d=PJ.draft(),S=[];for(const[k,w]of PLACE)for(const[n,L]of I[k])if(new Set(L.map(o=>o.r)).size>1&&!PJ.say(k,n).trim())S.push({id:k+n,h:`<div class="gp"><b>${esc(n)}</b><span>${w[0].toUpperCase()+w.slice(1)} · ${L.length} cards from ${new Set(L.map(o=>o.r)).size} papers</span><textarea rows="2" data-say="${esc(k+'|'+n)}" aria-label="How do these relate?" placeholder="How do these relate? In my own words"></textarea></div>`});
@@ -3507,16 +3449,32 @@ const CARDS=(()=>{
   function gapView(){const pj=ix&&ix.pj,G=gaps_();return`${byBar()}<p class="cd-n">These are plain rules over your own sorting. Not everything here needs fixing.${pj&&PJ.nskip()?` <button class="cd-lnk" data-sk="*">Bring back the ${PJ.nskip()} you set aside</button>`:''}</p>${G.length?`<div class="og-w gap">${G.map(g=>`<section class="og"><div class="og-h"><h3>${esc(g.n)}<small>${esc(g.s)}</small></h3><span>${g.R.length}</span></div>${part('gap'+g.id,g.R,x=>`<div class="gi">${x.o?cardHtml(x.o):x.h}${pj?`<button class="sk" data-sk="${esc(g.id+'|'+x.id)}">Not needed</button>`:''}</div>`)}</section>`).join('')}</div>`:'<p class="cd-n"><b>Nothing is missing by these rules.</b></p><p class="cd-n">That does not mean the argument is finished. Is there an objection you have not thought of?</p>'}`}
   function sortBar(){const P=shown().filter(o=>picked.has(o.a.id)),n=P.length;if(!n)return'';if(by==='ln'||by==='page')return'';const has=x=>P.every(o=>labels(o.a,by).includes(x));
     return`<div class="cd-sort">${by==='kind'?`Kind of ${n===1?'this card':`these ${n} cards`}:`:`Put ${n===1?'this card':`these ${n} cards`} in:`}<div class="cd-k">${names(by).map(x=>`<button data-put="${esc(x)}" aria-pressed="${has(x)}">${esc(x)}</button>`).join('')}<button data-x="putnew">New ${ONE[by]}</button>${by==='ar'&&n===1&&(P[0].a.ar||[]).length?'<button data-x="aup">Earlier</button><button data-x="adn">Later</button>':''}</div>${by==='ts'&&P.some(o=>(o.a.ts||[]).length)?`<div class="cd-k" style="margin-top:6px">${BEAR.map(b=>`<button data-br="${b}" aria-pressed="${P.every(o=>(o.a.ts||[]).length&&o.a.ts.every(t=>t.r===b))}">${b}</button>`).join('')}</div>`:''}</div>`}
+  /* A thesis rests on arguments. An argument bears on a thesis when its cards say so; a card put into an argument takes on the argument's theses. */
+  const theses=(I=places2())=>{const T=new Map();for(const[n,L]of I.ar){const m=new Map();for(const o of L)for(const x of o.a.ts||[])if(!m.has(x.t)||!m.get(x.t))m.set(x.t,x.r||'');T.set(n,m)}return T};
+  const inherit=(v,T)=>{if(!(v.ar||[]).length)return;const m=new Map();for(const n of v.ar)for(const[t,r2]of T.get(n)||[])if(!m.has(t)||!m.get(t))m.set(t,r2);v.ts=[...m].map(([t,r2])=>({t,r:r2}))};
+  function bearOn(arg,t,rel){const L=places2().ar.get(arg)||[];alter(L,a=>{a.ts=[...(a.ts||[]).filter(x=>x.t!==t),...(rel?[{t,r:rel}]:[])]})}
+  /* what one argument does for my theses */
+  function argDlg(arg){const T=theses().get(arg)||new Map(),all=[...new Set([...names('ts')])],row=(t,v)=>`<div class="tr" data-t="${esc(t)}"><b>${esc(t)}</b><div class="cd-k">${[['Supports','Supports it'],['Goes against','Goes against it'],['','Not part of it']].map(([k,w])=>`<button type="button" data-r="${k}" aria-pressed="${(v===undefined?'':v||'Supports')===k}">${w}</button>`).join('')}</div></div>`;
+    dialog(`<h3>What does this argument do?</h3><p><b>${esc(arg)}</b></p><div id="ts-l">${all.map(t=>row(t,T.has(t)?T.get(t):undefined)).join('')}</div><label for="ts-n">${all.length?'Or a new thesis':'My thesis'}</label><input id="ts-n" maxlength="200" placeholder="In your own words. You can change it any time."><div class="cd-k" id="ts-r" style="margin-top:8px"><button type="button" data-r="Supports" aria-pressed="true">Supports it</button><button type="button" data-r="Goes against" aria-pressed="false">Goes against it</button></div>`,()=>{
+      for(const d of $$('#ts-l .tr')){const t=d.dataset.t,v=d.querySelector('[aria-pressed=true]')?.dataset.r||'',was=T.has(t)?T.get(t)||'Supports':'';if(v!==was)bearOn(arg,t,v)}const n=$('#ts-n').value.replace(/\s+/g,' ').trim();if(n)bearOn(arg,n,$('#ts-r [aria-pressed=true]').dataset.r);draw()});$('#dlgyes').textContent='Save';
+    $('#dlgbody').onclick=e=>{const b=e.target.closest('[data-r]');if(!b)return;b.parentElement.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b))};$('#dlg').addEventListener('close',()=>{$('#dlgbody').onclick=null},{once:true})}
+  /* thesis -> arguments -> cards */
+  function thesisGroups(L){const I=places2(),T=theses(I),here=new Set(L.map(o=>String(o.a.id))),A=[...I.ar].map(([n,C])=>({n,C:C.filter(o=>here.has(String(o.a.id))).sort(inArg(n))})).filter(x=>x.C.length).sort((x,y)=>x.n.localeCompare(y.n)),used=new Set(),G=[],lay=(X,t)=>X.flatMap(x=>x.C.map(o=>({...o,sub:x.n,rel:t?T.get(x.n).get(t)||'Supports':''})));
+    for(const t of names('ts')){const X=A.filter(x=>T.get(x.n).has(t)).sort((x,y)=>BEAR.indexOf(T.get(x.n).get(t)||'Supports')-BEAR.indexOf(T.get(y.n).get(t)||'Supports')||x.n.localeCompare(y.n));X.forEach(x=>used.add(x.n));const loose=L.filter(o=>!(o.a.ar||[]).length&&(o.a.ts||[]).some(z=>z.t===t)).sort(inPaper).map(o=>({...o,sub:'',loose:true}));if(X.length||loose.length)G.push({n:t,c:X.length,sub:`${X.length} argument${X.length===1?'':'s'}`,L:[...lay(X,t),...loose]})}
+    const free=A.filter(x=>!used.has(x.n));if(free.length)G.push({n:'Arguments without a thesis',none:true,c:free.length,sub:'What do they show?',L:lay(free)});
+    const no=L.filter(o=>!(o.a.ar||[]).length&&!(o.a.ts||[]).length).sort(inPaper);if(no.length)G.push({n:'Cards not in an argument',none:true,c:no.length,sub:'A card reaches a thesis through an argument.',L:no.map(o=>({...o,loose:true}))});return G}
+  const argHead=(o,p)=>{if(by!=='ts'||p&&p.sub===o.sub&&!!p.loose===!!o.loose)return'';if(!o.sub)return p?'<div class="arh"><b>Not in an argument yet</b></div>':'';return`<div class="arh${o.rel==='Goes against'?' no':''}"><b>${esc(o.sub)}</b>${o.rel?`<span>${esc(o.rel)}${o.rel==='Background'?'':' it'}</span>`:''}${ix&&ix.write?'':`<button data-at="${esc(o.sub)}">${o.rel?'Change':'Add to a thesis'}</button>`}</div>`};
   /* change cards and save them, whichever paper they belong to */
   function alter(L,f){const now=Date.now(),R=new Set();for(const o of L){const a=raw(o.a),v=clone(keep5(V(a))),b=JSON.stringify(v);f(v,o.r);if(JSON.stringify(v)!==b){sortTo(a,v);a.m=Math.max(now,(a.m||0)+1);R.add(o.r)}}for(const r of R){r.mod=now;queueAnnFiles(r)}if(R.size){markObs([...R].map(r=>r.id));changed()}return R.size}
   const setL=(a,k,n,on)=>{if(k==='kind'){if(on)a.card=n;return}if(k==='ts'){const t=(a.ts||[]).filter(x=>x.t!==n);if(on)t.push((a.ts||[]).find(x=>x.t===n)||{t:n,r:''});a.ts=t}else a[k]=[...(a[k]||[]).filter(x=>x!==n),...(on?[n]:[])];if(k==='ar'&&!on&&a.ax)delete a.ax[n]};
-  function put(n){const P=shown().filter(o=>picked.has(o.a.id)),on=by==='kind'||!P.every(o=>labels(o.a,by).includes(n));alter(P,a=>setL(a,by,n,on));draw()}
+  function put(n){const P=shown().filter(o=>picked.has(o.a.id)),on=by==='kind'||!P.every(o=>labels(o.a,by).includes(n));const T=by==='ar'?theses():null;alter(P,a=>{setL(a,by,n,on);if(T){inherit(a,T);if(!(a.ar||[]).length)a.ts=[]}});draw()}
   const askName=(k,then,old)=>{dialog(`<h3>${old?'Rename this '+ONE[k]:'New '+ONE[k]}</h3><p class="muted">${k==='th'?'Such as: Knowledge of necessity.':k==='ar'?'Name the argument, such as: Against possible worlds.':k==='ts'?'A question, a claim or just a direction. You can rename it any time.':'Such as: Assumption, Question.'}</p><input id="og-n" maxlength="140" value="${esc(old||'')}" aria-label="Name">${old?'<p class="muted">Leave it empty to remove it. The cards stay.</p>':''}`,()=>{const v=$('#og-n').value.replace(/\s+/g,' ').trim();if(k==='kind'&&v.toLowerCase()==='term')return toast('“Term” is used for key terms');if(v||old)then(k==='kind'&&v?v[0].toUpperCase()+v.slice(1):v)});$('#dlgyes').textContent=old?'Save':'Add';$('#og-n').focus()};
   function rename(n){askName(by,v=>{if(v===n)return;const k=by;if(k==='kind'&&!v)return toast('A card needs a kind');alter(everyCard().filter(o=>labels(o.a,k).includes(n)),a=>{const r=bear(a,n),x=a.ax?.[n];setL(a,k,n,false);if(v){setL(a,k,v,true);if(k==='ts')a.ts.find(t=>t.t===v).r=r;if(x!=null)a.ax={...a.ax,[v]:x}}});PJ.moveSay(k,n,v);if(k==='th')alter(lib.refs.flatMap(r=>(r.annotations||[]).filter(a=>a.card==='term'&&(a.th||[]).includes(n)).map(a=>({a,r}))),a=>{a.th=[...a.th.filter(x=>x!==n),...(v?[v]:[])]});draw()},n)}
   function shift(d){const o=shown().find(o=>picked.has(o.a.id));for(const n of o.a.ar||[]){const L=shown().filter(x=>(x.a.ar||[]).includes(n)).sort(inArg(n)),i=L.findIndex(x=>x.a.id===o.a.id),j=i+d;if(!L[j])continue;[L[i],L[j]]=[L[j],L[i]];L.forEach((x,q)=>alter([x],a=>{a.ax={...a.ax,[n]:q}}))}draw()}
   /* the choices on one card */
   const pickRow=(k,t)=>{const L=names(k),on=k==='ts'?(mk.ts||[]).map(x=>x.t):mk[k]||[];return`<span class="cd-l">${t}</span><div class="cd-k">${L.map(n=>`<button data-lb="${k}" data-v="${esc(n)}" aria-pressed="${on.includes(n)}">${esc(n)}</button>`).join('')}<button data-lb="${k}" class="new">New ${ONE[k]}</button></div>`};
-  const sortRows=()=>`<details class="cd-so"${mk.open||(mk.th||[]).length||(mk.ar||[]).length||(mk.ts||[]).length?' open':''}><summary>Theme, argument and thesis</summary>${pickRow('th','Theme')}${pickRow('ar','Argument it belongs to')}${pickRow('ts','My thesis it bears on')}${(mk.ts||[]).map(t=>`<div class="cd-k cd-br"><span>“${esc(t.t)}”:</span>${BEAR.map(b=>`<button data-bt="${esc(t.t)}" data-v="${b}" aria-pressed="${t.r===b}">${b}</button>`).join('')}</div>`).join('')}</details>`;
+  const thesisLine=()=>{const T=theses(),m=new Map();for(const n of mk.ar||[])for(const[t,v]of T.get(n)||[])m.set(t,v||'Supports');return m.size?`<p class="cd-n">Through its argument, this card ${[...m].map(([t,v])=>`${v==='Goes against'?'goes against':v==='Background'?'is background to':'supports'} “${esc(t)}”`).join(' and ')}.</p>`:(mk.ar||[]).length?'<p class="cd-n">This argument has no thesis yet. Add it in the Thesis view.</p>':''};
+  const sortRows=()=>`<details class="cd-so"${mk.open||(mk.th||[]).length||(mk.ar||[]).length||(mk.ts||[]).length?' open':''}><summary>Theme and argument</summary>${pickRow('th','Theme')}${pickRow('ar','Argument it belongs to')}${thesisLine()}</details>`;
   /* connections of the open card, and the list to choose another card from */
   const lrow=(o,t)=>`<button data-lo="${esc(o.a.id)}">${t?`<b>${esc(t)}</b>`:''}<span>${esc(o.a.comment)}</span><small>${esc(o.a.card)} · ${esc(where(o))}</small></button>`;
   function linkRows(){const S=shares({id:mk.id||'',card:mk.kind,th:mk.th||[],ar:mk.ar||[],ts:mk.ts||[]});mk.sh=mk.sh||{};
@@ -3537,7 +3495,7 @@ const CARDS=(()=>{
   function side(){const A=everyCard(),y=wl.scrollTop;if(!A.length){wl.innerHTML='<p class="cd-n"><b>No index cards yet.</b></p><p class="cd-n">Open a paper’s tab, take notes and make cards. They will appear here.</p>';return}
     const M=byId(),I=cardHtml.I=places2(),me=M.get(nearId);let G=groups(A);const g1=onlyG&&G.filter(g=>g.n===onlyG);if(onlyG&&g1.length)G=g1;let N='';
     if(me){const S=new Map();for(const x of shares(me.a,I))for(const o of x.L)if(!S.has(o.a.id))S.set(o.a.id,{o,t:`Same ${x.w}: ${x.n}`});N=`<div class="nr"><h3>Connected to what you just used<small>“${esc(me.a.comment)}” ${esc(where(me))}</small></h3>${[...S.values()].map(x=>wcard(x.o,x.t)).join('')||'<p class="cd-n">Nothing is connected to this card yet. Sort it in Connect.</p>'}</div>`}
-    wl.innerHTML=`${N}<p class="cd-n">Tap a card to quote it where your cursor is.</p>${byBar()}${onlyG&&g1.length?'<div class="cd-k"><button data-wall="1">Show all the cards</button></div>':''}${G.slice(0,MANY+wideG).map(g=>`<section class="wg"><div class="og-h"><h3>${esc(g.n)}${g.sub?`<small>${esc(g.sub)}</small>`:''}</h3>${g.k?`<button data-wa="${esc(g.n)}">Write about this</button>`:''}</div>${sayUse(g)}${part((g.k||by)+g.n,g.L,(o,j)=>(g.k==='ar'&&j?`<div class="thn">then ${/^[aeiou]/i.test(o.a.card)?'an':'a'} ${esc(o.a.card.toLowerCase())}</div>`:'')+wcard(o))}</section>`).join('')}${G.length>MANY+wideG?'<button class="mr" data-gr="*">Show more groups</button>':''}`;wl.scrollTop=y}
+    wl.innerHTML=`${N}<p class="cd-n">Tap a card to quote it where your cursor is.</p>${byBar()}${onlyG&&g1.length?'<div class="cd-k"><button data-wall="1">Show all the cards</button></div>':''}${G.slice(0,MANY+wideG).map(g=>`<section class="wg"><div class="og-h"><h3>${esc(g.n)}${g.sub?`<small>${esc(g.sub)}</small>`:''}</h3>${g.k?`<button data-wa="${esc(g.n)}">Write about this</button>`:''}</div>${sayUse(g)}${part((g.k||by)+g.n,g.L,(o,j,X)=>{const h=argHead(o,X[j-1]);return h+((g.k==='ar'||by==='ar'&&!g.none||o.sub)&&j&&!h?thn(o):'')+wcard(o)})}</section>`).join('')}${G.length>MANY+wideG?'<button class="mr" data-gr="*">Show more groups</button>':''}`;wl.scrollTop=y}
   function ixDraw(){if(ix.write)return side();const E=everyCard(),n=E.length,np=new Set(E.map(o=>o.r)).size,y=ixEl.querySelector('.ix-b')?.scrollTop||0,x=ixEl.querySelector('.og-w')?.scrollLeft||0;ixEl.innerHTML=`${ix.pj?'<div></div>':`<div class="ix-top"><h1>${mk?'Index card':'Index cards'}</h1><span>${mk?'':`${n} from ${np} paper${np===1?'':'s'}`}</span><button data-x="ixclose">Close</button></div>`}<div class="ix-b${mk?' one':''}">${ix.only&&!mk?`<p class="cd-n"><b>${esc(ix.only.title)}</b></p><p class="cd-n">The file of this paper is not on your shelf, so only its cards can be shown.</p>`:''}${mk?makeView():board()}</div>`;ixEl.querySelector('.ix-b').scrollTop=mk?0:y;const w=ixEl.querySelector('.og-w');if(w)w.scrollLeft=x}
   /* open a card's own page, in whichever paper it comes from */
   async function goTo(o){if(PJ.has(o.r))return PJ.show({a:raw(o.a),r:o.r});if(o.r===RD.ref&&RD.doc&&!rv.classList.contains('hide')){if(ix)ixClose();if(!isOpen())open();return show(o.a)}const d=shelfDocs().find(x=>docRef(x)===o.r);if(!d)return toast('The file of this paper is not on your shelf');ixClose();if(RD.doc)close();document.querySelector('[data-t="read"]')?.click();await openDoc(d);for(let i=0;i<60&&RD.pdf&&RD.pages.length<RD.count;i++)await new Promise(k=>setTimeout(k,50));await new Promise(k=>setTimeout(k,200));if(RD.ref!==o.r)return;open();show(o.a)}
@@ -3612,7 +3570,7 @@ const CARDS=(()=>{
   pn.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.dataset.p){e.preventDefault();e.target.click()}if(e.key==='Enter'&&e.target.classList.contains('th')){e.preventDefault();e.target.blur()}});
   for(const host of[pn,ixEl])host.addEventListener('click',async e=>{const b=e.target.closest('button');keep();const so=e.target.closest('.cd-so');if(so&&mk)mk.open=e.target.closest('summary')?!so.open:true;
     if(b){const d=b.dataset;
-      if(d.gr){more1(d.gr);return draw()}if(d.sk){PJ.skip(d.sk);return draw()}if(d.sq)return PJ.goSection(d.sq);if(d.ga){by='ar';grown={};draw();[...ixEl.querySelectorAll('.og-h h3')].find(h=>h.firstChild&&h.firstChild.nodeValue===d.ga)?.scrollIntoView({inline:'start',block:'nearest'});return}
+      if(d.gr){more1(d.gr);return draw()}if(d.sk){PJ.skip(d.sk);return draw()}if(d.sq)return PJ.goSection(d.sq);if(d.at)return argDlg(d.at);if(d.ga){by='ar';grown={};draw();[...ixEl.querySelectorAll('.og-h h3')].find(h=>h.firstChild&&h.firstChild.nodeValue===d.ga)?.scrollIntoView({inline:'start',block:'nearest'});return}
       if(d.by){by=d.by;picked.clear();return draw()}if(d.rn)return rename(d.rn);if(d.put)return put(d.put);
       if(d.br){alter(shown().filter(o=>picked.has(o.a.id)),a=>{a.ts=(a.ts||[]).map(t=>({...t,r:t.r===d.br?'':d.br}))});return draw()}
       if(d.lb){const tog=n=>{const k=d.lb;if(k==='ts')mk.ts=mk.ts.some(x=>x.t===n)?mk.ts.filter(x=>x.t!==n):[...mk.ts,{t:n,r:''}];else mk[k]=mk[k].includes(n)?mk[k].filter(x=>x!==n):[...mk[k],n];draw()};return d.v?tog(d.v):askName(d.lb,n=>{const has=d.lb==='ts'?mk.ts.some(x=>x.t===n):mk[d.lb].includes(n);has||tog(n)})}
@@ -3630,7 +3588,7 @@ const CARDS=(()=>{
     if(b.dataset.nn){const a=refAnns().find(z=>String(z.id)===b.dataset.nn);if(a)openCard(a);return}
     if(b.dataset.go){if(rv.classList.contains('cwide'))wide(false);const n=+b.dataset.go;await jumpTo(n);setTimeout(()=>paint(),500);return}
     const go=v=>()=>{tidyEmpty();sorting=false;picked.clear();view=v;term=null;find='';draw();pn.scrollTop=0};
-    const A={sort(){sorting=!sorting;picked.clear();draw()},ixopen:ixOpen,ixclose:ixClose,putnew(){askName(by,n=>put(n))},aup(){shift(-1)},adn(){shift(1)},ttnew(){askName('th',n=>{cur.th=[...new Set([...(cur.th||[]),n])];draw()})},box(){tool('box');draw()},move(){tool('select');draw()},pv(){epFlip(-1)},nx(){epFlip(1)},close,wide(){wide(!rv.classList.contains('cwide'))},vn:go('n'),vc:go('c'),vt:go('t'),back(){term=null;draw()},
+    const A={sort(){sorting=!sorting;picked.clear();draw()},ixopen:ixOpen,ixclose:ixClose,toarg(){by='ar';sorting=true;picked.clear();draw()},putnew(){askName(by,n=>put(n))},aup(){shift(-1)},adn(){shift(1)},ttnew(){askName('th',n=>{cur.th=[...new Set([...(cur.th||[]),n])];draw()})},box(){tool('box');draw()},move(){tool('select');draw()},pv(){epFlip(-1)},nx(){epFlip(1)},close,wide(){wide(!rv.classList.contains('cwide'))},vn:go('n'),vc:go('c'),vt:go('t'),back(){term=null;draw()},
       whole(){redo(true)},exact(){redo(false)},more(){more=true;tool('box');draw()},nomore(){more=false;draw()},save(){save()},savecard(){save(true)},drop(){const g=()=>{cur=null;more=false;ov();draw()};cur&&!cur.id&&(cur.mine||'').trim()?confirmDrop(g):g()},pgfix(){fixPage()},pguse(){setMap(mapFrom(cur.f.pno,cur.pv.v),pgTwo());draw()},pgall(){checkAll()},
       lowok(){cur.low=[];draw()},mkone(){make([sel.id])},wbel(){write('t',after(sel))},hbel(){write('h',after(sel))},mup(){move(sel,-1)},mdn(){move(sel,1)},shown(){show(sel)},ednote(){edit(sel)},deln(){const a=sel;sel=null;removeAnn(a);draw()},
       wend(){const L=items();write('t',L.length?after(L[L.length-1]):RD.n*10+.5)},hend(){const L=items();write('h',L.length?after(L[L.length-1]):RD.n*10+.5)},cpnb(){copyText(text())},
@@ -3645,7 +3603,7 @@ const CARDS=(()=>{
   const moved=()=>{if(!isOpen())return;if(cur&&cur.box){cur.box=null;cur.boxes=[]}ov();paint();const e=pn.querySelector('[data-x="whole"]');if(e&&cur&&!cur.boxes.length)draw()};
   /* a paper that already has notes gets its headings read, so the reminder works with the panel closed */
   const opened=()=>{const d=RD.doc;if(RD.pdf)setTimeout(()=>{if(RD.doc===d)autoPages()},700);setTimeout(()=>{if(RD.doc===d&&!H&&notes().some(a=>a.nb))headings().catch(()=>{})},3000)};
-  return{pjIn(p){const o=ix;ix=p&&p.name!==undefined?{pj:p}:p;return o},sorted(){const I=places2();return PLACE.flatMap(([k,w])=>[...I[k]].sort((a,b)=>a[0].localeCompare(b[0])).map(([n,L])=>({k,n,w:w[0].toUpperCase()+w.slice(1),L:[...L].sort(k==='ar'?inArg(n):inPaper),b:o=>bear(o.a,n)})))},more:k=>{more1(k);draw()},near(id){nearId=String(id||'');if(ix&&ix.write)side()},only(n){onlyG=n},raw,scope,show,goTo,paper:r=>paper(r),cards:()=>byId(),setBy(v){by=v;draw()},words:o=>quoteOf(o),pageOf:o=>{const s=from(o)[0];return s?(o.r===RD.ref&&RD.doc&&fixed(s))||s.page:o.a.page},where:o=>where(o),autoPages:()=>autoPages(),open,close,openCard,isOpen,paint,moved,draw,nudge,opened,isCard,typed,refresh:()=>{if((ix||isOpen())&&!cur&&!mk&&!busyTyping())draw()},ixOpen,ixClose,reset(){looking=null;seen.clear();keepWork();cur=null;mk=null;sel=null;term=null;more=false;H=null;ov();cache.clear();rv.classList.remove('cards','cwide');pn.classList.add('hide');$('#cnudge').classList.add('hide');HL('gxsel',[]);HL('gxterm',[])},_:{words,take,shape,get cur(){return cur},places,get H(){return H},text}};
+  return{theses(){const B=new Map();for(const[n,m]of theses())for(const[t,v]of m){if(!B.has(t))B.set(t,[]);B.get(t).push([n,v||'Supports'])}return[...B].map(([n,A])=>({n,A}))},pjIn(p){const o=ix;ix=p&&p.name!==undefined?{pj:p}:p;return o},sorted(){const I=places2();return PLACE.flatMap(([k,w])=>[...I[k]].sort((a,b)=>a[0].localeCompare(b[0])).map(([n,L])=>({k,n,w:w[0].toUpperCase()+w.slice(1),L:[...L].sort(k==='ar'?inArg(n):inPaper),b:o=>bear(o.a,n)})))},more:k=>{more1(k);draw()},near(id){nearId=String(id||'');if(ix&&ix.write)side()},only(n){onlyG=n},raw,scope,show,goTo,paper:r=>paper(r),cards:()=>byId(),setBy(v){by=v;draw()},words:o=>quoteOf(o),pageOf:o=>{const s=from(o)[0];return s?(o.r===RD.ref&&RD.doc&&fixed(s))||s.page:o.a.page},where:o=>where(o),autoPages:()=>autoPages(),open,close,openCard,isOpen,paint,moved,draw,nudge,opened,isCard,typed,refresh:()=>{if((ix||isOpen())&&!cur&&!mk&&!busyTyping())draw()},ixOpen,ixClose,reset(){looking=null;seen.clear();keepWork();cur=null;mk=null;sel=null;term=null;more=false;H=null;ov();cache.clear();rv.classList.remove('cards','cwide');pn.classList.add('hide');$('#cnudge').classList.add('hide');HL('gxsel',[]);HL('gxterm',[])},_:{words,take,shape,get cur(){return cur},places,get H(){return H},text}};
 })();
 /*/cards*/
 
@@ -3998,8 +3956,8 @@ const PJ=(()=>{
       const md=(n,l=0)=>{let o='';for(const c of n.childNodes){if(c.nodeType===3){o+=c.nodeValue.replace(/\u200b/g,'').replace(/([\\*_`])/g,'\\$1');continue}if(c.nodeType!==1)continue;const t=c.tagName;if(t==='BR'){o+='  \n';continue}if(t==='UL'||t==='OL'){o+='\n'+[...c.children].map((li,i)=>`${'    '.repeat(l)}${t==='UL'?'-':i+1+'.'} ${md(li,l+1)}`).join('\n');continue}if(t==='A'){const k=M.get(c.dataset.c);if(k&&!k.r.own)refs.add(k.r);if(c.classList.contains('fn')){o+=`[^${++fk}]`;continue}}const i=md(c,l),x=/^(\s*)([\s\S]*?)(\s*)$/.exec(i),w=(a,b=a)=>x[2]?x[1]+a+x[2]+b+x[3]:i;o+=t==='B'?w('**'):t==='I'?w('*'):t==='U'?w('<u>','</u>'):i}return o};
       const body=E0.map(([b,e])=>{if(!e.textContent.replace(/\u200b/g,'').trim())return'';if(b.k==='ul'||b.k==='ol'){const d=document.createElement('div');d.append(e);return md(d).trim()}const t=md(e).trim();return b.k==='h1'?'## '+t:b.k==='h2'?'### '+t:b.k==='h3'?'#### '+t:b.k==='q'?t.split('\n').map(z=>'> '+z).join('\n'):t}).filter(Boolean).join('\n\n');
       const mdH=h=>md(new DOMParser().parseFromString(h,'text/html').body).trim();
-      const G=CARDS.sorted().map(g=>`### ${one(g.n)}\n*${g.w}*${say(g.k,g.n)?`\n\n${say(g.k,g.n).trim()}`:''}\n\n${g.L.map(o=>`- **${o.a.card}**: ${one(o.a.comment)} (${lk(o)})${g.k==='ts'&&g.b(o)?` *${g.b(o)}*`:''}`).join('\n')}`);
-      return`# ${p.name}\n\n${body?`${body}\n\n`:''}${FN.length?`${FN.map(([n,h])=>`[^${n}]: ${mdH(h)}`).join('\n')}\n\n`:''}${refs.size?`## Bibliography\n\n${biblio([...refs],store.get('galaxy.style','turabian')).map(b=>plainT(b.html)).join('\n\n')}\n\n`:''}${G.length?`## Connections\n\n${G.join('\n\n')}\n\n`:''}## Papers\n\n${A.map(r=>`- [[${r.key}]]: ${plainT(fmt(r,store.get('galaxy.style','turabian'),1))}`).join('\n')||'None yet.'}`}finally{P=was[0];CARDS.pjIn(was[1])}}
+      const TS=CARDS.theses().map(g=>`### ${one(g.n)}\n\n${g.A.map(([n,v])=>`- ${v==='Goes against'?'Against it':v==='Background'?'Background':'For it'}: ${one(n)}`).join('\n')}`),G=CARDS.sorted().filter(g=>g.k!=='ts').map(g=>`### ${one(g.n)}\n*${g.w}*${say(g.k,g.n)?`\n\n${say(g.k,g.n).trim()}`:''}\n\n${g.L.map(o=>`- **${o.a.card}**: ${one(o.a.comment)} (${lk(o)})${g.k==='ts'&&g.b(o)?` *${g.b(o)}*`:''}`).join('\n')}`);
+      return`# ${p.name}\n\n${body?`${body}\n\n`:''}${FN.length?`${FN.map(([n,h])=>`[^${n}]: ${mdH(h)}`).join('\n')}\n\n`:''}${refs.size?`## Bibliography\n\n${biblio([...refs],store.get('galaxy.style','turabian')).map(b=>plainT(b.html)).join('\n\n')}\n\n`:''}${TS.length?`## Theses\n\n${TS.join('\n\n')}\n\n`:''}${G.length?`## Connections\n\n${G.join('\n\n')}\n\n`:''}## Papers\n\n${A.map(r=>`- [[${r.key}]]: ${plainT(fmt(r,store.get('galaxy.style','turabian'),1))}`).join('\n')||'None yet.'}`}finally{P=was[0];CARDS.pjIn(was[1])}}
   const mdName=p=>{const n=fileSafe(p.name).trim()||'Project',same=L().filter(x=>!x.del&&(fileSafe(x.name).trim()||'Project').toLowerCase()===n.toLowerCase()).sort((a,b)=>(a.made||0)-(b.made||0)||(a.id<b.id?-1:1));return same.length>1&&same[0]!==p?`${n} (${same.indexOf(p)+1})`:n};
   const mdFiles=()=>L().filter(p=>!p.del).map(p=>({name:`projects/${mdName(upgrade(p))}.md`,data:toMd(p)+'\n'}));
   /* the text file goes up with the project. What you add under GALAXY's part in Obsidian stays */
